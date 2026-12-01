@@ -1,0 +1,20 @@
+{
+  "title": "Gun Frontier",
+  "original": "",
+  "tipo": "TV Anime",
+  "anio": 2002,
+  "episodios": 13,
+  "estado": "Finalizado",
+  "generos": [
+    "Western",
+    "Aventura",
+    "Acción"
+  ],
+  "estudio": "Vega Entertainment",
+  "poster": "/images/series/gun-frontier.webp",
+  "banner": "/images/series/gun-frontier-banner.webp",
+  "descripcion": "Leiji Matsumoto se va al Lejano Oeste. Tochiro, un pistolero bajito y testarudo, recorre la frontera buscando a la gente de su pueblo que desapareció, y lo acompaña Harlock, un forastero alto y callado que nunca falla un disparo. En el camino se les une Sinunora, una mujer hermosa y misteriosa de la que nunca se sabe del todo en qué lado está.\n\nSon los mismos Harlock y Tochiro de siempre, pero con sombrero, revólver y trenes cruzando el desierto. Un western con humor, duelos y la melancolía típica del autor.",
+  "wallpapers": "harlock",
+  "destacado": false,
+  "ocultar": false
+}
