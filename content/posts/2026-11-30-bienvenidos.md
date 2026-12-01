@@ -1,8 +1,12 @@
 ---
 title: Bienvenidos a Robert's World
 date: 2026-11-30
-description: Arranca el blog. Esto es lo que vas a encontrar por aquí y por qué decidí empezarlo.
-tags: [noticias, blog]
+description: Hola espero te encuentres muy bien, y gracias de paso por estar leyendo esto, más ahora que nadie tiene tiempo para detenerse y leer, pero bueno...bienvenido a mi página.
+tags:
+  - noticias
+  - blog
+cover: /images/goku_saludando.jpg
+draft: false
 ---
 
 ¡Hola y bienvenidos! Este es el primer artículo de **Robert's World**, un rincón de internet para hablar de tecnología, gadgets, videojuegos, ciencia ficción y todo lo que nos hace un poco (o muy) geeks.
