@@ -1,0 +1,20 @@
+{
+  "title": "Be Forever Yamato",
+  "original": "Yamato yo Towa ni",
+  "tipo": "Película",
+  "anio": 1980,
+  "episodios": 1,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Aventura",
+    "Drama"
+  ],
+  "estudio": "Academy Productions",
+  "poster": "/images/series/be-forever-yamato.webp",
+  "banner": "",
+  "descripcion": "La Tierra es tomada por sorpresa por el Imperio de la Nebulosa Oscura, que la amenaza con una bomba capaz de destruir el planeta entero. Mientras parte de la tripulación queda atrapada en la Tierra ocupada, el Yamato zarpa en un viaje desesperado hacia el lugar de donde viene el enemigo.\n\nTercera película de la saga, con algunas de las escenas espaciales más ambiciosas del Yamato clásico.",
+  "wallpapers": "yamato",
+  "destacado": false,
+  "ocultar": false
+}
