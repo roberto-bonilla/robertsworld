@@ -37,6 +37,11 @@ Al guardar, el sitio se vuelve a publicar solo en un minuto.
 5. **Generate token**, cópialo y pégalo en el panel con **Sign In with Token**.
    El navegador lo recuerda; no lo compartas con nadie.
 
+**Diseño del sitio** (panel → «Diseño del sitio», se guarda en `content/design.json`): tema claro/oscuro, colores,
+letras, anchos y esquinas, logo y encabezado, barra de aviso, menú, **portada por bloques** (nota destacada, lista o
+cuadrícula de artículos, tarjetas de secciones, banner con imagen, texto libre, últimos wallpapers, espacio) que se
+agregan, quitan y ordenan arrastrando, opciones de la página de artículo, pie de página, CSS propio y código extra en `<head>`.
+
 El panel es [Sveltia CMS](https://github.com/sveltia/sveltia-cms) y se configura en `public/admin/config.yml`.
 
 ## Escribir un artículo

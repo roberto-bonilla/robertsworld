@@ -5,16 +5,6 @@
   "url": "https://robertsworld.pages.dev",
   "language": "es",
   "postsPerPage": 10,
-  "home": {
-    "latest": true,
-    "latestTitle": "Lo último",
-    "latestCount": 4,
-    "about": false,
-    "aboutText": "",
-    "sections": false,
-    "archiveTitle": "Todos los artículos",
-    "search": true
-  },
   "timezone": "America/Costa_Rica",
   "sections": [
     {

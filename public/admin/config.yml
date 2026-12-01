@@ -280,6 +280,271 @@ collections:
         widget: markdown
         required: false
 
+  # ---------------- Diseño del sitio ----------------
+  - name: diseno
+    label: Diseño del sitio
+    icon: palette
+    description: Colores, letras, menú, portada por bloques, artículos y pie de página. Al guardar, el sitio se actualiza en un minuto.
+    files:
+      - name: diseno
+        label: Diseño del sitio
+        file: content/design.json
+        format: json
+        fields:
+          - label: Tema
+            name: tema
+            widget: object
+            collapsed: true
+            fields:
+              - label: Cómo se ve al entrar
+                name: modo
+                widget: select
+                default: claro
+                options:
+                  - { label: Claro, value: claro }
+                  - { label: Oscuro, value: oscuro }
+                  - { label: Según el celular o computadora del visitante, value: sistema }
+              - { label: Mostrar el botón de claro/oscuro, name: boton, widget: boolean, default: true }
+
+          - label: Colores
+            name: colores
+            widget: object
+            collapsed: true
+            hint: Haz clic en cada cuadro para elegir el color. Déjalo vacío para usar el original.
+            fields:
+              - { label: Color principal (enlaces, botones, detalles), name: acento, widget: color, allowInput: true, required: false }
+              - { label: Fondo, name: fondo, widget: color, allowInput: true, required: false }
+              - { label: Texto, name: texto, widget: color, allowInput: true, required: false }
+              - { label: Texto secundario (fechas, resúmenes), name: secundario, widget: color, allowInput: true, required: false }
+              - { label: Fondo suave (cuadros, miniaturas), name: suave, widget: color, allowInput: true, required: false }
+              - { label: Líneas y bordes, name: lineas, widget: color, allowInput: true, required: false }
+              - { label: Fondo del pie de página, name: pie, widget: color, allowInput: true, required: false }
+              - { label: "Modo oscuro: color principal", name: acentoOscuro, widget: color, allowInput: true, required: false }
+              - { label: "Modo oscuro: fondo", name: fondoOscuro, widget: color, allowInput: true, required: false }
+
+          - label: Letras
+            name: tipografia
+            widget: object
+            collapsed: true
+            fields:
+              - label: Letra de los títulos
+                name: titulos
+                widget: select
+                default: Inter
+                options: [Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Nunito, Raleway, Work Sans, DM Sans, Manrope, Space Grotesk, IBM Plex Sans, Oswald, Bebas Neue, Playfair Display, Merriweather, Lora, Source Serif 4, Roboto Slab]
+              - { label: Letra del texto, name: texto, widget: select, default: Inter, options: [Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Nunito, Raleway, Work Sans, DM Sans, Manrope, Space Grotesk, IBM Plex Sans, Oswald, Bebas Neue, Playfair Display, Merriweather, Lora, Source Serif 4, Roboto Slab] }
+              - { label: Tamaño del texto (px), name: tamano, widget: number, value_type: int, min: 14, max: 22, default: 17, required: false }
+              - label: Grosor de los títulos
+                name: pesoTitulos
+                widget: select
+                default: 700
+                required: false
+                options:
+                  - { label: Normal, value: 400 }
+                  - { label: Medio, value: 500 }
+                  - { label: Seminegrita, value: 600 }
+                  - { label: Negrita, value: 700 }
+                  - { label: Extra negrita, value: 800 }
+              - { label: Títulos principales en MAYÚSCULAS, name: mayusculas, widget: boolean, default: false, required: false }
+
+          - label: Tamaños y forma
+            name: forma
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Ancho máximo del sitio (px), name: ancho, widget: number, value_type: int, min: 800, max: 1600, default: 1160, required: false }
+              - { label: Ancho de los artículos (px), name: anchoArticulo, widget: number, value_type: int, min: 560, max: 1100, default: 740, required: false, hint: Más angosto se lee mejor. 700-760 es lo ideal. }
+              - { label: Redondeo de esquinas (px), name: bordes, widget: number, value_type: int, min: 0, max: 30, default: 10, required: false, hint: 0 = esquinas rectas. }
+              - { label: Sombras suaves en tarjetas e imágenes, name: sombras, widget: boolean, default: false, required: false }
+
+          - label: Encabezado
+            name: cabecera
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Texto del logo, name: texto, widget: string, required: false, hint: Si lo dejas vacío, usa el nombre del sitio. }
+              - { label: Resaltar la última palabra con el color principal, name: resaltar, widget: boolean, default: true, required: false }
+              - { label: Logo (imagen), name: logo, widget: image, required: false, hint: Opcional. PNG o SVG con fondo transparente se ve mejor. }
+              - { label: Alto del logo (px), name: logoAlto, widget: number, value_type: int, min: 16, max: 80, default: 32, required: false }
+              - { label: Mostrar el texto junto al logo, name: logoYTexto, widget: boolean, default: true, required: false }
+              - { label: Encabezado fijo arriba al bajar, name: fija, widget: boolean, default: true, required: false }
+              - { label: Color de fondo del encabezado, name: fondo, widget: color, allowInput: true, required: false }
+
+          - label: Barra de aviso (arriba de todo)
+            name: aviso
+            widget: object
+            collapsed: true
+            hint: Una franja de color para anunciar algo (un sorteo, un artículo nuevo, etc.).
+            fields:
+              - { label: Mostrar la barra, name: mostrar, widget: boolean, default: false }
+              - { label: Texto, name: texto, widget: string, required: false }
+              - { label: Enlace (opcional), name: enlace, widget: string, required: false, hint: "Ej.: /posts/mi-articulo/ o https://..." }
+              - { label: Texto del enlace, name: textoEnlace, widget: string, required: false, default: Ver más }
+              - { label: Color de la barra, name: color, widget: color, allowInput: true, required: false }
+
+          - label: Menú
+            name: menu
+            widget: list
+            collapsed: true
+            required: false
+            allow_reorder: true
+            label_singular: enlace
+            hint: Arrastra para cambiar el orden. Si la lista queda vacía, se usa el menú automático (Anime, Wallpapers, Descargas, Temas, Sobre mí).
+            summary: "{{texto}} → {{enlace}}"
+            fields:
+              - { label: Texto, name: texto, widget: string }
+              - { label: Enlace, name: enlace, widget: string, hint: "Páginas del sitio: /anime/  /wallpapers/  /descargas/  /tags/  /about/  — o una dirección completa https://..." }
+
+          - label: Portada
+            name: portada
+            widget: object
+            fields:
+              - label: Bloques de la portada
+                name: bloques
+                widget: list
+                allow_reorder: true
+                label_singular: bloque
+                typeKey: tipo
+                hint: Agrega, quita y arrastra los bloques para ordenar la página de inicio como quieras.
+                types:
+                  - label: Nota destacada (+ columna «Lo último»)
+                    name: destacado
+                    widget: object
+                    summary: Nota destacada
+                    fields:
+                      - { label: Mostrar «Lo último», name: loUltimo, widget: boolean, default: true }
+                      - { label: Título de «Lo último», name: tituloLoUltimo, widget: string, default: Lo último, required: false }
+                      - { label: Cuántos artículos en «Lo último», name: cantidad, widget: number, value_type: int, min: 1, max: 10, default: 4, required: false }
+                      - { label: Mostrar «Anime de la semana» (si marcaste uno), name: animeSemana, widget: boolean, default: true }
+                      - { label: Mostrar cuadro «Sobre mí», name: sobreMi, widget: boolean, default: false }
+                      - { label: Texto del cuadro «Sobre mí», name: textoSobreMi, widget: text, required: false }
+                      - label: Columna «Lo último» a la
+                        name: lado
+                        widget: select
+                        default: derecha
+                        options: [{ label: Derecha, value: derecha }, { label: Izquierda, value: izquierda }]
+                      - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
+                  - label: Lista de artículos
+                    name: articulos
+                    widget: object
+                    summary: "Artículos: {{titulo}}"
+                    fields:
+                      - { label: Título, name: titulo, widget: string, default: Todos los artículos, required: false }
+                      - { label: Mostrar el buscador, name: buscador, widget: boolean, default: true }
+                      - label: Estilo
+                        name: estilo
+                        widget: select
+                        default: lista
+                        options: [{ label: Lista (filas con miniatura), value: lista }, { label: Cuadrícula (tarjetas), value: cuadricula }]
+                      - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
+                  - label: Tarjetas de secciones (Anime, Wallpapers, Descargas)
+                    name: secciones
+                    widget: object
+                    summary: Tarjetas de secciones
+                    fields:
+                      - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
+                  - label: Banner con imagen
+                    name: banner
+                    widget: object
+                    summary: "Banner: {{titulo}}"
+                    fields:
+                      - { label: Imagen de fondo, name: imagen, widget: image, required: false, hint: Mínimo 1600 px de ancho para que se vea nítida. }
+                      - { label: Título, name: titulo, widget: string, required: false }
+                      - { label: Texto, name: texto, widget: text, required: false }
+                      - { label: Texto del botón, name: boton, widget: string, required: false }
+                      - { label: Enlace, name: enlace, widget: string, required: false }
+                      - { label: Color (si no hay imagen, o para teñirla), name: color, widget: color, allowInput: true, required: false }
+                      - label: Alto
+                        name: alto
+                        widget: select
+                        default: mediano
+                        options: [{ label: Chico, value: chico }, { label: Mediano, value: mediano }, { label: Grande, value: grande }]
+                      - label: Texto alineado
+                        name: alinear
+                        widget: select
+                        default: izquierda
+                        options: [{ label: A la izquierda, value: izquierda }, { label: Al centro, value: centro }]
+                      - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
+                  - label: Texto libre
+                    name: texto
+                    widget: object
+                    summary: "Texto: {{titulo}}"
+                    fields:
+                      - { label: Título, name: titulo, widget: string, required: false }
+                      - { label: Texto, name: texto, widget: markdown, required: false }
+                      - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
+                  - label: Últimos wallpapers
+                    name: wallpapers
+                    widget: object
+                    summary: "Wallpapers: {{titulo}}"
+                    fields:
+                      - { label: Título, name: titulo, widget: string, default: Wallpapers, required: false }
+                      - { label: Cuántos mostrar, name: cantidad, widget: number, value_type: int, min: 2, max: 12, default: 4, required: false }
+                      - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
+                  - label: Espacio en blanco
+                    name: espacio
+                    widget: object
+                    summary: Espacio
+                    fields:
+                      - label: Tamaño
+                        name: alto
+                        widget: select
+                        default: mediano
+                        options: [{ label: Chico, value: chico }, { label: Mediano, value: mediano }, { label: Grande, value: grande }]
+
+          - label: Página de artículo
+            name: articulo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Mostrar el autor, name: autor, widget: boolean, default: true }
+              - { label: Mostrar la fecha, name: fecha, widget: boolean, default: true }
+              - { label: Mostrar el tiempo de lectura, name: lectura, widget: boolean, default: true }
+              - label: Tamaño de la portada (si el artículo no elige otro)
+                name: portada
+                widget: select
+                required: false
+                default: ""
+                options:
+                  - { label: Ancho completo, value: "" }
+                  - { label: Ancho del texto, value: texto }
+                  - { label: Mediana, value: mediana }
+                  - { label: Pequeña, value: pequena }
+              - { label: Mostrar los temas (etiquetas), name: temas, widget: boolean, default: true }
+              - { label: Mostrar los botones para compartir, name: compartir, widget: boolean, default: true }
+              - { label: Mostrar «Anterior / Siguiente», name: navegacion, widget: boolean, default: true }
+              - { label: Mostrar artículos relacionados, name: relacionados, widget: boolean, default: true }
+              - { label: Título de los relacionados, name: tituloRelacionados, widget: string, required: false, hint: "Vacío = «También te puede interesar»." }
+              - { label: Cuántos relacionados, name: cantidadRelacionados, widget: number, value_type: int, min: 1, max: 9, default: 3, required: false }
+
+          - label: Pie de página
+            name: pie
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Mostrar la descripción, name: descripcion, widget: boolean, default: true }
+              - { label: Texto de la descripción, name: textoDescripcion, widget: text, required: false, hint: Vacío = la descripción del sitio. }
+              - { label: Mostrar el menú, name: menu, widget: boolean, default: true }
+              - { label: Mostrar redes sociales y RSS, name: redes, widget: boolean, default: true }
+              - { label: Frase final (después del ©), name: texto, widget: string, default: Hecho con café y curiosidad., required: false }
+
+          - label: Avanzado — CSS propio
+            name: css
+            widget: code
+            default_language: css
+            output_code_only: true
+            allow_language_selection: false
+            required: false
+            hint: Para cambios finos de estilo. Si algo se ve mal, borra lo que pusiste aquí.
+          - label: Avanzado — código extra en <head>
+            name: head
+            widget: code
+            default_language: html
+            output_code_only: true
+            allow_language_selection: false
+            required: false
+            hint: Por ejemplo, el código de Google Analytics o de verificación de Search Console.
+
   # ---------------- Páginas y ajustes ----------------
   - name: paginas
     label: Páginas y ajustes
@@ -309,20 +574,6 @@ collections:
             hint: Cámbiala solo si conectas un dominio propio.
           - { label: Idioma, name: language, widget: string, default: es }
           - { label: Artículos por página, name: postsPerPage, widget: number, value_type: int, default: 10 }
-          - label: Diseño de la portada
-            name: home
-            widget: object
-            required: false
-            hint: Muestra u oculta los bloques de la página de inicio. Al guardar, el sitio se actualiza en un minuto.
-            fields:
-              - { label: "Mostrar «Lo último» (columna derecha)", name: latest, widget: boolean, default: true, required: false }
-              - { label: "Título de «Lo último»", name: latestTitle, widget: string, default: Lo último, required: false }
-              - { label: "Cuántos artículos en «Lo último»", name: latestCount, widget: number, value_type: int, min: 1, max: 8, default: 4, required: false }
-              - { label: "Mostrar el cuadro «Sobre mí» (nombre del sitio + descripción)", name: about, widget: boolean, default: true, required: false }
-              - { label: "Texto del cuadro «Sobre mí»", name: aboutText, widget: text, required: false, hint: Si lo dejas vacío, usa la descripción del sitio. }
-              - { label: "Mostrar las tarjetas de secciones (Anime, Wallpapers, Descargas)", name: sections, widget: boolean, default: true, required: false }
-              - { label: "Título de la lista de artículos", name: archiveTitle, widget: string, default: Todos los artículos, required: false }
-              - { label: "Mostrar el buscador", name: search, widget: boolean, default: true, required: false }
           - label: Redes sociales
             name: social
             widget: object
