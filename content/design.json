@@ -48,10 +48,10 @@
     "bloques": [
       {
         "tipo": "destacado",
-        "loUltimo": false,
+        "loUltimo": true,
         "tituloLoUltimo": "Lo último",
-        "cantidad": 5,
-        "animeSemana": true,
+        "cantidad": 4,
+        "animeSemana": false,
         "sobreMi": false,
         "textoSobreMi": "",
         "lado": "derecha",
@@ -61,7 +61,7 @@
         "tipo": "articulos",
         "ocultar": false,
         "titulo": "Todos los artículos",
-        "buscador": true,
+        "buscador": false,
         "estilo": "lista"
       }
     ]
