@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: Optimustico/robertsworld
+  repo: roberto-bonilla/robertsworld
   branch: main
   commit_messages:
     create: "Nuevo: {{collection}} «{{slug}}»"
