@@ -55,7 +55,7 @@
         "sobreMi": false,
         "textoSobreMi": "",
         "lado": "derecha",
-        "ocultar": true
+        "ocultar": false
       },
       {
         "tipo": "articulos",
