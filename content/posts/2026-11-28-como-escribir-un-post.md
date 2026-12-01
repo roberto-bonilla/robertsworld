@@ -3,6 +3,7 @@ title: Cómo escribir un artículo en este blog (guía rápida)
 date: 2026-11-28
 description: Chuleta de Markdown para escribir artículos en Robert's World. Bórralo o ponle draft cuando ya no lo necesites.
 tags: [guías, blog]
+draft: true
 ---
 
 Cada artículo es un archivo `.md` dentro de la carpeta `content/posts/`. El nombre del archivo define la dirección del artículo:

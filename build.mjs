@@ -4,14 +4,13 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { marked } from "./lib/marked.esm.js";
 
-const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "dist");
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 const baseUrl = site.url.replace(/\/$/, "");
-
-marked.setOptions({ gfm: true });
 
 // ---------- utilidades ----------
 const esc = (s = "") =>
@@ -21,6 +20,31 @@ const slugify = (s) =>
   String(s)
     .normalize("NFD").replace(/[̀-ͯ]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+// Markdown: subtítulos con enlace directo (#ancla) e imágenes con carga diferida.
+let headingIds = new Set();
+marked.use({
+  gfm: true,
+  renderer: {
+    heading({ tokens, depth, text }) {
+      const inner = this.parser.parseInline(tokens);
+      if (depth < 2 || depth > 3) return `<h${depth}>${inner}</h${depth}>\n`;
+      let id = slugify(text) || "seccion", n = 2;
+      while (headingIds.has(id)) id = `${slugify(text)}-${n++}`;
+      headingIds.add(id);
+      return `<h${depth} id="${id}">${inner}<a class="anchor" href="#${id}" aria-label="Enlace a esta sección">#</a></h${depth}>\n`;
+    },
+    image({ href, title, text }) {
+      return `<img src="${esc(href)}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ""} loading="lazy" decoding="async">`;
+    },
+  },
+});
+const md = (body) => {
+  headingIds = new Set();
+  return marked.parse(body)
+    .replace(/<table>/g, '<div class="table-wrap"><table>')
+    .replace(/<\/table>/g, "</table></div>");
+};
 
 const fmtDate = (d) =>
   new Intl.DateTimeFormat("es", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
@@ -70,7 +94,7 @@ const icons = {
 };
 const svg = (name) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">${icons[name]}</svg>`;
 
-function layout({ title, description = site.description, body, urlPath = "/", type = "website", image }) {
+function layout({ title, description = site.description, body, urlPath = "/", type = "website", image, head = "" }) {
   const fullTitle = title ? `${title} · ${site.title}` : site.title;
   const canonical = baseUrl + urlPath;
   const socials = Object.entries(site.social || {})
@@ -92,11 +116,13 @@ function layout({ title, description = site.description, body, urlPath = "/", ty
 <meta property="og:site_name" content="${esc(site.title)}">
 ${image ? `<meta property="og:image" content="${esc(image.startsWith("http") ? image : baseUrl + image)}">` : ""}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
+<meta name="theme-color" content="#5b4cf0">
+${head}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -133,9 +159,21 @@ ${body}
 const tagLinks = (tags) =>
   tags.map((t) => `<a class="tag" href="/tags/${slugify(t)}/">#${esc(t)}</a>`).join("");
 
+// Degradado estable por artículo para las portadas sin imagen.
+const gradients = [
+  ["#6d5dfc", "#c86dd7"], ["#f2546d", "#ff9a6b"], ["#12b5a5", "#4f8cff"], ["#ff7eb3", "#7f6bff"],
+  ["#3b82f6", "#22d3ee"], ["#f59e0b", "#ef4f6f"], ["#8b5cf6", "#3bb4f2"], ["#14b8a6", "#6d5dfc"],
+];
+const pick = (s) => gradients[[...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % gradients.length];
+const coverHtml = (p) => {
+  if (p.cover) return `<a class="card-cover" href="${p.url}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>`;
+  const [c1, c2] = pick(p.slug);
+  return `<a class="card-cover placeholder" href="${p.url}" tabindex="-1" aria-hidden="true" style="--c1:${c1};--c2:${c2}"><span>#${esc(p.tags[0] || "blog")}</span></a>`;
+};
+
 const postCard = (p) => `
 <article class="card">
-  ${p.cover ? `<a class="card-cover" href="${p.url}"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>` : ""}
+  ${coverHtml(p)}
   <div class="card-body">
     <div class="meta"><time datetime="${p.date.toISOString().slice(0, 10)}">${fmtDate(p.date)}</time><span>·</span><span>${p.minutes} min de lectura</span></div>
     <h2><a href="${p.url}">${esc(p.title)}</a></h2>
@@ -166,7 +204,7 @@ const posts = fs.readdirSync(postsDir)
       description: data.description || plain.slice(0, 160) + (plain.length > 160 ? "…" : ""),
       date, tags,
       cover: data.cover || "",
-      html: marked.parse(body),
+      html: md(body),
       minutes: Math.max(1, Math.round(words / 220)),
       url: `/posts/${slugify(slug)}/`,
     };
@@ -192,7 +230,7 @@ for (let i = 0; i < pages; i++) {
   <p class="eyebrow">Blog de tecnología y cultura geek</p>
   <h1>${esc(site.title)}</h1>
   <p class="lead">${esc(site.description)}</p>
-  <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Buscar artículos…" autocomplete="off"></label>
+  <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Buscar artículos…  (tecla /)" aria-label="Buscar artículos" autocomplete="off"></label>
 </section>` : `<h1 class="page-title">Artículos · página ${i + 1}</h1>`;
   const body = `${hero}
 <section class="list" id="post-list">${slice.map(postCard).join("") || `<p class="empty">Aún no hay artículos. ¡Pronto!</p>`}</section>
@@ -202,8 +240,30 @@ ${pages > 1 ? `<nav class="pager">${prev ? `<a href="${prev}">← Más recientes
 }
 
 // Artículos
+// Relacionados: los que comparten más etiquetas (y luego los más recientes).
+const related = (p) => posts
+  .filter((o) => o !== p)
+  .map((o) => ({ o, score: o.tags.filter((t) => p.tags.map(slugify).includes(slugify(t))).length }))
+  .filter((x) => x.score > 0)
+  .sort((a, b) => b.score - a.score || b.o.date - a.o.date)
+  .slice(0, 3)
+  .map((x) => x.o);
+
 posts.forEach((p, i) => {
   const newer = posts[i - 1], older = posts[i + 1];
+  const rel = related(p);
+  const iso = p.date.toISOString();
+  const jsonLd = {
+    "@context": "https://schema.org", "@type": "BlogPosting",
+    headline: p.title, description: p.description,
+    datePublished: iso, dateModified: iso,
+    author: { "@type": "Person", name: site.author },
+    mainEntityOfPage: baseUrl + p.url, keywords: p.tags.join(", "),
+    ...(p.cover ? { image: p.cover.startsWith("http") ? p.cover : baseUrl + p.cover } : {}),
+  };
+  const head = `<meta property="article:published_time" content="${iso}">
+${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\n")}
+<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`;
   const body = `
 <article class="post">
   <header class="post-header">
@@ -221,8 +281,9 @@ posts.forEach((p, i) => {
       ${newer ? `<a class="right" href="${newer.url}"><small>Siguiente →</small><span>${esc(newer.title)}</span></a>` : "<span></span>"}
     </nav>
   </footer>
-</article>`;
-  write(p.url + "index.html", layout({ title: p.title, description: p.description, body, urlPath: p.url, type: "article", image: p.cover }));
+</article>
+${rel.length ? `<section class="related"><h2>También te puede interesar</h2><div class="related-list">${rel.map((r) => `<a href="${r.url}"><small>${fmtDate(r.date)}</small><span>${esc(r.title)}</span></a>`).join("")}</div></section>` : ""}`;
+  write(p.url + "index.html", layout({ title: p.title, description: p.description, body, urlPath: p.url, type: "article", image: p.cover, head }));
 });
 
 // Temas (etiquetas)
@@ -252,7 +313,7 @@ if (fs.existsSync(aboutFile)) {
   const { data, body } = parseFile(fs.readFileSync(aboutFile, "utf8"));
   write("about/index.html", layout({
     title: data.title || "Sobre mí", urlPath: "/about/",
-    body: `<article class="post"><header class="post-header"><h1>${esc(data.title || "Sobre mí")}</h1></header><div class="prose">${marked.parse(body)}</div></article>`,
+    body: `<article class="post"><header class="post-header"><h1>${esc(data.title || "Sobre mí")}</h1></header><div class="prose">${md(body)}</div></article>`,
   }));
 }
 
@@ -263,9 +324,7 @@ write("404.html", layout({
 }));
 
 // Índice de búsqueda
-write("search.json", JSON.stringify(posts.map((p) => ({
-  t: p.title, d: p.description, u: p.url, g: p.tags, f: fmtDate(p.date), m: p.minutes, c: p.cover,
-}))));
+write("search.json", JSON.stringify(posts.map((p) => ({ t: p.title, d: p.description, g: p.tags, h: postCard(p) }))));
 
 // RSS
 const rssItems = posts.slice(0, 20).map((p) => `<item>
@@ -277,19 +336,27 @@ const rssItems = posts.slice(0, 20).map((p) => `<item>
 ${p.tags.map((t) => `<category>${esc(t)}</category>`).join("")}
 </item>`).join("\n");
 write("rss.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>${esc(site.title)}</title>
 <link>${baseUrl}/</link>
+<atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml"/>
+${posts[0] ? `<lastBuildDate>${posts[0].date.toUTCString()}</lastBuildDate>` : ""}
 <description>${esc(site.description)}</description>
 <language>${site.language}</language>
 ${rssItems}
 </channel></rss>`);
 
 // Sitemap y robots
-const urls = ["/", "/about/", "/tags/", ...posts.map((p) => p.url), ...tagsSorted.map(([k]) => `/tags/${k}/`)];
+const day = (d) => d.toISOString().slice(0, 10);
+const latest = posts[0] ? day(posts[0].date) : "";
+const urls = [
+  ["/", latest], ["/about/", ""], ["/tags/", latest],
+  ...posts.map((p) => [p.url, day(p.date)]),
+  ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),
+];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `<url><loc>${baseUrl}${u}</loc></url>`).join("\n")}
+${urls.map(([u, m]) => `<url><loc>${baseUrl}${u}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`);
 
