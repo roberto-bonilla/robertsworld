@@ -59,7 +59,7 @@
       },
       {
         "tipo": "articulos",
-        "ocultar": false,
+        "ocultar": true,
         "titulo": "Todos los artículos",
         "buscador": false,
         "estilo": "lista"
@@ -82,7 +82,7 @@
     "descripcion": true,
     "textoDescripcion": "",
     "menu": true,
-    "redes": true,
+    "redes": false,
     "texto": "Hecho con café y curiosidad."
   },
   "css": "",
