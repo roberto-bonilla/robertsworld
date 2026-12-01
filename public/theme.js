@@ -21,6 +21,26 @@
     });
   });
 
+  // Barra de progreso de lectura (artículos) y botón «volver arriba».
+  const bar = document.querySelector(".read-progress span");
+  const article = document.querySelector(".post .prose");
+  const toTop = document.querySelector(".to-top");
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const y = window.scrollY;
+    if (bar && article) {
+      const r = article.getBoundingClientRect();
+      const total = r.height - window.innerHeight * 0.6;
+      const done = Math.min(1, Math.max(0, (-r.top + window.innerHeight * 0.2) / (total || 1)));
+      bar.style.transform = "scaleX(" + done + ")";
+    }
+    if (toTop) toTop.hidden = y < 900;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
   const input = document.getElementById("search");
   const list = document.getElementById("post-list");
   if (!input || !list) return;

@@ -201,13 +201,15 @@ const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace
   ? D.menu.filter((m) => m && m.texto && m.enlace).map((m) => [m.enlace, m.texto])
   : [
     ...SECTIONS.map((s) => [`/${s.slug}/`, s.title]),
+    ["/articulos/", "Artículos"],
     ["/wallpapers/", "Wallpapers"],
     ["/descargas/", "Descargas"],
     ["/tags/", "Temas"],
     ["/about/", "Sobre mí"],
   ];
 
-function layout({ title, description = site.description, body, urlPath = "/", type = "website", image, head = "" }) {
+function layout({ title, description = site.description, body, urlPath = "/", type = "website", image, head = "", bodyClass = "" }) {
+  image = image || "/og-default.jpg";
   const fullTitle = title ? `${title} · ${site.title}` : site.title;
   const canonical = baseUrl + urlPath;
   const socials = Object.entries(site.social || {})
@@ -228,7 +230,7 @@ function layout({ title, description = site.description, body, urlPath = "/", ty
 <meta property="og:url" content="${canonical}">
 <meta property="og:site_name" content="${esc(site.title)}">
 ${image ? `<meta property="og:image" content="${esc(image.startsWith("http") ? image : baseUrl + image)}">` : ""}
-<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${hex(DC.fondo) || "#ffffff"}">
 ${head}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -241,7 +243,7 @@ ${designCss}
 ${themeBoot}
 ${D.head || ""}
 </head>
-<body>
+<body${bodyClass ? ` class="${bodyClass}"` : ""}>
 <a class="skip" href="#main">Saltar al contenido</a>
 ${DA.mostrar === true && DA.texto ? `<div class="announce"${hex(DA.color) ? ` style="background:${hex(DA.color)}"` : ""}><div class="wrap">${esc(DA.texto)}${DA.enlace ? ` <a href="${esc(DA.enlace)}">${esc(DA.textoEnlace || "Ver más")} →</a>` : ""}</div></div>` : ""}
 <header class="site-header">
@@ -267,6 +269,7 @@ ${body}
     ${on(DFo.redes) ? `<div class="socials">${socials}<a href="/rss.xml" aria-label="RSS">${svg("rss")}</a></div>` : ""}
   </div>
 </footer>
+<button class="to-top" type="button" aria-label="Volver arriba" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
 <script src="/theme.js" defer></script>
 </body>
 </html>`;
@@ -507,7 +510,8 @@ const renderBlock = {
     const rest = posts.filter((p) => p !== top);
     const aside = [
       on(b.loUltimo) ? `<h2 class="rule-title">${esc(b.tituloLoUltimo || "Lo último")}</h2>
-    ${rest.slice(0, num(b.cantidad, 1, 10) || 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}` : "",
+    ${rest.slice(0, num(b.cantidad, 1, 10) || 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
+    <a class="more-link" href="/articulos/">Ver todos los artículos →</a>` : "",
       b.sobreMi === true ? `<p class="about-box"><b>${esc(site.title)}</b> ${esc(b.textoSobreMi || site.description)} <a href="/about/">Sobre mí →</a></p>` : "",
     ].filter(Boolean).join("\n    ");
     return `<section class="front${aside ? "" : " solo"}${b.lado === "izquierda" ? " left" : ""}">
@@ -599,6 +603,12 @@ ${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\
     ${byline(p) ? `<div class="byline">${byline(p)}</div>` : ""}
   </header>
   ${p.coverOwn ? `<figure class="post-cover${p.coverFull ? " full" : ""}"${(p.coverSize || DP.portada) ? ` data-size="${p.coverSize || DP.portada}"` : ""}>${coverImg(p, true, p.coverAlt || p.title)}</figure>` : ""}
+  ${(() => {
+    if (DP.indice === false) return "";
+    const hs = [...p.html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
+    const label = (h) => h.replace(/<a[\s>][\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").trim();
+    return hs.length >= 3 ? `<nav class="toc" aria-label="En este artículo"><strong>En este artículo</strong><ol>${hs.map(([, id, h]) => `<li><a href="#${id}">${label(h)}</a></li>`).join("")}</ol></nav>` : "";
+  })()}
   <div class="prose">${p.html}</div>
   <footer class="post-footer">
     ${on(DP.temas) && p.tags.length ? `<div class="tags"><span>Temas:</span>${tagLinks(p.tags)}</div>` : ""}
@@ -614,8 +624,21 @@ ${(() => {
   const more = rel.length ? rel : posts.filter((o) => o !== p).slice(0, num(DP.cantidadRelacionados, 1, 9) || 3);
   return more.length ? `<section class="related"><h2 class="rule-title">${esc(DP.tituloRelacionados || (rel.length ? "También te puede interesar" : "Sigue leyendo"))}</h2><div class="cards">${more.map(postCard).join("")}</div></section>` : "";
 })()}`;
-  write(p.url + "index.html", layout({ title: p.title, description: p.description, body, urlPath: p.url, type: "article", image: p.cover, head }));
+  write(p.url + "index.html", layout({ title: p.title, description: p.description, body: (DP.progreso === false ? "" : `<div class="read-progress" aria-hidden="true"><span></span></div>`) + body, urlPath: p.url, type: "article", image: p.cover, head }));
 });
+
+// Todos los artículos (archivo con buscador)
+write("articulos/index.html", layout({
+  title: "Artículos", urlPath: "/articulos/",
+  description: `Todos los artículos de ${site.title}: anime, videojuegos, cine, coleccionismo y tecnología.`,
+  body: `${pageHead("Archivo", "Todos los artículos", `${posts.length} ${posts.length === 1 ? "artículo" : "artículos"} sobre anime, videojuegos, cine, coleccionismo y tecnología.`)}
+<section class="archive">
+  <div class="archive-head"><h2 class="rule-title">Buscar</h2>${searchBox}</div>
+  <div class="arch-tags">${[...new Set(posts.flatMap((p) => p.tags))].map((t) => `<a class="tag" href="/tags/${slugify(t)}/">#${esc(t)}</a>`).join("")}</div>
+  <div class="rows" id="post-list">${posts.map(postRow).join("") || `<p class="empty">Aún no hay artículos.</p>`}</div>
+  <p class="empty" id="no-results" hidden>No encontré artículos con esa búsqueda.</p>
+</section>`,
+}));
 
 // Temas (etiquetas)
 const tagMap = new Map();
@@ -733,7 +756,7 @@ ${rssItems}
 const day = (d) => d.toISOString().slice(0, 10);
 const latest = posts[0] ? day(posts[0].date) : "";
 const urls = [
-  ["/", latest], ["/about/", ""], ["/tags/", latest], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
+  ["/", latest], ["/articulos/", latest], ["/about/", ""], ["/tags/", latest], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),

@@ -493,6 +493,8 @@ collections:
                   - { label: Ancho del texto, value: texto }
                   - { label: Mediana, value: mediana }
                   - { label: Pequeña, value: pequena }
+              - { label: Mostrar el índice «En este artículo» (en notas con 3 o más secciones), name: indice, widget: boolean, default: true }
+              - { label: Mostrar la barra de progreso de lectura, name: progreso, widget: boolean, default: true }
               - { label: Mostrar los temas (etiquetas), name: temas, widget: boolean, default: true }
               - { label: Mostrar los botones para compartir, name: compartir, widget: boolean, default: true }
               - { label: Mostrar «Anterior / Siguiente», name: navegacion, widget: boolean, default: true }
