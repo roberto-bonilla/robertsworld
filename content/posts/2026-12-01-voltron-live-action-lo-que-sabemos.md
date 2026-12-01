@@ -13,6 +13,8 @@ cover_alt: Henry Cavill como el rey Alrin de Altea, con corona y armadura dorada
 draft: false
 ---
 
+> **Actualización:** ¡ya salió el primer tráiler y por fin se ve al robot! Lo comentamos aquí: [Voltron live action: el primer tráiler por fin nos deja ver al robot](/posts/voltron-trailer-1/).
+
 Si creciste con caricaturas de robots gigantes, seguro te sabes de memoria esa frase: *"¡Formemos a Voltron!"*. Pues el defensor del universo vuelve, esta vez **en carne y hueso**, y con un elenco que ha dado mucho de qué hablar.
 
 Ojo con un detalle: no es una serie, es **una película**. Va directo a **Prime Video en 2027**, sin pasar por cines. Y hoy, 1 de diciembre, Amazon tiene programado su primer avance.
