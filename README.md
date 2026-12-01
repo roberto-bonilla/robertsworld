@@ -1,0 +1,86 @@
+# Robert's World
+
+Blog de tecnología y cultura geek. Es un sitio estático: rápido, seguro y **gratis** de alojar.
+
+## Qué incluye
+
+- Portada con buscador y paginación
+- Páginas de artículos con tiempo de lectura, botones para compartir y enlaces anterior/siguiente
+- Temas (etiquetas), página "Sobre mí" y página 404
+- Modo claro/oscuro (respeta la preferencia del sistema)
+- RSS (`/rss.xml`), sitemap y etiquetas para Google y redes sociales
+- Se ve bien en el celular
+
+## Estructura
+
+```
+content/posts/     ← tus artículos (.md)
+content/images/    ← tus imágenes (se publican en /images/...)
+content/about.md   ← página "Sobre mí"
+site.config.json   ← nombre, descripción, URL y redes sociales
+public/            ← estilos (styles.css), favicon y scripts
+build.mjs          ← el generador (no hace falta tocarlo)
+```
+
+## Escribir un artículo
+
+Crea un archivo en `content/posts/` como `2026-12-05-mi-articulo.md`:
+
+```
+---
+title: Mi artículo
+date: 2026-12-05
+description: Resumen corto para la portada y Google.
+tags: [gadgets, reviews]
+cover: /images/portada.jpg
+draft: false
+---
+
+Aquí va el texto en **Markdown**.
+```
+
+El artículo de ejemplo "Cómo escribir un artículo" tiene la chuleta completa.
+
+---
+
+## Publicarlo gratis en Cloudflare Pages (paso a paso)
+
+### 1. Sube el proyecto a GitHub
+1. Crea una cuenta gratis en <https://github.com>.
+2. Haz clic en **New repository**, ponle de nombre `robertsworld` y créalo (puede ser privado).
+3. En la página del repositorio, haz clic en **uploading an existing file** y arrastra **todo el contenido** de esta carpeta (no la carpeta `dist`). Luego **Commit changes**.
+
+### 2. Conecta Cloudflare
+1. Crea una cuenta gratis en <https://dash.cloudflare.com>.
+2. Ve a **Workers & Pages → Create → Pages → Connect to Git** y elige tu repositorio.
+3. Configura la compilación:
+   - **Framework preset:** None
+   - **Build command:** `node build.mjs`
+   - **Build output directory:** `dist`
+4. **Save and Deploy**. En un minuto tendrás tu blog en `https://robertsworld.pages.dev` (o un nombre parecido).
+
+> Si Cloudflare solo te ofrece crear un *Worker* en vez de *Pages*, también funciona: usa
+> build command `node build.mjs` y deploy command `npx wrangler deploy` (el archivo `wrangler.jsonc` ya está listo).
+
+### 3. Ajusta la URL
+Abre `site.config.json` y cambia `"url"` por la dirección real de tu blog (sirve para el RSS, el sitemap y al compartir en redes).
+
+### 4. Publicar artículos nuevos
+Cada vez que subas o edites un archivo en GitHub (puedes hacerlo directo desde la web con **Add file → Create new file** dentro de `content/posts/`), Cloudflare vuelve a publicar el blog automáticamente.
+
+### Dominio propio (opcional)
+Compra un dominio (por ejemplo `robertsworld.com`, unos $10–12 al año) y conéctalo en Cloudflare en **Custom domains**. El certificado HTTPS es gratis.
+
+---
+
+## Verlo en tu computadora (opcional)
+Necesitas [Node.js](https://nodejs.org) 18 o superior:
+
+```
+node build.mjs
+npx serve dist
+```
+
+## Personalizar
+- **Color principal:** cambia `--accent` al inicio de `public/styles.css`.
+- **Redes sociales:** pon tus enlaces en `site.config.json` y aparecerán en el pie de página.

@@ -1,0 +1,9 @@
+// Solo se usa si publicas con Cloudflare Workers (en vez de Pages).
+{
+  "name": "robertsworld",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

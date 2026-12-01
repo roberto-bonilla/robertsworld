@@ -1,0 +1,14 @@
+{
+  "title": "Robert's World",
+  "description": "Tecnología, gadgets, videojuegos y todo lo geek, contado sin rodeos.",
+  "author": "Robert",
+  "url": "https://robertsworld.pages.dev",
+  "language": "es",
+  "postsPerPage": 10,
+  "social": {
+    "github": "",
+    "x": "",
+    "youtube": "",
+    "instagram": ""
+  }
+}
