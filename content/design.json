@@ -1,10 +1,10 @@
 {
   "tema": {
-    "modo": "claro",
+    "modo": "oscuro",
     "boton": true
   },
   "colores": {
-    "acento": "#2c5d8f",
+    "acento": "#115497",
     "fondo": "#ffffff",
     "texto": "#1d2127",
     "secundario": "#646b75",
@@ -51,10 +51,11 @@
         "loUltimo": true,
         "tituloLoUltimo": "Lo último",
         "cantidad": 4,
+        "animeSemana": false,
         "sobreMi": false,
         "textoSobreMi": "",
         "lado": "derecha",
-        "ocultar": false
+        "ocultar": true
       },
       {
         "tipo": "articulos",
