@@ -4,13 +4,11 @@ date: 2026-11-30
 description: Hola espero te encuentres muy bien, y gracias de paso por estar leyendo esto, más ahora que nadie tiene tiempo para detenerse y leer, pero bueno...bienvenido a mi página.
 tags:
   - blog
-cover: /images/Sin título.webp
+cover: ''
 draft: false
 ---
 
 ¡Hola y bienvenidos! Este es el primer artículo de **Robert's World**, un rincón de internet para hablar de tecnología, gadgets, videojuegos, ciencia ficción y todo lo que nos hace un poco (o muy) geeks.
-
-<figure class="rw-img" data-size="75"><span class="rw-frame"><img src="/images/Sin%20título.webp" alt="test" loading="lazy"></span></figure>
 
 ## ¿Qué vas a encontrar aquí?
 
