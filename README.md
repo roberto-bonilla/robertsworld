@@ -130,6 +130,14 @@ Cuántas series se descargan se puede cambiar en `site.config.json` con
 
 Puedes crear más secciones de etiqueta (por ejemplo "Videojuegos") en `site.config.json`, dentro de `"sections"`.
 
+### Ver gratis (`/ver/`)
+Series con capítulos completos que **sus propios estudios** suben gratis a YouTube (por ejemplo, el canal oficial
+TMS Anime Latino). Se ven dentro del sitio con un reproductor de capítulos; no hay descarga. Cada serie es un archivo
+`content/ver/<serie>.json` y se administra en el panel → «Ver gratis (episodios)». Si pones el enlace de AniList,
+la serie toma póster y géneros, y su ficha en `/anime/` muestra el botón «Ver gratis aquí».
+
+> Agrega solo videos de canales oficiales. Videos subidos por terceros pueden hacer que den de baja el sitio.
+
 ### Wallpapers
 Pon imágenes (`.jpg`, `.png` o `.webp`) en `content/wallpapers/`. Si usas subcarpetas
 (`content/wallpapers/anime/`, `content/wallpapers/minimalistas/`…) aparecen como filtros.

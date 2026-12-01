@@ -6,7 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "./lib/marked.esm.js";
-import { prepareAnime, renderAnime, makeAnimeHtml } from "./lib/anime.mjs";
+import { prepareAnime, renderAnime, makeAnimeHtml, GENRES } from "./lib/anime.mjs";
+import { loadVer, renderVer, verHooks } from "./lib/ver.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "dist");
@@ -197,10 +198,13 @@ const brandHtml = (() => {
 
 // Menú principal. Las secciones de etiqueta (como Anime) se configuran en site.config.json.
 const SECTIONS = site.sections || [];
+// Series para ver gratis (content/ver/*.json)
+const VER = loadVer({ ROOT, slugify });
 const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace)
   ? D.menu.filter((m) => m && m.texto && m.enlace).map((m) => [m.enlace, m.texto])
   : [
     ...SECTIONS.map((s) => [`/${s.slug}/`, s.title]),
+    ...(VER.length ? [["/ver/", "Ver gratis"]] : []),
     ["/wallpapers/", "Wallpapers"],
     ["/descargas/", "Descargas"],
     ["/tags/", "Temas"],
@@ -460,7 +464,7 @@ const downloads = !fs.existsSync(dlDir) ? [] : fs.readdirSync(dlDir)
 // ---------- anime (datos de AniList) ----------
 const ANIME_SECTION = SECTIONS.find((s) => s.slug === "anime");
 const anime = ANIME_SECTION
-  ? await prepareAnime({ ROOT, site, slugify, parseFile, posts })
+  ? await prepareAnime({ ROOT, site, slugify, parseFile, posts, extraIds: VER.map((s) => s.anilist).filter(Boolean) })
   : { ok: false, media: [], byId: new Map(), postIds: new Map() };
 const animeHtml = makeAnimeHtml({ esc });
 const animeOfPost = (p) => [...anime.postIds.entries()].filter(([, ps]) => ps.includes(p)).map(([id]) => anime.byId.get(id)).filter(Boolean);
@@ -654,7 +658,7 @@ let animeOut = { urls: [], count: 0 };
 for (const s of SECTIONS) {
   const list = postsWithTag(s.tag);
   if (s === ANIME_SECTION) {
-    animeOut = renderAnime(anime, { site, esc, slugify, write, layout, pageHead, postCard, md, section: s, sectionPosts: list, baseUrl });
+    animeOut = renderAnime(anime, { site, esc, slugify, write, layout, pageHead, postCard, md, section: s, sectionPosts: list, baseUrl, verFor: verHooks(VER, esc) });
     continue;
   }
   write(`${s.slug}/index.html`, layout({
@@ -738,12 +742,16 @@ ${posts[0] ? `<lastBuildDate>${posts[0].date.toUTCString()}</lastBuildDate>` : "
 ${rssItems}
 </channel></rss>`);
 
+// Ver gratis
+const verOut = renderVer(VER, { esc, write, layout, pageHead, anime, md, GENRES });
+
 // Sitemap y robots
 const day = (d) => d.toISOString().slice(0, 10);
 const latest = posts[0] ? day(posts[0].date) : "";
 const urls = [
   ["/", latest], ["/about/", ""], ["/tags/", latest], ["/wallpapers/", ""], ["/descargas/", ""],
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
+  ...verOut.urls.map((u) => [u, ""]),
   ...animeOut.urls.filter((u) => u !== `/${ANIME_SECTION?.slug}/`).map((u) => [u, ""]),
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),

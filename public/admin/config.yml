@@ -286,6 +286,48 @@ collections:
         widget: markdown
         required: false
 
+  # ---------------- Ver gratis (episodios oficiales de YouTube) ----------------
+  - name: ver
+    label: Ver gratis (episodios)
+    label_singular: serie
+    icon: play_circle
+    description: Series con capítulos completos que sus estudios suben GRATIS a YouTube en canales oficiales. Solo se ven en el sitio; no hay descarga. No agregues videos subidos por terceros.
+    folder: content/ver
+    format: json
+    extension: json
+    create: true
+    slug: "{{title}}"
+    summary: "{{title}} — {{idioma}}"
+    sortable_fields: [title]
+    fields:
+      - { label: Nombre de la serie, name: title, widget: string }
+      - label: Anime en AniList
+        name: anilist
+        widget: string
+        required: false
+        hint: "Pega el enlace de AniList (ej. https://anilist.co/anime/435/...) para traer póster, año, géneros y unir la serie con su ficha."
+      - label: Idioma
+        name: idioma
+        widget: select
+        options: [Español latino, Doblaje en español, Subtítulos en español, Inglés, Subtítulos en inglés]
+      - { label: Descripción (sin spoilers), name: descripcion, widget: text, required: false }
+      - { label: Nombre del canal oficial, name: canal, widget: string, default: TMS Anime Latino (canal oficial de TMS Entertainment) }
+      - { label: Enlace del canal, name: canalUrl, widget: string, required: false }
+      - { label: ID de la lista de YouTube (opcional), name: playlist, widget: string, required: false }
+      - { label: Mostrar primero, name: destacado, widget: boolean, default: false, required: false }
+      - { label: Ocultar del sitio, name: ocultar, widget: boolean, default: false, required: false }
+      - label: Capítulos
+        name: episodios
+        widget: list
+        allow_reorder: true
+        label_singular: capítulo
+        summary: "{{numero}}. {{titulo}}"
+        hint: Para cada capítulo, pega el enlace del video de YouTube. Arrastra para ordenar.
+        fields:
+          - { label: Número, name: numero, widget: string, hint: "Ej.: 1, 2… o 16–18 si un video trae varios capítulos." }
+          - { label: Título, name: titulo, widget: string, required: false }
+          - { label: Video de YouTube (enlace o ID), name: video, widget: string }
+
   # ---------------- Diseño del sitio ----------------
   - name: diseno
     label: Diseño del sitio
