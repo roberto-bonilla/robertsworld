@@ -138,6 +138,12 @@ collections:
         name: cover_alt
         widget: string
         required: false
+      - label: Fijar en portada (nota destacada)
+        name: fijado
+        widget: boolean
+        default: false
+        required: false
+        hint: Este artículo sale como nota grande en la portada aunque haya otros más nuevos. Marca solo uno.
       - label: Borrador (no publicar todavía)
         name: draft
         widget: boolean

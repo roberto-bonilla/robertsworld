@@ -345,6 +345,7 @@ const posts = fs.readdirSync(postsDir)
       coverSize: ["texto", "mediana", "pequena"].includes(data.cover_size) ? data.cover_size : "",
       coverFx: { focus: data.cover_focus, zoom: data.cover_zoom, effect: data.cover_effect },
       anime: data.anime || "",
+      pinned: data.fijado === true,
       html: md(body),
       minutes: Math.max(1, Math.round(words / 220)),
       url: `/posts/${slugify(slug)}/`,
@@ -510,8 +511,9 @@ const archiveBlock = BLOCKS.find((b) => b.tipo === "articulos") || { tipo: "arti
 
 const renderBlock = {
   destacado(b) {
-    const [top, ...rest] = posts;
+    const top = posts.find((p) => p.pinned) || posts[0];
     if (!top) return "";
+    const rest = posts.filter((p) => p !== top);
     const aside = [
       on(b.loUltimo) ? `<h2 class="rule-title">${esc(b.tituloLoUltimo || "Lo último")}</h2>
     ${rest.slice(0, num(b.cantidad, 1, 10) || 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}` : "",
