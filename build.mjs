@@ -164,13 +164,13 @@ function layout({ title, description = site.description, body, urlPath = "/", ty
 <meta property="og:site_name" content="${esc(site.title)}">
 ${image ? `<meta property="og:image" content="${esc(image.startsWith("http") ? image : baseUrl + image)}">` : ""}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
-<meta name="theme-color" content="#5b4cf0">
+<meta name="theme-color" content="#1d5ff0">
 ${head}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -207,8 +207,8 @@ const tagLinks = (tags) =>
 
 // Degradado estable por artículo para las portadas sin imagen.
 const gradients = [
-  ["#6d5dfc", "#c86dd7"], ["#f2546d", "#ff9a6b"], ["#12b5a5", "#4f8cff"], ["#ff7eb3", "#7f6bff"],
-  ["#3b82f6", "#22d3ee"], ["#f59e0b", "#ef4f6f"], ["#8b5cf6", "#3bb4f2"], ["#14b8a6", "#6d5dfc"],
+  ["#0f1729", "#1d5ff0"], ["#1d5ff0", "#0bb4d6"], ["#1e293b", "#475569"], ["#c2410c", "#f59e0b"],
+  ["#0e7490", "#22d3ee"], ["#111827", "#0bb4d6"], ["#1e3a8a", "#3b82f6"], ["#334155", "#f26b1d"],
 ];
 const pick = (s) => gradients[[...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % gradients.length];
 const coverHtml = (p) => {

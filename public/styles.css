@@ -1,47 +1,51 @@
 /* Robert's World — estilos.
-   Para cambiar los colores principales edita --accent y --accent-2. */
+   Colores principales: --accent (azul), --accent-2 (naranja), --accent-3 (cian). */
 :root {
-  --accent: #5b4cf0;        /* violeta */
-  --accent-2: #f2546d;      /* coral */
-  --accent-3: #12b5a5;      /* turquesa */
+  --accent: #1d5ff0;        /* azul eléctrico */
+  --accent-2: #f26b1d;      /* naranja */
+  --accent-3: #0bb4d6;      /* cian */
   --on-accent: #ffffff;
-  --accent-soft: #efedff;
-  --bg: #f7f6fc;
+  --accent-soft: #e7eefe;
+  --grad: linear-gradient(135deg, #1d5ff0, #0bb4d6);
+  --bg: #f2f4f7;
   --surface: #ffffff;
-  --text: #1d1b2e;
-  --muted: #66637a;
-  --border: #e6e3f3;
-  --code-bg: #f3f1fb;
-  --shadow: 0 1px 2px rgb(40 30 110 / .04), 0 8px 24px -12px rgb(40 30 110 / .14);
-  --shadow-hover: 0 2px 4px rgb(40 30 110 / .06), 0 18px 40px -16px rgb(91 76 240 / .35);
-  --glow-1: rgb(91 76 240 / .16);
-  --glow-2: rgb(242 84 109 / .13);
-  --glow-3: rgb(18 181 165 / .10);
-  --radius: 18px;
+  --text: #0f1729;
+  --muted: #5a6478;
+  --border: #dfe4ec;
+  --code-bg: #eef1f6;
+  --shadow: 0 1px 2px rgb(15 23 41 / .05), 0 8px 24px -12px rgb(15 23 41 / .16);
+  --shadow-hover: 0 2px 4px rgb(15 23 41 / .07), 0 18px 40px -16px rgb(29 95 240 / .35);
+  --glow-1: rgb(29 95 240 / .11);
+  --glow-2: rgb(11 180 214 / .09);
+  --glow-3: rgb(15 23 41 / .05);
+  --radius: 12px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   color-scheme: light;
 }
-/* Modo oscuro suave (azul pizarra, no negro). Solo si el visitante lo activa. */
+/* Modo oscuro suave (azul acero, no negro). Solo si el visitante lo activa. */
 :root[data-theme="dark"] {
-  --accent: #9d93ff;
-  --accent-2: #ff8094;
-  --accent-3: #4fd8c9;
-  --on-accent: #1b1833;
-  --accent-soft: #34315a;
-  --bg: #1f2233;
-  --surface: #292d42;
-  --text: #eeeef8;
-  --muted: #a9abc4;
-  --border: #3a3f59;
-  --code-bg: #24283b;
-  --shadow: 0 1px 2px rgb(0 0 0 / .15), 0 10px 28px -14px rgb(0 0 0 / .45);
-  --shadow-hover: 0 2px 4px rgb(0 0 0 / .2), 0 18px 40px -16px rgb(157 147 255 / .35);
-  --glow-1: rgb(157 147 255 / .16);
-  --glow-2: rgb(255 128 148 / .10);
-  --glow-3: rgb(79 216 201 / .08);
+  --accent: #5b95ff;
+  --accent-2: #ff9147;
+  --accent-3: #3fd3ef;
+  --on-accent: #0b1220;
+  --accent-soft: #1e2f50;
+  --grad: linear-gradient(135deg, #3b7bff, #19b8d8);
+  --bg: #151b26;
+  --surface: #1e2633;
+  --text: #e8edf5;
+  --muted: #9aa6ba;
+  --border: #2d3748;
+  --code-bg: #19202c;
+  --shadow: 0 1px 2px rgb(0 0 0 / .2), 0 10px 28px -14px rgb(0 0 0 / .5);
+  --shadow-hover: 0 2px 4px rgb(0 0 0 / .25), 0 18px 40px -16px rgb(91 149 255 / .3);
+  --glow-1: rgb(91 149 255 / .10);
+  --glow-2: rgb(63 211 239 / .07);
+  --glow-3: rgb(0 0 0 / 0);
   color-scheme: dark;
 }
+h1, h2, h3, .brand, .page-title, .tile strong { font-family: var(--display); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
@@ -79,7 +83,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .site-header::after {
   content: ""; position: absolute; inset: auto 0 -1px; height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  background: linear-gradient(90deg, var(--accent), var(--accent-3) 70%, var(--accent-2));
   opacity: .75;
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 1rem; }
@@ -87,7 +91,7 @@ img { max-width: 100%; height: auto; display: block; }
 .brand:hover { text-decoration: none; }
 .brand-mark {
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--grad);
   color: #fff; font-family: var(--mono); font-size: 16px; font-weight: 600;
   box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent);
   transition: transform .2s;
@@ -120,7 +124,7 @@ main { padding-block: 3rem 4.5rem; min-height: 70vh; }
   margin: 0 0 .85rem; font-size: clamp(2.1rem, 6vw, 3.5rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 800;
 }
 .hero h1 {
-  background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 60%, var(--accent-3) 100%);
+  background: linear-gradient(100deg, var(--text) 0%, var(--text) 28%, var(--accent) 52%, var(--accent-3) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   padding-bottom: .08em;
 }
@@ -188,7 +192,7 @@ main { padding-block: 3rem 4.5rem; min-height: 70vh; }
 .pager a:hover { border-color: var(--accent); text-decoration: none; }
 .button {
   display: inline-block; margin-top: 1.5rem; padding: .8rem 1.4rem; border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 700;
+  background: var(--grad); color: #fff; font-weight: 700;
   box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--accent) 70%, transparent);
   transition: transform .15s, box-shadow .15s;
 }
@@ -206,7 +210,7 @@ main { padding-block: 3rem 4.5rem; min-height: 70vh; }
 .prose h3 { margin-top: 1.8em; font-size: 1.25rem; letter-spacing: -.015em; }
 .prose h2::before {
   content: ""; display: block; width: 2.5rem; height: 4px; margin-bottom: .6rem; border-radius: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: linear-gradient(90deg, var(--accent), var(--accent-3));
 }
 .anchor { margin-left: .4rem; color: var(--muted); opacity: 0; font-weight: 500; text-decoration: none !important; transition: opacity .15s; }
 .prose h2:hover .anchor, .prose h3:hover .anchor, .anchor:focus { opacity: .7; }
@@ -305,7 +309,7 @@ main { padding-block: 3rem 4.5rem; min-height: 70vh; }
 .wall figcaption small { color: var(--muted); font-family: var(--mono); font-size: .75rem; }
 .dl-btn {
   flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+  background: var(--grad); color: #fff;
   box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent); transition: transform .15s;
 }
 .dl-btn svg { width: 20px; height: 20px; }
@@ -320,7 +324,7 @@ main { padding-block: 3rem 4.5rem; min-height: 70vh; }
 }
 .dl-ext {
   display: grid; place-items: center; width: 56px; height: 64px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #fff;
+  background: linear-gradient(135deg, #0f1729, #1d5ff0); color: #fff;
   font-family: var(--mono); font-weight: 600; font-size: .8rem; letter-spacing: .04em;
   clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%);
 }
