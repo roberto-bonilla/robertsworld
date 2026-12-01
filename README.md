@@ -10,6 +10,7 @@ Blog de tecnología y cultura geek. Es un sitio estático: rápido, seguro y **g
 - Modo claro/oscuro (respeta la preferencia del sistema)
 - RSS (`/rss.xml`), sitemap y etiquetas para Google y redes sociales
 - Se ve bien en el celular
+- Sección **Anime** con catálogo, fichas, horario en vivo, géneros y listas personales (datos de AniList)
 
 ## Estructura
 
@@ -60,13 +61,69 @@ El artículo de ejemplo "Cómo escribir un artículo" tiene la chuleta completa.
 ## Secciones
 
 ### Anime
-Cualquier artículo con la etiqueta `anime` aparece automáticamente en `/anime/`:
+La sección `/anime/` se arma sola con datos de [AniList](https://anilist.co) (gratis, sin cuenta ni clave):
+
+| Página | Qué tiene |
+|:--|:--|
+| `/anime/` | Carrusel de destacados, próximos episodios con cuenta regresiva, episodios recientes, tus reseñas, la temporada actual, la próxima, lo más popular y lo mejor valorado |
+| `/anime/catalogo/` | Unas 500 series y películas con buscador, filtros (tipo, género, año, temporada, estado), orden, letras A‑Z y páginas |
+| `/anime/horario/` | Los estrenos de los próximos 7 días, en la hora local de cada visitante (se actualiza en vivo) |
+| `/anime/generos/` | Una página por género |
+| `/anime/mis-listas/` | Viendo, Pendiente, Visto, Abandonado y Favoritos. Se guarda en el navegador de cada visitante (sin cuentas) y se puede descargar o cargar una copia |
+| `/anime/<serie>/` | Ficha: sinopsis, nota, **dónde verlo legalmente** (Crunchyroll, Netflix…), tráiler, episodios oficiales, relacionados, recomendaciones y tus artículos sobre esa serie |
+
+> El sitio **no aloja ni inserta episodios**: cada ficha enlaza a los servicios oficiales.
+> Las sinopsis de AniList están en inglés; puedes escribir la tuya en español (ver abajo).
+
+**Tus artículos de anime.** Ponles la etiqueta `anime` para que salgan en `/anime/`. Si además pegas el enlace
+de AniList en «Anime del que habla» (en el panel) o en la cabecera, el artículo aparece dentro de la ficha
+y la ficha dentro del artículo:
 
 ```
 tags: [anime, reseñas]
+anime: https://anilist.co/anime/154587/Sousou-no-Frieren/
 ```
 
-Puedes crear más secciones como esta (por ejemplo "Videojuegos") en `site.config.json`, dentro de `"sections"`.
+**Tus fichas** (panel → «Anime (mis fichas)», o un archivo en `content/anime/`). Solo hacen falta para personalizar:
+
+```
+---
+title: Frieren
+anilist: https://anilist.co/anime/154587/Sousou-no-Frieren/
+destacado: true      # sale en el carrusel de /anime/
+semana: true         # «Anime de la semana» en la portada (marca solo uno)
+nota: 9.5            # tu nota, aparece junto a la de AniList
+ocultar: false       # true = esconderlo de todo el sitio
+---
+
+Aquí tu sinopsis en español (reemplaza la de AniList).
+```
+
+Si un anime no está en el catálogo, crea su ficha y aparecerá en la siguiente publicación.
+
+**Comentarios (opcional).** Las fichas pueden tener comentarios con [Giscus](https://giscus.app/es), que guarda
+cada conversación en GitHub Discussions (gratis). En tu repositorio activa **Settings → Features → Discussions**,
+entra a giscus.app, escribe `roberto-bonilla/robertsworld`, elige la categoría (por ejemplo «Announcements») y copia
+los cuatro datos (`data-repo`, `data-repo-id`, `data-category`, `data-category-id`) en el panel →
+«Ajustes del sitio» → «Comentarios en las fichas de anime». Si los dejas vacíos, no aparecen comentarios.
+
+**Anime: actualización diaria.** Los datos se descargan cada vez que se publica el sitio. El horario se refresca
+solo en el navegador, pero para que la temporada, las notas y los próximos episodios no se queden viejos, el
+proyecto trae una tarea de GitHub (`.github/workflows/actualizar-anime.yml`) que vuelve a publicar el sitio cada día:
+1. En Cloudflare: tu proyecto → **Settings → Builds → Deploy hooks → Add**, ponle de nombre `anime-diario`
+   y rama `main`. Copia la dirección que te da.
+2. En GitHub: tu repositorio → **Settings → Secrets and variables → Actions → New repository secret**,
+   nombre `CLOUDFLARE_DEPLOY_HOOK`, y pega la dirección.
+3. Listo. Para probarlo: pestaña **Actions → Actualizar anime (diario) → Run workflow**.
+
+**Si AniList falla** al publicar, el sitio se publica igual: usa la última copia guardada (`.cache/`, solo en tu
+compu) o, si no hay, deja la sección Anime solo con tus artículos. En tu compu puedes usar
+`ANIME_OFFLINE=1 node build.mjs` para no consultar AniList, o `ANIME_REFRESH=1 node build.mjs` para forzar datos nuevos.
+
+Cuántas series se descargan se puede cambiar en `site.config.json` con
+`"anime": { "limites": { "populares": 300, "mejorValoradas": 100, "temporada": 100, "proxima": 50 } }`.
+
+Puedes crear más secciones de etiqueta (por ejemplo "Videojuegos") en `site.config.json`, dentro de `"sections"`.
 
 ### Wallpapers
 Pon imágenes (`.jpg`, `.png` o `.webp`) en `content/wallpapers/`. Si usas subcarpetas

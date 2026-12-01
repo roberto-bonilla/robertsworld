@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "./lib/marked.esm.js";
+import { prepareAnime, renderAnime, makeAnimeHtml } from "./lib/anime.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "dist");
@@ -276,6 +277,7 @@ const posts = fs.readdirSync(postsDir)
       coverFull: data.cover_completa === true,
       coverSize: ["texto", "mediana", "pequena"].includes(data.cover_size) ? data.cover_size : "",
       coverFx: { focus: data.cover_focus, zoom: data.cover_zoom, effect: data.cover_effect },
+      anime: data.anime || "",
       html: md(body),
       minutes: Math.max(1, Math.round(words / 220)),
       url: `/posts/${slugify(slug)}/`,
@@ -365,6 +367,14 @@ const downloads = !fs.existsSync(dlDir) ? [] : fs.readdirSync(dlDir)
   .filter(Boolean)
   .sort((a, b) => b.date - a.date);
 
+// ---------- anime (datos de AniList) ----------
+const ANIME_SECTION = SECTIONS.find((s) => s.slug === "anime");
+const anime = ANIME_SECTION
+  ? await prepareAnime({ ROOT, site, slugify, parseFile, posts })
+  : { ok: false, media: [], byId: new Map(), postIds: new Map() };
+const animeHtml = makeAnimeHtml({ esc });
+const animeOfPost = (p) => [...anime.postIds.entries()].filter(([, ps]) => ps.includes(p)).map(([id]) => anime.byId.get(id)).filter(Boolean);
+
 // ---------- generar ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 copyDir(path.join(ROOT, "public"), OUT);
@@ -382,7 +392,7 @@ const tileIcons = {
 };
 const tileSvg = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tileIcons[k] || tileIcons.anime}</svg>`;
 const sectionStrip = `<nav class="sections" aria-label="Secciones">
-${SECTIONS.map((s) => `<a href="/${s.slug}/"><strong>${esc(s.title)}</strong><small>${plural(postsWithTag(s.tag).length, "artículo", "artículos")}</small></a>`).join("")}
+${SECTIONS.map((s) => `<a href="/${s.slug}/"><strong>${esc(s.title)}</strong><small>${s === ANIME_SECTION && anime.ok ? `${plural(anime.media.length, "serie", "series")} · ` : ""}${plural(postsWithTag(s.tag).length, "artículo", "artículos")}</small></a>`).join("")}
 <a href="/wallpapers/"><strong>Wallpapers</strong><small>${plural(wallpapers.length, "fondo", "fondos")}</small></a>
 <a href="/descargas/"><strong>Descargas</strong><small>${plural(downloads.length, "archivo", "archivos")}</small></a>
 </nav>`;
@@ -410,6 +420,7 @@ for (let i = 0; i < pages; i++) {
   <aside class="latest">
     <h2 class="rule-title">Lo último</h2>
     ${rest.slice(0, 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
+    ${(() => { const w = anime.media.find((m) => m.mine.semana); return w ? `<link rel="stylesheet" href="/anime.css"><div class="a-home-week">${animeHtml.weekBox(w, "Anime de la semana")}</div>` : ""; })()}
     <p class="about-box"><b>${esc(site.title)}</b> ${esc(site.description)} <a href="/about/">Sobre mí →</a></p>
   </aside>
 </section>
@@ -460,6 +471,7 @@ ${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\
   ${p.coverOwn ? `<figure class="post-cover${p.coverFull ? " full" : ""}"${p.coverSize ? ` data-size="${p.coverSize}"` : ""}>${coverImg(p, true, p.coverAlt || p.title)}</figure>` : ""}
   <div class="prose">${p.html}</div>
   <footer class="post-footer">
+    ${animeHtml.postBox(animeOfPost(p))}
     ${p.tags.length ? `<div class="tags"><span>Temas:</span>${tagLinks(p.tags)}</div>` : ""}
     <p class="share">Compártelo: <a href="https://x.com/intent/post?url=${encodeURIComponent(baseUrl + p.url)}&text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(baseUrl + p.url)}" target="_blank" rel="noopener">Facebook</a> · <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(p.title + " " + baseUrl + p.url)}" target="_blank" rel="noopener">WhatsApp</a></p>
     <nav class="post-nav">
@@ -497,8 +509,13 @@ for (const [k, t] of tagsSorted) {
 }
 
 // Secciones por etiqueta (Anime, etc.)
+let animeOut = { urls: [], count: 0 };
 for (const s of SECTIONS) {
   const list = postsWithTag(s.tag);
+  if (s === ANIME_SECTION) {
+    animeOut = renderAnime(anime, { site, esc, slugify, write, layout, pageHead, postCard, md, section: s, sectionPosts: list, baseUrl });
+    continue;
+  }
   write(`${s.slug}/index.html`, layout({
     title: s.title, description: s.description, urlPath: `/${s.slug}/`,
     body: `${pageHead("Sección", s.title, s.description || "")}
@@ -586,6 +603,7 @@ const latest = posts[0] ? day(posts[0].date) : "";
 const urls = [
   ["/", latest], ["/about/", ""], ["/tags/", latest], ["/wallpapers/", ""], ["/descargas/", ""],
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
+  ...animeOut.urls.filter((u) => u !== `/${ANIME_SECTION?.slug}/`).map((u) => [u, ""]),
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),
 ];
@@ -595,4 +613,4 @@ ${urls.map(([u, m]) => `<url><loc>${baseUrl}${u}</loc>${m ? `<lastmod>${m}</last
 </urlset>`);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${baseUrl}/sitemap.xml\n`);
 
-console.log(`✔ ${site.title}: ${posts.length} artículos, ${tagMap.size} temas, ${wallpapers.length} wallpapers, ${downloads.length} descargas → dist/`);
+console.log(`✔ ${site.title}: ${posts.length} artículos, ${tagMap.size} temas, ${wallpapers.length} wallpapers, ${downloads.length} descargas${anime.ok ? `, ${animeOut.count} fichas de anime (${anime.source})` : ""} → dist/`);

@@ -1,0 +1,26 @@
+# Vuelve a publicar el sitio todos los días para que la sección Anime
+# (temporada, próximos episodios, notas) tenga datos frescos de AniList.
+# Necesita el secreto CLOUDFLARE_DEPLOY_HOOK (ver README → «Anime: actualización diaria»).
+name: Actualizar anime (diario)
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 11:00 UTC = 5:00 a. m. en Costa Rica
+  workflow_dispatch: {}     # botón «Run workflow» para lanzarlo a mano
+
+permissions: {}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pedir a Cloudflare que vuelva a publicar
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::Falta el secreto CLOUDFLARE_DEPLOY_HOOK. Mira el README para configurarlo."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Listo: Cloudflare está publicando el sitio con datos nuevos."

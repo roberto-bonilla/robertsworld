@@ -65,6 +65,11 @@ collections:
         widget: list
         required: false
         hint: Por ejemplo gaming, reviews… Usa «anime» para que aparezca en la sección Anime.
+      - label: Anime del que habla (AniList)
+        name: anime
+        widget: string
+        required: false
+        hint: Opcional. Pega el enlace de AniList (ej. https://anilist.co/anime/154587/Sousou-no-Frieren/). El artículo aparecerá en la ficha de ese anime y la ficha en el artículo.
       - label: Imagen de portada
         name: cover
         widget: image
@@ -193,6 +198,57 @@ collections:
         default: false
         required: false
 
+  # ---------------- Anime ----------------
+  - name: anime
+    label: Anime (mis fichas)
+    label_singular: Ficha de anime
+    description: >-
+      El catálogo de /anime/ se llena solo con datos de AniList. Crea una ficha aquí solo para
+      destacar un anime en el carrusel, elegir el «Anime de la semana», darle tu nota, escribirle
+      una sinopsis en español, agregar uno que no aparezca o esconder alguno.
+    folder: content/anime
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - label: Nombre
+        name: title
+        widget: string
+        hint: Como quieres que se llame en tu sitio (si lo dejas igual al de AniList, no pasa nada).
+      - label: Enlace de AniList
+        name: anilist
+        widget: string
+        hint: Búscalo en anilist.co y pega el enlace de su página (ej. https://anilist.co/anime/154587/Sousou-no-Frieren/).
+      - label: Destacado en el carrusel
+        name: destacado
+        widget: boolean
+        default: false
+        required: false
+      - label: Anime de la semana
+        name: semana
+        widget: boolean
+        default: false
+        required: false
+        hint: Aparece en la portada del sitio y en /anime/. Marca solo uno a la vez.
+      - label: Mi nota (1 a 10)
+        name: nota
+        widget: number
+        value_type: float
+        min: 1
+        max: 10
+        step: 0.5
+        required: false
+      - label: Esconder este anime del sitio
+        name: ocultar
+        widget: boolean
+        default: false
+        required: false
+      - label: Sinopsis en español (opcional)
+        name: body
+        widget: markdown
+        required: false
+        hint: Si la escribes, reemplaza la sinopsis en inglés de AniList.
+
   # ---------------- Descargas ----------------
   - name: descargas
     label: Descargas
@@ -262,6 +318,23 @@ collections:
               - { label: X (Twitter), name: x, widget: string, required: false }
               - { label: YouTube, name: youtube, widget: string, required: false }
               - { label: Instagram, name: instagram, widget: string, required: false }
+          - label: Zona horaria (para el horario de anime)
+            name: timezone
+            widget: string
+            default: America/Costa_Rica
+            required: false
+            hint: Solo se usa si el visitante no tiene JavaScript; con JavaScript cada quien ve su hora local.
+          - label: Comentarios en las fichas de anime (Giscus)
+            name: giscus
+            widget: object
+            required: false
+            collapsed: true
+            hint: Opcional. Llena los cuatro datos que te da giscus.app (ver README). Si quedan vacíos, no se muestran comentarios.
+            fields:
+              - { label: Repositorio (usuario/repo), name: repo, widget: string, required: false }
+              - { label: Repo ID, name: repoId, widget: string, required: false }
+              - { label: Categoría, name: category, widget: string, required: false }
+              - { label: Category ID, name: categoryId, widget: string, required: false }
           - label: Secciones por etiqueta
             name: sections
             widget: list
