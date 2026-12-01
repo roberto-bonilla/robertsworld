@@ -1,0 +1,29 @@
+{
+  "title": "Arcadia of My Youth",
+  "original": "Waga Seishun no Arcadia",
+  "tipo": "Película",
+  "anio": 1982,
+  "episodios": 1,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Drama",
+    "Aventura"
+  ],
+  "estudio": "Toei Animation",
+  "poster": "/images/series/arcadia-of-my-youth.webp",
+  "banner": "",
+  "wallpapers": "harlock",
+  "destacado": false,
+  "descripcion": "La película que cuenta los orígenes de Harlock: cómo un piloto derrotado en una Tierra ocupada se convierte en el pirata que todos conocen, y cómo nace la Arcadia. Para muchos fans, la mejor historia del capitán.",
+  "donde": [
+    {
+      "tienda": "Dónde verla en tu país (JustWatch)",
+      "enlace": "https://www.justwatch.com/search?q=Arcadia%20of%20My%20Youth"
+    },
+    {
+      "tienda": "Ediciones en DVD y Blu-ray (Amazon)",
+      "enlace": "https://www.amazon.com/s?k=Arcadia%20of%20My%20Youth%20blu-ray%20dvd"
+    }
+  ]
+}

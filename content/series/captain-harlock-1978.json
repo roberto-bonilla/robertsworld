@@ -1,0 +1,29 @@
+{
+  "title": "Capitán Harlock",
+  "original": "Uchuu Kaizoku Captain Harlock",
+  "tipo": "TV Anime",
+  "anio": 1978,
+  "episodios": 42,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Aventura",
+    "Drama"
+  ],
+  "estudio": "Toei Animation",
+  "poster": "/images/series/captain-harlock-1978.webp",
+  "banner": "/images/series/captain-harlock-1978-banner.webp",
+  "wallpapers": "harlock",
+  "destacado": true,
+  "descripcion": "En el año 2977 la humanidad vive adormecida y no ve la amenaza que se acerca a la Tierra. Solo un hombre se levanta: Harlock, el pirata del espacio, que con su nave Arcadia y una tripulación leal lucha bajo su propia bandera por la libertad.\n\nLa serie original basada en el manga de Leiji Matsumoto y dirigida por Rintaro. Un clásico absoluto del anime de ciencia ficción.",
+  "donde": [
+    {
+      "tienda": "Dónde verla en tu país (JustWatch)",
+      "enlace": "https://www.justwatch.com/search?q=Space%20Pirate%20Captain%20Harlock%201978"
+    },
+    {
+      "tienda": "Ediciones en DVD y Blu-ray (Amazon)",
+      "enlace": "https://www.amazon.com/s?k=Space%20Pirate%20Captain%20Harlock%201978%20blu-ray%20dvd"
+    }
+  ]
+}

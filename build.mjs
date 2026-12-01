@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "./lib/marked.esm.js";
+import { loadSeries, catalogSection, renderSeries } from "./lib/catalogo.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "dist");
@@ -445,7 +446,7 @@ const downloads = !fs.existsSync(dlDir) ? [] : fs.readdirSync(dlDir)
     if (local && !fs.existsSync(localPath)) throw new Error(`En ${f}: no encuentro el archivo "${data.file}" (ponlo en content/files/)`);
     return {
       title: data.title || titleFromFile(f), description: data.description || "",
-      file: data.file, local, version: data.version || "", category: data.category || "",
+      file: data.file, local, version: data.version || "", category: data.category || "", serie: data.serie || "",
       size: local ? fmtSize(fs.statSync(localPath).size) : (data.size || ""),
       ext: (path.extname(data.file).slice(1) || "link").toUpperCase(),
       date: new Date(data.date || fs.statSync(path.join(dlDir, f)).mtime),
@@ -664,12 +665,9 @@ ${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar
 </figure>`).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Pon imágenes en <code>content/wallpapers/</code> y aparecerán aquí.</p></div>`}</section>`,
 }));
 
-// Descargas
-write("descargas/index.html", layout({
-  title: "Descargas", urlPath: "/descargas/",
-  description: "Archivos, plantillas y recursos gratis para descargar.",
-  body: `${pageHead("Recursos", "Descargas", "Plantillas, guías y recursos gratis que preparo para la comunidad.")}
-<section class="dl-list">${downloads.map((d) => `
+// Descargas: catálogo de series (content/series) + archivos (content/descargas)
+const SERIES = loadSeries({ ROOT, slugify });
+const dlItem = (d) => `
 <article class="dl">
   <div class="dl-ext">${esc(d.ext.slice(0, 4))}</div>
   <div class="dl-body">
@@ -679,8 +677,18 @@ write("descargas/index.html", layout({
     ${d.html ? `<details><summary>Más información</summary><div class="prose">${d.html}</div></details>` : ""}
   </div>
   <a class="button dl-go" href="${esc(d.file)}"${d.local ? " download" : ' target="_blank" rel="noopener"'}>${tileSvg("descargas")}<span>Descargar</span></a>
-</article>`).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Todavía no hay descargas.</p></div>`}</section>`,
+</article>`;
+write("descargas/index.html", layout({
+  title: "Descargas", urlPath: "/descargas/",
+  description: "Catálogo de anime clásico y recursos gratis para descargar: wallpapers, guías y plantillas.",
+  head: '<link rel="stylesheet" href="/catalogo.css">',
+  body: `${pageHead("Recursos", "Descargas", "Anime clásico, wallpapers, guías y recursos gratis que preparo para la comunidad.")}
+${catalogSection(SERIES, { esc })}
+<section class="dl-files"><h2 class="rule-title">Archivos</h2>
+<div class="dl-list">${downloads.map(dlItem).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Todavía no hay descargas.</p></div>`}</div></section>`,
 }));
+const seriesOut = renderSeries(SERIES, { esc, write, slugify, md, downloads, wallpapers, dlItem,
+  layout: (o) => layout({ ...o, head: '<link rel="stylesheet" href="/catalogo.css">' + (o.head || "") }) });
 
 // Sobre mí
 const aboutFile = path.join(ROOT, "content", "about.md");
@@ -725,7 +733,7 @@ ${rssItems}
 const day = (d) => d.toISOString().slice(0, 10);
 const latest = posts[0] ? day(posts[0].date) : "";
 const urls = [
-  ["/", latest], ["/about/", ""], ["/tags/", latest], ["/wallpapers/", ""], ["/descargas/", ""],
+  ["/", latest], ["/about/", ""], ["/tags/", latest], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),

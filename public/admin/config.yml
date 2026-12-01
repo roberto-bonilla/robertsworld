@@ -218,6 +218,7 @@ collections:
         public_folder: /files
         hint: Sube el archivo aquí. Para archivos grandes pega un enlace de Google Drive, Mega, etc.
       - { label: Categoría, name: category, widget: string, required: false }
+      - { label: "Serie del catálogo (opcional)", name: serie, widget: relation, collection: series, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false, hint: Si eliges una, esta descarga también aparece en la página de esa serie. }
       - { label: Versión, name: version, widget: string, required: false }
       - { label: Fecha, name: date, widget: datetime }
       - label: Oculto (no mostrar)
@@ -229,6 +230,47 @@ collections:
         name: body
         widget: markdown
         required: false
+
+  # ---------------- Catálogo de series (en /descargas/) ----------------
+  - name: series
+    label: Catálogo de series
+    label_singular: serie
+    icon: movie
+    description: Las series que aparecen como pósters en Descargas. Cada una tiene su página con ficha, dónde conseguirla legalmente y tus descargas propias (wallpapers, guías). No subas episodios.
+    folder: content/series
+    format: json
+    extension: json
+    create: true
+    slug: "{{title}}"
+    summary: "{{title}} ({{anio}}) — {{tipo}}"
+    sortable_fields: [title, anio]
+    fields:
+      - { label: Nombre, name: title, widget: string }
+      - { label: Nombre original, name: original, widget: string, required: false }
+      - { label: Tipo, name: tipo, widget: select, options: [TV Anime, Película, OVA, ONA, Especial], default: TV Anime }
+      - { label: Año, name: anio, widget: number, value_type: int, required: false }
+      - { label: Episodios, name: episodios, widget: number, value_type: int, required: false }
+      - { label: Estado, name: estado, widget: select, options: [Finalizado, En emisión, Próximamente], default: Finalizado }
+      - { label: Géneros, name: generos, widget: list, required: false, hint: "Separa con comas. Ej.: Ciencia ficción, Aventura" }
+      - { label: Estudio, name: estudio, widget: string, required: false }
+      - { label: Póster (vertical), name: poster, widget: image, hint: "Vertical 2:3, mínimo 800 px de ancho para que se vea nítido." }
+      - { label: Imagen de fondo (horizontal), name: banner, widget: image, required: false, hint: Si no pones una, se usa el póster desenfocado. }
+      - { label: Sinopsis (sin spoilers), name: descripcion, widget: markdown, required: false }
+      - label: Palabra para encontrar sus wallpapers
+        name: wallpapers
+        widget: string
+        required: false
+        hint: "Los wallpapers cuyo nombre o categoría tenga esta palabra aparecen en la página de la serie (ej. harlock). Las series con la misma palabra salen como «De la misma saga»."
+      - label: Dónde conseguirla legalmente
+        name: donde
+        widget: list
+        required: false
+        label_singular: enlace
+        fields:
+          - { label: Texto, name: tienda, widget: string }
+          - { label: Enlace, name: enlace, widget: string }
+      - { label: Mostrar primero, name: destacado, widget: boolean, default: false, required: false }
+      - { label: Ocultar del sitio, name: ocultar, widget: boolean, default: false, required: false }
 
   # ---------------- Diseño del sitio ----------------
   - name: diseno

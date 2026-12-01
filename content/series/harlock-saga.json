@@ -1,0 +1,28 @@
+{
+  "title": "Harlock Saga",
+  "original": "Harlock Saga: Nibelung no Yubiwa",
+  "tipo": "OVA",
+  "anio": 1999,
+  "episodios": 6,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Fantasía"
+  ],
+  "estudio": "",
+  "poster": "/images/series/harlock-saga.webp",
+  "banner": "",
+  "wallpapers": "harlock",
+  "destacado": false,
+  "descripcion": "Harlock y los personajes de Leiji Matsumoto en una versión espacial de *El anillo del nibelungo* de Wagner: un oro cósmico, dioses ambiciosos y una aventura de seis episodios con estética de los noventa.",
+  "donde": [
+    {
+      "tienda": "Dónde verla en tu país (JustWatch)",
+      "enlace": "https://www.justwatch.com/search?q=Harlock%20Saga"
+    },
+    {
+      "tienda": "Ediciones en DVD y Blu-ray (Amazon)",
+      "enlace": "https://www.amazon.com/s?k=Harlock%20Saga%20blu-ray%20dvd"
+    }
+  ]
+}
