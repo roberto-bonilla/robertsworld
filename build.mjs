@@ -300,8 +300,10 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
     const full = path.join(dir, e.name);
     if (e.isDirectory()) { scan(full, e.name); continue; }
     if (!/\.(jpe?g|png|webp)$/i.test(e.name)) continue;
-    const info = wallInfo.get(path.resolve(full)) || {};
-    if (info.draft === true) continue;
+    const info = wallInfo.get(path.resolve(full)) || (wallInfo.size ? null : {});
+    // Con fichas del panel, solo se muestran las imágenes que tienen ficha (así, borrar en el panel la quita).
+    if (!info) continue;
+    if (info?.draft === true) continue;
     const buf = fs.readFileSync(full);
     const rel = path.relative(wallDir, full).split(path.sep).map(encodeURIComponent).join("/");
     wallpapers.push({
