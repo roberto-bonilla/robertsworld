@@ -4,10 +4,11 @@ date: 2026-11-30
 description: Hola espero te encuentres muy bien, y gracias de paso por estar leyendo esto, más ahora que nadie tiene tiempo para detenerse y leer, pero bueno...bienvenido a mi página.
 tags:
   - blog
-cover: ''
+cover: /images/Sin título.webp
 cover_focus: centro
-cover_zoom: '125'
+cover_zoom: '50'
 cover_effect: ninguno
+cover_size: texto
 cover_completa: false
 cover_alt: ''
 draft: false
