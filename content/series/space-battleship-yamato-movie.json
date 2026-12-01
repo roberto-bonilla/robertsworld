@@ -1,0 +1,21 @@
+{
+  "title": "Space Battleship Yamato Movie",
+  "original": "Uchuu Senkan Yamato (Gekijouban)",
+  "tipo": "Película",
+  "anio": 1977,
+  "episodios": 1,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Aventura",
+    "Acción",
+    "Drama"
+  ],
+  "estudio": "Academy Productions",
+  "poster": "/images/series/space-battleship-yamato-1977.webp",
+  "banner": "/images/series/space-battleship-yamato-banner.webp",
+  "descripcion": "La primera película de Yamato resume en poco más de dos horas el viaje de la serie de 1974. La Tierra agoniza bajo los bombardeos de Gamilas y el Yamato parte hacia Iscandar, a 148.000 años luz, con un año de plazo para traer de vuelta la salvación.\n\nFue un éxito enorme en los cines japoneses y desató el primer gran boom del anime entre el público joven. Es la forma más directa de conocer la historia original sin ver los 26 episodios.",
+  "wallpapers": "yamato",
+  "destacado": false,
+  "ocultar": false
+}
