@@ -6,7 +6,7 @@ tags:
   - blog
 cover: /images/Asus.webp
 cover_focus: centro
-cover_zoom: '100'
+cover_zoom: '75'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
