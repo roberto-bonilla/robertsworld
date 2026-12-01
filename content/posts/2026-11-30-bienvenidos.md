@@ -6,7 +6,7 @@ tags:
   - blog
 cover: /images/Sin título.webp
 cover_focus: centro
-cover_zoom: '50'
+cover_zoom: '75'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
