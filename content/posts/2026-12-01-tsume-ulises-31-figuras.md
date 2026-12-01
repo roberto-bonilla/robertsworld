@@ -10,7 +10,7 @@ cover_effect: ninguno
 cover_size: completa
 cover_completa: false
 cover_alt: La estatua Ikigai de Ulises con su espada y el busto MUB de tamaño real con Nono en el hombro, sobre un fondo espacial
-fijado: true
+fijado: false
 draft: false
 ---
 
