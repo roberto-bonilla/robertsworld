@@ -8,7 +8,7 @@ cover: /images/Sin título.webp
 cover_focus: centro
 cover_zoom: '50'
 cover_effect: ninguno
-cover_size: texto
+cover_size: completa
 cover_completa: false
 cover_alt: ''
 draft: false
