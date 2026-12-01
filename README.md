@@ -109,12 +109,12 @@ los cuatro datos (`data-repo`, `data-repo-id`, `data-category`, `data-category-i
 
 **Anime: actualización diaria.** Los datos se descargan cada vez que se publica el sitio. El horario se refresca
 solo en el navegador, pero para que la temporada, las notas y los próximos episodios no se queden viejos, el
-proyecto trae una tarea de GitHub (`.github/workflows/actualizar-anime.yml`) que vuelve a publicar el sitio cada día:
-1. En Cloudflare: tu proyecto → **Settings → Builds → Deploy hooks → Add**, ponle de nombre `anime-diario`
-   y rama `main`. Copia la dirección que te da.
-2. En GitHub: tu repositorio → **Settings → Secrets and variables → Actions → New repository secret**,
-   nombre `CLOUDFLARE_DEPLOY_HOOK`, y pega la dirección.
-3. Listo. Para probarlo: pestaña **Actions → Actualizar anime (diario) → Run workflow**.
+proyecto trae una tarea de GitHub (`.github/workflows/actualizar-anime.yml`) que vuelve a publicar el sitio cada día
+a las 5:00 a. m. (Costa Rica). No hay que configurar nada: hace un commit vacío «Actualizar datos de anime» y
+Cloudflare publica de nuevo. Para lanzarlo a mano: pestaña **Actions → Actualizar anime (diario) → Run workflow**.
+
+> Opcional, para no crear esos commits: en Cloudflare crea un *deploy hook* (**Settings → Builds → Deploy hooks**)
+> y guárdalo en GitHub como secreto `CLOUDFLARE_DEPLOY_HOOK`; la tarea lo usará en su lugar.
 
 **Si AniList falla** al publicar, el sitio se publica igual: usa la última copia guardada (`.cache/`, solo en tu
 compu) o, si no hay, deja la sección Anime solo con tus artículos. En tu compu puedes usar
