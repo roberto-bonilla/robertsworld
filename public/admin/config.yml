@@ -91,8 +91,8 @@ collections:
           - bulleted-list
           - numbered-list
           - quote
-        editor_components: [imagen-ajustable, image, table, hr, code-block]
-        hint: "Usa la barra para dar formato. Con «+» insertas «Imagen con tamaño» (elige tamaño y alineación), tablas o separadores."
+        editor_components: [imagen-editable, table, hr, code-block]
+        hint: "Usa la barra para dar formato. Con el botón «Imagen» (o el menú «+») insertas una imagen y puedes ajustar tamaño, recorte, encuadre, zoom, forma, efecto y alineación. Para editar una imagen ya puesta, haz clic en ella."
 
   # ---------------- Wallpapers ----------------
   - name: wallpapers
@@ -174,7 +174,7 @@ collections:
             name: body
             widget: richtext
             modes: [rich_text, raw]
-            editor_components: [imagen-ajustable, image, table, hr]
+            editor_components: [imagen-editable, table, hr]
 
       - name: ajustes
         label: Ajustes del sitio

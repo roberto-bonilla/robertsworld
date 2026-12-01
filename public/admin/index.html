@@ -15,45 +15,91 @@
     // La vista previa usa los mismos estilos que el sitio.
     CMS.registerPreviewStyle("/styles.css");
 
-    // Bloque "Imagen con tamaño": imagen con tamaño, alineación y pie de foto.
-    // Se guarda como HTML (<figure class="rw-img ...">) y el sitio le aplica el estilo.
-    const attr = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-    const text = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    const unescape = (s) => String(s || "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+    // ── Bloque «Imagen»: imagen editable (tamaño, recorte, encuadre, zoom, forma, efecto, alineación, pie).
+    // Se guarda como <figure class="rw-img" data-...> y el sitio aplica los ajustes con CSS,
+    // así el archivo original nunca se modifica y puedes cambiar los ajustes cuando quieras.
+    // También abre para editar las imágenes normales de Markdown: ![texto](ruta "título").
+    const attr = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const text = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const unesc = (s) => String(s ?? "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+    const opts = (pairs) => pairs.map(([value, label]) => ({ value, label }));
+
+    const DEFAULTS = { size: "100", ratio: "original", focus: "centro", zoom: "100", shape: "recta", effect: "ninguno", align: "centro" };
+    const KEYS = Object.keys(DEFAULTS);
+
+    function toFigure(d) {
+      if (!d || !d.src) return "";
+      const data = KEYS
+        .filter((k) => d[k] && d[k] !== DEFAULTS[k])
+        .map((k) => ` data-${k}="${attr(d[k])}"`).join("");
+      return `<figure class="rw-img"${data}><span class="rw-frame"><img src="${attr(d.src)}" alt="${attr(d.alt)}" loading="lazy"></span>` +
+        (d.caption ? `<figcaption>${text(d.caption)}</figcaption>` : "") + `</figure>`;
+    }
+
+    function fromMatch(m) {
+      const block = m[0];
+      const d = { ...DEFAULTS, src: "", alt: "", caption: "" };
+      if (block.startsWith("!")) {                         // imagen Markdown normal
+        const md = block.match(/^!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"([^"]*)")?\s*\)$/);
+        if (md) { d.alt = md[1]; d.src = md[2]; d.caption = md[3] || ""; }
+        return d;
+      }
+      for (const [, k, v] of block.matchAll(/data-(\w+)="([^"]*)"/g)) if (KEYS.includes(k)) d[k] = unesc(v);
+      const img = block.match(/<img src="([^"]*)" alt="([^"]*)"/);
+      if (img) { d.src = unesc(img[1]); d.alt = unesc(img[2]); }
+      const cap = block.match(/<figcaption>([\s\S]*?)<\/figcaption>/);
+      if (cap) d.caption = unesc(cap[1]);
+      return d;
+    }
 
     CMS.registerEditorComponent({
-      id: "imagen-ajustable",
-      label: "Imagen con tamaño",
-      icon: "photo_size_select_large",
+      id: "imagen-editable",
+      label: "Imagen",
+      icon: "photo",
       fields: [
         { name: "src", label: "Imagen", widget: "image" },
-        { name: "alt", label: "Descripción de la imagen (para Google y accesibilidad)", widget: "string", required: false },
-        {
-          name: "size", label: "Tamaño", widget: "select", default: "grande",
-          options: [
-            { label: "Pequeña (40%)", value: "pequena" },
-            { label: "Mediana (60%)", value: "mediana" },
-            { label: "Grande (ancho del texto)", value: "grande" },
-            { label: "Ancho completo (más ancha que el texto)", value: "completa" },
-          ],
-        },
-        {
-          name: "align", label: "Alineación", widget: "select", default: "centro",
-          options: [
-            { label: "Centro", value: "centro" },
-            { label: "Izquierda (el texto la rodea)", value: "izquierda" },
-            { label: "Derecha (el texto la rodea)", value: "derecha" },
-          ],
-        },
+        { name: "alt", label: "Descripción (para Google y accesibilidad)", widget: "string", required: false },
+        { name: "size", label: "Tamaño", widget: "select", default: "100", options: opts([
+          ["25", "Muy pequeña (25%)"], ["33", "Pequeña (33%)"], ["50", "Mediana (50%)"], ["66", "Grande (66%)"],
+          ["75", "Muy grande (75%)"], ["100", "Ancho del texto (100%)"], ["completa", "Ancho completo (más ancha que el texto)"],
+        ]) },
+        { name: "ratio", label: "Recorte (proporción)", widget: "select", default: "original", options: opts([
+          ["original", "Original (sin recortar)"], ["16-9", "Panorámica 16:9"], ["4-3", "Clásica 4:3"],
+          ["1-1", "Cuadrada 1:1"], ["3-4", "Vertical 3:4"], ["9-16", "Historia 9:16"], ["21-9", "Cine 21:9"],
+        ]) },
+        { name: "focus", label: "Encuadre (qué parte se ve al recortar)", widget: "select", default: "centro", options: opts([
+          ["centro", "Centro"], ["arriba", "Arriba"], ["abajo", "Abajo"], ["izquierda", "Izquierda"], ["derecha", "Derecha"],
+          ["arriba-izquierda", "Arriba a la izquierda"], ["arriba-derecha", "Arriba a la derecha"],
+          ["abajo-izquierda", "Abajo a la izquierda"], ["abajo-derecha", "Abajo a la derecha"],
+        ]) },
+        { name: "zoom", label: "Zoom", widget: "select", default: "100", options: opts([
+          ["100", "Sin zoom"], ["125", "125%"], ["150", "150%"], ["175", "175%"], ["200", "200%"],
+        ]) },
+        { name: "shape", label: "Forma", widget: "select", default: "recta", options: opts([
+          ["recta", "Esquinas rectas"], ["redondeada", "Esquinas redondeadas"], ["circulo", "Círculo (recorta cuadrada)"],
+        ]) },
+        { name: "effect", label: "Efecto", widget: "select", default: "ninguno", options: opts([
+          ["ninguno", "Ninguno"], ["bn", "Blanco y negro"], ["sepia", "Sepia (antiguo)"], ["brillo", "Más brillo"],
+          ["contraste", "Más contraste"], ["vivo", "Colores vivos"], ["espejo", "Voltear (espejo)"], ["sombra", "Con sombra"],
+        ]) },
+        { name: "align", label: "Alineación", widget: "select", default: "centro", options: opts([
+          ["centro", "Centro"], ["izquierda", "Izquierda (el texto la rodea)"], ["derecha", "Derecha (el texto la rodea)"],
+        ]) },
         { name: "caption", label: "Pie de foto (opcional)", widget: "string", required: false },
       ],
-      pattern: /^<figure class="rw-img rw-(\w+) rw-(\w+)"><img src="([^"]*)" alt="([^"]*)" loading="lazy">(?:<figcaption>([\s\S]*?)<\/figcaption>)?<\/figure>$/m,
-      fromBlock: (m) => ({
-        size: m[1], align: m[2], src: unescape(m[3]), alt: unescape(m[4]), caption: unescape(m[5] || ""),
-      }),
-      toBlock: (d) => d && d.src
-        ? `<figure class="rw-img rw-${d.size || "grande"} rw-${d.align || "centro"}"><img src="${attr(d.src)}" alt="${attr(d.alt)}" loading="lazy">${d.caption ? `<figcaption>${text(d.caption)}</figcaption>` : ""}</figure>`
-        : "",
+      pattern: /^(?:<figure class="rw-img"[^>]*>[\s\S]*?<\/figure>|!\[[^\]\n]*\]\([^)\n]+\))$/m,
+      fromBlock: fromMatch,
+      toBlock: toFigure,
+      toPreview: (d, getAsset) => {
+        let url = d && d.src;
+        try {
+          const a = getAsset && d && d.src ? getAsset(d.src) : null;
+          if (typeof a === "string") url = a;
+          else if (a && typeof a.url === "string") url = a.url;
+          else if (a && typeof a.toString === "function" && !/^\[object/.test(String(a))) url = String(a);
+        } catch (e) {}
+        return toFigure({ ...d, src: url || "" });
+      },
     });
   </script>
 </body>

@@ -230,16 +230,57 @@ a.kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
 .prose th, .prose td { padding: .7rem .9rem; border-bottom: 1px solid var(--line); text-align: left; }
 .prose th { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: .8rem; letter-spacing: .04em; }
 
-/* Imágenes con tamaño y alineación (bloque «Imagen con tamaño» del panel) */
-.prose figure.rw-img { margin-inline: auto; }
-.prose figure.rw-img img { width: 100%; margin: 0; }
-.prose figure.rw-img figcaption { margin-top: .5rem; color: var(--muted); font-size: .88rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
-.prose .rw-pequena { width: 40%; }
-.prose .rw-mediana { width: 60%; }
-.prose .rw-grande { width: 100%; }
-.prose figure.rw-completa { width: min(100vw - 2.5rem, 1040px); max-width: none; margin-left: calc(50% - min(50vw - 1.25rem, 520px)); margin-right: 0; }
-.prose .rw-izquierda:not(.rw-grande):not(.rw-completa) { float: left; margin: .3rem 1.5rem 1rem 0; }
-.prose .rw-derecha:not(.rw-grande):not(.rw-completa) { float: right; margin: .3rem 0 1rem 1.5rem; }
+/* Imagen editable del panel: <figure class="rw-img" data-size data-ratio data-focus data-zoom data-shape data-effect data-align>.
+   Los ajustes se aplican aquí; el archivo original no se toca. */
+figure.rw-img { --pos: 50% 50%; --z: 1; --fx: 1; --r: 0; margin-inline: auto; width: 100%; }
+figure.rw-img .rw-frame { display: block; overflow: hidden; border-radius: var(--r); }
+figure.rw-img img { display: block; width: 100%; margin: 0; object-position: var(--pos); transform: scale(calc(var(--z) * var(--fx)), var(--z)); transform-origin: var(--pos); }
+figure.rw-img figcaption { margin-top: .5rem; color: var(--muted); font-size: .88rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
+/* Tamaño */
+figure.rw-img[data-size="25"] { width: 25%; }
+figure.rw-img[data-size="33"] { width: 33.333%; }
+figure.rw-img[data-size="50"] { width: 50%; }
+figure.rw-img[data-size="66"] { width: 66.666%; }
+figure.rw-img[data-size="75"] { width: 75%; }
+.prose figure.rw-img[data-size="completa"] { width: min(100vw - 2.5rem, 1040px); max-width: none; margin-left: calc(50% - min(50vw - 1.25rem, 520px)); margin-right: 0; }
+/* Recorte */
+figure.rw-img[data-ratio] img, figure.rw-img[data-shape="circulo"] img { height: 100%; object-fit: cover; }
+figure.rw-img[data-ratio="16-9"] .rw-frame { aspect-ratio: 16 / 9; }
+figure.rw-img[data-ratio="4-3"] .rw-frame { aspect-ratio: 4 / 3; }
+figure.rw-img[data-ratio="1-1"] .rw-frame { aspect-ratio: 1; }
+figure.rw-img[data-ratio="3-4"] .rw-frame { aspect-ratio: 3 / 4; }
+figure.rw-img[data-ratio="9-16"] .rw-frame { aspect-ratio: 9 / 16; }
+figure.rw-img[data-ratio="21-9"] .rw-frame { aspect-ratio: 21 / 9; }
+/* Encuadre */
+figure.rw-img[data-focus="arriba"] { --pos: 50% 0%; }
+figure.rw-img[data-focus="abajo"] { --pos: 50% 100%; }
+figure.rw-img[data-focus="izquierda"] { --pos: 0% 50%; }
+figure.rw-img[data-focus="derecha"] { --pos: 100% 50%; }
+figure.rw-img[data-focus="arriba-izquierda"] { --pos: 0% 0%; }
+figure.rw-img[data-focus="arriba-derecha"] { --pos: 100% 0%; }
+figure.rw-img[data-focus="abajo-izquierda"] { --pos: 0% 100%; }
+figure.rw-img[data-focus="abajo-derecha"] { --pos: 100% 100%; }
+/* Zoom */
+figure.rw-img[data-zoom="125"] { --z: 1.25; }
+figure.rw-img[data-zoom="150"] { --z: 1.5; }
+figure.rw-img[data-zoom="175"] { --z: 1.75; }
+figure.rw-img[data-zoom="200"] { --z: 2; }
+/* Forma */
+figure.rw-img[data-shape="redondeada"] { --r: 16px; }
+figure.rw-img[data-shape="circulo"] { --r: 50%; }
+figure.rw-img[data-shape="circulo"] .rw-frame { aspect-ratio: 1; }
+/* Efecto */
+figure.rw-img[data-effect="bn"] img { filter: grayscale(1); }
+figure.rw-img[data-effect="sepia"] img { filter: sepia(.75) contrast(1.05); }
+figure.rw-img[data-effect="brillo"] img { filter: brightness(1.18); }
+figure.rw-img[data-effect="contraste"] img { filter: contrast(1.25); }
+figure.rw-img[data-effect="vivo"] img { filter: saturate(1.45); }
+figure.rw-img[data-effect="espejo"] { --fx: -1; }
+figure.rw-img[data-effect="sombra"] .rw-frame { box-shadow: 0 14px 30px -12px rgb(0 0 0 / .45); }
+/* Alineación (solo si no ocupa todo el ancho). Las centradas empiezan debajo de cualquier imagen flotante. */
+figure.rw-img:not([data-align="izquierda"]):not([data-align="derecha"]) { clear: both; }
+figure.rw-img[data-align="izquierda"]:not([data-size="100"]):not([data-size="completa"]):not(:not([data-size])) { float: left; margin: .3rem 1.5rem 1rem 0; }
+figure.rw-img[data-align="derecha"]:not([data-size="100"]):not([data-size="completa"]):not(:not([data-size])) { float: right; margin: .3rem 0 1rem 1.5rem; }
 .prose::after { content: ""; display: block; clear: both; }
 .prose h2, .prose h3 { clear: both; }
 
@@ -340,7 +381,9 @@ a.kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
   .post-nav { grid-template-columns: 1fr; }
   .post-nav a.right { text-align: left; }
   .prose { font-size: 1.05rem; }
-  .prose .rw-pequena, .prose .rw-mediana { width: 100%; float: none !important; margin-inline: 0 !important; }
+  figure.rw-img[data-size="50"], figure.rw-img[data-size="66"], figure.rw-img[data-size="75"] { width: 100%; }
+  figure.rw-img[data-size="25"], figure.rw-img[data-size="33"] { width: 50%; }
+  figure.rw-img[data-align] { float: none !important; margin-inline: auto !important; }
   .dl { grid-template-columns: auto minmax(0, 1fr); }
   .button.dl-go { grid-column: 1 / -1; justify-content: center; }
   .footer-inner { grid-template-columns: 1fr; }
