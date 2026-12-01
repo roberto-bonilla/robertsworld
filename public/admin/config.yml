@@ -86,13 +86,17 @@ collections:
           - { label: Arriba a la derecha, value: arriba-derecha }
           - { label: Abajo a la izquierda, value: abajo-izquierda }
           - { label: Abajo a la derecha, value: abajo-derecha }
-      - label: "Portada: zoom"
+      - label: "Portada: zoom (acercar o alejar)"
         name: cover_zoom
         widget: select
         default: "100"
         required: false
+        hint: Usa «Alejar» o «Mostrar completa» para que la imagen se vea entera y más pequeña dentro de su espacio.
         options:
-          - { label: Sin zoom, value: "100" }
+          - { label: Alejar 50%, value: "50" }
+          - { label: Alejar 75%, value: "75" }
+          - { label: Mostrar completa (sin recortar), value: completa }
+          - { label: Normal (llena el espacio), value: "100" }
           - { label: 125%, value: "125" }
           - { label: 150%, value: "150" }
           - { label: 175%, value: "175" }
@@ -110,6 +114,16 @@ collections:
           - { label: Más contraste, value: contraste }
           - { label: Colores vivos, value: vivo }
           - { label: Voltear (espejo), value: espejo }
+      - label: "Portada: tamaño dentro del artículo"
+        name: cover_size
+        widget: select
+        default: completa
+        required: false
+        options:
+          - { label: Ancho completo (la más grande), value: completa }
+          - { label: Ancho del texto, value: texto }
+          - { label: Mediana, value: mediana }
+          - { label: Pequeña, value: pequena }
       - label: "Portada: mostrarla completa dentro del artículo (sin recortar)"
         name: cover_completa
         widget: boolean

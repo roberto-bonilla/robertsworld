@@ -274,6 +274,7 @@ const posts = fs.readdirSync(postsDir)
       coverOwn: Boolean(data.cover),
       coverAlt: data.cover_alt || "",
       coverFull: data.cover_completa === true,
+      coverSize: ["texto", "mediana", "pequena"].includes(data.cover_size) ? data.cover_size : "",
       coverFx: { focus: data.cover_focus, zoom: data.cover_zoom, effect: data.cover_effect },
       html: md(body),
       minutes: Math.max(1, Math.round(words / 220)),
@@ -456,7 +457,7 @@ ${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\
     <p class="dek">${esc(p.description)}</p>
     <div class="byline"><span>Por <b>${esc(site.author)}</b></span>${timeTag(p)}<span>${p.minutes} min de lectura</span></div>
   </header>
-  ${p.coverOwn ? `<figure class="post-cover${p.coverFull ? " full" : ""}">${coverImg(p, true, p.coverAlt || p.title)}</figure>` : ""}
+  ${p.coverOwn ? `<figure class="post-cover${p.coverFull ? " full" : ""}"${p.coverSize ? ` data-size="${p.coverSize}"` : ""}>${coverImg(p, true, p.coverAlt || p.title)}</figure>` : ""}
   <div class="prose">${p.html}</div>
   <footer class="post-footer">
     ${p.tags.length ? `<div class="tags"><span>Temas:</span>${tagLinks(p.tags)}</div>` : ""}

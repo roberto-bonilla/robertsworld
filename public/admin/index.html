@@ -72,8 +72,9 @@
           ["arriba-izquierda", "Arriba a la izquierda"], ["arriba-derecha", "Arriba a la derecha"],
           ["abajo-izquierda", "Abajo a la izquierda"], ["abajo-derecha", "Abajo a la derecha"],
         ]) },
-        { name: "zoom", label: "Zoom", widget: "select", default: "100", options: opts([
-          ["100", "Sin zoom"], ["125", "125%"], ["150", "150%"], ["175", "175%"], ["200", "200%"],
+        { name: "zoom", label: "Zoom (acercar o alejar)", widget: "select", default: "100", options: opts([
+          ["50", "Alejar 50%"], ["75", "Alejar 75%"], ["100", "Sin zoom"], ["125", "Acercar 125%"], ["150", "Acercar 150%"],
+          ["175", "Acercar 175%"], ["200", "Acercar 200%"],
         ]) },
         { name: "shape", label: "Forma", widget: "select", default: "recta", options: opts([
           ["recta", "Esquinas rectas"], ["redondeada", "Esquinas redondeadas"], ["circulo", "Círculo (recorta cuadrada)"],
