@@ -55,33 +55,71 @@ function write(rel, content) {
   fs.writeFileSync(file, content);
 }
 
-function copyDir(src, dest) {
+function copyDir(src, dest, skip = () => false) {
   if (!fs.existsSync(src)) return;
   fs.mkdirSync(dest, { recursive: true });
   for (const e of fs.readdirSync(src, { withFileTypes: true })) {
     const s = path.join(src, e.name), d = path.join(dest, e.name);
-    e.isDirectory() ? copyDir(s, d) : fs.copyFileSync(s, d);
+    if (skip(e.name)) continue;
+    e.isDirectory() ? copyDir(s, d, skip) : fs.copyFileSync(s, d);
   }
 }
 
-// Front matter sencillo:  clave: valor   /   tags: [uno, dos]
-function parseFile(raw) {
-  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!m) return { data: {}, body: raw };
-  const data = {};
-  for (const line of m[1].split(/\r?\n/)) {
-    const kv = line.match(/^([A-Za-z_]+)\s*:\s*(.*)$/);
-    if (!kv) continue;
-    let v = kv[2].trim();
-    if (v.startsWith("[") && v.endsWith("]")) {
-      v = v.slice(1, -1).split(",").map((t) => t.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
-    } else {
-      v = v.replace(/^["']|["']$/g, "");
-      if (v === "true") v = true; else if (v === "false") v = false;
-    }
-    data[kv[1].toLowerCase()] = v;
+// Cabecera YAML (la parte entre ---). Entiende lo que escribes a mano y lo que guarda el panel /admin:
+//   clave: valor · "texto con: dos puntos" · tags: [uno, dos] · listas con guiones · textos | y > de varias líneas
+function yamlScalar(v) {
+  v = v.trim();
+  if (v.startsWith('"') && v.endsWith('"') && v.length > 1) {
+    try { return JSON.parse(v); } catch { return v.slice(1, -1); }
   }
-  return { data, body: m[2] };
+  if (v.startsWith("'") && v.endsWith("'") && v.length > 1) return v.slice(1, -1).replace(/''/g, "'");
+  v = v.replace(/\s+#.*$/, "");
+  if (v === "true") return true;
+  if (v === "false") return false;
+  if (v === "" || v === "~" || v === "null") return "";
+  return v;
+}
+function splitFlow(s) {
+  const out = []; let cur = "", q = "";
+  for (const c of s) {
+    if (q) { cur += c; if (c === q) q = ""; }
+    else if (c === '"' || c === "'") { q = c; cur += c; }
+    else if (c === ",") { out.push(cur); cur = ""; }
+    else cur += c;
+  }
+  if (cur.trim()) out.push(cur);
+  return out.map(yamlScalar).filter((x) => x !== "");
+}
+function parseYaml(text) {
+  const lines = text.split(/\r?\n/), data = {};
+  const indentOf = (l) => l.match(/^ */)[0].length;
+  for (let i = 0; i < lines.length; i++) {
+    const kv = lines[i].match(/^([A-Za-z_][\w-]*)\s*:(?:\s+(.*))?\s*$/);
+    if (!kv) continue;
+    const key = kv[1].toLowerCase(), rest = (kv[2] || "").trim();
+    if (/^[|>][+-]?$/.test(rest)) {                       // texto de varias líneas
+      const block = [];
+      while (i + 1 < lines.length && (lines[i + 1].trim() === "" || indentOf(lines[i + 1]) > 0)) block.push(lines[++i]);
+      const ind = Math.min(...block.filter((l) => l.trim()).map(indentOf), 99);
+      const body = block.map((l) => l.slice(ind));
+      data[key] = (rest[0] === "|" ? body.join("\n") : body.join("\n").replace(/([^\n])\n(?=[^\n])/g, "$1 ")).replace(/\s+$/, "");
+    } else if (rest.startsWith("[") && rest.endsWith("]")) {
+      data[key] = splitFlow(rest.slice(1, -1));
+    } else if (rest === "" && i + 1 < lines.length && /^\s*- /.test(lines[i + 1])) {   // lista con guiones
+      const list = [];
+      while (i + 1 < lines.length && /^\s*- /.test(lines[i + 1])) list.push(yamlScalar(lines[++i].replace(/^\s*- /, "")));
+      data[key] = list.filter((x) => x !== "");
+    } else {
+      data[key] = yamlScalar(rest);
+    }
+  }
+  return data;
+}
+
+function parseFile(raw) {
+  const m = raw.replace(/^﻿/, "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) return { data: {}, body: raw };
+  return { data: parseYaml(m[1]), body: m[2] };
 }
 
 // ---------- plantilla ----------
@@ -248,18 +286,30 @@ function imageSize(buf) {
 // content/wallpapers/[categoría/]imagen.jpg  → galería en /wallpapers/
 const wallDir = path.join(ROOT, "content", "wallpapers");
 const wallpapers = [];
+// Fichas .md (las crea el panel /admin): title, category, image: /wallpapers/archivo.jpg
+const wallInfo = new Map();
+if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) => f.endsWith(".md"))) {
+  const { data } = parseFile(fs.readFileSync(path.join(wallDir, f), "utf8"));
+  if (!data.image) continue;
+  const file = path.join(wallDir, decodeURIComponent(data.image.replace(/^\/?wallpapers\//, "")));
+  wallInfo.set(path.resolve(file), { ...data, mtime: fs.statSync(path.join(wallDir, f)).mtimeMs });
+}
 (function scan(dir, cat) {
   if (!fs.existsSync(dir)) return;
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) { scan(full, e.name); continue; }
     if (!/\.(jpe?g|png|webp)$/i.test(e.name)) continue;
+    const info = wallInfo.get(path.resolve(full)) || {};
+    if (info.draft === true) continue;
     const buf = fs.readFileSync(full);
     const rel = path.relative(wallDir, full).split(path.sep).map(encodeURIComponent).join("/");
     wallpapers.push({
-      title: titleFromFile(e.name), cat: cat ? titleFromFile(cat) : "General", url: `/wallpapers/${rel}`,
+      title: info.title || titleFromFile(e.name),
+      cat: info.category || (cat ? titleFromFile(cat) : "General"),
+      url: `/wallpapers/${rel}`,
       size: fmtSize(buf.length), dim: imageSize(buf), ext: path.extname(e.name).slice(1).toUpperCase(),
-      mtime: fs.statSync(full).mtimeMs,
+      mtime: info.mtime || fs.statSync(full).mtimeMs,
     });
   }
 })(wallDir, "");
@@ -291,7 +341,7 @@ const downloads = !fs.existsSync(dlDir) ? [] : fs.readdirSync(dlDir)
 fs.rmSync(OUT, { recursive: true, force: true });
 copyDir(path.join(ROOT, "public"), OUT);
 copyDir(path.join(ROOT, "content", "images"), path.join(OUT, "images"));
-copyDir(wallDir, path.join(OUT, "wallpapers"));
+copyDir(wallDir, path.join(OUT, "wallpapers"), (n) => n.endsWith(".md"));
 copyDir(path.join(ROOT, "content", "files"), path.join(OUT, "files"));
 
 // Accesos directos a las secciones (portada)
@@ -498,6 +548,6 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, m]) => `<url><loc>${baseUrl}${u}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>`);
-write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${baseUrl}/sitemap.xml\n`);
 
 console.log(`✔ ${site.title}: ${posts.length} artículos, ${tagMap.size} temas, ${wallpapers.length} wallpapers, ${downloads.length} descargas → dist/`);

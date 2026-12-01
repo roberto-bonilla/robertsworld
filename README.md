@@ -22,6 +22,22 @@ public/            ← estilos (styles.css), favicon y scripts
 build.mjs          ← el generador (no hace falta tocarlo)
 ```
 
+## Panel de administración (como Wix)
+
+Entra a **https://robertsworld.pages.dev/admin/** para crear, editar y borrar artículos,
+wallpapers y descargas, cambiar la página "Sobre mí" y los ajustes del sitio, sin tocar archivos.
+Al guardar, el sitio se vuelve a publicar solo en un minuto.
+
+**Primera vez (iniciar sesión con un token de GitHub):**
+1. En GitHub ve a **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Nombre: `Panel Robert's World`. Expiración: la que prefieras (por ejemplo, 1 año).
+3. **Repository access → Only select repositories →** `robertsworld`.
+4. **Permissions → Repository permissions → Contents → Read and write**.
+5. **Generate token**, cópialo y pégalo en el panel con **Sign In with Token**.
+   El navegador lo recuerda; no lo compartas con nadie.
+
+El panel es [Sveltia CMS](https://github.com/sveltia/sveltia-cms) y se configura en `public/admin/config.yml`.
+
 ## Escribir un artículo
 
 Crea un archivo en `content/posts/` como `2026-12-05-mi-articulo.md`:

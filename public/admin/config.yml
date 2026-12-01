@@ -1,0 +1,167 @@
+# Configuración del panel de administración (/admin).
+# Cada "collection" es una sección del panel. Al guardar, el panel hace un commit
+# en GitHub y Cloudflare vuelve a publicar el sitio en un minuto.
+
+backend:
+  name: github
+  repo: Optimustico/robertsworld
+  branch: main
+  commit_messages:
+    create: "Nuevo: {{collection}} «{{slug}}»"
+    update: "Editado: {{collection}} «{{slug}}»"
+    delete: "Borrado: {{collection}} «{{slug}}»"
+    uploadMedia: "Subido: {{path}}"
+    deleteMedia: "Borrado: {{path}}"
+
+site_url: https://robertsworld.pages.dev
+display_url: https://robertsworld.pages.dev
+logo_url: /favicon.svg
+
+# Imágenes que subas dentro de los artículos
+media_folder: content/images
+public_folder: /images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------- Artículos ----------------
+  - name: posts
+    label: Artículos
+    label_singular: Artículo
+    description: Escribe, edita o borra artículos del blog. Marca «Borrador» para guardarlo sin publicarlo.
+    folder: content/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}"
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Fecha de publicación, name: date, widget: datetime }
+      - label: Resumen
+        name: description
+        widget: text
+        hint: Una o dos frases. Sale en la portada, al compartir en redes y en Google.
+      - label: Etiquetas
+        name: tags
+        widget: list
+        required: false
+        hint: Por ejemplo gaming, reviews… Usa «anime» para que aparezca en la sección Anime.
+      - label: Imagen de portada
+        name: cover
+        widget: image
+        required: false
+        hint: Opcional. Si no pones una, se genera una portada de color.
+      - label: Borrador (no publicar todavía)
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+      - { label: Contenido, name: body, widget: markdown }
+
+  # ---------------- Wallpapers ----------------
+  - name: wallpapers
+    label: Wallpapers
+    label_singular: Wallpaper
+    description: Sube fondos de pantalla para la galería. Comparte solo imágenes tuyas o con permiso.
+    folder: content/wallpapers
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{category}}"
+    fields:
+      - { label: Título, name: title, widget: string }
+      - label: Categoría
+        name: category
+        widget: string
+        default: General
+        hint: Se convierte en un filtro de la galería (ej. Anime, Minimalistas, Abstractos).
+      - label: Imagen
+        name: image
+        widget: image
+        media_folder: /content/wallpapers
+        public_folder: /wallpapers
+      - label: Oculto (no mostrar en la galería)
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+
+  # ---------------- Descargas ----------------
+  - name: descargas
+    label: Descargas
+    label_singular: Descarga
+    description: Archivos que los visitantes pueden bajar (plantillas, guías, PDFs…). Máximo 25 MB por archivo.
+    folder: content/descargas
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Descripción corta, name: description, widget: text }
+      - label: Archivo
+        name: file
+        widget: file
+        media_folder: /content/files
+        public_folder: /files
+        hint: Sube el archivo aquí. Para archivos grandes pega un enlace de Google Drive, Mega, etc.
+      - { label: Categoría, name: category, widget: string, required: false }
+      - { label: Versión, name: version, widget: string, required: false }
+      - { label: Fecha, name: date, widget: datetime }
+      - label: Oculto (no mostrar)
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+      - label: Más información (opcional)
+        name: body
+        widget: markdown
+        required: false
+
+  # ---------------- Páginas y ajustes ----------------
+  - name: paginas
+    label: Páginas y ajustes
+    files:
+      - name: about
+        label: Página «Sobre mí»
+        file: content/about.md
+        fields:
+          - { label: Título, name: title, widget: string }
+          - { label: Contenido, name: body, widget: markdown }
+
+      - name: ajustes
+        label: Ajustes del sitio
+        file: site.config.json
+        format: json
+        fields:
+          - { label: Nombre del sitio, name: title, widget: string }
+          - { label: Descripción, name: description, widget: text }
+          - { label: Autor, name: author, widget: string }
+          - label: Dirección del sitio
+            name: url
+            widget: string
+            hint: Cámbiala solo si conectas un dominio propio.
+          - { label: Idioma, name: language, widget: string, default: es }
+          - { label: Artículos por página, name: postsPerPage, widget: number, value_type: int, default: 10 }
+          - label: Redes sociales
+            name: social
+            widget: object
+            hint: Pega el enlace completo. Las que dejes vacías no se muestran.
+            fields:
+              - { label: GitHub, name: github, widget: string, required: false }
+              - { label: X (Twitter), name: x, widget: string, required: false }
+              - { label: YouTube, name: youtube, widget: string, required: false }
+              - { label: Instagram, name: instagram, widget: string, required: false }
+          - label: Secciones por etiqueta
+            name: sections
+            widget: list
+            hint: Cada sección muestra los artículos con su etiqueta (como Anime).
+            fields:
+              - { label: Dirección (ej. anime), name: slug, widget: string }
+              - { label: Nombre en el menú, name: title, widget: string }
+              - { label: Etiqueta, name: tag, widget: string }
+              - { label: Descripción, name: description, widget: text, required: false }

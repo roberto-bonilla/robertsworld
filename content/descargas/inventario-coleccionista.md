@@ -3,7 +3,7 @@ title: Plantilla de inventario para coleccionistas
 description: Lleva el control de tus cartas, figuras y juegos. Ábrela en Excel o Google Sheets.
 file: /files/inventario-coleccion.csv
 category: Plantillas
-version: 1.0
+version: "1.0"
 date: 2026-11-30
 ---
 
