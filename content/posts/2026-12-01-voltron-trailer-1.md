@@ -10,7 +10,7 @@ cover_effect: ninguno
 cover_size: completa
 cover_completa: false
 cover_alt: El primer vistazo al rostro de Voltron, metálico y con los ojos encendidos, en el tráiler de la película
-fijado: true
+fijado: false
 draft: false
 ---
 
