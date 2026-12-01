@@ -1,0 +1,21 @@
+{
+  "title": "Space Battleship Yamato",
+  "original": "Uchuu Senkan Yamato",
+  "tipo": "TV Anime",
+  "anio": 1974,
+  "episodios": 26,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Aventura",
+    "Acción",
+    "Drama"
+  ],
+  "estudio": "Office Academy",
+  "poster": "/images/series/space-battleship-yamato.webp",
+  "banner": "/images/series/space-battleship-yamato-banner.webp",
+  "descripcion": "Año 2199. Los bombardeos del imperio Gamilas han dejado la superficie de la Tierra radiactiva y a la humanidad sobreviviendo bajo tierra. Un mensaje de Iscandar, un planeta a 148.000 años luz, ofrece una forma de salvar al planeta.\n\nEl viejo acorazado Yamato es reconstruido como nave espacial y parte con una cuenta regresiva: tiene solo un año para ir y volver. Es una de las series que definieron el anime de ciencia ficción, conocida en América como Star Blazers.",
+  "wallpapers": "yamato",
+  "destacado": false,
+  "ocultar": false
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Captain Harlock: Arcadia of My Youth",
+  "original": "Waga Seishun no Arcadia",
+  "tipo": "Película",
+  "anio": 1982,
+  "episodios": 1,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Aventura",
+    "Acción",
+    "Drama"
+  ],
+  "estudio": "Toei Animation",
+  "poster": "/images/series/arcadia-of-my-youth.webp",
+  "banner": "/images/series/arcadia-of-my-youth-banner.webp",
+  "descripcion": "La Tierra ha caído bajo el dominio del Imperio Illumidas. Harlock regresa derrotado a un planeta ocupado y, junto a su amigo el ingeniero Tochiro, decide no arrodillarse ante nadie.\n\nEs la película que cuenta el origen del pirata espacial: cómo nace el Arcadia, de dónde viene la bandera de la calavera y por qué Harlock pelea solo por su propia libertad. Imprescindible para entender al personaje.",
+  "wallpapers": "harlock",
+  "destacado": false,
+  "ocultar": false
+}

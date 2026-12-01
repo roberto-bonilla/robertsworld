@@ -1,0 +1,19 @@
+{
+  "title": "Final Yamato",
+  "original": "Uchuu Senkan Yamato: Kanketsu-hen",
+  "tipo": "Película",
+  "anio": 1983,
+  "episodios": 1,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Drama"
+  ],
+  "estudio": "Academy Productions",
+  "poster": "/images/series/final-yamato.webp",
+  "banner": "/images/series/final-yamato-banner.webp",
+  "descripcion": "Aquarius, un planeta hecho de agua que vaga por la galaxia, avanza hacia la Tierra con la amenaza de inundarla por completo. El Yamato vuelve al espacio en la que fue presentada como su última misión.\n\nUna película larga y épica, pensada como el gran cierre de la etapa clásica de la saga.",
+  "wallpapers": "yamato",
+  "destacado": false,
+  "ocultar": false
+}

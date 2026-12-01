@@ -1,0 +1,20 @@
+{
+  "title": "Yamato 2199",
+  "original": "Uchuu Senkan Yamato 2199",
+  "tipo": "TV Anime",
+  "anio": 2012,
+  "episodios": 26,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Acción",
+    "Drama"
+  ],
+  "estudio": "Xebec / AIC",
+  "poster": "/images/series/yamato-2199.webp",
+  "banner": "/images/series/yamato-2199-banner.webp",
+  "descripcion": "La versión moderna de Space Battleship Yamato. En el año 2199, la Tierra agoniza tras años de guerra contra Gamilas, y el Yamato parte hacia Iscandar con la última esperanza de la humanidad.\n\nRespeta el espíritu de la serie de 1974, pero con animación actual, diseños mecánicos espectaculares y más tiempo para la tripulación y para el propio enemigo.",
+  "wallpapers": "yamato",
+  "destacado": false,
+  "ocultar": false
+}
