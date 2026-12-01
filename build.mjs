@@ -204,7 +204,6 @@ const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace
     ["/articulos/", "Artículos"],
     ["/wallpapers/", "Wallpapers"],
     ["/descargas/", "Descargas"],
-    ["/about/", "Sobre mí"],
   ];
 
 function layout({ title, description = site.description, body, urlPath = "/", type = "website", image, head = "", bodyClass = "" }) {
@@ -511,7 +510,7 @@ const renderBlock = {
       on(b.loUltimo) ? `<h2 class="rule-title">${esc(b.tituloLoUltimo || "Lo último")}</h2>
     ${rest.slice(0, num(b.cantidad, 1, 10) || 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
     <a class="more-link" href="/articulos/">Ver todos los artículos →</a>` : "",
-      b.sobreMi === true ? `<p class="about-box"><b>${esc(site.title)}</b> ${esc(b.textoSobreMi || site.description)} <a href="/about/">Sobre mí →</a></p>` : "",
+      b.sobreMi === true ? `<p class="about-box"><b>${esc(site.title)}</b> ${esc(b.textoSobreMi || site.description)}</p>` : "",
     ].filter(Boolean).join("\n    ");
     return `<section class="front${aside ? "" : " solo"}${b.lado === "izquierda" ? " left" : ""}">
   <article class="lead-story">
@@ -750,7 +749,7 @@ ${rssItems}
 const day = (d) => d.toISOString().slice(0, 10);
 const latest = posts[0] ? day(posts[0].date) : "";
 const urls = [
-  ["/", latest], ["/articulos/", latest], ["/about/", ""], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
+  ["/", latest], ["/articulos/", latest], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),

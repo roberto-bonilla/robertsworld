@@ -373,11 +373,11 @@ collections:
             required: false
             allow_reorder: true
             label_singular: enlace
-            hint: Arrastra para cambiar el orden. Si la lista queda vacía, se usa el menú automático (Wallpapers, Descargas, Temas, Sobre mí).
+            hint: Arrastra para cambiar el orden. Si la lista queda vacía, se usa el menú automático (Artículos, Wallpapers, Descargas).
             summary: "{{texto}} → {{enlace}}"
             fields:
               - { label: Texto, name: texto, widget: string }
-              - { label: Enlace, name: enlace, widget: string, hint: "Páginas del sitio: /wallpapers/  /descargas/  /tags/  /about/  — o una dirección completa https://..." }
+              - { label: Enlace, name: enlace, widget: string, hint: "Páginas del sitio: /articulos/  /wallpapers/  /descargas/  — o una dirección completa https://..." }
 
           - label: Portada
             name: portada
@@ -534,17 +534,6 @@ collections:
   - name: paginas
     label: Páginas y ajustes
     files:
-      - name: about
-        label: Página «Sobre mí»
-        file: content/about.md
-        fields:
-          - { label: Título, name: title, widget: string }
-          - label: Contenido
-            name: body
-            widget: richtext
-            modes: [rich_text, raw]
-            editor_components: [imagen-editable, table, hr]
-
       - name: ajustes
         label: Ajustes del sitio
         file: site.config.json
