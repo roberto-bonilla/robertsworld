@@ -64,12 +64,7 @@ collections:
         name: tags
         widget: list
         required: false
-        hint: Por ejemplo gaming, reviews… Usa «anime» para que aparezca en la sección Anime.
-      - label: Anime del que habla (AniList)
-        name: anime
-        widget: string
-        required: false
-        hint: Opcional. Pega el enlace de AniList (ej. https://anilist.co/anime/154587/Sousou-no-Frieren/). El artículo aparecerá en la ficha de ese anime y la ficha en el artículo.
+        hint: Por ejemplo gaming, reviews…
       - label: Imagen de portada
         name: cover
         widget: image
@@ -204,57 +199,6 @@ collections:
         default: false
         required: false
 
-  # ---------------- Anime ----------------
-  - name: anime
-    label: Anime (mis fichas)
-    label_singular: Ficha de anime
-    description: >-
-      El catálogo de /anime/ se llena solo con datos de AniList. Crea una ficha aquí solo para
-      destacar un anime en el carrusel, elegir el «Anime de la semana», darle tu nota, escribirle
-      una sinopsis en español, agregar uno que no aparezca o esconder alguno.
-    folder: content/anime
-    create: true
-    slug: "{{slug}}"
-    summary: "{{title}}"
-    fields:
-      - label: Nombre
-        name: title
-        widget: string
-        hint: Como quieres que se llame en tu sitio (si lo dejas igual al de AniList, no pasa nada).
-      - label: Enlace de AniList
-        name: anilist
-        widget: string
-        hint: Búscalo en anilist.co y pega el enlace de su página (ej. https://anilist.co/anime/154587/Sousou-no-Frieren/).
-      - label: Destacado en el carrusel
-        name: destacado
-        widget: boolean
-        default: false
-        required: false
-      - label: Anime de la semana
-        name: semana
-        widget: boolean
-        default: false
-        required: false
-        hint: Aparece en la portada del sitio y en /anime/. Marca solo uno a la vez.
-      - label: Mi nota (1 a 10)
-        name: nota
-        widget: number
-        value_type: float
-        min: 1
-        max: 10
-        step: 0.5
-        required: false
-      - label: Esconder este anime del sitio
-        name: ocultar
-        widget: boolean
-        default: false
-        required: false
-      - label: Sinopsis en español (opcional)
-        name: body
-        widget: markdown
-        required: false
-        hint: Si la escribes, reemplaza la sinopsis en inglés de AniList.
-
   # ---------------- Descargas ----------------
   - name: descargas
     label: Descargas
@@ -285,48 +229,6 @@ collections:
         name: body
         widget: markdown
         required: false
-
-  # ---------------- Ver gratis (episodios oficiales de YouTube) ----------------
-  - name: ver
-    label: Ver gratis (episodios)
-    label_singular: serie
-    icon: play_circle
-    description: Series con capítulos completos que sus estudios suben GRATIS a YouTube en canales oficiales. Solo se ven en el sitio; no hay descarga. No agregues videos subidos por terceros.
-    folder: content/ver
-    format: json
-    extension: json
-    create: true
-    slug: "{{title}}"
-    summary: "{{title}} — {{idioma}}"
-    sortable_fields: [title]
-    fields:
-      - { label: Nombre de la serie, name: title, widget: string }
-      - label: Anime en AniList
-        name: anilist
-        widget: string
-        required: false
-        hint: "Pega el enlace de AniList (ej. https://anilist.co/anime/435/...) para traer póster, año, géneros y unir la serie con su ficha."
-      - label: Idioma
-        name: idioma
-        widget: select
-        options: [Español latino, Doblaje en español, Subtítulos en español, Inglés, Subtítulos en inglés]
-      - { label: Descripción (sin spoilers), name: descripcion, widget: text, required: false }
-      - { label: Nombre del canal oficial, name: canal, widget: string, default: TMS Anime Latino (canal oficial de TMS Entertainment) }
-      - { label: Enlace del canal, name: canalUrl, widget: string, required: false }
-      - { label: ID de la lista de YouTube (opcional), name: playlist, widget: string, required: false }
-      - { label: Mostrar primero, name: destacado, widget: boolean, default: false, required: false }
-      - { label: Ocultar del sitio, name: ocultar, widget: boolean, default: false, required: false }
-      - label: Capítulos
-        name: episodios
-        widget: list
-        allow_reorder: true
-        label_singular: capítulo
-        summary: "{{numero}}. {{titulo}}"
-        hint: Para cada capítulo, pega el enlace del video de YouTube. Arrastra para ordenar.
-        fields:
-          - { label: Número, name: numero, widget: string, hint: "Ej.: 1, 2… o 16–18 si un video trae varios capítulos." }
-          - { label: Título, name: titulo, widget: string, required: false }
-          - { label: Video de YouTube (enlace o ID), name: video, widget: string }
 
   # ---------------- Diseño del sitio ----------------
   - name: diseno
@@ -437,11 +339,11 @@ collections:
             required: false
             allow_reorder: true
             label_singular: enlace
-            hint: Arrastra para cambiar el orden. Si la lista queda vacía, se usa el menú automático (Anime, Wallpapers, Descargas, Temas, Sobre mí).
+            hint: Arrastra para cambiar el orden. Si la lista queda vacía, se usa el menú automático (Wallpapers, Descargas, Temas, Sobre mí).
             summary: "{{texto}} → {{enlace}}"
             fields:
               - { label: Texto, name: texto, widget: string }
-              - { label: Enlace, name: enlace, widget: string, hint: "Páginas del sitio: /anime/  /wallpapers/  /descargas/  /tags/  /about/  — o una dirección completa https://..." }
+              - { label: Enlace, name: enlace, widget: string, hint: "Páginas del sitio: /wallpapers/  /descargas/  /tags/  /about/  — o una dirección completa https://..." }
 
           - label: Portada
             name: portada
@@ -463,7 +365,6 @@ collections:
                       - { label: Mostrar «Lo último», name: loUltimo, widget: boolean, default: true }
                       - { label: Título de «Lo último», name: tituloLoUltimo, widget: string, default: Lo último, required: false }
                       - { label: Cuántos artículos en «Lo último», name: cantidad, widget: number, value_type: int, min: 1, max: 10, default: 4, required: false }
-                      - { label: Mostrar «Anime de la semana» (si marcaste uno), name: animeSemana, widget: boolean, default: true }
                       - { label: Mostrar cuadro «Sobre mí», name: sobreMi, widget: boolean, default: false }
                       - { label: Texto del cuadro «Sobre mí», name: textoSobreMi, widget: text, required: false }
                       - label: Columna «Lo último» a la
@@ -485,7 +386,7 @@ collections:
                         default: lista
                         options: [{ label: Lista (filas con miniatura), value: lista }, { label: Cuadrícula (tarjetas), value: cuadricula }]
                       - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
-                  - label: Tarjetas de secciones (Anime, Wallpapers, Descargas)
+                  - label: Tarjetas de secciones (Wallpapers, Descargas)
                     name: secciones
                     widget: object
                     summary: Tarjetas de secciones
@@ -631,29 +532,13 @@ collections:
               - { label: X (Twitter), name: x, widget: string, required: false }
               - { label: YouTube, name: youtube, widget: string, required: false }
               - { label: Instagram, name: instagram, widget: string, required: false }
-          - label: Zona horaria (para el horario de anime)
-            name: timezone
-            widget: string
-            default: America/Costa_Rica
-            required: false
-            hint: Solo se usa si el visitante no tiene JavaScript; con JavaScript cada quien ve su hora local.
-          - label: Comentarios en las fichas de anime (Giscus)
-            name: giscus
-            widget: object
-            required: false
-            collapsed: true
-            hint: Opcional. Llena los cuatro datos que te da giscus.app (ver README). Si quedan vacíos, no se muestran comentarios.
-            fields:
-              - { label: Repositorio (usuario/repo), name: repo, widget: string, required: false }
-              - { label: Repo ID, name: repoId, widget: string, required: false }
-              - { label: Categoría, name: category, widget: string, required: false }
-              - { label: Category ID, name: categoryId, widget: string, required: false }
           - label: Secciones por etiqueta
             name: sections
             widget: list
-            hint: Cada sección muestra los artículos con su etiqueta (como Anime).
+            required: false
+            hint: Cada sección muestra los artículos con una etiqueta (por ejemplo «videojuegos»).
             fields:
-              - { label: Dirección (ej. anime), name: slug, widget: string }
+              - { label: Dirección (ej. videojuegos), name: slug, widget: string }
               - { label: Nombre en el menú, name: title, widget: string }
               - { label: Etiqueta, name: tag, widget: string }
               - { label: Descripción, name: description, widget: text, required: false }

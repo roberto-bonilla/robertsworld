@@ -5,25 +5,11 @@
   "url": "https://robertsworld.pages.dev",
   "language": "es",
   "postsPerPage": 10,
-  "timezone": "America/Costa_Rica",
-  "sections": [
-    {
-      "slug": "anime",
-      "title": "Anime",
-      "tag": "anime",
-      "description": "Reseñas, recomendaciones y noticias del mundo del anime y el manga."
-    }
-  ],
+  "sections": [],
   "social": {
     "github": "",
     "x": "",
     "youtube": "",
     "instagram": ""
-  },
-  "giscus": {
-    "repo": "",
-    "repoId": "",
-    "category": "",
-    "categoryId": ""
   }
 }

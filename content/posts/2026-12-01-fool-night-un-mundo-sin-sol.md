@@ -3,7 +3,6 @@ title: "Fool Night: el anime donde respirar tiene precio"
 date: 2026-12-01
 description: Vi Fool Night en Netflix y me dejó pensando más de lo que esperaba. Una reseña sin spoilers de esta distopía de Shaft y Sunrise.
 tags: [anime, reseñas]
-anime: 213457
 cover: /images/fool-night-portada.webp
 cover_focus: centro
 cover_zoom: '100'

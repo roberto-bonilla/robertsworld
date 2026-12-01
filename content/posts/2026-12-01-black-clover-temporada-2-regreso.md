@@ -3,7 +3,6 @@ title: "Black Clover volvió, y las peleas nunca se vieron tan bien"
 date: 2026-12-01
 description: Después de cinco años de espera, Black Clover regresó con su segunda temporada. Hablamos del regreso de Asta y, sobre todo, de una animación de peleas que está a otro nivel.
 tags: [anime, reseñas]
-anime: 195604
 cover: /images/black-clover-t2-portada.webp
 cover_focus: centro
 cover_zoom: '100'
