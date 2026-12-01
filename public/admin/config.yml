@@ -256,6 +256,8 @@ collections:
       - { label: Póster (vertical), name: poster, widget: image, hint: "Vertical 2:3, mínimo 800 px de ancho para que se vea nítido." }
       - { label: Imagen de fondo (horizontal), name: banner, widget: image, required: false, hint: Si no pones una, se usa el póster desenfocado. }
       - { label: Sinopsis (sin spoilers), name: descripcion, widget: markdown, required: false }
+      - { label: Tráiler (enlace de YouTube), name: trailer, widget: string, required: false, hint: "Pega el enlace del tráiler oficial, por ejemplo https://www.youtube.com/watch?v=… y aparecerá en la ficha." }
+      - { label: Fecha en que se agregó, name: agregado, widget: datetime, required: false, hint: "Se usa para la etiqueta «Nuevo» y el orden «Recién agregadas». Si la dejas vacía, se toma la fecha en que se creó la ficha." }
       - label: Palabra para encontrar sus wallpapers
         name: wallpapers
         widget: string
@@ -406,6 +408,19 @@ collections:
                         widget: select
                         default: derecha
                         options: [{ label: Derecha, value: derecha }, { label: Izquierda, value: izquierda }]
+                      - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
+                  - label: Franja del catálogo de anime (pósters)
+                    name: catalogo
+                    widget: object
+                    summary: "Catálogo: {{titulo}}"
+                    fields:
+                      - { label: Título, name: titulo, widget: string, default: Catálogo de anime, required: false }
+                      - { label: Cuántos pósters mostrar, name: cantidad, widget: number, value_type: int, min: 4, max: 30, default: 12, required: false }
+                      - label: Cuáles mostrar
+                        name: orden
+                        widget: select
+                        default: recientes
+                        options: [{ label: Los agregados más recientemente, value: recientes }, { label: Primero los marcados «Mostrar primero», value: destacados }]
                       - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
                   - label: Lista de artículos
                     name: articulos

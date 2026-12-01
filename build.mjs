@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "./lib/marked.esm.js";
-import { loadSeries, catalogSection, renderSeries } from "./lib/catalogo.mjs";
+import { loadSeries, catalogSection, catalogStrip, renderSeries } from "./lib/catalogo.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "dist");
@@ -232,6 +232,8 @@ ${image ? `<meta property="og:image" content="${esc(image.startsWith("http") ? i
 <meta name="theme-color" content="${hex(DC.fondo) || "#ffffff"}">
 ${head}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -465,6 +467,9 @@ copyDir(path.join(ROOT, "content", "images"), path.join(OUT, "images"));
 copyDir(wallDir, path.join(OUT, "wallpapers"), (n) => n.endsWith(".md"));
 copyDir(path.join(ROOT, "content", "files"), path.join(OUT, "files"));
 
+// Catálogo de series (se usa en la portada y en Descargas)
+const SERIES = loadSeries({ ROOT, slugify });
+
 // Accesos directos a las secciones (portada)
 const postsWithTag = (tag) => posts.filter((p) => p.tags.some((t) => slugify(t) === slugify(tag)));
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -545,6 +550,7 @@ const renderBlock = {
   },
   wallpapers: (b) => wallpapers.length ? `<section class="hb-walls"><div class="archive-head"><h2 class="rule-title">${esc(b.titulo || "Wallpapers")}</h2><a class="more" href="/wallpapers/">Ver todos →</a></div>
   <div class="hb-walls-grid">${wallpapers.slice(0, num(b.cantidad, 2, 12) || 4).map((w) => `<a href="/wallpapers/" title="${esc(w.title)}"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy"></a>`).join("")}</div></section>` : "",
+  catalogo: (b) => catalogStrip(SERIES, { esc, titulo: b.titulo, cantidad: num(b.cantidad, 4, 30) || 12, orden: b.orden }),
   espacio: (b) => `<div class="hb-space size-${["chico", "grande"].includes(b.alto) ? b.alto : "mediano"}"></div>`,
 };
 
@@ -564,7 +570,7 @@ for (let i = 0; i < pages; i++) {
   if (i === 0 && !BLOCKS.some((b) => b.tipo === "articulos")) firstArchive = false;
   const body = `${blocks.filter(Boolean).map((h) => `<div class="hb">${h}</div>`).join("\n")}
 ${pages > 1 && (i > 0 || BLOCKS.some((b) => b.tipo === "articulos")) ? `<nav class="pager">${prev ? `<a href="${prev}">← Más recientes</a>` : "<span></span>"}${next ? `<a href="${next}">Anteriores →</a>` : ""}</nav>` : ""}`;
-  write(urlPath + "index.html", layout({ body, urlPath }));
+  write(urlPath + "index.html", layout({ body, urlPath, head: i === 0 && BLOCKS.some((b) => b.tipo === "catalogo") ? `<link rel="stylesheet" href="/catalogo.css">` : "" }));
 }
 
 // Artículos
@@ -682,7 +688,6 @@ ${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar
 }));
 
 // Descargas: catálogo de series (content/series) + archivos (content/descargas)
-const SERIES = loadSeries({ ROOT, slugify });
 const dlItem = (d) => `
 <article class="dl">
   <div class="dl-ext">${esc(d.ext.slice(0, 4))}</div>
@@ -703,7 +708,7 @@ ${catalogSection(SERIES, { esc })}
 <section class="dl-files"><h2 class="rule-title">Archivos</h2>
 <div class="dl-list">${downloads.map(dlItem).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Todavía no hay descargas.</p></div>`}</div></section>`,
 }));
-const seriesOut = renderSeries(SERIES, { esc, write, slugify, md, downloads, wallpapers, dlItem,
+const seriesOut = renderSeries(SERIES, { esc, write, slugify, md, downloads, wallpapers, dlItem, baseUrl,
   layout: (o) => layout({ ...o, head: '<link rel="stylesheet" href="/catalogo.css">' + (o.head || "") }) });
 
 // Sobre mí

@@ -56,6 +56,13 @@
         "textoSobreMi": "",
         "lado": "derecha",
         "ocultar": false
+      },
+      {
+        "tipo": "catalogo",
+        "titulo": "Catálogo de anime",
+        "cantidad": 12,
+        "orden": "recientes",
+        "ocultar": false
       }
     ]
   },
