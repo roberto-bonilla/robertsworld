@@ -1,5 +1,8 @@
 {
-  "tema": { "modo": "claro", "boton": true },
+  "tema": {
+    "modo": "claro",
+    "boton": true
+  },
   "colores": {
     "acento": "#2c5d8f",
     "fondo": "#ffffff",
@@ -11,23 +14,77 @@
     "acentoOscuro": "#86b0dc",
     "fondoOscuro": "#17191d"
   },
-  "tipografia": { "titulos": "Inter", "texto": "Inter", "tamano": 17, "pesoTitulos": 700, "mayusculas": false },
-  "forma": { "ancho": 1160, "anchoArticulo": 740, "bordes": 10, "sombras": false },
-  "cabecera": { "texto": "", "resaltar": true, "logo": "", "logoAlto": 32, "logoYTexto": true, "fija": true, "fondo": "" },
-  "aviso": { "mostrar": false, "texto": "", "enlace": "", "textoEnlace": "", "color": "" },
+  "tipografia": {
+    "titulos": "Inter",
+    "texto": "Inter",
+    "tamano": 17,
+    "pesoTitulos": 700,
+    "mayusculas": false
+  },
+  "forma": {
+    "ancho": 1160,
+    "anchoArticulo": 740,
+    "bordes": 10,
+    "sombras": false
+  },
+  "cabecera": {
+    "texto": "",
+    "resaltar": true,
+    "logo": "",
+    "logoAlto": 32,
+    "logoYTexto": true,
+    "fija": true,
+    "fondo": ""
+  },
+  "aviso": {
+    "mostrar": false,
+    "texto": "",
+    "enlace": "",
+    "textoEnlace": "",
+    "color": ""
+  },
   "menu": [],
   "portada": {
     "bloques": [
-      { "tipo": "destacado", "loUltimo": true, "tituloLoUltimo": "Lo último", "cantidad": 4, "animeSemana": true, "sobreMi": false, "textoSobreMi": "", "lado": "derecha" },
-      { "tipo": "articulos", "titulo": "Todos los artículos", "buscador": true, "estilo": "lista" }
+      {
+        "tipo": "destacado",
+        "loUltimo": false,
+        "tituloLoUltimo": "Lo último",
+        "cantidad": 5,
+        "animeSemana": true,
+        "sobreMi": false,
+        "textoSobreMi": "",
+        "lado": "derecha",
+        "ocultar": false
+      },
+      {
+        "tipo": "articulos",
+        "ocultar": false,
+        "titulo": "Todos los artículos",
+        "buscador": true,
+        "estilo": "lista"
+      }
     ]
   },
   "articulo": {
-    "autor": true, "fecha": true, "lectura": true, "portada": "",
-    "temas": true, "compartir": true, "navegacion": true,
-    "relacionados": true, "tituloRelacionados": "", "cantidadRelacionados": 3
+    "autor": true,
+    "fecha": true,
+    "lectura": true,
+    "portada": "",
+    "temas": true,
+    "compartir": true,
+    "navegacion": true,
+    "relacionados": true,
+    "tituloRelacionados": "",
+    "cantidadRelacionados": 3
   },
-  "pie": { "descripcion": true, "textoDescripcion": "", "menu": true, "redes": true, "texto": "Hecho con café y curiosidad." },
+  "pie": {
+    "descripcion": true,
+    "textoDescripcion": "",
+    "menu": true,
+    "redes": true,
+    "texto": "Hecho con café y curiosidad."
+  },
   "css": "",
   "head": ""
 }
