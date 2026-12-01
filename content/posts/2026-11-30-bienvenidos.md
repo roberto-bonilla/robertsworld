@@ -5,11 +5,13 @@ description: Hola espero te encuentres muy bien, y gracias de paso por estar ley
 tags:
   - noticias
   - blog
-cover: /images/goku_saludando.jpg
+cover: ''
 draft: false
 ---
 
 ¡Hola y bienvenidos! Este es el primer artículo de **Robert's World**, un rincón de internet para hablar de tecnología, gadgets, videojuegos, ciencia ficción y todo lo que nos hace un poco (o muy) geeks.
+
+![](/images/goku_saludando.jpg)
 
 ## ¿Qué vas a encontrar aquí?
 
