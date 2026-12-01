@@ -1,0 +1,21 @@
+{
+  "title": "Robotech",
+  "original": "",
+  "tipo": "TV Anime",
+  "anio": 1985,
+  "episodios": 85,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Mecha",
+    "Acción",
+    "Drama"
+  ],
+  "estudio": "Harmony Gold / Tatsunoko Production",
+  "poster": "/images/series/robotech.webp",
+  "banner": "",
+  "descripcion": "La adaptación estadounidense que unió tres series japonesas distintas, Macross, Southern Cross y Mospeada, en una sola saga de 85 episodios sobre tres generaciones que defienden la Tierra.\n\nPara mucha gente en Latinoamérica fue la primera vez que vio a los Valkyrie transformarse y a Lynn Minmay cantar. La historia cambia bastante respecto a los originales, pero tiene su propio encanto y una legión de fans.",
+  "wallpapers": "macross",
+  "destacado": false,
+  "ocultar": false
+}

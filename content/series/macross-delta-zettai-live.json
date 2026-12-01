@@ -1,0 +1,21 @@
+{
+  "title": "Macross Delta Movie 2: Zettai Live!!!!!!",
+  "original": "Gekijouban Macross Δ: Zettai Live!!!!!!",
+  "tipo": "Película",
+  "anio": 2021,
+  "episodios": 1,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Mecha",
+    "Música",
+    "Romance"
+  ],
+  "estudio": "Satelight",
+  "poster": "/images/series/macross-delta-zettai-live.webp",
+  "banner": "/images/series/macross-delta-zettai-live-banner.webp",
+  "descripcion": "La segunda película de Macross Delta continúa la historia de Walküre después de la serie y de la primera película. Una nueva amenaza aparece en la galaxia y el grupo vuelve al escenario.\n\nPensada para quienes ya conocen a Freyja y Hayate, con algunos de los conciertos más espectaculares de la saga.",
+  "wallpapers": "macross",
+  "destacado": false,
+  "ocultar": false
+}

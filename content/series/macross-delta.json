@@ -1,0 +1,22 @@
+{
+  "title": "Macross Delta",
+  "original": "Macross Δ",
+  "tipo": "TV Anime",
+  "anio": 2016,
+  "episodios": 26,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Mecha",
+    "Música",
+    "Romance",
+    "Acción"
+  ],
+  "estudio": "Satelight",
+  "poster": "/images/series/macross-delta.webp",
+  "banner": "/images/series/macross-delta-banner.webp",
+  "descripcion": "Año 2067. Un extraño síndrome vuelve violentas a las personas sin previo aviso, y la única forma de calmarlo es con música. Para eso existe Walküre, un grupo de cantantes que sale a escena en medio de las batallas.\n\nFreyja Wion, una chica de un planeta lejano, quiere unirse al grupo, y Hayate Immelman, un muchacho sin rumbo, termina como piloto. Colores vivos, mucha música y combates muy rápidos.",
+  "wallpapers": "macross",
+  "destacado": false,
+  "ocultar": false
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Macross F Movie 2: Sayonara no Tsubasa",
+  "original": "Gekijouban Macross F: Sayonara no Tsubasa",
+  "tipo": "Película",
+  "anio": 2011,
+  "episodios": 1,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Mecha",
+    "Música",
+    "Romance",
+    "Drama"
+  ],
+  "estudio": "Satelight",
+  "poster": "/images/series/macross-frontier-sayonara-no-tsubasa.webp",
+  "banner": "/images/series/macross-frontier-sayonara-no-tsubasa-banner.webp",
+  "descripcion": "La segunda y última película de Macross Frontier. Sigue directamente a Itsuwari no Utahime y lleva la historia de Alto, Sheryl y Ranka por un camino distinto al de la serie.\n\nTiene algunas de las mejores escenas de concierto y de batalla de toda la saga.",
+  "wallpapers": "macross",
+  "destacado": false,
+  "ocultar": false
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Macross Zero",
+  "original": "",
+  "tipo": "OVA",
+  "anio": 2002,
+  "episodios": 5,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Mecha",
+    "Acción",
+    "Drama"
+  ],
+  "estudio": "Satelight",
+  "poster": "/images/series/macross-zero.webp",
+  "banner": "/images/series/macross-zero-banner.webp",
+  "descripcion": "Año 2008, un año antes del lanzamiento del Macross. La Tierra está en plena guerra de unificación y el piloto Shin Kudo cae en Mayan, una isla del Pacífico que vive al margen del mundo moderno. Allí conoce a Sara, una sacerdotisa, y a su hermana Mao, mientras ambos bandos buscan un secreto alienígena escondido en la isla.\n\nEs la precuela de toda la saga, y sus combates aéreos en 3D siguen viéndose muy bien.",
+  "wallpapers": "macross",
+  "destacado": false,
+  "ocultar": false
+}

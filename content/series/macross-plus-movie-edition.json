@@ -1,0 +1,22 @@
+{
+  "title": "Macross Plus Movie Edition",
+  "original": "",
+  "tipo": "Película",
+  "anio": 1995,
+  "episodios": 1,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Mecha",
+    "Música",
+    "Romance",
+    "Drama"
+  ],
+  "estudio": "Triangle Staff",
+  "poster": "/images/series/macross-plus-movie-edition.webp",
+  "banner": "/images/series/macross-plus-movie-edition-banner.webp",
+  "descripcion": "Los cuatro episodios de Macross Plus montados como película, con escenas nuevas y algunos cambios.\n\nLa trama de Isamu, Guld y Myung se siente más compacta, y Sharon Apple tiene todavía más presencia. Ideal para verla de corrido o como complemento del OVA.",
+  "wallpapers": "macross",
+  "destacado": false,
+  "ocultar": false
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Macross F Movie 1: Itsuwari no Utahime",
+  "original": "Gekijouban Macross F: Itsuwari no Utahime",
+  "tipo": "Película",
+  "anio": 2009,
+  "episodios": 1,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Mecha",
+    "Música",
+    "Romance"
+  ],
+  "estudio": "Satelight",
+  "poster": "/images/series/macross-frontier-itsuwari-no-utahime.webp",
+  "banner": "/images/series/macross-frontier-itsuwari-no-utahime-banner.webp",
+  "descripcion": "La historia de Macross Frontier contada de nuevo para el cine, con animación nueva, conciertos de Sheryl rediseñados y varios cambios respecto a la serie.\n\nCubre la primera parte de la historia y continúa en Sayonara no Tsubasa.",
+  "wallpapers": "macross",
+  "destacado": false,
+  "ocultar": false
+}

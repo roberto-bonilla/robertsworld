@@ -1,0 +1,22 @@
+{
+  "title": "Macross",
+  "original": "Choujikuu Yousai Macross",
+  "tipo": "TV Anime",
+  "anio": 1982,
+  "episodios": 36,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Mecha",
+    "Música",
+    "Romance",
+    "Drama"
+  ],
+  "estudio": "Tatsunoko Production / Studio Nue",
+  "poster": "/images/series/macross.webp",
+  "banner": "/images/series/macross-banner.webp",
+  "descripcion": "En 1999 una gigantesca nave alienígena cae en la Tierra. Diez años después, reconstruida como la fortaleza espacial SDF-1 Macross, está lista para despegar justo cuando aparecen los Zentradi, una raza de guerreros gigantes que solo conocen la guerra.\n\nHikaru Ichijo, un joven piloto acrobático, termina a bordo de un Valkyrie, el caza que se transforma en robot, mientras la nave queda perdida en el espacio con miles de civiles adentro. Entre batallas, la cantante Lynn Minmay y la oficial Misa Hayase, la serie descubre que una canción puede ser más poderosa que un arma. Es el origen de toda la saga y la base de Robotech.",
+  "wallpapers": "macross",
+  "destacado": false,
+  "ocultar": false
+}
