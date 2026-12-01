@@ -9,7 +9,7 @@ cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
-cover_alt: Primer plano del rostro metálico de Voltron con los ojos encendidos, en el tráiler de la película
+cover_alt: El primer vistazo al rostro de Voltron, metálico y con los ojos encendidos, en el tráiler de la película
 draft: false
 ---
 
@@ -22,8 +22,6 @@ Hace unas horas les contaba que de Voltron, el robot, no se había visto ni un t
 El avance arranca con un muchacho de la Tierra que termina, sin buscarlo, al otro lado de la galaxia. Ahí descubre que está destinado a algo mucho más grande, y que no va a poder hacerlo solo: le toca unirse a otros cuatro guardianes que pilotean **leones robóticos gigantes**.
 
 Y luego viene el momento que todos estábamos esperando: los cinco leones se juntan y forman a **Voltron**, que remata el tráiler blandiendo su **espada de fuego**. Es breve, casi un saludo, pero suficiente para que más de uno grite «¡Formemos a Voltron!» frente a la pantalla.
-
-<figure class="rw-img" data-size="completa"><span class="rw-frame"><img src="/images/voltron-trailer-rostro.webp" alt="Primer plano del rostro de Voltron, metálico, con ojos amarillos encendidos y detalles rojos"></span><figcaption>El primer vistazo al rostro de Voltron. Imagen: © Amazon MGM Studios / Prime Video.</figcaption></figure>
 
 ## Mi impresión: se ve como Voltron
 
