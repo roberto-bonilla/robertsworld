@@ -1,0 +1,19 @@
+{
+  "title": "Galaxy Express 999",
+  "original": "Ginga Tetsudou 999",
+  "tipo": "TV Anime",
+  "anio": 1978,
+  "episodios": 113,
+  "estado": "Finalizado",
+  "generos": [
+    "Ciencia ficción",
+    "Aventura",
+    "Drama"
+  ],
+  "estudio": "Toei Animation",
+  "poster": "/images/series/galaxy-express-999.webp",
+  "banner": "/images/series/galaxy-express-999-banner.webp",
+  "descripcion": "En un futuro donde los ricos pueden cambiar su cuerpo por uno mecánico y vivir para siempre, el joven Tetsuro sueña con conseguir uno gratis. Para lograrlo debe subir al Galaxy Express 999, un tren que viaja por el espacio, acompañado de la misteriosa Maetel.\n\nCada parada es un planeta distinto y una historia distinta, a veces hermosa y a veces cruel. Basada en el manga de Leiji Matsumoto, el mismo creador del Capitán Harlock, es una de las series más queridas y melancólicas del anime clásico.",
+  "wallpapers": "galaxy",
+  "destacado": false
+}
