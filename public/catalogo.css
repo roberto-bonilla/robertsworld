@@ -31,6 +31,7 @@
 .ct-card:hover .ct-poster img { scale: 1.05; filter: brightness(1.08); }
 .ct-badge { position: absolute; left: 0; bottom: 0; padding: .35rem .7rem; border-top-right-radius: 8px; background: rgb(28 32 41 / .92); color: #e8ecf2; font-size: .72rem; font-weight: 600; }
 .ct-card strong { font-size: .92rem; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ct-card .ct-year { margin-top: -.4rem; font-size: .8rem; font-weight: 500; opacity: .6; }
 .ct-card:hover strong { color: var(--ct-hi, var(--accent)); }
 .ct-empty { color: var(--ct-muted); text-align: center; margin: 2rem 0 .5rem; }
 .dl-files .dl-list { margin-top: 1.25rem; }
