@@ -4,9 +4,9 @@ date: 2026-11-30
 description: Hola espero te encuentres muy bien, y gracias de paso por estar leyendo esto, más ahora que nadie tiene tiempo para detenerse y leer, pero bueno...bienvenido a mi página.
 tags:
   - blog
-cover: /images/Sin título.webp
+cover: /images/Asus.webp
 cover_focus: centro
-cover_zoom: '75'
+cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
