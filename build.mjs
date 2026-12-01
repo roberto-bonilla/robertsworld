@@ -164,13 +164,13 @@ function layout({ title, description = site.description, body, urlPath = "/", ty
 <meta property="og:site_name" content="${esc(site.title)}">
 ${image ? `<meta property="og:image" content="${esc(image.startsWith("http") ? image : baseUrl + image)}">` : ""}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#ffffff">
 ${head}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -208,7 +208,7 @@ const tagLinks = (tags) =>
   tags.map((t) => `<a class="tag" href="/tags/${slugify(t)}/">#${esc(t)}</a>`).join("");
 
 // Portadas sin imagen: bloque de color de revista con el tema en grande.
-const covers = [["#111111", "#ffffff"], ["#e10600", "#ffffff"], ["#2b2b2b", "#ffffff"], ["#efefef", "#111111"]];
+const covers = [["#e8eef5", "#2c4a6b"], ["#eef0f2", "#3b424b"], ["#2f3a47", "#e8eef5"], ["#e7f0ef", "#2d5250"]];
 const pick = (s) => covers[[...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % covers.length];
 const FX_DEFAULTS = { focus: "centro", zoom: "100", effect: "ninguno" };
 const cvAttrs = (p) => Object.entries(p.coverFx || {})
@@ -221,8 +221,8 @@ const coverInner = (p, eager = false) => {
   const [c1, c2] = pick(p.slug);
   const label = p.tags[0] || "Blog";
   const longest = Math.max(...label.split(/\s+/).map((w) => w.length));
-  const fs = Math.min(17, 118 / longest).toFixed(1);   // la palabra más larga siempre cabe en una línea
-  return `<span class="ph" style="--c1:${c1};--c2:${c2};--fs:${fs}cqi"><b>${esc(label)}</b></span>`;
+  const fs = Math.min(11, 130 / longest).toFixed(1);   // la palabra más larga siempre cabe en una línea
+  return `<span class="ph" style="--c1:${c1};--c2:${c2};--fs:${fs}cqi"><b>${esc(label.charAt(0).toUpperCase() + label.slice(1))}</b></span>`;
 };
 const coverHtml = (p) => `<a class="card-cover" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p)}</a>`;
 const kicker = (p) => p.tags[0] ? `<a class="kicker" href="/tags/${slugify(p.tags[0])}/">${esc(p.tags[0])}</a>` : `<span class="kicker">Blog</span>`;
