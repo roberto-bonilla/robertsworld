@@ -11,7 +11,7 @@ draft: false
 
 ¡Hola y bienvenidos! Este es el primer artículo de **Robert's World**, un rincón de internet para hablar de tecnología, gadgets, videojuegos, ciencia ficción y todo lo que nos hace un poco (o muy) geeks.
 
-<figure class="rw-img" data-size="50"><span class="rw-frame"><img src="/images/Sin%20título.webp" alt="test" loading="lazy"></span></figure>
+<figure class="rw-img" data-size="75"><span class="rw-frame"><img src="/images/Sin%20título.webp" alt="test" loading="lazy"></span></figure>
 
 ## ¿Qué vas a encontrar aquí?
 
