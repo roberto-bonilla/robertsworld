@@ -705,7 +705,7 @@ write("descargas/index.html", layout({
   title: "Descargas", urlPath: "/descargas/",
   description: "Catálogo de anime clásico y recursos gratis para descargar: wallpapers, guías y plantillas.",
   head: '<link rel="stylesheet" href="/catalogo.css">',
-  body: `${pageHead("Recursos", "Descargas", "Anime clásico, wallpapers, guías y recursos gratis que preparo para la comunidad.")}
+  body: `${pageHead("Recursos", "Descargas", "Acá tienes todas aquellas series que nunca nos cansaremos de volver a ver. ¡Que las disfrutes!")}
 ${catalogSection(SERIES, { esc })}
 <section class="dl-files"><h2 class="rule-title">Archivos</h2>
 <div class="dl-list">${downloads.map(dlItem).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Todavía no hay descargas.</p></div>`}</div></section>`,
