@@ -11,6 +11,16 @@
     });
   }
 
+  // Filtros de la galería de wallpapers.
+  const chips = document.querySelectorAll(".chip[data-filter]");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      const f = chip.dataset.filter;
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+      document.querySelectorAll(".wall").forEach(function (w) { w.hidden = f !== "*" && w.dataset.cat !== f; });
+    });
+  });
+
   const input = document.getElementById("search");
   const list = document.getElementById("post-list");
   if (!input || !list) return;

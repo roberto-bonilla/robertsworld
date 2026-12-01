@@ -5,6 +5,14 @@
   "url": "https://robertsworld.pages.dev",
   "language": "es",
   "postsPerPage": 10,
+  "sections": [
+    {
+      "slug": "anime",
+      "title": "Anime",
+      "tag": "anime",
+      "description": "Reseñas, recomendaciones y noticias del mundo del anime y el manga."
+    }
+  ],
   "social": {
     "github": "",
     "x": "",

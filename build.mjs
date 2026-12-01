@@ -94,6 +94,16 @@ const icons = {
 };
 const svg = (name) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">${icons[name]}</svg>`;
 
+// Menú principal. Las secciones de etiqueta (como Anime) se configuran en site.config.json.
+const SECTIONS = site.sections || [];
+const NAV = [
+  ...SECTIONS.map((s) => [`/${s.slug}/`, s.title]),
+  ["/wallpapers/", "Wallpapers"],
+  ["/descargas/", "Descargas"],
+  ["/tags/", "Temas"],
+  ["/about/", "Sobre mí"],
+];
+
 function layout({ title, description = site.description, body, urlPath = "/", type = "website", image, head = "" }) {
   const fullTitle = title ? `${title} · ${site.title}` : site.title;
   const canonical = baseUrl + urlPath;
@@ -131,15 +141,13 @@ ${head}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/"><span class="brand-mark">R</span><span>${esc(site.title)}</span></a>
-    <nav class="nav">
-      <a href="/">Inicio</a>
-      <a href="/tags/">Temas</a>
-      <a href="/about/">Sobre mí</a>
-      <button class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro">
+    <nav class="nav" aria-label="Secciones">
+      ${NAV.map(([href, label]) => `<a href="${href}"${urlPath.startsWith(href) ? ' aria-current="page"' : ""}>${label}</a>`).join("\n      ")}
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro">
         <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-      </button>
-    </nav>
+    </button>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -212,10 +220,94 @@ const posts = fs.readdirSync(postsDir)
   .filter(Boolean)
   .sort((a, b) => b.date - a.date);
 
+// ---------- wallpapers y descargas ----------
+const fmtSize = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+const titleFromFile = (f) => f.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+
+// Lee ancho y alto de PNG, JPEG y WebP sin librerías.
+function imageSize(buf) {
+  if (buf.readUInt32BE(0) === 0x89504e47) return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let o = 2;
+    while (o < buf.length) {
+      if (buf[o] !== 0xff) { o++; continue; }
+      const m = buf[o + 1];
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { h: buf.readUInt16BE(o + 5), w: buf.readUInt16BE(o + 7) };
+      o += 2 + buf.readUInt16BE(o + 2);
+    }
+  }
+  if (buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") {
+    const kind = buf.toString("ascii", 12, 16);
+    if (kind === "VP8X") return { w: 1 + buf.readUIntLE(24, 3), h: 1 + buf.readUIntLE(27, 3) };
+    if (kind === "VP8 ") return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+    if (kind === "VP8L") { const b = buf.readUInt32LE(21); return { w: (b & 0x3fff) + 1, h: ((b >> 14) & 0x3fff) + 1 }; }
+  }
+  return null;
+}
+
+// content/wallpapers/[categoría/]imagen.jpg  → galería en /wallpapers/
+const wallDir = path.join(ROOT, "content", "wallpapers");
+const wallpapers = [];
+(function scan(dir, cat) {
+  if (!fs.existsSync(dir)) return;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) { scan(full, e.name); continue; }
+    if (!/\.(jpe?g|png|webp)$/i.test(e.name)) continue;
+    const buf = fs.readFileSync(full);
+    const rel = path.relative(wallDir, full).split(path.sep).map(encodeURIComponent).join("/");
+    wallpapers.push({
+      title: titleFromFile(e.name), cat: cat ? titleFromFile(cat) : "General", url: `/wallpapers/${rel}`,
+      size: fmtSize(buf.length), dim: imageSize(buf), ext: path.extname(e.name).slice(1).toUpperCase(),
+      mtime: fs.statSync(full).mtimeMs,
+    });
+  }
+})(wallDir, "");
+wallpapers.sort((a, b) => b.mtime - a.mtime);
+
+// content/descargas/*.md (cabecera con title, description, file, version...) → /descargas/
+const dlDir = path.join(ROOT, "content", "descargas");
+const downloads = !fs.existsSync(dlDir) ? [] : fs.readdirSync(dlDir)
+  .filter((f) => f.endsWith(".md"))
+  .map((f) => {
+    const { data, body } = parseFile(fs.readFileSync(path.join(dlDir, f), "utf8"));
+    if (data.draft === true || !data.file) return null;
+    const local = !/^https?:\/\//.test(data.file);
+    const localPath = local ? path.join(ROOT, "content", data.file.replace(/^\//, "")) : null;
+    if (local && !fs.existsSync(localPath)) throw new Error(`En ${f}: no encuentro el archivo "${data.file}" (ponlo en content/files/)`);
+    return {
+      title: data.title || titleFromFile(f), description: data.description || "",
+      file: data.file, local, version: data.version || "", category: data.category || "",
+      size: local ? fmtSize(fs.statSync(localPath).size) : (data.size || ""),
+      ext: (path.extname(data.file).slice(1) || "link").toUpperCase(),
+      date: new Date(data.date || fs.statSync(path.join(dlDir, f)).mtime),
+      html: body.trim() ? md(body) : "",
+    };
+  })
+  .filter(Boolean)
+  .sort((a, b) => b.date - a.date);
+
 // ---------- generar ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 copyDir(path.join(ROOT, "public"), OUT);
 copyDir(path.join(ROOT, "content", "images"), path.join(OUT, "images"));
+copyDir(wallDir, path.join(OUT, "wallpapers"));
+copyDir(path.join(ROOT, "content", "files"), path.join(OUT, "files"));
+
+// Accesos directos a las secciones (portada)
+const postsWithTag = (tag) => posts.filter((p) => p.tags.some((t) => slugify(t) === slugify(tag)));
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const tileIcons = {
+  anime: '<path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/>',
+  wallpapers: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  descargas: '<path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+};
+const tileSvg = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tileIcons[k] || tileIcons.anime}</svg>`;
+const sectionTiles = `<nav class="tiles" aria-label="Secciones destacadas">
+${SECTIONS.map((s, n) => `<a class="tile t${n % 3}" href="/${s.slug}/">${tileSvg(s.slug)}<strong>${esc(s.title)}</strong><small>${plural(postsWithTag(s.tag).length, "artículo", "artículos")}</small></a>`).join("")}
+<a class="tile t1" href="/wallpapers/">${tileSvg("wallpapers")}<strong>Wallpapers</strong><small>${plural(wallpapers.length, "fondo", "fondos")}</small></a>
+<a class="tile t2" href="/descargas/">${tileSvg("descargas")}<strong>Descargas</strong><small>${plural(downloads.length, "archivo", "archivos")}</small></a>
+</nav>`;
 
 // Inicio con paginación
 const per = site.postsPerPage || 10;
@@ -231,7 +323,9 @@ for (let i = 0; i < pages; i++) {
   <h1>${esc(site.title)}</h1>
   <p class="lead">${esc(site.description)}</p>
   <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Buscar artículos…  (tecla /)" aria-label="Buscar artículos" autocomplete="off"></label>
-</section>` : `<h1 class="page-title">Artículos · página ${i + 1}</h1>`;
+</section>
+${sectionTiles}
+<h2 class="list-title">Últimos artículos</h2>` : `<h1 class="page-title">Artículos · página ${i + 1}</h1>`;
   const body = `${hero}
 <section class="list" id="post-list">${slice.map(postCard).join("") || `<p class="empty">Aún no hay artículos. ¡Pronto!</p>`}</section>
 <p class="empty" id="no-results" hidden>No encontré artículos con esa búsqueda.</p>
@@ -307,6 +401,51 @@ for (const [k, t] of tagsSorted) {
   }));
 }
 
+// Secciones por etiqueta (Anime, etc.)
+for (const s of SECTIONS) {
+  const list = postsWithTag(s.tag);
+  write(`${s.slug}/index.html`, layout({
+    title: s.title, description: s.description, urlPath: `/${s.slug}/`,
+    body: `<section class="hero small"><p class="eyebrow">Sección</p><h1>${esc(s.title)}</h1><p class="lead">${esc(s.description || "")}</p></section>
+<section class="list">${list.map(postCard).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Todavía no hay artículos aquí. Para que aparezcan, agrega la etiqueta <code>${esc(s.tag)}</code> a un artículo.</p></div>`}</section>`,
+  }));
+}
+
+// Wallpapers
+const wallCats = [...new Set(wallpapers.map((w) => w.cat))];
+write("wallpapers/index.html", layout({
+  title: "Wallpapers", urlPath: "/wallpapers/",
+  description: "Fondos de pantalla para descargar gratis.",
+  body: `<section class="hero small"><p class="eyebrow">Galería</p><h1>Wallpapers</h1><p class="lead">Fondos de pantalla para tu compu y tu celular. Haz clic para verlos en grande o descárgalos directo.</p></section>
+${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar por categoría"><button type="button" class="chip" aria-pressed="true" data-filter="*">Todos</button>${wallCats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
+<section class="wall-grid">${wallpapers.map((w) => `
+<figure class="wall" data-cat="${esc(w.cat)}">
+  <a class="wall-img" href="${w.url}" target="_blank" rel="noopener"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}></a>
+  <figcaption>
+    <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small></div>
+    <a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a>
+  </figcaption>
+</figure>`).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Pon imágenes en <code>content/wallpapers/</code> y aparecerán aquí.</p></div>`}</section>`,
+}));
+
+// Descargas
+write("descargas/index.html", layout({
+  title: "Descargas", urlPath: "/descargas/",
+  description: "Archivos, plantillas y recursos gratis para descargar.",
+  body: `<section class="hero small"><p class="eyebrow">Recursos</p><h1>Descargas</h1><p class="lead">Plantillas, guías y recursos gratis que preparo para la comunidad.</p></section>
+<section class="dl-list">${downloads.map((d) => `
+<article class="dl">
+  <div class="dl-ext">${esc(d.ext.slice(0, 4))}</div>
+  <div class="dl-body">
+    <h2>${esc(d.title)}</h2>
+    ${d.description ? `<p>${esc(d.description)}</p>` : ""}
+    <div class="meta">${[d.category, d.version && `v${d.version}`, d.size, fmtDate(d.date)].filter(Boolean).map(esc).join("<span>·</span>")}</div>
+    ${d.html ? `<details><summary>Más información</summary><div class="prose">${d.html}</div></details>` : ""}
+  </div>
+  <a class="button dl-go" href="${esc(d.file)}"${d.local ? " download" : ' target="_blank" rel="noopener"'}>${tileSvg("descargas")}<span>Descargar</span></a>
+</article>`).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Todavía no hay descargas.</p></div>`}</section>`,
+}));
+
 // Sobre mí
 const aboutFile = path.join(ROOT, "content", "about.md");
 if (fs.existsSync(aboutFile)) {
@@ -350,7 +489,8 @@ ${rssItems}
 const day = (d) => d.toISOString().slice(0, 10);
 const latest = posts[0] ? day(posts[0].date) : "";
 const urls = [
-  ["/", latest], ["/about/", ""], ["/tags/", latest],
+  ["/", latest], ["/about/", ""], ["/tags/", latest], ["/wallpapers/", ""], ["/descargas/", ""],
+  ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),
 ];
@@ -360,4 +500,4 @@ ${urls.map(([u, m]) => `<url><loc>${baseUrl}${u}</loc>${m ? `<lastmod>${m}</last
 </urlset>`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`);
 
-console.log(`✔ ${site.title}: ${posts.length} artículos, ${tagMap.size} temas → dist/`);
+console.log(`✔ ${site.title}: ${posts.length} artículos, ${tagMap.size} temas, ${wallpapers.length} wallpapers, ${downloads.length} descargas → dist/`);

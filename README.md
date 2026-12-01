@@ -41,6 +41,44 @@ Aquí va el texto en **Markdown**.
 
 El artículo de ejemplo "Cómo escribir un artículo" tiene la chuleta completa.
 
+## Secciones
+
+### Anime
+Cualquier artículo con la etiqueta `anime` aparece automáticamente en `/anime/`:
+
+```
+tags: [anime, reseñas]
+```
+
+Puedes crear más secciones como esta (por ejemplo "Videojuegos") en `site.config.json`, dentro de `"sections"`.
+
+### Wallpapers
+Pon imágenes (`.jpg`, `.png` o `.webp`) en `content/wallpapers/`. Si usas subcarpetas
+(`content/wallpapers/anime/`, `content/wallpapers/minimalistas/`…) aparecen como filtros.
+El nombre del archivo se convierte en el título: `ciudad-neon.jpg` → "Ciudad Neon".
+La resolución y el tamaño se calculan solos.
+
+> Comparte solo imágenes tuyas o con permiso para redistribuirlas.
+
+### Descargas
+1. Pon el archivo en `content/files/` (por ejemplo `content/files/guia.pdf`).
+2. Crea una ficha en `content/descargas/`, por ejemplo `guia.md`:
+
+```
+---
+title: Guía para principiantes
+description: Una frase que explique qué es.
+file: /files/guia.pdf
+category: Guías
+version: 1.0
+date: 2026-12-01
+---
+
+Texto opcional que aparece en "Más información".
+```
+
+Para archivos pesados (más de 25 MB), súbelos a otro sitio (Google Drive, Mega…) y pon el enlace completo en `file:`.
+
 ---
 
 ## Publicarlo gratis en Cloudflare Pages (paso a paso)
