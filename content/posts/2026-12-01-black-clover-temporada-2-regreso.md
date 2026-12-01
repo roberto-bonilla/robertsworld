@@ -4,7 +4,7 @@ date: 2026-12-01
 description: Después de cinco años de espera, Black Clover regresó con su segunda temporada. Hablamos del regreso de Asta y, sobre todo, de una animación de peleas que está a otro nivel.
 tags: [anime, reseñas]
 anime: 195604
-cover: /images/black-clover-t2-poster.jpg
+cover: /images/black-clover-t2-portada.webp
 cover_focus: centro
 cover_zoom: '100'
 cover_effect: ninguno
@@ -14,7 +14,7 @@ cover_alt: Arte promocional de la segunda temporada de Black Clover
 draft: false
 ---
 
-<figure class="rw-img" data-size="33" data-align="izquierda"><span class="rw-frame"><img src="/images/black-clover-2017-poster.png" alt="Póster original de Black Clover de 2017"></span><figcaption>El póster de 2017, cuando todo empezó. Imagen: © Yūki Tabata / Shueisha / Studio Pierrot.</figcaption></figure>
+<figure class="rw-img" data-size="33" data-align="izquierda"><span class="rw-frame"><img src="/images/black-clover-2017-poster.webp" alt="Póster original de Black Clover de 2017"></span><figcaption>El póster de 2017, cuando todo empezó. Imagen: © Yūki Tabata / Shueisha / Studio Pierrot.</figcaption></figure>
 
 Confieso que cuando Black Clover terminó en marzo de 2021, con 170 episodios, pensé que ahí se quedaba. Hubo una película en 2023 (*La espada del Rey Mago*, en Netflix) que calmó un poco la ansiedad, pero la historia principal seguía en pausa mientras el manga avanzaba.
 
@@ -24,7 +24,7 @@ Tranquilos, aquí **no hay spoilers** de la temporada.
 
 ## Dónde nos quedamos (sin contar de más)
 
-<figure class="rw-img" data-size="33" data-align="derecha"><span class="rw-frame"><img src="/images/black-clover-t2-poster.jpg" alt="Póster oficial de la segunda temporada de Black Clover"></span><figcaption>Póster de la temporada 2. Imagen: © Yūki Tabata / Shueisha / Studio Pierrot.</figcaption></figure>
+<figure class="rw-img" data-size="33" data-align="derecha"><span class="rw-frame"><img src="/images/black-clover-t2-visual.webp" alt="Arte oficial de la segunda temporada de Black Clover"></span><figcaption>Arte oficial de la temporada 2. Imagen: © Yūki Tabata / Shueisha / Studio Pierrot.</figcaption></figure>
 
 Para quien no la conozca: **Asta** es un muchacho que nació sin una gota de magia en un mundo donde la magia lo es todo, y aun así quiere ser Rey Mago. Su rival y hermano de crianza, **Yuno**, es justo lo contrario: un talento enorme. Lo que Asta no tiene de magia lo compensa con terquedad, músculos y una espada que anula hechizos.
 

@@ -19,7 +19,7 @@ Ojo con un detalle: no es una serie, es **una película**. Va directo a **Prime 
 
 ## Primero, un poco de historia
 
-<figure class="rw-img" data-size="100"><span class="rw-frame"><img src="/images/golion-1981-banner.jpg" alt="Voltron con su espada junto a los cinco leones en la serie animada clásica"></span><figcaption>El Voltron clásico y sus cinco leones. Imagen: © Toei Animation / World Events Productions.</figcaption></figure>
+<figure class="rw-img" data-size="100"><span class="rw-frame"><img src="/images/golion-1981.webp" alt="Voltron con su espada junto a los cinco leones en la serie animada clásica"></span><figcaption>El Voltron clásico y sus cinco leones. Imagen: © Toei Animation / World Events Productions.</figcaption></figure>
 
 Voltron nació en Japón como **GoLion** (1981), un anime de Toei de cinco leones mecánicos que se unen en un robot gigante. En 1984 llegó a América adaptado como *Voltron: Defensor del Universo*, y de ahí a la infancia de medio continente. Años después, Netflix y DreamWorks lo revivieron con *Voltron: El defensor legendario* (2016–2018), que le presentó la franquicia a una generación nueva.
 

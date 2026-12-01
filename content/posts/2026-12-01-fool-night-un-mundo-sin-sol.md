@@ -4,7 +4,7 @@ date: 2026-12-01
 description: Vi Fool Night en Netflix y me dejó pensando más de lo que esperaba. Una reseña sin spoilers de esta distopía de Shaft y Sunrise.
 tags: [anime, reseñas]
 anime: 213457
-cover: /images/fool-night-banner.jpg
+cover: /images/fool-night-portada.webp
 cover_focus: centro
 cover_zoom: '100'
 cover_effect: ninguno
@@ -20,7 +20,7 @@ Vengo a contarles qué me pareció, **sin spoilers**, así que pueden leer tranq
 
 ## ¿De qué va?
 
-<figure class="rw-img" data-size="33" data-align="derecha"><span class="rw-frame"><img src="/images/fool-night-poster.jpg" alt="Póster oficial de Fool Night"></span><figcaption>Póster oficial. Imagen: © Kasumi Yasuda / Shogakukan / Fool Night.</figcaption></figure>
+<figure class="rw-img" data-size="33" data-align="derecha"><span class="rw-frame"><img src="/images/fool-night-poster.webp" alt="Póster oficial de Fool Night"></span><figcaption>Póster oficial. Imagen: © Kasumi Yasuda / Shogakukan / Fool Night.</figcaption></figure>
 
 En un futuro lejano, unas nubes espesas taparon el sol para siempre. Las plantas se secan, el oxígeno escasea y la humanidad encontró una salida bastante incómoda: convertir a personas en plantas, la llamada *transfloración*, para que produzcan un poquito de aire. A cambio, a quien acepta le pagan.
 

@@ -311,6 +311,28 @@ function imageSize(buf) {
   return null;
 }
 
+// Control de calidad: avisa si una portada o imagen de artículo es chica o de forma rara
+// (se vería borrosa, pixelada o estirada). Regla: portadas ≥ 1600 px y cerca de 16:9; imágenes ≥ 800 px.
+const imgWarnings = [];
+const localImg = (src) => {
+  const m = /^\/images\/(.+)$/.exec(src || "");
+  if (!m) return null;
+  const f = path.join(ROOT, "content", "images", decodeURIComponent(m[1]));
+  return fs.existsSync(f) ? imageSize(fs.readFileSync(f)) : null;
+};
+for (const p of posts) {
+  const c = p.coverOwn ? localImg(p.cover) : null;
+  if (c) {
+    const r = c.w / c.h;
+    if (c.w < 1600) imgWarnings.push(`${p.file}: portada de ${c.w}×${c.h} px (mínimo 1600 de ancho)`);
+    if (!p.coverFull && (r < 1.3 || r > 2.2)) imgWarnings.push(`${p.file}: portada con proporción ${r.toFixed(2)} (lo ideal es 16:9 = 1.78; se recortará mucho)`);
+  }
+  for (const [, src] of p.html.matchAll(/<img[^>]+src="([^"]+)"/g)) {
+    const s = localImg(src);
+    if (s && s.w < 800) imgWarnings.push(`${p.file}: imagen ${src} de ${s.w}×${s.h} px (mínimo 800 de ancho)`);
+  }
+}
+
 // content/wallpapers/[categoría/]imagen.jpg  → galería en /wallpapers/
 const wallDir = path.join(ROOT, "content", "wallpapers");
 const wallpapers = [];
@@ -621,3 +643,5 @@ ${urls.map(([u, m]) => `<url><loc>${baseUrl}${u}</loc>${m ? `<lastmod>${m}</last
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${baseUrl}/sitemap.xml\n`);
 
 console.log(`✔ ${site.title}: ${posts.length} artículos, ${tagMap.size} temas, ${wallpapers.length} wallpapers, ${downloads.length} descargas${anime.ok ? `, ${animeOut.count} fichas de anime (${anime.source})` : ""} → dist/`);
+if (imgWarnings.length) console.warn(`⚠ Imágenes de baja calidad (se verán borrosas o estiradas):
+${imgWarnings.map((w) => "  - " + w).join("\n")}`);
