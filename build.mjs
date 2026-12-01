@@ -210,8 +210,14 @@ const tagLinks = (tags) =>
 // Portadas sin imagen: bloque de color de revista con el tema en grande.
 const covers = [["#111111", "#ffffff"], ["#e10600", "#ffffff"], ["#2b2b2b", "#ffffff"], ["#efefef", "#111111"]];
 const pick = (s) => covers[[...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % covers.length];
+const FX_DEFAULTS = { focus: "centro", zoom: "100", effect: "ninguno" };
+const cvAttrs = (p) => Object.entries(p.coverFx || {})
+  .filter(([k, v]) => v && String(v) !== FX_DEFAULTS[k])
+  .map(([k, v]) => ` data-${k}="${esc(v)}"`).join("");
+const coverImg = (p, eager = false, alt = "") =>
+  `<img class="cv" src="${esc(p.cover)}" alt="${esc(alt)}"${cvAttrs(p)}${eager ? "" : ' loading="lazy"'}>`;
 const coverInner = (p, eager = false) => {
-  if (p.cover) return `<img src="${esc(p.cover)}" alt=""${eager ? "" : ' loading="lazy"'}>`;
+  if (p.cover) return coverImg(p, eager);
   const [c1, c2] = pick(p.slug);
   const label = p.tags[0] || "Blog";
   const longest = Math.max(...label.split(/\s+/).map((w) => w.length));
@@ -253,16 +259,22 @@ const posts = fs.readdirSync(postsDir)
     const date = dateStr ? new Date(dateStr + (dateStr.length === 10 ? "T00:00:00Z" : "")) : new Date();
     if (isNaN(date)) throw new Error(`Fecha inválida en ${f}: "${dateStr}"`);
     const tags = Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : [];
-    const text = body.replace(/```[\s\S]*?```/g, "").replace(/[#>*_`\[\]()!-]/g, " ");
+    const text = body.replace(/```[\s\S]*?```/g, "").replace(/<[^>]+>/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/[#>*_`\[\]()!-]/g, " ");
     const words = text.split(/\s+/).filter(Boolean).length;
     const plain = text.replace(/\s+/g, " ").trim();
+    // Portada: la elegida en el panel o, si no hay, la primera imagen del artículo.
+    const firstImg = (body.match(/<img src="([^"]+)"/) || body.match(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/) || [])[1] || "";
     return {
       file: f,
       slug: slugify(slug),
       title: data.title || slug,
       description: data.description || plain.slice(0, 160) + (plain.length > 160 ? "…" : ""),
       date, tags,
-      cover: data.cover || "",
+      cover: data.cover || firstImg,
+      coverOwn: Boolean(data.cover),
+      coverAlt: data.cover_alt || "",
+      coverFull: data.cover_completa === true,
+      coverFx: { focus: data.cover_focus, zoom: data.cover_zoom, effect: data.cover_effect },
       html: md(body),
       minutes: Math.max(1, Math.round(words / 220)),
       url: `/posts/${slugify(slug)}/`,
@@ -444,7 +456,7 @@ ${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\
     <p class="dek">${esc(p.description)}</p>
     <div class="byline"><span>Por <b>${esc(site.author)}</b></span>${timeTag(p)}<span>${p.minutes} min de lectura</span></div>
   </header>
-  ${p.cover ? `<img class="post-cover" src="${esc(p.cover)}" alt="">` : ""}
+  ${p.coverOwn ? `<figure class="post-cover${p.coverFull ? " full" : ""}">${coverImg(p, true, p.coverAlt || p.title)}</figure>` : ""}
   <div class="prose">${p.html}</div>
   <footer class="post-footer">
     ${p.tags.length ? `<div class="tags"><span>Temas:</span>${tagLinks(p.tags)}</div>` : ""}

@@ -69,7 +69,56 @@ collections:
         name: cover
         widget: image
         required: false
-        hint: Opcional. Si no pones una, se genera una portada de color.
+        hint: Opcional. Si no pones una, se usa la primera imagen del artículo (o una portada de color si no tiene).
+      - label: "Portada: encuadre (qué parte se ve)"
+        name: cover_focus
+        widget: select
+        default: centro
+        required: false
+        hint: En la portada del sitio y en las tarjetas la imagen se recorta; elige qué parte debe quedar a la vista.
+        options:
+          - { label: Centro, value: centro }
+          - { label: Arriba, value: arriba }
+          - { label: Abajo, value: abajo }
+          - { label: Izquierda, value: izquierda }
+          - { label: Derecha, value: derecha }
+          - { label: Arriba a la izquierda, value: arriba-izquierda }
+          - { label: Arriba a la derecha, value: arriba-derecha }
+          - { label: Abajo a la izquierda, value: abajo-izquierda }
+          - { label: Abajo a la derecha, value: abajo-derecha }
+      - label: "Portada: zoom"
+        name: cover_zoom
+        widget: select
+        default: "100"
+        required: false
+        options:
+          - { label: Sin zoom, value: "100" }
+          - { label: 125%, value: "125" }
+          - { label: 150%, value: "150" }
+          - { label: 175%, value: "175" }
+          - { label: 200%, value: "200" }
+      - label: "Portada: efecto"
+        name: cover_effect
+        widget: select
+        default: ninguno
+        required: false
+        options:
+          - { label: Ninguno, value: ninguno }
+          - { label: Blanco y negro, value: bn }
+          - { label: Sepia (antiguo), value: sepia }
+          - { label: Más brillo, value: brillo }
+          - { label: Más contraste, value: contraste }
+          - { label: Colores vivos, value: vivo }
+          - { label: Voltear (espejo), value: espejo }
+      - label: "Portada: mostrarla completa dentro del artículo (sin recortar)"
+        name: cover_completa
+        widget: boolean
+        default: false
+        required: false
+      - label: "Portada: descripción (para Google y accesibilidad)"
+        name: cover_alt
+        widget: string
+        required: false
       - label: Borrador (no publicar todavía)
         name: draft
         widget: boolean

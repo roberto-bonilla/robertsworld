@@ -110,8 +110,8 @@ a.kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- Portada: nota destacada + Lo último ---------- */
 .front { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2.5rem; }
 .lead-cover { display: block; aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: 1.1rem; background: var(--soft); }
-.lead-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.lead-story:hover .lead-cover img { transform: scale(1.03); }
+.lead-cover img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s; }
+.lead-story:hover .lead-cover img { scale: 1.03; }
 .lead-story h1 {
   margin: 0; font-weight: 900; font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.02; letter-spacing: -.035em;
 }
@@ -166,8 +166,8 @@ a.kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* Tarjetas (temas, secciones, relacionados) */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 2.25rem 1.75rem; }
 .card-cover { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--soft); margin-bottom: .85rem; }
-.card-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.card:hover .card-cover img { transform: scale(1.04); }
+.card-cover img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s; }
+.card:hover .card-cover img { scale: 1.04; }
 .card h2 { margin: 0 0 .45rem; font-weight: 800; font-size: 1.3rem; line-height: 1.15; }
 .card h2 a:hover { color: var(--accent); }
 .card p { margin: 0 0 .7rem; color: var(--muted); font-size: .95rem; }
@@ -199,9 +199,18 @@ a.kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: .88rem;
 }
 .byline b { color: var(--ink); }
+/* Portada editable (encuadre, zoom y efecto desde el panel) */
+img.cv {
+  object-position: var(--pos, 50% 50%); transform-origin: var(--pos, 50% 50%);
+  transform: scale(calc(var(--z, 1) * var(--fx, 1)), var(--z, 1));
+}
 .post-cover {
   width: min(100vw - 2.5rem, 1040px); max-width: none; margin: 2rem 0 0 calc(50% - min(50vw - 1.25rem, 520px));
+  aspect-ratio: 16 / 9; overflow: hidden; background: var(--soft);
 }
+.post-cover img { width: 100%; height: 100%; object-fit: cover; }
+.post-cover.full { aspect-ratio: auto; }
+.post-cover.full img { height: auto; }
 .prose { margin-top: 2.25rem; font-size: 1.1rem; line-height: 1.75; }
 .prose > * { margin-block: 0; }
 .prose > * + * { margin-top: 1.2em; }
@@ -252,30 +261,30 @@ figure.rw-img[data-ratio="3-4"] .rw-frame { aspect-ratio: 3 / 4; }
 figure.rw-img[data-ratio="9-16"] .rw-frame { aspect-ratio: 9 / 16; }
 figure.rw-img[data-ratio="21-9"] .rw-frame { aspect-ratio: 21 / 9; }
 /* Encuadre */
-figure.rw-img[data-focus="arriba"] { --pos: 50% 0%; }
-figure.rw-img[data-focus="abajo"] { --pos: 50% 100%; }
-figure.rw-img[data-focus="izquierda"] { --pos: 0% 50%; }
-figure.rw-img[data-focus="derecha"] { --pos: 100% 50%; }
-figure.rw-img[data-focus="arriba-izquierda"] { --pos: 0% 0%; }
-figure.rw-img[data-focus="arriba-derecha"] { --pos: 100% 0%; }
-figure.rw-img[data-focus="abajo-izquierda"] { --pos: 0% 100%; }
-figure.rw-img[data-focus="abajo-derecha"] { --pos: 100% 100%; }
+:is(figure.rw-img, img.cv)[data-focus="arriba"] { --pos: 50% 0%; }
+:is(figure.rw-img, img.cv)[data-focus="abajo"] { --pos: 50% 100%; }
+:is(figure.rw-img, img.cv)[data-focus="izquierda"] { --pos: 0% 50%; }
+:is(figure.rw-img, img.cv)[data-focus="derecha"] { --pos: 100% 50%; }
+:is(figure.rw-img, img.cv)[data-focus="arriba-izquierda"] { --pos: 0% 0%; }
+:is(figure.rw-img, img.cv)[data-focus="arriba-derecha"] { --pos: 100% 0%; }
+:is(figure.rw-img, img.cv)[data-focus="abajo-izquierda"] { --pos: 0% 100%; }
+:is(figure.rw-img, img.cv)[data-focus="abajo-derecha"] { --pos: 100% 100%; }
 /* Zoom */
-figure.rw-img[data-zoom="125"] { --z: 1.25; }
-figure.rw-img[data-zoom="150"] { --z: 1.5; }
-figure.rw-img[data-zoom="175"] { --z: 1.75; }
-figure.rw-img[data-zoom="200"] { --z: 2; }
+:is(figure.rw-img, img.cv)[data-zoom="125"] { --z: 1.25; }
+:is(figure.rw-img, img.cv)[data-zoom="150"] { --z: 1.5; }
+:is(figure.rw-img, img.cv)[data-zoom="175"] { --z: 1.75; }
+:is(figure.rw-img, img.cv)[data-zoom="200"] { --z: 2; }
 /* Forma */
 figure.rw-img[data-shape="redondeada"] { --r: 16px; }
 figure.rw-img[data-shape="circulo"] { --r: 50%; }
 figure.rw-img[data-shape="circulo"] .rw-frame { aspect-ratio: 1; }
 /* Efecto */
-figure.rw-img[data-effect="bn"] img { filter: grayscale(1); }
-figure.rw-img[data-effect="sepia"] img { filter: sepia(.75) contrast(1.05); }
-figure.rw-img[data-effect="brillo"] img { filter: brightness(1.18); }
-figure.rw-img[data-effect="contraste"] img { filter: contrast(1.25); }
-figure.rw-img[data-effect="vivo"] img { filter: saturate(1.45); }
-figure.rw-img[data-effect="espejo"] { --fx: -1; }
+figure.rw-img[data-effect="bn"] img, img.cv[data-effect="bn"] { filter: grayscale(1); }
+figure.rw-img[data-effect="sepia"] img, img.cv[data-effect="sepia"] { filter: sepia(.75) contrast(1.05); }
+figure.rw-img[data-effect="brillo"] img, img.cv[data-effect="brillo"] { filter: brightness(1.18); }
+figure.rw-img[data-effect="contraste"] img, img.cv[data-effect="contraste"] { filter: contrast(1.25); }
+figure.rw-img[data-effect="vivo"] img, img.cv[data-effect="vivo"] { filter: saturate(1.45); }
+:is(figure.rw-img, img.cv)[data-effect="espejo"] { --fx: -1; }
 figure.rw-img[data-effect="sombra"] .rw-frame { box-shadow: 0 14px 30px -12px rgb(0 0 0 / .45); }
 /* Alineación (solo si no ocupa todo el ancho). Las centradas empiezan debajo de cualquier imagen flotante. */
 figure.rw-img:not([data-align="izquierda"]):not([data-align="derecha"]) { clear: both; }
@@ -308,8 +317,8 @@ figure.rw-img[data-align="derecha"]:not([data-size="100"]):not([data-size="compl
 .wall { margin: 0; }
 .wall[hidden] { display: none; }
 .wall-img { display: block; overflow: hidden; background: var(--soft); }
-.wall-img img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s; }
-.wall:hover .wall-img img { transform: scale(1.04); }
+.wall-img img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: scale .5s; }
+.wall:hover .wall-img img { scale: 1.04; }
 .wall figcaption { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .7rem; }
 .wall figcaption strong { display: block; font-family: var(--display); font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
 .wall figcaption small { color: var(--muted); font-size: .78rem; }
