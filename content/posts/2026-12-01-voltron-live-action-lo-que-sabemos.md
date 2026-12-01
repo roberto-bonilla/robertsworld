@@ -1,15 +1,15 @@
 ---
 title: "Voltron en live action: lo que sabemos (y el robot que nadie ha visto)"
 date: 2026-12-01
-description: Amazon ya mostró a los nuevos pilotos de la película de Voltron con Henry Cavill, pero del super robot no hay ni una pista. Esto es lo que se sabe y lo que se espera.
+description: Amazon ya mostró a los cinco nuevos pilotos y a Henry Cavill como el rey Alrin, pero del super robot no hay ni una pista. Esto es lo que se sabe y lo que se espera.
 tags: [cine, noticias]
-cover: /images/voltron-pilotos.webp
+cover: /images/voltron-rey-alrin.webp
 cover_focus: centro
 cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
-cover_alt: Los cuatro nuevos pilotos de Voltron con trajes blancos de colores rojo, verde, negro y azul
+cover_alt: Henry Cavill como el rey Alrin de Altea, con corona y armadura dorada
 draft: false
 ---
 
@@ -30,20 +30,31 @@ Ahora le toca el salto más difícil de todos: pasar a imagen real.
 - **Dirección:** Rawson Marshall Thurber, el de *Red Notice* y *Skyscraper*. Es decir, alguien acostumbrado a la acción grande y a los presupuestos altos.
 - **Henry Cavill** interpreta al **rey Alrin de Altea**. Ojo: no es piloto, sino una figura de autoridad en el planeta.
 - **Sterling K. Brown** será el villano **Zarkon**, y **Rita Ora** hará de **Haggar**, la bruja. Dos nombres que cualquier fan reconoce al instante.
-- **Daniel Quinn-Toye** es **Macallan Bryce**, uno de los nuevos pilotos de los leones.
 - Según lo que se ha publicado, la historia ocurre **dos generaciones después** del equipo original, así que no veremos a Keith, Lance y compañía, sino a un grupo nuevo.
 
 ## Los nuevos pilotos
 
-La primera imagen oficial muestra a cuatro de los pilotos con trajes blancos, capa y una "V" del color de su león: **rojo, verde, negro y azul**. El diseño es limpio, muy de ciencia ficción clásica, y respeta los colores de siempre.
+<figure class="rw-img" data-size="completa"><span class="rw-frame"><img src="/images/voltron-cinco-pilotos.webp" alt="Los cinco nuevos pilotos de Voltron caminando juntos con trajes blancos de colores rojo, verde, negro, azul y amarillo"></span><figcaption>Los cinco pilotos, de izquierda a derecha: rojo, verde, negro, azul y amarillo. Imagen: © Amazon MGM Studios / Prime Video.</figcaption></figure>
 
-Lo curioso es que **falta el amarillo**. ¿Lo están guardando para el tráiler o hay alguna sorpresa con ese personaje? Por ahora es puro misterio.
+Las imágenes oficiales ya muestran al equipo completo, con trajes blancos, capa y una "V" del color de su león:
 
-La reacción de los fans ha sido mixta: a unos les encantó lo fiel que se ve, a otros les pareció demasiado "de uniforme" y les recordó más a *Power Rangers* que a la serie de los ochenta. Yo estoy en medio: los trajes se ven bien hechos, pero quiero verlos en movimiento antes de opinar en serio.
+| León | Piloto | Actor |
+|:--|:--|:--|
+| Negro | Ava | Alba Baptista |
+| Rojo | Nox | John Harlan Kim |
+| Verde | Macallan Bryce | Daniel Quinn-Toye |
+| Azul | Tiki | Tharanya Tharan |
+| Amarillo | Dako | Samson Kayo |
+
+El diseño es limpio, muy de ciencia ficción clásica, y respeta los colores de siempre. Y sí, el **amarillo** está: Dako, interpretado por Samson Kayo, completando por fin los cinco colores del equipo.
+
+<figure class="rw-img" data-size="100"><span class="rw-frame"><img src="/images/voltron-alrin-macallan.webp" alt="El rey Alrin y Macallan Bryce conversando sentados en una escena de luz cálida"></span><figcaption>El rey Alrin (Henry Cavill) y Macallan Bryce (Daniel Quinn-Toye). Imagen: © Amazon MGM Studios / Prime Video.</figcaption></figure>
+
+La reacción de los fans ha sido mixta: a unos les encantó lo fiel que se ve, a otros les pareció demasiado "de uniforme" y les recordó más a *Power Rangers* que a la serie de los ochenta. Yo estoy en medio: los trajes se ven bien hechos y, ya juntos los cinco, el equipo se siente como un equipo. Igual quiero verlos en movimiento antes de opinar en serio.
 
 ## El gran ausente: Voltron
 
-Y aquí está lo más llamativo de todo: **todavía no hemos visto ni un solo diseño del super robot**. Ni de los cinco leones ni de Voltron formado. Nada.
+Y aquí está lo más llamativo de todo: en las imágenes oficiales están los cinco pilotos y el rey, pero **ni un solo diseño del super robot**. Ni de los cinco leones ni de Voltron formado. Nada.
 
 Puede ser por varias razones:
 
@@ -66,4 +77,4 @@ Un poco de ambas. Hollywood no tiene el mejor historial adaptando anime y carica
 
 Todo depende de una sola cosa: **cómo se vea Voltron**. Cuando por fin lo muestren, sabremos si esta película va en serio. Y apenas salga, aquí lo comentamos.
 
-*Voltron llega a Prime Video en 2027. Imagen de portada: © Amazon MGM Studios / Prime Video.*
+*Voltron llega a Prime Video en 2027. Imágenes de la película: © Amazon MGM Studios / Prime Video.*
