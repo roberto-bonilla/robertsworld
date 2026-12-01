@@ -243,6 +243,23 @@ main { padding-block: 3rem 4.5rem; min-height: 70vh; }
 .prose th, .prose td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); text-align: left; }
 .prose tr:last-child td { border-bottom: 0; }
 .prose th { font-weight: 700; background: var(--accent-soft); color: var(--accent); }
+/* Imágenes con tamaño y alineación (bloque «Imagen con tamaño» del panel) */
+.prose figure.rw-img { margin-inline: auto; }
+.prose figure.rw-img img { width: 100%; margin: 0; }
+.prose figure.rw-img figcaption { margin-top: .55rem; color: var(--muted); font-size: .9rem; text-align: center; }
+.prose .rw-pequena { width: 40%; }
+.prose .rw-mediana { width: 60%; }
+.prose .rw-grande { width: 100%; }
+.prose figure.rw-completa { width: min(100vw - 2.5rem, 1100px); max-width: none; margin-left: calc(50% - min(50vw - 1.25rem, 550px)); margin-right: 0; }
+.prose .rw-completa img { border-radius: var(--radius); }
+.prose .rw-izquierda:not(.rw-grande):not(.rw-completa) { float: left; margin: .3rem 1.5rem 1rem 0; }
+.prose .rw-derecha:not(.rw-grande):not(.rw-completa) { float: right; margin: .3rem 0 1rem 1.5rem; }
+.prose::after { content: ""; display: block; clear: both; }
+.prose h2, .prose h3 { clear: both; }
+@media (max-width: 560px) {
+  .prose .rw-pequena, .prose .rw-mediana { width: 100%; float: none !important; margin-inline: 0 !important; }
+}
+
 .post-footer { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .95rem; }
 .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
 .post-nav a, .related-list a {

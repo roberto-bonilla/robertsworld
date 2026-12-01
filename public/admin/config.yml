@@ -21,6 +21,19 @@ logo_url: /favicon.svg
 media_folder: content/images
 public_folder: /images
 
+# Optimización automática al subir: se reducen a 1600 px como máximo y se
+# convierten a WebP (pesan mucho menos y el sitio carga más rápido).
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
 slug:
   encoding: ascii
   clean_accents: true
@@ -62,7 +75,24 @@ collections:
         widget: boolean
         default: false
         required: false
-      - { label: Contenido, name: body, widget: markdown }
+      - label: Contenido
+        name: body
+        widget: richtext
+        modes: [rich_text, raw]
+        buttons:
+          - bold
+          - italic
+          - strikethrough
+          - code
+          - link
+          - heading-two
+          - heading-three
+          - heading-four
+          - bulleted-list
+          - numbered-list
+          - quote
+        editor_components: [imagen-ajustable, image, table, hr, code-block]
+        hint: "Usa la barra para dar formato. Con «+» insertas «Imagen con tamaño» (elige tamaño y alineación), tablas o separadores."
 
   # ---------------- Wallpapers ----------------
   - name: wallpapers
@@ -85,6 +115,15 @@ collections:
         widget: image
         media_folder: /content/wallpapers
         public_folder: /wallpapers
+        hint: Ideal 1920×1080 o más grande (o 1080×1920 para celular). Se guarda en WebP de alta calidad sin reducir su tamaño.
+        media_libraries:
+          default:
+            config:
+              max_file_size: 25000000
+              transformations:
+                raster_image:
+                  format: webp
+                  quality: 92
       - label: Oculto (no mostrar en la galería)
         name: draft
         widget: boolean
@@ -131,7 +170,11 @@ collections:
         file: content/about.md
         fields:
           - { label: Título, name: title, widget: string }
-          - { label: Contenido, name: body, widget: markdown }
+          - label: Contenido
+            name: body
+            widget: richtext
+            modes: [rich_text, raw]
+            editor_components: [imagen-ajustable, image, table, hr]
 
       - name: ajustes
         label: Ajustes del sitio

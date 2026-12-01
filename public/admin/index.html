@@ -8,8 +8,53 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-  <!-- Panel de administración: Sveltia CMS (https://github.com/sveltia/sveltia-cms).
+  <!-- Panel de administración: Sveltia CMS (https://sveltiacms.app).
        La configuración está en config.yml, en esta misma carpeta. -->
   <script src="https://unpkg.com/@sveltia/cms@0.266.0/dist/sveltia-cms.js"></script>
+  <script>
+    // La vista previa usa los mismos estilos que el sitio.
+    CMS.registerPreviewStyle("/styles.css");
+
+    // Bloque "Imagen con tamaño": imagen con tamaño, alineación y pie de foto.
+    // Se guarda como HTML (<figure class="rw-img ...">) y el sitio le aplica el estilo.
+    const attr = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const text = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const unescape = (s) => String(s || "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+
+    CMS.registerEditorComponent({
+      id: "imagen-ajustable",
+      label: "Imagen con tamaño",
+      icon: "photo_size_select_large",
+      fields: [
+        { name: "src", label: "Imagen", widget: "image" },
+        { name: "alt", label: "Descripción de la imagen (para Google y accesibilidad)", widget: "string", required: false },
+        {
+          name: "size", label: "Tamaño", widget: "select", default: "grande",
+          options: [
+            { label: "Pequeña (40%)", value: "pequena" },
+            { label: "Mediana (60%)", value: "mediana" },
+            { label: "Grande (ancho del texto)", value: "grande" },
+            { label: "Ancho completo (más ancha que el texto)", value: "completa" },
+          ],
+        },
+        {
+          name: "align", label: "Alineación", widget: "select", default: "centro",
+          options: [
+            { label: "Centro", value: "centro" },
+            { label: "Izquierda (el texto la rodea)", value: "izquierda" },
+            { label: "Derecha (el texto la rodea)", value: "derecha" },
+          ],
+        },
+        { name: "caption", label: "Pie de foto (opcional)", widget: "string", required: false },
+      ],
+      pattern: /^<figure class="rw-img rw-(\w+) rw-(\w+)"><img src="([^"]*)" alt="([^"]*)" loading="lazy">(?:<figcaption>([\s\S]*?)<\/figcaption>)?<\/figure>$/m,
+      fromBlock: (m) => ({
+        size: m[1], align: m[2], src: unescape(m[3]), alt: unescape(m[4]), caption: unescape(m[5] || ""),
+      }),
+      toBlock: (d) => d && d.src
+        ? `<figure class="rw-img rw-${d.size || "grande"} rw-${d.align || "centro"}"><img src="${attr(d.src)}" alt="${attr(d.alt)}" loading="lazy">${d.caption ? `<figcaption>${text(d.caption)}</figcaption>` : ""}</figure>`
+        : "",
+    });
+  </script>
 </body>
 </html>
