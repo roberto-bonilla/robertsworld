@@ -309,6 +309,20 @@ collections:
             hint: Cámbiala solo si conectas un dominio propio.
           - { label: Idioma, name: language, widget: string, default: es }
           - { label: Artículos por página, name: postsPerPage, widget: number, value_type: int, default: 10 }
+          - label: Diseño de la portada
+            name: home
+            widget: object
+            required: false
+            hint: Muestra u oculta los bloques de la página de inicio. Al guardar, el sitio se actualiza en un minuto.
+            fields:
+              - { label: "Mostrar «Lo último» (columna derecha)", name: latest, widget: boolean, default: true, required: false }
+              - { label: "Título de «Lo último»", name: latestTitle, widget: string, default: Lo último, required: false }
+              - { label: "Cuántos artículos en «Lo último»", name: latestCount, widget: number, value_type: int, min: 1, max: 8, default: 4, required: false }
+              - { label: "Mostrar el cuadro «Sobre mí» (nombre del sitio + descripción)", name: about, widget: boolean, default: true, required: false }
+              - { label: "Texto del cuadro «Sobre mí»", name: aboutText, widget: text, required: false, hint: Si lo dejas vacío, usa la descripción del sitio. }
+              - { label: "Mostrar las tarjetas de secciones (Anime, Wallpapers, Descargas)", name: sections, widget: boolean, default: true, required: false }
+              - { label: "Título de la lista de artículos", name: archiveTitle, widget: string, default: Todos los artículos, required: false }
+              - { label: "Mostrar el buscador", name: search, widget: boolean, default: true, required: false }
           - label: Redes sociales
             name: social
             widget: object

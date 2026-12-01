@@ -399,6 +399,10 @@ ${SECTIONS.map((s) => `<a href="/${s.slug}/"><strong>${esc(s.title)}</strong><sm
 const searchBox = `<label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Buscar (tecla /)" aria-label="Buscar artículos" autocomplete="off"></label>`;
 const pageHead = (kick, title, dek = "") => `<header class="page-head">${kick ? `<p class="kicker">${kick}</p>` : ""}<h1>${esc(title)}</h1>${dek ? `<p class="dek">${esc(dek)}</p>` : ""}</header>`;
 
+// Diseño de la portada (editable en el panel → «Diseño de la portada»)
+const HOME = { latest: true, latestTitle: "Lo último", latestCount: 4, about: true, aboutText: "", sections: true, archiveTitle: "Todos los artículos", search: true, ...(site.home || {}) };
+const homeWeek = () => { const w = anime.media.find((m) => m.mine.semana); return w ? `<link rel="stylesheet" href="/anime.css"><div class="a-home-week">${animeHtml.weekBox(w, "Anime de la semana")}</div>` : ""; };
+
 // Inicio con paginación
 const per = site.postsPerPage || 10;
 const pages = Math.max(1, Math.ceil(posts.length / per));
@@ -408,8 +412,14 @@ for (let i = 0; i < pages; i++) {
   const prev = i === 0 ? "" : i === 1 ? "/" : `/page/${i}/`;
   const next = i + 1 < pages ? `/page/${i + 2}/` : "";
   const [top, ...rest] = posts;
+  const aside = i === 0 && top ? [
+    HOME.latest ? `<h2 class="rule-title">${esc(HOME.latestTitle || "Lo último")}</h2>
+    ${rest.slice(0, Math.max(1, +HOME.latestCount || 4)).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}` : "",
+    homeWeek(),
+    HOME.about ? `<p class="about-box"><b>${esc(site.title)}</b> ${esc(HOME.aboutText || site.description)} <a href="/about/">Sobre mí →</a></p>` : "",
+  ].filter(Boolean).join("\n    ") : "";
   const front = i === 0 && top ? `
-<section class="front">
+<section class="front${aside ? "" : " solo"}">
   <article class="lead-story">
     <a class="lead-cover" href="${top.url}" tabindex="-1" aria-hidden="true">${coverInner(top, true)}</a>
     ${kicker(top)}
@@ -417,17 +427,14 @@ for (let i = 0; i < pages; i++) {
     <p class="dek">${esc(top.description)}</p>
     <div class="meta"><span>Por <b>${esc(site.author)}</b></span>${timeTag(top)}<span>${top.minutes} min de lectura</span></div>
   </article>
-  <aside class="latest">
-    <h2 class="rule-title">Lo último</h2>
-    ${rest.slice(0, 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
-    ${(() => { const w = anime.media.find((m) => m.mine.semana); return w ? `<link rel="stylesheet" href="/anime.css"><div class="a-home-week">${animeHtml.weekBox(w, "Anime de la semana")}</div>` : ""; })()}
-    <p class="about-box"><b>${esc(site.title)}</b> ${esc(site.description)} <a href="/about/">Sobre mí →</a></p>
-  </aside>
+  ${aside ? `<aside class="latest">
+    ${aside}
+  </aside>` : ""}
 </section>
-${sectionStrip}` : "";
+${HOME.sections ? sectionStrip : ""}` : "";
   const body = `${front}
 <section class="archive">
-  <div class="archive-head"><${i === 0 ? "h2" : "h1"} class="rule-title">${i === 0 ? "Todos los artículos" : `Artículos · página ${i + 1}`}</${i === 0 ? "h2" : "h1"}>${searchBox}</div>
+  <div class="archive-head"><${i === 0 ? "h2" : "h1"} class="rule-title">${i === 0 ? esc(HOME.archiveTitle || "Todos los artículos") : `Artículos · página ${i + 1}`}</${i === 0 ? "h2" : "h1"}>${HOME.search ? searchBox : ""}</div>
   <div class="rows" id="post-list">${slice.map(postRow).join("") || `<p class="empty">Aún no hay artículos. ¡Pronto!</p>`}</div>
   <p class="empty" id="no-results" hidden>No encontré artículos con esa búsqueda.</p>
 </section>

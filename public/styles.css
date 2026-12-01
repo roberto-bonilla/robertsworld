@@ -97,6 +97,9 @@ a.kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Portada: nota destacada + Lo último ---------- */
 .front { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 2.75rem; }
+.front.solo { grid-template-columns: minmax(0, 1fr); }
+.front.solo .lead-story { max-width: 920px; }
+.front + .archive { margin-top: 3.5rem; }
 .lead-cover { display: block; aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: 1.1rem; background: var(--soft); border-radius: var(--radius); }
 .lead-cover img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s; }
 .lead-story:hover .lead-cover img { scale: 1.02; }
