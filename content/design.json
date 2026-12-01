@@ -1,18 +1,18 @@
 {
   "tema": {
-    "modo": "oscuro",
+    "modo": "claro",
     "boton": true
   },
   "colores": {
-    "acento": "#115497",
-    "fondo": "#ffffff",
-    "texto": "#1d2127",
-    "secundario": "#646b75",
-    "suave": "#f4f5f7",
-    "lineas": "#e5e7eb",
-    "pie": "#1d2127",
-    "acentoOscuro": "#86b0dc",
-    "fondoOscuro": "#17191d"
+    "acento": "",
+    "fondo": "",
+    "texto": "",
+    "secundario": "",
+    "suave": "",
+    "lineas": "",
+    "pie": "",
+    "acentoOscuro": "",
+    "fondoOscuro": ""
   },
   "tipografia": {
     "titulos": "Inter",
@@ -40,7 +40,7 @@
     "mostrar": false,
     "texto": "",
     "enlace": "",
-    "textoEnlace": "",
+    "textoEnlace": "Ver más",
     "color": ""
   },
   "menu": [],
@@ -51,18 +51,11 @@
         "loUltimo": true,
         "tituloLoUltimo": "Lo último",
         "cantidad": 4,
-        "animeSemana": false,
+        "animeSemana": true,
         "sobreMi": false,
         "textoSobreMi": "",
         "lado": "derecha",
         "ocultar": false
-      },
-      {
-        "tipo": "articulos",
-        "ocultar": false,
-        "titulo": "Todos los artículos",
-        "buscador": false,
-        "estilo": "cuadricula"
       }
     ]
   },
@@ -82,7 +75,7 @@
     "descripcion": true,
     "textoDescripcion": "",
     "menu": true,
-    "redes": false,
+    "redes": true,
     "texto": "Hecho con café y curiosidad."
   },
   "css": "",
