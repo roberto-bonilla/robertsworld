@@ -236,7 +236,7 @@ collections:
     label: Catálogo de series
     label_singular: serie
     icon: movie
-    description: Las series que aparecen como pósters en Descargas. Cada una tiene su página con ficha, dónde conseguirla legalmente y tus descargas propias (wallpapers, guías). No subas episodios.
+    description: Las series que aparecen como pósters en Descargas. Cada una tiene su página con ficha y tus descargas propias (wallpapers, guías). No subas episodios.
     folder: content/series
     format: json
     extension: json
@@ -261,14 +261,6 @@ collections:
         widget: string
         required: false
         hint: "Los wallpapers cuyo nombre o categoría tenga esta palabra aparecen en la página de la serie (ej. harlock). Las series con la misma palabra salen como «De la misma saga»."
-      - label: Dónde conseguirla legalmente
-        name: donde
-        widget: list
-        required: false
-        label_singular: enlace
-        fields:
-          - { label: Texto, name: tienda, widget: string }
-          - { label: Enlace, name: enlace, widget: string }
       - { label: Mostrar primero, name: destacado, widget: boolean, default: false, required: false }
       - { label: Ocultar del sitio, name: ocultar, widget: boolean, default: false, required: false }
 
