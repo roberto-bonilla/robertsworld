@@ -164,13 +164,13 @@ function layout({ title, description = site.description, body, urlPath = "/", ty
 <meta property="og:site_name" content="${esc(site.title)}">
 ${image ? `<meta property="og:image" content="${esc(image.startsWith("http") ? image : baseUrl + image)}">` : ""}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
-<meta name="theme-color" content="#1d5ff0">
+<meta name="theme-color" content="#111111">
 ${head}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -178,7 +178,7 @@ ${head}
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/"><span class="brand-mark">R</span><span>${esc(site.title)}</span></a>
+    <a class="brand" href="/" aria-label="${esc(site.title)}: inicio">${esc(site.title).replace(/(\S+)$/, "<em>$1</em>")}</a>
     <nav class="nav" aria-label="Secciones">
       ${NAV.map(([href, label]) => `<a href="${href}"${urlPath.startsWith(href) ? ' aria-current="page"' : ""}>${label}</a>`).join("\n      ")}
     </nav>
@@ -193,7 +193,9 @@ ${body}
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>© ${new Date().getFullYear()} ${esc(site.title)} · Hecho con café y curiosidad.</p>
+    <div><a class="brand small" href="/">${esc(site.title).replace(/(\S+)$/, "<em>$1</em>")}</a><p>${esc(site.description)}</p></div>
+    <nav class="foot-nav" aria-label="Pie de página">${NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</nav>
+    <p class="copy">© ${new Date().getFullYear()} ${esc(site.title)} · Hecho con café y curiosidad.</p>
     <div class="socials">${socials}<a href="/rss.xml" aria-label="RSS">${svg("rss")}</a></div>
   </div>
 </footer>
@@ -205,27 +207,38 @@ ${body}
 const tagLinks = (tags) =>
   tags.map((t) => `<a class="tag" href="/tags/${slugify(t)}/">#${esc(t)}</a>`).join("");
 
-// Degradado estable por artículo para las portadas sin imagen.
-const gradients = [
-  ["#0f1729", "#1d5ff0"], ["#1d5ff0", "#0bb4d6"], ["#1e293b", "#475569"], ["#c2410c", "#f59e0b"],
-  ["#0e7490", "#22d3ee"], ["#111827", "#0bb4d6"], ["#1e3a8a", "#3b82f6"], ["#334155", "#f26b1d"],
-];
-const pick = (s) => gradients[[...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % gradients.length];
-const coverHtml = (p) => {
-  if (p.cover) return `<a class="card-cover" href="${p.url}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>`;
+// Portadas sin imagen: bloque de color de revista con el tema en grande.
+const covers = [["#111111", "#ffffff"], ["#e10600", "#ffffff"], ["#2b2b2b", "#ffffff"], ["#efefef", "#111111"]];
+const pick = (s) => covers[[...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % covers.length];
+const coverInner = (p, eager = false) => {
+  if (p.cover) return `<img src="${esc(p.cover)}" alt=""${eager ? "" : ' loading="lazy"'}>`;
   const [c1, c2] = pick(p.slug);
-  return `<a class="card-cover placeholder" href="${p.url}" tabindex="-1" aria-hidden="true" style="--c1:${c1};--c2:${c2}"><span>#${esc(p.tags[0] || "blog")}</span></a>`;
+  const label = p.tags[0] || "Blog";
+  const longest = Math.max(...label.split(/\s+/).map((w) => w.length));
+  const fs = Math.min(17, 118 / longest).toFixed(1);   // la palabra más larga siempre cabe en una línea
+  return `<span class="ph" style="--c1:${c1};--c2:${c2};--fs:${fs}cqi"><b>${esc(label)}</b></span>`;
 };
+const coverHtml = (p) => `<a class="card-cover" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p)}</a>`;
+const kicker = (p) => p.tags[0] ? `<a class="kicker" href="/tags/${slugify(p.tags[0])}/">${esc(p.tags[0])}</a>` : `<span class="kicker">Blog</span>`;
+const timeTag = (p) => `<time datetime="${p.date.toISOString().slice(0, 10)}">${fmtDate(p.date)}</time>`;
 
 const postCard = (p) => `
 <article class="card">
   ${coverHtml(p)}
   <div class="card-body">
-    <div class="meta"><time datetime="${p.date.toISOString().slice(0, 10)}">${fmtDate(p.date)}</time><span>·</span><span>${p.minutes} min de lectura</span></div>
+    ${kicker(p)}
     <h2><a href="${p.url}">${esc(p.title)}</a></h2>
     <p>${esc(p.description)}</p>
-    <div class="tags">${tagLinks(p.tags)}</div>
+    <div class="meta">${timeTag(p)}<span>${p.minutes} min</span></div>
   </div>
+</article>`;
+
+// Fila compacta para el archivo de la portada y los resultados de búsqueda.
+const postRow = (p) => `
+<article class="row-item">
+  <a class="row-thumb" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p)}</a>
+  <div>${kicker(p)}<h3><a href="${p.url}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p></div>
+  <div class="meta">${timeTag(p)}<span>${p.minutes} min</span></div>
 </article>`;
 
 // ---------- leer contenido ----------
@@ -355,11 +368,13 @@ const tileIcons = {
   descargas: '<path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
 };
 const tileSvg = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tileIcons[k] || tileIcons.anime}</svg>`;
-const sectionTiles = `<nav class="tiles" aria-label="Secciones destacadas">
-${SECTIONS.map((s, n) => `<a class="tile t${n % 3}" href="/${s.slug}/">${tileSvg(s.slug)}<strong>${esc(s.title)}</strong><small>${plural(postsWithTag(s.tag).length, "artículo", "artículos")}</small></a>`).join("")}
-<a class="tile t1" href="/wallpapers/">${tileSvg("wallpapers")}<strong>Wallpapers</strong><small>${plural(wallpapers.length, "fondo", "fondos")}</small></a>
-<a class="tile t2" href="/descargas/">${tileSvg("descargas")}<strong>Descargas</strong><small>${plural(downloads.length, "archivo", "archivos")}</small></a>
+const sectionStrip = `<nav class="sections" aria-label="Secciones">
+${SECTIONS.map((s) => `<a href="/${s.slug}/"><strong>${esc(s.title)}</strong><small>${plural(postsWithTag(s.tag).length, "artículo", "artículos")}</small></a>`).join("")}
+<a href="/wallpapers/"><strong>Wallpapers</strong><small>${plural(wallpapers.length, "fondo", "fondos")}</small></a>
+<a href="/descargas/"><strong>Descargas</strong><small>${plural(downloads.length, "archivo", "archivos")}</small></a>
 </nav>`;
+const searchBox = `<label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Buscar (tecla /)" aria-label="Buscar artículos" autocomplete="off"></label>`;
+const pageHead = (kick, title, dek = "") => `<header class="page-head">${kick ? `<p class="kicker">${kick}</p>` : ""}<h1>${esc(title)}</h1>${dek ? `<p class="dek">${esc(dek)}</p>` : ""}</header>`;
 
 // Inicio con paginación
 const per = site.postsPerPage || 10;
@@ -369,18 +384,29 @@ for (let i = 0; i < pages; i++) {
   const urlPath = i === 0 ? "/" : `/page/${i + 1}/`;
   const prev = i === 0 ? "" : i === 1 ? "/" : `/page/${i}/`;
   const next = i + 1 < pages ? `/page/${i + 2}/` : "";
-  const hero = i === 0 ? `
-<section class="hero">
-  <p class="eyebrow">Blog de tecnología y cultura geek</p>
-  <h1>${esc(site.title)}</h1>
-  <p class="lead">${esc(site.description)}</p>
-  <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Buscar artículos…  (tecla /)" aria-label="Buscar artículos" autocomplete="off"></label>
+  const [top, ...rest] = posts;
+  const front = i === 0 && top ? `
+<section class="front">
+  <article class="lead-story">
+    <a class="lead-cover" href="${top.url}" tabindex="-1" aria-hidden="true">${coverInner(top, true)}</a>
+    ${kicker(top)}
+    <h1><a href="${top.url}">${esc(top.title)}</a></h1>
+    <p class="dek">${esc(top.description)}</p>
+    <div class="meta"><span>Por <b>${esc(site.author)}</b></span>${timeTag(top)}<span>${top.minutes} min de lectura</span></div>
+  </article>
+  <aside class="latest">
+    <h2 class="rule-title">Lo último</h2>
+    ${rest.slice(0, 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
+    <p class="about-box"><b>${esc(site.title)}</b> ${esc(site.description)} <a href="/about/">Sobre mí →</a></p>
+  </aside>
 </section>
-${sectionTiles}
-<h2 class="list-title">Últimos artículos</h2>` : `<h1 class="page-title">Artículos · página ${i + 1}</h1>`;
-  const body = `${hero}
-<section class="list" id="post-list">${slice.map(postCard).join("") || `<p class="empty">Aún no hay artículos. ¡Pronto!</p>`}</section>
-<p class="empty" id="no-results" hidden>No encontré artículos con esa búsqueda.</p>
+${sectionStrip}` : "";
+  const body = `${front}
+<section class="archive">
+  <div class="archive-head"><${i === 0 ? "h2" : "h1"} class="rule-title">${i === 0 ? "Todos los artículos" : `Artículos · página ${i + 1}`}</${i === 0 ? "h2" : "h1"}>${searchBox}</div>
+  <div class="rows" id="post-list">${slice.map(postRow).join("") || `<p class="empty">Aún no hay artículos. ¡Pronto!</p>`}</div>
+  <p class="empty" id="no-results" hidden>No encontré artículos con esa búsqueda.</p>
+</section>
 ${pages > 1 ? `<nav class="pager">${prev ? `<a href="${prev}">← Más recientes</a>` : "<span></span>"}${next ? `<a href="${next}">Anteriores →</a>` : ""}</nav>` : ""}`;
   write(urlPath + "index.html", layout({ body, urlPath }));
 }
@@ -413,22 +439,26 @@ ${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\
   const body = `
 <article class="post">
   <header class="post-header">
-    <div class="meta"><time datetime="${p.date.toISOString().slice(0, 10)}">${fmtDate(p.date)}</time><span>·</span><span>${p.minutes} min de lectura</span></div>
+    ${kicker(p)}
     <h1>${esc(p.title)}</h1>
-    <p class="lead">${esc(p.description)}</p>
-    <div class="tags">${tagLinks(p.tags)}</div>
+    <p class="dek">${esc(p.description)}</p>
+    <div class="byline"><span>Por <b>${esc(site.author)}</b></span>${timeTag(p)}<span>${p.minutes} min de lectura</span></div>
   </header>
   ${p.cover ? `<img class="post-cover" src="${esc(p.cover)}" alt="">` : ""}
   <div class="prose">${p.html}</div>
   <footer class="post-footer">
-    <p>¿Te gustó? Compártelo: <a href="https://x.com/intent/post?url=${encodeURIComponent(baseUrl + p.url)}&text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(baseUrl + p.url)}" target="_blank" rel="noopener">Facebook</a> · <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(p.title + " " + baseUrl + p.url)}" target="_blank" rel="noopener">WhatsApp</a></p>
+    ${p.tags.length ? `<div class="tags"><span>Temas:</span>${tagLinks(p.tags)}</div>` : ""}
+    <p class="share">Compártelo: <a href="https://x.com/intent/post?url=${encodeURIComponent(baseUrl + p.url)}&text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(baseUrl + p.url)}" target="_blank" rel="noopener">Facebook</a> · <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(p.title + " " + baseUrl + p.url)}" target="_blank" rel="noopener">WhatsApp</a></p>
     <nav class="post-nav">
       ${older ? `<a href="${older.url}"><small>← Anterior</small><span>${esc(older.title)}</span></a>` : "<span></span>"}
       ${newer ? `<a class="right" href="${newer.url}"><small>Siguiente →</small><span>${esc(newer.title)}</span></a>` : "<span></span>"}
     </nav>
   </footer>
 </article>
-${rel.length ? `<section class="related"><h2>También te puede interesar</h2><div class="related-list">${rel.map((r) => `<a href="${r.url}"><small>${fmtDate(r.date)}</small><span>${esc(r.title)}</span></a>`).join("")}</div></section>` : ""}`;
+${(() => {
+  const more = rel.length ? rel : posts.filter((o) => o !== p).slice(0, 3);
+  return more.length ? `<section class="related"><h2 class="rule-title">${rel.length ? "También te puede interesar" : "Sigue leyendo"}</h2><div class="cards">${more.map(postCard).join("")}</div></section>` : "";
+})()}`;
   write(p.url + "index.html", layout({ title: p.title, description: p.description, body, urlPath: p.url, type: "article", image: p.cover, head }));
 });
 
@@ -442,14 +472,14 @@ for (const p of posts) for (const t of p.tags) {
 const tagsSorted = [...tagMap.entries()].sort((a, b) => b[1].posts.length - a[1].posts.length || a[1].name.localeCompare(b[1].name));
 write("tags/index.html", layout({
   title: "Temas", urlPath: "/tags/",
-  body: `<h1 class="page-title">Temas</h1>
+  body: `${pageHead("Índice", "Temas", "Todos los temas del blog y cuántos artículos tiene cada uno.")}
 <div class="tag-cloud">${tagsSorted.map(([k, t]) => `<a class="tag big" href="/tags/${k}/">#${esc(t.name)} <span>${t.posts.length}</span></a>`).join("") || "<p class='empty'>Aún no hay temas.</p>"}</div>`,
 }));
 for (const [k, t] of tagsSorted) {
   write(`tags/${k}/index.html`, layout({
     title: `#${t.name}`, urlPath: `/tags/${k}/`,
-    body: `<p class="eyebrow"><a href="/tags/">Temas</a></p><h1 class="page-title">#${esc(t.name)}</h1>
-<section class="list">${t.posts.map(postCard).join("")}</section>`,
+    body: `${pageHead(`<a href="/tags/">Temas</a>`, t.name, plural(t.posts.length, "artículo", "artículos"))}
+<section class="cards">${t.posts.map(postCard).join("")}</section>`,
   }));
 }
 
@@ -458,8 +488,8 @@ for (const s of SECTIONS) {
   const list = postsWithTag(s.tag);
   write(`${s.slug}/index.html`, layout({
     title: s.title, description: s.description, urlPath: `/${s.slug}/`,
-    body: `<section class="hero small"><p class="eyebrow">Sección</p><h1>${esc(s.title)}</h1><p class="lead">${esc(s.description || "")}</p></section>
-<section class="list">${list.map(postCard).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Todavía no hay artículos aquí. Para que aparezcan, agrega la etiqueta <code>${esc(s.tag)}</code> a un artículo.</p></div>`}</section>`,
+    body: `${pageHead("Sección", s.title, s.description || "")}
+<section class="cards">${list.map(postCard).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Todavía no hay artículos aquí. Para que aparezcan, agrega la etiqueta <code>${esc(s.tag)}</code> a un artículo.</p></div>`}</section>`,
   }));
 }
 
@@ -468,7 +498,7 @@ const wallCats = [...new Set(wallpapers.map((w) => w.cat))];
 write("wallpapers/index.html", layout({
   title: "Wallpapers", urlPath: "/wallpapers/",
   description: "Fondos de pantalla para descargar gratis.",
-  body: `<section class="hero small"><p class="eyebrow">Galería</p><h1>Wallpapers</h1><p class="lead">Fondos de pantalla para tu compu y tu celular. Haz clic para verlos en grande o descárgalos directo.</p></section>
+  body: `${pageHead("Galería", "Wallpapers", "Fondos de pantalla para tu compu y tu celular. Haz clic para verlos en grande o descárgalos directo.")}
 ${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar por categoría"><button type="button" class="chip" aria-pressed="true" data-filter="*">Todos</button>${wallCats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
 <section class="wall-grid">${wallpapers.map((w) => `
 <figure class="wall" data-cat="${esc(w.cat)}">
@@ -484,7 +514,7 @@ ${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar
 write("descargas/index.html", layout({
   title: "Descargas", urlPath: "/descargas/",
   description: "Archivos, plantillas y recursos gratis para descargar.",
-  body: `<section class="hero small"><p class="eyebrow">Recursos</p><h1>Descargas</h1><p class="lead">Plantillas, guías y recursos gratis que preparo para la comunidad.</p></section>
+  body: `${pageHead("Recursos", "Descargas", "Plantillas, guías y recursos gratis que preparo para la comunidad.")}
 <section class="dl-list">${downloads.map((d) => `
 <article class="dl">
   <div class="dl-ext">${esc(d.ext.slice(0, 4))}</div>
@@ -511,11 +541,11 @@ if (fs.existsSync(aboutFile)) {
 // 404
 write("404.html", layout({
   title: "Página no encontrada", urlPath: "/404.html",
-  body: `<section class="hero"><p class="eyebrow">Error 404</p><h1>Esta página se perdió en el multiverso.</h1><p class="lead">Puede que la dirección esté mal escrita o que el artículo se haya movido.</p><p><a class="button" href="/">Volver al inicio</a></p></section>`,
+  body: `${pageHead("Error 404", "Esta página se perdió en el multiverso.", "Puede que la dirección esté mal escrita o que el artículo se haya movido.")}<p><a class="button" href="/">Volver al inicio</a></p>`,
 }));
 
 // Índice de búsqueda
-write("search.json", JSON.stringify(posts.map((p) => ({ t: p.title, d: p.description, g: p.tags, h: postCard(p) }))));
+write("search.json", JSON.stringify(posts.map((p) => ({ t: p.title, d: p.description, g: p.tags, h: postRow(p) }))));
 
 // RSS
 const rssItems = posts.slice(0, 20).map((p) => `<item>
