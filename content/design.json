@@ -59,10 +59,10 @@
       },
       {
         "tipo": "articulos",
-        "ocultar": true,
+        "ocultar": false,
         "titulo": "Todos los artículos",
         "buscador": false,
-        "estilo": "lista"
+        "estilo": "cuadricula"
       }
     ]
   },
