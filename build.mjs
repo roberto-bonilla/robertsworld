@@ -204,7 +204,6 @@ const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace
     ["/articulos/", "Artículos"],
     ["/wallpapers/", "Wallpapers"],
     ["/descargas/", "Descargas"],
-    ["/tags/", "Temas"],
     ["/about/", "Sobre mí"],
   ];
 
@@ -648,15 +647,10 @@ for (const p of posts) for (const t of p.tags) {
   tagMap.get(k).posts.push(p);
 }
 const tagsSorted = [...tagMap.entries()].sort((a, b) => b[1].posts.length - a[1].posts.length || a[1].name.localeCompare(b[1].name));
-write("tags/index.html", layout({
-  title: "Temas", urlPath: "/tags/",
-  body: `${pageHead("Índice", "Temas", "Todos los temas del blog y cuántos artículos tiene cada uno.")}
-<div class="tag-cloud">${tagsSorted.map(([k, t]) => `<a class="tag big" href="/tags/${k}/">#${esc(t.name)} <span>${t.posts.length}</span></a>`).join("") || "<p class='empty'>Aún no hay temas.</p>"}</div>`,
-}));
 for (const [k, t] of tagsSorted) {
   write(`tags/${k}/index.html`, layout({
     title: `#${t.name}`, urlPath: `/tags/${k}/`,
-    body: `${pageHead(`<a href="/tags/">Temas</a>`, t.name, plural(t.posts.length, "artículo", "artículos"))}
+    body: `${pageHead(`<a href="/articulos/">Artículos</a>`, t.name, plural(t.posts.length, "artículo", "artículos"))}
 <section class="cards">${t.posts.map(postCard).join("")}</section>`,
   }));
 }
@@ -756,7 +750,7 @@ ${rssItems}
 const day = (d) => d.toISOString().slice(0, 10);
 const latest = posts[0] ? day(posts[0].date) : "";
 const urls = [
-  ["/", latest], ["/articulos/", latest], ["/about/", ""], ["/tags/", latest], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
+  ["/", latest], ["/articulos/", latest], ["/about/", ""], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),
