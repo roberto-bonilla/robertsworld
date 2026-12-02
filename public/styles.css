@@ -465,3 +465,31 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .fb-card .meta { margin-top: .5rem; }
 @media (max-width: 560px) { .front-below { grid-template-columns: 1fr; } }
 @media (min-width: 561px) and (max-width: 1100px) { .front-below[style*="--n:3"] .fb-card h2 { font-size: 1.02rem; } }
+
+/* Paleta oscura «Espacio Matsumoto»: azul noche, dorado y turquesa, con un color por sección */
+:root[data-theme="dark"]{--accent:#f5b83d;--accent-soft:color-mix(in srgb,#f5b83d 16%,#0f1424);--bg:#0f1424;--surface:#161d31;--soft:#1b2339;--ink:#eef1f7;--muted:#9aa6bd;--line:#263049;--code-bg:#1b2339;--accent2:#2dd4bf}
+:root[data-theme="dark"] body{background:radial-gradient(1100px 520px at 18% -8%,rgba(245,184,61,.16),transparent 60%),radial-gradient(900px 480px at 100% 10%,rgba(45,212,191,.10),transparent 60%),var(--bg);background-attachment:fixed}
+:root[data-theme="dark"] .site-header{background:color-mix(in srgb,var(--bg) 82%,transparent)!important;border-bottom:0!important;box-shadow:none}
+:root[data-theme="dark"] .site-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#f5b83d,#2dd4bf)}
+:root[data-theme="dark"] .brand em{background:linear-gradient(90deg,#f5b83d,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="dark"] .nav a[aria-current="page"]{border-bottom-color:#2dd4bf}
+:root[data-theme="dark"] .lead-cover{box-shadow:0 18px 50px -12px rgba(245,184,61,.55)}
+:root[data-theme="dark"] .lead-story h1 a:hover,:root[data-theme="dark"] .fb-card h2 a:hover,:root[data-theme="dark"] .mini:hover strong{color:#f5b83d}
+:root[data-theme="dark"] .fb-card .fb-cover{transition:box-shadow .3s,translate .3s}
+:root[data-theme="dark"] .fb-card:hover .fb-cover{box-shadow:0 0 0 2px #2dd4bf,0 14px 34px -10px rgba(45,212,191,.7);translate:0 -3px}
+:root[data-theme="dark"] .rule-title{border-image:linear-gradient(90deg,#f5b83d,transparent) 1}
+:root[data-theme="dark"] .more-link{color:#2dd4bf}
+:root[data-theme="dark"] .kicker[href*="/tags/anime/"]{color:#ff7a6b}
+:root[data-theme="dark"] .kicker[href*="/tags/cine/"]{color:#f5b83d}
+:root[data-theme="dark"] .kicker[href*="/tags/videojuegos/"]{color:#a78bfa}
+:root[data-theme="dark"] .kicker[href*="/tags/coleccionismo/"]{color:#34d399}
+:root[data-theme="dark"] .kicker[href*="/tags/noticias/"]{color:#60a5fa}
+:root[data-theme="dark"] .kicker[href*="/tags/blog/"]{color:#2dd4bf}
+:root[data-theme="dark"] .mini small{color:#2dd4bf}
+:root[data-theme="dark"] .ct{--ct-bg:color-mix(in srgb,#161d31 70%,#000);--ct-card:#1b2339;--ct-line:#263049;--ct-hi:#2dd4bf;border:1px solid #263049;background:linear-gradient(135deg,color-mix(in srgb,#f5b83d 10%,var(--ct-bg)),var(--ct-bg) 45%,color-mix(in srgb,#2dd4bf 10%,var(--ct-bg)))}
+:root[data-theme="dark"] .ct-all{color:#f5b83d}
+:root[data-theme="dark"] .ct-count{background:color-mix(in srgb,#f5b83d 22%,transparent)!important;color:#f5b83d!important}
+:root[data-theme="dark"] .ct-poster{transition:box-shadow .3s,translate .3s}
+:root[data-theme="dark"] .ct-card:hover .ct-poster{box-shadow:0 0 0 2px #f5b83d,0 14px 30px -8px rgba(245,184,61,.7)}
+:root[data-theme="dark"] .site-footer{background:color-mix(in srgb,#0f1424 70%,#000)!important;border-top:1px solid #263049}
+:root[data-theme="dark"] .button{background:linear-gradient(90deg,#f5b83d,#2dd4bf);color:#1a1204}
