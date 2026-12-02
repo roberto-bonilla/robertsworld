@@ -446,3 +446,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   @view-transition { navigation: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Pie mínimo: solo derechos y redes */
+.footer-inner { grid-template-columns: 1fr auto; align-items: center; padding-block: 1.25rem; }
+.footer-inner .copy { grid-column: auto; margin: 0; padding-top: 0; border-top: 0; }
+.footer-inner .socials { grid-column: auto; }
+@media (max-width: 560px) { .footer-inner { grid-template-columns: 1fr; } }

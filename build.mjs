@@ -263,8 +263,6 @@ ${body}
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><a class="brand small" href="/">${esc(DH.texto || site.title).replace(/(\S+)$/, on(DH.resaltar) ? "<em>$1</em>" : "$1")}</a>${on(DFo.descripcion) ? `<p>${esc(DFo.textoDescripcion || site.description)}</p>` : ""}</div>
-    ${on(DFo.menu) ? `<nav class="foot-nav" aria-label="Pie de página">${NAV.map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`).join("")}</nav>` : ""}
     <p class="copy">© ${new Date().getFullYear()} ${esc(site.title)} · ${esc(DFo.texto || "Hecho con café y curiosidad.")}</p>
     ${on(DFo.redes) ? `<div class="socials">${socials}<a href="/rss.xml" aria-label="RSS">${svg("rss")}</a></div>` : ""}
   </div>
