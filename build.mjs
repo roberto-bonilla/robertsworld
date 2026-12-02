@@ -255,6 +255,10 @@ ${DA.mostrar === true && DA.texto ? `<div class="announce"${hex(DA.color) ? ` st
     <nav class="nav" aria-label="Secciones">
       ${NAV.map(([href, label]) => `<a href="${esc(href)}"${href !== "/" && urlPath.startsWith(href) ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("\n      ")}
     </nav>
+    <button class="search-btn" type="button" aria-label="Buscar en el sitio" aria-haspopup="dialog" aria-keyshortcuts="Control+K">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sb-label">Buscar</span><kbd class="sb-kbd">Ctrl K</kbd>
+    </button>
     ${on(DT.boton) ? `<button class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro">
         <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -272,6 +276,7 @@ ${body}
 </footer>
 <button class="to-top" type="button" aria-label="Volver arriba" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
 <script src="/theme.js" defer></script>
+<script src="/buscar.js" defer></script>
 </body>
 </html>`;
 }
@@ -894,6 +899,20 @@ write("404.html", layout({
 
 // Índice de búsqueda
 write("search.json", JSON.stringify(posts.map((p) => ({ t: p.title, d: p.description, g: p.tags, h: postRow(p) }))));
+
+// Índice del buscador global (lupa del encabezado): artículos, descargas, tienda y próximos estrenos.
+{
+  const readJson = (f) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content", f), "utf8")); } catch { return {}; } };
+  const TI = readJson("tienda.json"), PX = readJson("proximamente.json");
+  const items = [
+    ...posts.map((p) => ({ k: "Artículo", t: p.title, s: p.description, u: p.url, i: p.cover || "", x: p.tags.join(" "), d: fmtDate(p.date) })),
+    ...SERIES.map((s) => ({ k: "Descarga", t: s.title, s: [s.tipo, s.anioTexto || s.anio, s.estudio].filter(Boolean).join(" · "), u: `/descargas/${s.slug}/`, i: s.thumb || "", x: [s.original, ...s.generos, s.descripcion].join(" "), p: 1 })),
+    ...(TI.productos || []).filter((x) => x && x.titulo && x.slug).map((x) => ({ k: "Tienda", t: x.titulo, s: [x.subtitulo, x.vendido ? "Vendido" : x.estado].filter(Boolean).join(" · "), u: `/tienda/${x.slug}/`, i: x.imagenes?.[0] || "", x: [x.descripcion, x.marca, x.categoria].filter(Boolean).join(" ") })),
+    ...(PX.peliculas || []).filter((x) => x && x.titulo).map((x) => ({ k: "Estreno", t: x.titulo, s: [x.plataforma, x.fecha && fechaCorta(x.fecha)].filter(Boolean).join(" · "), u: "/proximamente/#peliculas", i: x.poster || "", x: x.descripcion || "", p: 1 })),
+  ];
+  const temas = [...new Set(posts.flatMap((p) => p.tags))].slice(0, 10).map((t) => ({ t, u: `/tags/${slugify(t)}/` }));
+  write("buscar.json", JSON.stringify({ items, temas }));
+}
 
 // RSS
 const rssItems = posts.slice(0, 20).map((p) => `<item>
