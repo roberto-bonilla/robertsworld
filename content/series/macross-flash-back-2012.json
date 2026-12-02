@@ -3,6 +3,8 @@
   "original": "Choujikuu Yousai Macross: Flash Back 2012",
   "tipo": "OVA",
   "anio": 1987,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 1,
   "estado": "Finalizado",
   "generos": [
@@ -13,9 +15,10 @@
   "estudio": "Artland / Tatsunoko Production",
   "poster": "/images/series/macross-flash-back-2012.webp",
   "banner": "/images/series/macross-flash-back-2012-banner.webp",
-  "descripcion": "Un OVA corto con forma de concierto: las canciones de Lynn Minmay acompañadas de escenas de la serie y de la película, más un breve epílogo.\n\nEs un regalo para quienes ya vieron Macross; conviene dejarlo para después de la serie y de Do You Remember Love?",
+  "descripcion": "Un OVA corto con forma de concierto: las canciones de Lynn Minmay acompañadas de escenas de la serie y de la película, más un breve epílogo.\n\nEs un regalo para quienes ya vieron Macross; conviene dejarlo para después de la serie y de Do You Remember Love?\n\n**Descargar:**\n\n[https://cript.to/folder/Teg3Kgm9](https://cript.to/folder/Teg3Kgm9)",
+  "trailer": "",
+  "agregado": "2026-12-01T13:24:50-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-01T13:24:50-06:00"
+  "ocultar": false
 }
