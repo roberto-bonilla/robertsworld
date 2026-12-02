@@ -265,7 +265,7 @@ ${body}
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p class="copy">© ${new Date().getFullYear()} ${esc(site.title)} · ${esc(DFo.texto || "Hecho con café y curiosidad.")}</p>
+    <p class="copy">© ${new Date().getFullYear()} ${esc(site.title)} · ${esc(DFo.texto || "Hecho con café y curiosidad.")} · <a href="/enlaces/">Sobre mí</a></p>
     ${on(DFo.redes) ? `<div class="socials">${socials}<a href="/rss.xml" aria-label="RSS">${svg("rss")}</a></div>` : ""}
   </div>
 </footer>
@@ -903,6 +903,48 @@ ${posts[0] ? `<lastBuildDate>${posts[0].date.toUTCString()}</lastBuildDate>` : "
 ${rssItems}
 </channel></rss>`);
 
+// Sobre mí / enlaces (content/enlaces.json)
+{
+  const E = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/enlaces.json"), "utf8")); } catch { return {}; } })();
+  const TI = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/tienda.json"), "utf8")); } catch { return {}; } })();
+  const enVenta = (TI.productos || []).filter((x) => x && x.titulo && !x.vendido).length;
+  const nombre = E.nombre || site.author || site.title;
+  const ini = nombre.replace(/[^A-Za-zÁÉÍÓÚÑ]/g, "").slice(0, 2).toUpperCase();
+  const ext = (u) => /^https?:/.test(u || "");
+  const isWa = (u) => /wa\.me\//.test(u || "");
+  const waIco = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg>`;
+  const links = (E.enlaces || []).filter((l) => l && l.texto && l.enlace);
+  const stats = [
+    [posts.length, posts.length === 1 ? "artículo" : "artículos", "/articulos/"],
+    [SERIES.filter((s) => !s.ocultar).length, "títulos en el catálogo", "/descargas/"],
+    [enVenta, enVenta === 1 ? "artículo en venta" : "artículos en venta", "/tienda/"],
+  ].filter(([n]) => n > 0);
+  const socials = Object.entries(site.social || {}).filter(([, h]) => h);
+  write("enlaces/index.html", layout({
+    title: E.titulo || "Sobre mí", urlPath: "/enlaces/", image: E.foto || undefined,
+    description: `${nombre}: ${String(E.bio || site.description).replace(/[*_#\[\]()]/g, "").split("\n")[0]}`,
+    body: `<section class="me">
+  <div class="me-card">
+    <div class="me-avatar">${E.foto ? `<img src="${esc(E.foto)}" alt="${esc(nombre)}" width="240" height="240">` : `<span aria-hidden="true">${esc(ini)}</span>`}</div>
+    <p class="kicker">${esc(E.titulo || "Sobre mí")}</p>
+    <h1>${esc(nombre)}</h1>
+    ${E.lema || E.ubicacion ? `<p class="me-sub">${[E.lema, E.ubicacion ? `📍 ${E.ubicacion}` : ""].filter(Boolean).map(esc).join(" · ")}</p>` : ""}
+    ${E.bio ? `<div class="me-bio prose">${md(E.bio)}</div>` : ""}
+    ${(E.intereses || []).length ? `<ul class="me-tags">${E.intereses.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+    ${stats.length ? `<div class="me-stats">${stats.map(([n, l, h]) => `<a href="${h}"><b>${n}</b><span>${esc(l)}</span></a>`).join("")}</div>` : ""}
+  </div>
+  <nav class="me-links" aria-label="Enlaces">
+    ${links.map((l) => `<a class="me-link${l.destacado ? " hot" : ""}${isWa(l.enlace) ? " wa" : ""}" href="${esc(l.enlace)}"${ext(l.enlace) ? ' target="_blank" rel="noopener"' : ""}>
+      <span class="me-ico" aria-hidden="true">${isWa(l.enlace) ? waIco : esc(l.icono || "🔗")}</span>
+      <span class="me-txt"><strong>${esc(l.texto)}</strong>${l.descripcion ? `<small>${esc(l.descripcion)}</small>` : ""}</span>
+      <span class="me-go" aria-hidden="true">${ext(l.enlace) ? "↗" : "→"}</span>
+    </a>`).join("\n    ")}
+    ${socials.length ? `<div class="me-socials">${socials.map(([k, h]) => `<a href="${esc(h)}" aria-label="${k}" rel="me noopener" target="_blank">${svg(k)}</a>`).join("")}</div>` : ""}
+  </nav>
+</section>`,
+  }));
+}
+
 // Sitemap y robots
 const day = (d) => d.toISOString().slice(0, 10);
 const latest = posts[0] ? day(posts[0].date) : "";
@@ -911,6 +953,7 @@ const urls = [
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
   ["/proximamente/", ""],
   ["/videojuegos/", ""],
+  ["/enlaces/", ""],
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),
 ];

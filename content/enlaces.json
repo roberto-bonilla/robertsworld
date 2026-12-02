@@ -1,0 +1,17 @@
+{
+  "titulo": "Sobre mí",
+  "nombre": "RBonillaF",
+  "foto": "",
+  "lema": "Tu espacio geek-otaku",
+  "ubicacion": "Costa Rica",
+  "bio": "Robert's World es mi rincón para hablar de lo que me apasiona: **anime clásico, mechas, videojuegos, cine y coleccionismo**.\n\nAquí comparto reseñas, noticias, lo que se viene en estrenos y mi catálogo de descargas. Si algo de la Tienda te interesa o simplemente quieres conversar de anime, escríbeme.",
+  "intereses": ["Anime clásico", "Mecha", "Videojuegos", "Cine", "Figuras y coleccionables"],
+  "enlaces": [
+    { "icono": "💬", "texto": "Escríbeme por WhatsApp", "descripcion": "Consultas, ventas o solo para hablar de anime", "enlace": "https://wa.me/50683106820", "destacado": true },
+    { "icono": "🛒", "texto": "Tienda", "descripcion": "Figuras y coleccionables a la venta", "enlace": "/tienda/" },
+    { "icono": "📼", "texto": "Catálogo de descargas", "descripcion": "Anime clásico, películas y más", "enlace": "/descargas/" },
+    { "icono": "🎬", "texto": "Próximamente", "descripcion": "Estrenos de cine y anime de los próximos meses", "enlace": "/proximamente/" },
+    { "icono": "🎮", "texto": "Videojuegos", "descripcion": "Tops de Nintendo, PlayStation y Steam", "enlace": "/videojuegos/" },
+    { "icono": "📰", "texto": "Artículos", "descripcion": "Reseñas, noticias y opiniones", "enlace": "/articulos/" }
+  ]
+}

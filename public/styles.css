@@ -650,3 +650,39 @@ a.gm-card:hover strong { color: var(--gm); }
 .sh-buy { display: inline-flex; align-items: center; gap: .55rem; }
 .sh-buy.wa { background: #25d366; color: #06301a; font-weight: 800; box-shadow: 0 10px 26px -12px rgb(37 211 102 / .8); }
 .sh-buy.wa:hover { background: #1ebe5b; color: #04230f; }
+
+/* Sobre mí / enlaces (/enlaces/) */
+.me { max-width: 640px; margin: 2.2rem auto 3rem; display: grid; gap: 1.4rem; }
+.me-card { text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 2.2rem 1.6rem 1.8rem; position: relative; overflow: hidden; }
+.me-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 96px; background: linear-gradient(120deg, var(--accent), #2dd4bf); opacity: .22; }
+.me-avatar { position: relative; width: 112px; height: 112px; margin: 0 auto 1rem; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--accent), #2dd4bf); }
+.me-avatar img, .me-avatar span { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--surface); }
+.me-avatar span { font: 800 2.3rem/1 var(--display); letter-spacing: -.03em; color: var(--accent); }
+.me-card .kicker { margin: 0 0 .2rem; }
+.me-card h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.3rem); }
+.me-sub { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; }
+.me-bio { margin: 1.1rem auto 0; max-width: 34rem; text-align: left; }
+.me-bio p { margin: 0 0 .8rem; }
+.me-tags { list-style: none; padding: 0; margin: .9rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.me-tags li { font-size: .8rem; font-weight: 600; padding: .3rem .7rem; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); }
+.me-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6rem; margin-top: 1.3rem; }
+.me-stats a { text-decoration: none; color: inherit; padding: .75rem .5rem; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); transition: border-color .2s; }
+.me-stats a:hover { border-color: var(--accent); }
+.me-stats b { display: block; font: 800 1.5rem/1.1 var(--display); color: var(--accent); }
+.me-stats span { font-size: .78rem; color: var(--muted); }
+.me-links { display: grid; gap: .65rem; }
+.me-link { display: flex; align-items: center; gap: .9rem; padding: .85rem 1rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: transform .15s, border-color .2s, box-shadow .2s; }
+.me-link:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 10px 24px -16px var(--accent); }
+.me-ico { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--soft); font-size: 1.35rem; }
+.me-txt { flex: 1; min-width: 0; display: grid; gap: .1rem; }
+.me-txt strong { font-size: 1rem; }
+.me-txt small { color: var(--muted); font-size: .84rem; }
+.me-go { color: var(--muted); font-size: 1.1rem; }
+.me-link.wa { background: #25d366; border-color: #25d366; color: #06301a; }
+.me-link.wa .me-ico { background: rgb(255 255 255 / .35); color: #06301a; }
+.me-link.wa small, .me-link.wa .me-go { color: #0b4a28; }
+.me-link.wa:hover { background: #1ebe5b; box-shadow: 0 12px 28px -14px rgb(37 211 102 / .9); }
+.me-socials { display: flex; justify-content: center; gap: .8rem; margin-top: .4rem; }
+.me-socials a { color: var(--muted); }
+.me-socials a:hover { color: var(--accent); }
+@media (max-width: 600px) { .me { margin-top: 1.2rem; } .me-card { padding: 1.8rem 1.1rem 1.4rem; } }

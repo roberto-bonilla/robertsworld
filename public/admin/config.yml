@@ -690,6 +690,33 @@ collections:
               - { label: Descripción, name: descripcion, widget: markdown, required: false }
               - { label: Detalle a tomar en cuenta, name: aviso, widget: markdown, required: false }
               - { label: Enlaces de referencia, name: referencias, widget: list, required: false, fields: [{ label: Texto, name: texto, widget: string }, { label: Enlace, name: enlace, widget: string }] }
+  - name: enlaces
+    label: Sobre mí
+    description: Tu página personal en /enlaces/ (foto, presentación y botones).
+    files:
+      - name: enlaces
+        label: Sobre mí y enlaces
+        file: content/enlaces.json
+        format: json
+        fields:
+          - { label: Título, name: titulo, widget: string, default: Sobre mí }
+          - { label: Nombre, name: nombre, widget: string }
+          - { label: Foto (cuadrada), name: foto, widget: image, required: false, media_folder: /content/images, public_folder: /images, hint: "Si la dejas vacía sale un círculo con tus iniciales." }
+          - { label: Frase, name: lema, widget: string, required: false }
+          - { label: Ubicación, name: ubicacion, widget: string, required: false }
+          - { label: Presentación, name: bio, widget: markdown, required: false }
+          - { label: Intereses, name: intereses, widget: list, required: false }
+          - label: Botones
+            name: enlaces
+            widget: list
+            label_singular: botón
+            summary: "{{icono}} {{texto}}"
+            fields:
+              - { label: Ícono (emoji), name: icono, widget: string, required: false }
+              - { label: Texto, name: texto, widget: string }
+              - { label: Descripción corta, name: descripcion, widget: string, required: false }
+              - { label: Enlace, name: enlace, widget: string, hint: "Ejemplo: /tienda/ o https://instagram.com/tuusuario" }
+              - { label: Destacado, name: destacado, widget: boolean, default: false, required: false }
   - name: paginas
     label: Páginas y ajustes
     files:
