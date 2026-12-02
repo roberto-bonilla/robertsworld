@@ -854,7 +854,7 @@ const dlItem = (d) => `
 </article>`;
 write("descargas/index.html", layout({
   title: "Descargas", urlPath: "/descargas/",
-  description: "Catálogo de anime clásico y recursos gratis para descargar: wallpapers, guías y plantillas.",
+  description: "Catálogo de descargas: anime clásico y recursos gratis para descargar: wallpapers, guías y plantillas.",
   head: '<link rel="stylesheet" href="/catalogo.css">',
   body: `${pageHead("Recursos", "Descargas", "Acá tienes todas aquellas series que nunca nos cansaremos de volver a ver. ¡Que las disfrutes!")}
 ${catalogSection(SERIES, { esc })}

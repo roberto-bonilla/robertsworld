@@ -429,7 +429,7 @@ collections:
                     widget: object
                     summary: "Catálogo: {{titulo}}"
                     fields:
-                      - { label: Título, name: titulo, widget: string, default: Catálogo de anime, required: false }
+                      - { label: Título, name: titulo, widget: string, default: Catálogo de descargas, required: false }
                       - { label: Cuántos pósters mostrar, name: cantidad, widget: number, value_type: int, min: 4, max: 30, default: 12, required: false }
                       - label: Cuáles mostrar
                         name: orden
