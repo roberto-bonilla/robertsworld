@@ -34,7 +34,8 @@
     "logoAlto": 32,
     "logoYTexto": true,
     "fija": true,
-    "fondo": ""
+    "fondo": "",
+    "lema": "Tu espacio geek-otaku"
   },
   "aviso": {
     "mostrar": false,

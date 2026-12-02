@@ -349,6 +349,7 @@ collections:
             collapsed: true
             fields:
               - { label: Texto del logo, name: texto, widget: string, required: false, hint: Si lo dejas vacío, usa el nombre del sitio. }
+              - { label: Frase debajo del logo, name: lema, widget: string, required: false, hint: "Por ejemplo: Tu espacio geek-otaku. Déjala vacía para no mostrar nada." }
               - { label: Resaltar la última palabra con el color principal, name: resaltar, widget: boolean, default: true, required: false }
               - { label: Logo (imagen), name: logo, widget: image, required: false, hint: Opcional. PNG o SVG con fondo transparente se ve mejor. }
               - { label: Alto del logo (px), name: logoAlto, widget: number, value_type: int, min: 16, max: 80, default: 32, required: false }

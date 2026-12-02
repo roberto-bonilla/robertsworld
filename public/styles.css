@@ -532,3 +532,9 @@ a.px-card:hover { border-color: var(--accent); translate: 0 -3px; box-shadow: 0 
 .shop-ico { font-size: 3rem; }
 .shop-soon h2 { margin: .75rem 0 .5rem; }
 .shop-soon p { color: var(--muted); max-width: 46ch; margin: 0 auto 1.5rem; }
+
+/* Frase debajo del logo */
+.brand.has-lema { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-main { display: flex; align-items: center; gap: .5rem; }
+.brand-lema { font-size: .62rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: .22rem; }
+@media (max-width: 380px) { .brand-lema { letter-spacing: .12em; } }

@@ -249,7 +249,7 @@ ${D.head || ""}
 ${DA.mostrar === true && DA.texto ? `<div class="announce"${hex(DA.color) ? ` style="background:${hex(DA.color)}"` : ""}><div class="wrap">${esc(DA.texto)}${DA.enlace ? ` <a href="${esc(DA.enlace)}">${esc(DA.textoEnlace || "Ver más")} →</a>` : ""}</div></div>` : ""}
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="${esc(site.title)}: inicio">${brandHtml}</a>
+    <a class="brand${DH.lema ? " has-lema" : ""}" href="/" aria-label="${esc(site.title)}: inicio">${DH.lema ? `<span class="brand-main">${brandHtml}</span><small class="brand-lema">${esc(DH.lema)}</small>` : brandHtml}</a>
     <nav class="nav" aria-label="Secciones">
       ${NAV.map(([href, label]) => `<a href="${esc(href)}"${href !== "/" && urlPath.startsWith(href) ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("\n      ")}
     </nav>
