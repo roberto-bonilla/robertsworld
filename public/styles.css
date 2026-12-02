@@ -639,3 +639,9 @@ a.gm-card:hover strong { color: var(--gm); }
 }
 .sh-noimg { display: grid; place-items: center; align-content: center; gap: .5rem; aspect-ratio: 1; border: 1px dashed var(--line); border-radius: calc(var(--radius) + 4px); background: var(--surface); color: var(--muted); font-weight: 600; }
 .sh-noimg span { font-size: 2.5rem; }
+
+/* Tienda: miniaturas sin recortar (imagen completa sobre un fondo difuminado de la misma foto) */
+.sh-img { aspect-ratio: 4 / 5; isolation: isolate; }
+.sh-img::before { content: ""; position: absolute; inset: -20px; z-index: -1; background: var(--bg) center / cover; filter: blur(22px) brightness(.45) saturate(1.2); }
+.sh-img img { object-fit: contain; }
+.sh-card:hover .sh-img img { scale: 1.02; }

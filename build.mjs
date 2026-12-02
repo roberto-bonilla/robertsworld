@@ -744,7 +744,7 @@ for (const s of SECTIONS) {
   const contacto = TI.contacto || {};
   const btn = (x) => x.vendido ? `<span class="sh-sold">Vendido</span>` : contacto.enlace ? `<a class="button sh-buy" href="${esc(contacto.enlace)}" target="_blank" rel="noopener">${esc(contacto.texto || "Me interesa")}</a>` : "";
   const card = (x) => `<a class="sh-card${x.vendido ? " sold" : ""}" href="/tienda/${esc(x.slug)}/">
-  <span class="sh-img">${x.imagenes?.[0] ? `<img src="${esc(x.imagenes[0])}" alt="" loading="lazy" decoding="async">` : ""}${x.vendido ? `<span class="sh-flag">Vendido</span>` : ""}</span>
+  <span class="sh-img"${x.imagenes?.[0] ? ` style="--bg:url('${esc(x.imagenes[0])}')"` : ""}>${x.imagenes?.[0] ? `<img src="${esc(x.imagenes[0])}" alt="" loading="lazy" decoding="async">` : ""}${x.vendido ? `<span class="sh-flag">Vendido</span>` : ""}</span>
   <span class="sh-info"><small>${esc(x.estado || "")}</small><strong>${esc(x.titulo)}</strong>${x.subtitulo ? `<em>${esc(x.subtitulo)}</em>` : ""}<b class="sh-price">${precio(x)}</b></span>
 </a>`;
   write("tienda/index.html", layout({
