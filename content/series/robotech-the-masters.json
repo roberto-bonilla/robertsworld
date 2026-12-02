@@ -3,6 +3,8 @@
   "original": "Chōjikū Kidan Southern Cross",
   "tipo": "TV Anime",
   "anio": 1984,
+  "anioTexto": "1984",
+  "orden": 1984.1,
   "episodios": 24,
   "estado": "Finalizado",
   "generos": [
@@ -14,11 +16,10 @@
   "estudio": "Harmony Gold / Tatsunoko Production",
   "poster": "/images/series/robotech-the-masters.webp",
   "banner": "/images/series/robotech-the-masters-banner.webp",
-  "descripcion": "Quince años después de la guerra contra los Zentraedi, los Maestros Robotech, los antiguos amos de aquel imperio, llegan a la Tierra en busca de la matriz de protocultura. Frente a ellos está el Ejército de la Cruz del Sur y, en primera línea, la impulsiva Dana Sterling, hija de Max y Miriya, al mando del 15.º escuadrón de mechas.\n\nEs la segunda saga de *Robotech* (episodios 37 al 60), adaptada de la serie japonesa *Southern Cross* de Tatsunoko (1984), con más intriga, romances imposibles y una de las heroínas más queridas de la serie.",
+  "descripcion": "Quince años después de la guerra contra los Zentraedi, los Maestros Robotech, los antiguos amos de aquel imperio, llegan a la Tierra en busca de la matriz de protocultura. Frente a ellos está el Ejército de la Cruz del Sur y, en primera línea, la impulsiva Dana Sterling, hija de Max y Miriya, al mando del 15.º escuadrón de mechas.\n\nEs la segunda saga de _Robotech_ (episodios 37 al 60), adaptada de la serie japonesa _Southern Cross_ de Tatsunoko (1984), con más intriga, romances imposibles y una de las heroínas más queridas de la serie.\n\n**Descargar:**\n\n[https://cript.to/folder/sgqTQYf7](https://cript.to/folder/sgqTQYf7)",
+  "trailer": "",
+  "agregado": "2026-12-02T10:55:04-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-02T10:55:04-06:00",
-  "anioTexto": "1984",
-  "orden": 1984.1
+  "ocultar": false
 }
