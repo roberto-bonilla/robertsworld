@@ -1,6 +1,6 @@
 {
   "tema": {
-    "modo": "claro",
+    "modo": "oscuro",
     "boton": true
   },
   "colores": {
@@ -8,7 +8,7 @@
     "fondo": "",
     "texto": "",
     "secundario": "",
-    "suave": "",
+    "suave": "#424242",
     "lineas": "",
     "pie": "",
     "acentoOscuro": "",
@@ -51,19 +51,19 @@
         "loUltimo": true,
         "tituloLoUltimo": "Lo último",
         "cantidad": 4,
-        "animeSemana": true,
+        "debajo": 3,
         "sobreMi": false,
         "textoSobreMi": "",
         "lado": "derecha",
         "ocultar": false,
-        "debajo": 3
+        "animeSemana": true
       },
       {
         "tipo": "catalogo",
-        "titulo": "Catálogo de anime",
         "cantidad": 12,
-        "orden": "recientes",
-        "ocultar": false
+        "ocultar": false,
+        "titulo": "Catálogo de anime",
+        "orden": "recientes"
       }
     ]
   },
@@ -72,6 +72,8 @@
     "fecha": true,
     "lectura": true,
     "portada": "",
+    "indice": true,
+    "progreso": true,
     "temas": true,
     "compartir": true,
     "navegacion": true,
