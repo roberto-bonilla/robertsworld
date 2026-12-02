@@ -3,6 +3,8 @@
   "original": "",
   "tipo": "OVA",
   "anio": 1995,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 3,
   "estado": "Finalizado",
   "generos": [
@@ -14,9 +16,10 @@
   "estudio": "Ashi Productions",
   "poster": "/images/series/macross-7-encore.webp",
   "banner": "",
-  "descripcion": "Tres episodios extra de Macross 7 que no se emitieron en televisión. Son historias sueltas de Basara, Mylene y el resto de la flota, para quienes se quedaron con ganas de más Fire Bomber.",
+  "descripcion": "Tres episodios extra de Macross 7 que no se emitieron en televisión. Son historias sueltas de Basara, Mylene y el resto de la flota, para quienes se quedaron con ganas de más Fire Bomber.\n\n**Descargar:**\n\n[https://cript.to/folder/7hBX0urw](https://cript.to/folder/7hBX0urw)",
+  "trailer": "",
+  "agregado": "2026-12-01T13:24:50-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-01T13:24:50-06:00"
+  "ocultar": false
 }
