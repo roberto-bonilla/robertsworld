@@ -8,12 +8,37 @@
   },
   "productos": [
     {
+      "slug": "lucy-cyberpunk-edgerunners-escala-1-7",
+      "titulo": "Lucy, Cyberpunk: Edgerunners · escala 1/7",
+      "subtitulo": "Animester · figura de escala 1/7",
+      "precio": 70000,
+      "moneda": "₡",
+      "precioNota": "Precio fijo",
+      "estado": "Nueva · sellada en su caja",
+      "vendido": false,
+      "imagenes": [],
+      "destacados": [
+        "Nueva, sellada en su caja original",
+        "Escala 1/7, con su base",
+        "Fabricante: Animester",
+        "Escultura detallada y acabados de calidad"
+      ],
+      "incluye": [
+        "Figura de Lucy a escala 1/7",
+        "Base de exhibición",
+        "Caja original, sellada"
+      ],
+      "descripcion": "**Lucy** es la netrunner que robó el corazón de los fans en *Cyberpunk: Edgerunners*, el anime de Studio Trigger ambientado en Night City que se convirtió en un fenómeno mundial.\n\nEsta figura a **escala 1/7** la captura en su pose más icónica, con su chaqueta blanca caída sobre los hombros y su cabello con reflejos de colores. Está **nueva y sellada en su caja**, ideal para tu colección.",
+      "aviso": "**No se aceptan cambios por otras figuras.**",
+      "referencias": []
+    },
+    {
       "slug": "fans-toys-ft-51-troop-builder",
       "titulo": "Fans Toys FT-51 Troop Builder: set de 3 figuras",
       "subtitulo": "Fans Toys · Transformers",
-      "precio": null,
+      "precio": 400000,
       "moneda": "₡",
-      "precioNota": "",
+      "precioNota": "Precio fijo · envío aparte",
       "estado": "Como nuevos · completos",
       "vendido": false,
       "imagenes": [
@@ -24,7 +49,8 @@
         "Completos, con todos sus accesorios",
         "Estado como nuevos",
         "Fabricante: Fans Toys",
-        "Se venden solo como set, no por separado"
+        "Se venden solo como set, no por separado",
+        "El precio no incluye el envío"
       ],
       "incluye": [
         "Las 3 figuras del set, cada una con sus accesorios originales"
