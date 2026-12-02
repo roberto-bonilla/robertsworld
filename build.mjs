@@ -708,11 +708,12 @@ for (const s of SECTIONS) {
   for (const x of pelis) { const k = x.fecha ? x.fecha.slice(0, 7) : "pendiente"; (porMes[k] ||= []).push(x); }
   const mesTitulo = (k) => k === "pendiente" ? "Fecha por confirmar" : `${MES_LARGO[Number(k.slice(5, 7)) - 1]} ${k.slice(0, 4)}`;
   const peliCard = (x) => {
-    const [y, m, d] = String(x.fecha || "").split("-").map(Number);
     const ext = x.enlace && /^https?:/.test(x.enlace);
-    const inner = `<span class="px-date"><b>${d || "?"}</b><small>${m ? MESES[m - 1] : ""}</small></span>
-    <span class="px-body"><span class="px-tag${/prime|netflix|disney|max|apple|streaming/i.test(x.plataforma || "") ? " stream" : ""}">${esc(x.plataforma || "Cines")}</span><strong>${esc(x.titulo)}</strong>${x.descripcion ? `<span class="px-desc">${esc(x.descripcion)}</span>` : ""}${x.enlace ? `<span class="px-more">${ext ? "Ver tráiler ↗" : "Leer nota →"}</span>` : ""}</span>`;
-    return x.enlace ? `<a class="px-card" href="${esc(x.enlace)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>` : `<div class="px-card">${inner}</div>`;
+    const stream = /prime|netflix|disney|max|apple|streaming/i.test(x.plataforma || "");
+    const [y] = String(x.fecha || "").split("-");
+    const inner = `<span class="ct-poster">${x.poster ? `<img src="${esc(x.poster)}" alt="" loading="lazy" decoding="async" width="360" height="540">` : `<span class="px-ph"><b>${esc(x.titulo)}</b></span>`}<span class="ct-badge">${esc(fechaCorta(x.fecha))}${y ? " " + y : ""}</span><span class="tp-tag px-plat${stream ? " stream" : ""}">${esc(x.plataforma || "Cines")}</span></span>
+  <strong>${esc(x.titulo)}</strong>${x.descripcion ? `<span class="px-desc">${esc(x.descripcion)}</span>` : ""}${x.enlace ? `<span class="px-more">${ext ? "Ver tráiler ↗" : "Leer nota →"}</span>` : ""}`;
+    return x.enlace ? `<a class="ct-card px-movie" href="${esc(x.enlace)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>` : `<div class="ct-card px-movie">${inner}</div>`;
   };
   const T = TEMPORADA || {};
   const anime = (T.items || []).filter((x) => x && x.titulo && x.poster);
@@ -727,8 +728,8 @@ for (const s of SECTIONS) {
     body: `${pageHead("Agenda", P.titulo || "Próximamente", P.subtitulo || "")}
 <nav class="px-tabs" aria-label="Secciones"><a href="#peliculas">🎬 Películas</a><a href="#anime">✨ Anime</a></nav>
 <section id="peliculas" class="px-sec">
-  <h2 class="rule-title">Películas en imagen real</h2>
-  ${Object.entries(porMes).map(([k, xs]) => `<h3 class="px-month">${esc(mesTitulo(k))}</h3><div class="px-grid">${xs.map(peliCard).join("")}</div>`).join("") || `<p class="empty">Pronto agregaremos los próximos estrenos.</p>`}
+  ${pelis.length ? `<div class="ct ct-strip tp px-anime"><div class="ct-top"><div><h2 class="ct-title">Películas en imagen real</h2><p class="tp-sub">Los estrenos de cine y streaming de los próximos meses.</p></div></div>
+  <div class="ct-grid">${pelis.map(peliCard).join("")}</div></div>` : `<p class="empty">Pronto agregaremos los próximos estrenos.</p>`}
 </section>
 <section id="anime" class="px-sec">
   ${anime.length ? `<div class="ct ct-strip tp px-anime"><div class="ct-top"><div><h2 class="ct-title">${esc(T.titulo || "Anime de la próxima temporada")}</h2><p class="tp-sub">${esc(T.subtitulo || "")} · Se actualiza solo cada día con datos de AniList.</p></div><span class="tp-note">Toca un póster para ver su tráiler</span></div>

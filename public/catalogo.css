@@ -115,3 +115,12 @@
 .ct-card:hover .tp-play, .ct-card:focus-visible .tp-play { opacity: 1; scale: 1; }
 .hb + .hb .tp { margin-top: .5rem; }
 @media (hover: none) { .tp-play { opacity: .85; scale: .8; } .tp-note { display: none; } }
+
+/* Próximamente: películas con póster */
+.px-movie .px-desc { font-size: .8rem; line-height: 1.45; color: var(--ct-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: -.25rem; }
+.px-movie .px-more { font-size: .8rem; font-weight: 700; color: var(--ct-hi); }
+.px-plat { background: rgb(15 20 36 / .85); color: #e8ecf2; backdrop-filter: blur(4px); }
+.px-plat.stream { background: #2dd4bf; color: #062421; }
+.px-ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; background: radial-gradient(120% 80% at 50% 0%, #2a3556, #10162a 70%); }
+.px-ph b { font-size: 1.15rem; line-height: 1.2; color: #f5b83d; letter-spacing: .02em; text-transform: uppercase; }
+div.px-movie:hover { transform: none; }

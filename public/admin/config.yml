@@ -578,6 +578,7 @@ collections:
             fields:
               - { label: Título, name: titulo, widget: string }
               - { label: Fecha de estreno, name: fecha, widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD/MM/YYYY }
+              - { label: Póster, name: poster, widget: image, required: false, media_folder: /content/images/proximamente, public_folder: /images/proximamente, hint: "Vertical (2:3). Si no hay, se muestra una tarjeta con el título." }
               - { label: Dónde se estrena, name: plataforma, widget: string, default: Cines, hint: "Por ejemplo: Cines, Prime Video, Netflix, Disney+." }
               - { label: Descripción corta, name: descripcion, widget: text, required: false }
               - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false, hint: "Opcional. Un enlace a tu nota (/posts/...) o al tráiler en YouTube." }

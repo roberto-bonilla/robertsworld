@@ -6,6 +6,7 @@
       "titulo": "Avengers: Doomsday",
       "fecha": "2026-12-18",
       "plataforma": "Cines",
+      "poster": "/images/proximamente/avengers-doomsday.webp",
       "descripcion": "Los Vengadores contra el Doctor Doom, con Robert Downey Jr. de regreso a Marvel, esta vez como el villano.",
       "enlace": ""
     },
@@ -13,6 +14,7 @@
       "titulo": "Dune: Parte Tres",
       "fecha": "2026-12-18",
       "plataforma": "Cines",
+      "poster": "/images/proximamente/dune-parte-tres.webp",
       "descripcion": "Denis Villeneuve cierra su trilogía de Dune adaptando El Mesías de Dune.",
       "enlace": ""
     },
@@ -20,6 +22,7 @@
       "titulo": "Jumanji: Open World",
       "fecha": "2026-12-25",
       "plataforma": "Cines",
+      "poster": "/images/proximamente/jumanji-open-world.webp",
       "descripcion": "La tercera aventura moderna dentro del videojuego más peligroso del mundo.",
       "enlace": ""
     },
@@ -27,6 +30,7 @@
       "titulo": "Sonic the Hedgehog 4",
       "fecha": "2027-03-19",
       "plataforma": "Cines",
+      "poster": "/images/proximamente/sonic-4.webp",
       "descripcion": "El erizo azul de SEGA vuelve a la pantalla grande en su cuarta película.",
       "enlace": ""
     },
@@ -34,6 +38,7 @@
       "titulo": "Godzilla x Kong: Supernova",
       "fecha": "2027-03-26",
       "plataforma": "Cines",
+      "poster": "/images/proximamente/godzilla-x-kong-supernova.webp",
       "descripcion": "Nuevo capítulo del MonsterVerse con los dos titanes más famosos del cine.",
       "enlace": ""
     },
@@ -41,6 +46,7 @@
       "titulo": "Spaceballs: The New One",
       "fecha": "2027-04-23",
       "plataforma": "Cines",
+      "poster": "/images/proximamente/spaceballs-the-new-one.webp",
       "descripcion": "La secuela de la legendaria parodia de Star Wars de Mel Brooks, casi 40 años después.",
       "enlace": ""
     },
@@ -48,6 +54,7 @@
       "titulo": "The Legend of Zelda",
       "fecha": "2027-04-30",
       "plataforma": "Cines",
+      "poster": "/images/proximamente/legend-of-zelda.webp",
       "descripcion": "La primera película en imagen real de Zelda, coproducida por Nintendo y Sony Pictures.",
       "enlace": ""
     },
@@ -55,6 +62,7 @@
       "titulo": "Voltron",
       "fecha": "2027-05-05",
       "plataforma": "Prime Video",
+      "poster": "/images/proximamente/voltron.webp",
       "descripcion": "El defensor del universo en imagen real, con Henry Cavill. Directo a streaming, sin pasar por cines.",
       "enlace": "/posts/voltron-trailer-1/"
     },
@@ -62,6 +70,7 @@
       "titulo": "Star Wars: Starfighter",
       "fecha": "2027-05-28",
       "plataforma": "Cines",
+      "poster": "/images/proximamente/star-wars-starfighter.webp",
       "descripcion": "Una nueva historia de Star Wars dirigida por Shawn Levy y protagonizada por Ryan Gosling.",
       "enlace": ""
     },
@@ -69,6 +78,7 @@
       "titulo": "Cómo entrenar a tu dragón 2",
       "fecha": "2027-06-11",
       "plataforma": "Cines",
+      "poster": "/images/proximamente/como-entrenar-a-tu-dragon-2.webp",
       "descripcion": "La secuela en imagen real del éxito de 2025, con Hipo y Chimuelo de regreso.",
       "enlace": ""
     },
@@ -76,6 +86,7 @@
       "titulo": "Man of Tomorrow",
       "fecha": "2027-07-09",
       "plataforma": "Cines",
+      "poster": "",
       "descripcion": "La continuación del Superman de James Gunn, dentro del nuevo universo de DC.",
       "enlace": ""
     }
