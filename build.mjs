@@ -508,7 +508,10 @@ const renderBlock = {
   destacado(b) {
     const top = posts.find((p) => p.pinned) || posts[0];
     if (!top) return "";
-    const rest = posts.filter((p) => p !== top);
+    const others = posts.filter((p) => p !== top);
+    const nBelow = b.debajo === undefined ? 2 : Math.max(0, Math.min(4, Number(b.debajo) || 0));
+    const below = others.slice(0, nBelow);
+    const rest = others.slice(nBelow);
     const aside = [
       on(b.loUltimo) ? `<h2 class="rule-title">${esc(b.tituloLoUltimo || "Lo último")}</h2>
     ${rest.slice(0, num(b.cantidad, 1, 10) || 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
@@ -516,6 +519,7 @@ const renderBlock = {
       b.sobreMi === true ? `<p class="about-box"><b>${esc(site.title)}</b> ${esc(b.textoSobreMi || site.description)}</p>` : "",
     ].filter(Boolean).join("\n    ");
     return `<section class="front${aside ? "" : " solo"}${b.lado === "izquierda" ? " left" : ""}">
+  <div class="front-main">
   <article class="lead-story">
     <a class="lead-cover" href="${top.url}" tabindex="-1" aria-hidden="true">${coverInner(top, true)}</a>
     ${kicker(top)}
@@ -523,6 +527,8 @@ const renderBlock = {
     <p class="dek">${esc(top.description)}</p>
     <div class="meta">${byline(top)}</div>
   </article>
+  ${below.length ? `<div class="front-below">${below.map((p) => `<article class="fb-card"><a class="fb-cover" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p)}</a>${kicker(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><div class="meta">${timeTag(p)}<span>${p.minutes} min</span></div></article>`).join("")}</div>` : ""}
+  </div>
   ${aside ? `<aside class="latest">
     ${aside}
   </aside>` : ""}

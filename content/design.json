@@ -55,7 +55,8 @@
         "sobreMi": false,
         "textoSobreMi": "",
         "lado": "derecha",
-        "ocultar": false
+        "ocultar": false,
+        "debajo": 2
       },
       {
         "tipo": "catalogo",
