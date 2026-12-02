@@ -203,6 +203,7 @@ const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace
     ...SECTIONS.map((s) => [`/${s.slug}/`, s.title]),
     ["/articulos/", "Artículos"],
     ["/proximamente/", "Próximamente"],
+    ["/videojuegos/", "Videojuegos"],
     ["/descargas/", "Descargas"],
     ["/tienda/", "Tienda"],
   ];
@@ -723,12 +724,12 @@ for (const s of SECTIONS) {
 </a>`;
   write("proximamente/index.html", layout({
     title: "Próximamente", urlPath: "/proximamente/",
-    description: "Estrenos que vienen: películas en imagen real y anime de la próxima temporada.",
+    description: "Estrenos que vienen: películas y anime de la próxima temporada.",
     head: `<link rel="stylesheet" href="/catalogo.css">`,
     body: `${pageHead("Agenda", P.titulo || "Próximamente", P.subtitulo || "")}
 <nav class="px-tabs" aria-label="Secciones"><a href="#peliculas">🎬 Películas</a><a href="#anime">✨ Anime</a></nav>
 <section id="peliculas" class="px-sec">
-  ${pelis.length ? `<div class="ct ct-strip tp px-anime"><div class="ct-top"><div><h2 class="ct-title">Películas en imagen real</h2><p class="tp-sub">Los estrenos de cine y streaming de los próximos meses.</p></div></div>
+  ${pelis.length ? `<div class="ct ct-strip tp px-anime"><div class="ct-top"><div><h2 class="ct-title">Películas</h2><p class="tp-sub">Los estrenos de cine y streaming de los próximos meses.</p></div></div>
   <div class="ct-grid">${pelis.map(peliCard).join("")}</div></div>` : `<p class="empty">Pronto agregaremos los próximos estrenos.</p>`}
 </section>
 <section id="anime" class="px-sec">
@@ -741,6 +742,44 @@ for (const s of SECTIONS) {
     description: "La tienda de Robert's World.",
     body: `${pageHead("Tienda", "Tienda", "")}
 <div class="shop-soon"><span class="shop-ico" aria-hidden="true">🛒</span><h2>Estamos preparando algo especial</h2><p>Muy pronto vas a encontrar aquí figuras, coleccionables y artículos geek seleccionados. ¡Vuelve pronto!</p><a class="button" href="/proximamente/">Mientras tanto, mira lo que se viene →</a></div>`,
+  }));
+}
+
+// Videojuegos: tops de Nintendo, PlayStation y Steam + recomps (content/juegos.json, se actualiza con scripts/juegos.mjs)
+{
+  const J = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/juegos.json"), "utf8")); } catch { return {}; } })();
+  const fechaLarga = (f) => { const [y, m, d] = String(f || "").split("-").map(Number); return m ? `${d} ${MESES[m - 1]} ${y}` : ""; };
+  const dias = (f) => (Date.now() - new Date(f + "T12:00:00Z")) / 864e5;
+  const top = (key, cls, icon) => {
+    const T = J[key]; const items = (T?.items || []).filter((x) => x && x.titulo).slice(0, 5);
+    if (!items.length) return "";
+    return `<section id="${key}" class="gm-top ${cls}">
+  <div class="gm-head"><span class="gm-ico" aria-hidden="true">${icon}</span><div><h2>${esc(T.titulo)}</h2>${T.fuente ? `<p>${esc(T.fuente)}</p>` : ""}</div></div>
+  <ol class="gm-row">${items.map((x, i) => { const tag = x.enlace ? "a" : "div"; return `<li><${tag} class="gm-card"${x.enlace ? ` href="${esc(x.enlace)}" target="_blank" rel="noopener"` : ""}><span class="gm-cover">${x.imagen ? `<img src="${esc(x.imagen)}" alt="" loading="lazy" decoding="async" width="460" height="690">` : ""}<b class="gm-rank">${i + 1}</b></span><strong>${esc(x.titulo)}</strong></${tag}></li>`; }).join("")}</ol>
+</section>`;
+  };
+  const R = J.recomps || {};
+  const avances = (R.avances || []).slice(0, 12);
+  const recomps = avances.length ? `<section id="recomps" class="gm-recomps">
+  <div class="archive-head"><h2 class="rule-title">${esc(R.titulo || "Recomps")}</h2></div>
+  ${R.intro ? `<p class="gm-intro">${esc(R.intro)}</p>` : ""}
+  <div class="gm-rgrid">${avances.map((a) => { const f = a.fechaVersion || a.actividad; const nuevo = f && dias(f) <= 14; return `<a class="gm-rc" href="${esc(a.enlace)}" target="_blank" rel="noopener">
+    <span class="gm-rc-top"><span class="gm-con">${esc(a.consola || "")}</span>${nuevo ? `<span class="gm-new">Nuevo</span>` : ""}</span>
+    <strong>${esc(a.juego)}</strong>
+    <span class="gm-rc-meta">${a.version ? `Versión <b>${esc(a.version)}</b> · ${esc(fechaLarga(a.fechaVersion))}` : `Último avance: ${esc(fechaLarga(a.actividad))}`}</span>
+    <span class="gm-rc-foot"><span>★ ${a.estrellas || 0}</span><span>Ver en GitHub ↗</span></span>
+  </a>`; }).join("")}</div>
+  <p class="gm-note">Se actualiza solo cada día con los avances que publican los proyectos.</p>
+</section>` : "";
+  const notas = posts.filter((p) => p.tags.some((t) => /videojuego|recomp|gaming|nintendo|playstation|steam/i.test(t))).slice(0, 6);
+  write("videojuegos/index.html", layout({
+    title: "Videojuegos", urlPath: "/videojuegos/",
+    description: "Top 5 de Nintendo, PlayStation 5 y Steam, y las novedades de los recomps.",
+    body: `${pageHead("Sección", J.titulo || "Videojuegos", J.subtitulo || "")}
+<nav class="px-tabs" aria-label="Secciones"><a href="#nintendo">Nintendo</a><a href="#playstation">PlayStation 5</a><a href="#steam">Steam</a><a href="#recomps">Recomps</a>${notas.length ? `<a href="#noticias">Noticias</a>` : ""}</nav>
+<div class="gm-tops">${top("nintendo", "nin", "🎮")}${top("playstation", "ps", "🎮")}${top("steam", "stm", "🖥️")}</div>
+${recomps}
+${notas.length ? `<section id="noticias" class="archive"><div class="archive-head"><h2 class="rule-title">Noticias de videojuegos</h2></div><div class="cards">${notas.map(postCard).join("")}</div></section>` : ""}`,
   }));
 }
 
@@ -831,6 +870,7 @@ const urls = [
   ["/", latest], ["/articulos/", latest], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
   ["/proximamente/", ""],
+  ["/videojuegos/", ""],
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),
 ];

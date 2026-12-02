@@ -582,6 +582,74 @@ collections:
               - { label: Dónde se estrena, name: plataforma, widget: string, default: Cines, hint: "Por ejemplo: Cines, Prime Video, Netflix, Disney+." }
               - { label: Descripción corta, name: descripcion, widget: text, required: false }
               - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false, hint: "Opcional. Un enlace a tu nota (/posts/...) o al tráiler en YouTube." }
+  - name: juegos
+    label: Videojuegos
+    description: Los top 5 de Nintendo y PlayStation (el de Steam y los recomps se actualizan solos cada día).
+    files:
+      - name: juegos
+        label: Sección Videojuegos
+        file: content/juegos.json
+        format: json
+        fields:
+          - { label: Título de la página, name: titulo, widget: string, default: Videojuegos }
+          - { label: Texto debajo del título, name: subtitulo, widget: text, required: false }
+          - label: Top 5 de Nintendo
+            name: nintendo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Fuente o fecha del ranking, name: fuente, widget: string, required: false }
+              - label: Juegos (en orden, del 1 al 5)
+                name: items
+                widget: list
+                max: 5
+                summary: "{{titulo}}"
+                fields:
+                  - { label: Nombre del juego, name: titulo, widget: string }
+                  - { label: Portada, name: imagen, widget: image, required: false, media_folder: /content/images/juegos, public_folder: /images/juegos, hint: "Opcional: si la dejas vacía, el sitio la busca solo al día siguiente." }
+                  - { label: Enlace (tienda o nota), name: enlace, widget: string, required: false }
+          - label: Top 5 de PlayStation
+            name: playstation
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Fuente o fecha del ranking, name: fuente, widget: string, required: false }
+              - label: Juegos (en orden, del 1 al 5)
+                name: items
+                widget: list
+                max: 5
+                summary: "{{titulo}}"
+                fields:
+                  - { label: Nombre del juego, name: titulo, widget: string }
+                  - { label: Portada, name: imagen, widget: image, required: false, media_folder: /content/images/juegos, public_folder: /images/juegos, hint: "Opcional: si la dejas vacía, el sitio la busca solo al día siguiente." }
+                  - { label: Enlace (tienda o nota), name: enlace, widget: string, required: false }
+          - label: Top 5 de Steam (automático)
+            name: steam
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Fuente, name: fuente, widget: string, required: false }
+              - { label: Juegos, name: items, widget: list, required: false, fields: [{ label: Nombre, name: titulo, widget: string }, { label: Portada, name: imagen, widget: string, required: false }, { label: Enlace, name: enlace, widget: string, required: false }] }
+          - label: Recomps
+            name: recomps
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto de introducción, name: intro, widget: text, required: false }
+              - label: Proyectos que se siguen
+                name: proyectos
+                widget: list
+                summary: "{{juego}} ({{consola}})"
+                hint: Cada día el sitio revisa estos proyectos en GitHub y muestra sus últimas versiones.
+                fields:
+                  - { label: Juego, name: juego, widget: string }
+                  - { label: Consola, name: consola, widget: string, default: N64 }
+                  - { label: Proyecto en GitHub (usuario/repositorio), name: repo, widget: string }
+              - { label: Avances (automático), name: avances, widget: list, required: false, fields: [{ label: Juego, name: juego, widget: string }, { label: Consola, name: consola, widget: string, required: false }, { label: Repo, name: repo, widget: string, required: false }, { label: Versión, name: version, widget: string, required: false }, { label: Fecha de versión, name: fechaVersion, widget: string, required: false }, { label: Última actividad, name: actividad, widget: string, required: false }, { label: Estrellas, name: estrellas, widget: number, required: false }, { label: Enlace, name: enlace, widget: string, required: false }] }
   - name: paginas
     label: Páginas y ajustes
     files:

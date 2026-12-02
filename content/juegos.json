@@ -1,0 +1,270 @@
+{
+  "titulo": "Videojuegos",
+  "subtitulo": "Lo más jugado en Nintendo, PlayStation y Steam, y lo último del mundo de los recomps.",
+  "nintendo": {
+    "titulo": "Top 5 de Nintendo Switch 2",
+    "fuente": "eShop de Switch 2, semana del 22 de noviembre de 2026",
+    "items": [
+      {
+        "titulo": "The Legend of Zelda: Ocarina of Time",
+        "imagen": "/images/juegos/nintendo-the-legend-of-zelda-ocarina-of-time.webp",
+        "enlace": ""
+      },
+      {
+        "titulo": "Nintendo Switch Sports Resort",
+        "imagen": "/images/juegos/nintendo-nintendo-switch-sports-resort.webp",
+        "enlace": ""
+      },
+      {
+        "titulo": "The Binding of Isaac: Repentance",
+        "imagen": "/images/juegos/nintendo-the-binding-of-isaac-repentance.webp",
+        "enlace": ""
+      },
+      {
+        "titulo": "Call of Duty: Modern Warfare 4",
+        "imagen": "/images/juegos/nintendo-call-of-duty-modern-warfare-4.webp",
+        "enlace": ""
+      },
+      {
+        "titulo": "Mario Kart World",
+        "imagen": "/images/juegos/nintendo-mario-kart-world.webp",
+        "enlace": ""
+      }
+    ]
+  },
+  "playstation": {
+    "titulo": "Top 5 de PlayStation 5",
+    "fuente": "Más descargados de PlayStation Store en EE. UU. y Canadá, octubre de 2026",
+    "items": [
+      {
+        "titulo": "Call of Duty: Modern Warfare 4",
+        "imagen": "/images/juegos/playstation-call-of-duty-modern-warfare-4.webp",
+        "enlace": ""
+      },
+      {
+        "titulo": "BeamNG.drive",
+        "imagen": "/images/juegos/playstation-beamng-drive.webp",
+        "enlace": ""
+      },
+      {
+        "titulo": "EA Sports FC 27",
+        "imagen": "/images/juegos/playstation-ea-sports-fc-27.webp",
+        "enlace": ""
+      },
+      {
+        "titulo": "Phantom Blade Zero",
+        "imagen": "/images/juegos/playstation-phantom-blade-zero.webp",
+        "enlace": ""
+      },
+      {
+        "titulo": "Madden NFL 27",
+        "imagen": "/images/juegos/playstation-madden-nfl-27.webp",
+        "enlace": ""
+      }
+    ]
+  },
+  "steam": {
+    "titulo": "Top 5 de Steam",
+    "fuente": "Más vendidos de Steam, se actualiza cada día",
+    "items": [
+      {
+        "titulo": "Warhammer 40,000: Dawn of War IV",
+        "imagen": "/images/juegos/steam-2272360.webp",
+        "enlace": "https://store.steampowered.com/app/2272360/"
+      },
+      {
+        "titulo": "ROB RUN",
+        "imagen": "/images/juegos/steam-4262460.webp",
+        "enlace": "https://store.steampowered.com/app/4262460/"
+      },
+      {
+        "titulo": "Tom Clancy's Rainbow Six Siege",
+        "imagen": "/images/juegos/steam-359550.webp",
+        "enlace": "https://store.steampowered.com/app/359550/"
+      },
+      {
+        "titulo": "Zenless Zone Zero",
+        "imagen": "/images/juegos/steam-4162040.webp",
+        "enlace": "https://store.steampowered.com/app/4162040/"
+      },
+      {
+        "titulo": "AION 2",
+        "imagen": "/images/juegos/steam-3393110.webp",
+        "enlace": "https://store.steampowered.com/app/3393110/"
+      }
+    ]
+  },
+  "recomps": {
+    "titulo": "Recomps: clásicos que reviven en PC",
+    "intro": "Los recomps son versiones nativas para PC de juegos clásicos, creadas «traduciendo» el código original. Corren a más cuadros por segundo, en pantalla ancha y con mejoras modernas. Para jugarlos necesitas tu propia copia del juego original.",
+    "proyectos": [
+      {
+        "juego": "The Legend of Zelda: Majora's Mask",
+        "consola": "N64",
+        "repo": "Zelda64Recomp/Zelda64Recomp"
+      },
+      {
+        "juego": "Banjo-Kazooie",
+        "consola": "N64",
+        "repo": "BanjoRecomp/BanjoRecomp"
+      },
+      {
+        "juego": "Pokémon Snap",
+        "consola": "N64",
+        "repo": "JackandBeans/Snap64Recomp"
+      },
+      {
+        "juego": "Harvest Moon 64",
+        "consola": "N64",
+        "repo": "HarvestMoon64Recomp/HarvestMoon64Recomp"
+      },
+      {
+        "juego": "Conker's Bad Fur Day",
+        "consola": "N64",
+        "repo": "Conker64Recomp/conker64-recompiled"
+      },
+      {
+        "juego": "Jet Force Gemini",
+        "consola": "N64",
+        "repo": "VibinToast/JetForceGemini-Recompiled"
+      },
+      {
+        "juego": "Star Wars: Rogue Squadron",
+        "consola": "N64",
+        "repo": "MikeSemicolonD/RogueSquadron64Recomp"
+      },
+      {
+        "juego": "Sin and Punishment",
+        "consola": "N64",
+        "repo": "wootbeer/snprecomp"
+      },
+      {
+        "juego": "Castlevania: Legacy of Darkness",
+        "consola": "N64",
+        "repo": "fliperama86/cvlod_recomp"
+      },
+      {
+        "juego": "Sonic Unleashed",
+        "consola": "Xbox 360",
+        "repo": "hedge-dev/UnleashedRecomp"
+      },
+      {
+        "juego": "N64: Recompiled (la herramienta)",
+        "consola": "Herramienta",
+        "repo": "N64Recomp/N64Recomp"
+      }
+    ],
+    "avances": [
+      {
+        "juego": "Pokémon Snap",
+        "consola": "N64",
+        "repo": "JackandBeans/Snap64Recomp",
+        "version": "v1.1.9",
+        "fechaVersion": "2026-11-30",
+        "actividad": "2026-11-30",
+        "estrellas": 143,
+        "enlace": "https://github.com/JackandBeans/Snap64Recomp/releases/tag/v1.1.9"
+      },
+      {
+        "juego": "Star Wars: Rogue Squadron",
+        "consola": "N64",
+        "repo": "MikeSemicolonD/RogueSquadron64Recomp",
+        "version": "v1.0.1",
+        "fechaVersion": "2026-11-29",
+        "actividad": "2026-12-02",
+        "estrellas": 60,
+        "enlace": "https://github.com/MikeSemicolonD/RogueSquadron64Recomp/releases/tag/v1.0.1"
+      },
+      {
+        "juego": "Sin and Punishment",
+        "consola": "N64",
+        "repo": "wootbeer/snprecomp",
+        "version": "0.2.12",
+        "fechaVersion": "2026-11-19",
+        "actividad": "2026-11-22",
+        "estrellas": 110,
+        "enlace": "https://github.com/wootbeer/snprecomp/releases/tag/0.2.12"
+      },
+      {
+        "juego": "Jet Force Gemini",
+        "consola": "N64",
+        "repo": "VibinToast/JetForceGemini-Recompiled",
+        "version": "v1.3.2",
+        "fechaVersion": "2026-10-30",
+        "actividad": "2026-11-03",
+        "estrellas": 49,
+        "enlace": "https://github.com/VibinToast/JetForceGemini-Recompiled/releases/tag/v1.3.2"
+      },
+      {
+        "juego": "Castlevania: Legacy of Darkness",
+        "consola": "N64",
+        "repo": "fliperama86/cvlod_recomp",
+        "version": "v0.2.29",
+        "fechaVersion": "2026-10-23",
+        "actividad": "2026-10-23",
+        "estrellas": 152,
+        "enlace": "https://github.com/fliperama86/cvlod_recomp/releases/tag/v0.2.29"
+      },
+      {
+        "juego": "Harvest Moon 64",
+        "consola": "N64",
+        "repo": "HarvestMoon64Recomp/HarvestMoon64Recomp",
+        "version": "v1.2.2",
+        "fechaVersion": "2026-09-25",
+        "actividad": "2026-11-09",
+        "estrellas": 186,
+        "enlace": "https://github.com/HarvestMoon64Recomp/HarvestMoon64Recomp/releases/tag/v1.2.2"
+      },
+      {
+        "juego": "Conker's Bad Fur Day",
+        "consola": "N64",
+        "repo": "Conker64Recomp/conker64-recompiled",
+        "version": "v0.1.0-beta",
+        "fechaVersion": "2026-08-27",
+        "actividad": "2026-11-16",
+        "estrellas": 40,
+        "enlace": "https://github.com/Conker64Recomp/conker64-recompiled/releases/tag/v0.1.0-beta"
+      },
+      {
+        "juego": "Banjo-Kazooie",
+        "consola": "N64",
+        "repo": "BanjoRecomp/BanjoRecomp",
+        "version": "v1.0.2",
+        "fechaVersion": "2026-07-31",
+        "actividad": "2026-09-25",
+        "estrellas": 2161,
+        "enlace": "https://github.com/BanjoRecomp/BanjoRecomp/releases/tag/v1.0.2"
+      },
+      {
+        "juego": "The Legend of Zelda: Majora's Mask",
+        "consola": "N64",
+        "repo": "Zelda64Recomp/Zelda64Recomp",
+        "version": "v1.2.2",
+        "fechaVersion": "2025-08-27",
+        "actividad": "2026-09-25",
+        "estrellas": 7787,
+        "enlace": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2"
+      },
+      {
+        "juego": "N64: Recompiled (la herramienta)",
+        "consola": "Herramienta",
+        "repo": "N64Recomp/N64Recomp",
+        "version": "mod-tool-release",
+        "fechaVersion": "2025-05-04",
+        "actividad": "2026-11-03",
+        "estrellas": 8468,
+        "enlace": "https://github.com/N64Recomp/N64Recomp/releases/tag/mod-tool-release"
+      },
+      {
+        "juego": "Sonic Unleashed",
+        "consola": "Xbox 360",
+        "repo": "hedge-dev/UnleashedRecomp",
+        "version": "v1.0.3",
+        "fechaVersion": "2025-04-03",
+        "actividad": "2026-11-28",
+        "estrellas": 5450,
+        "enlace": "https://github.com/hedge-dev/UnleashedRecomp/releases/tag/v1.0.3"
+      }
+    ]
+  }
+}

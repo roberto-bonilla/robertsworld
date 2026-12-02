@@ -538,3 +538,36 @@ a.px-card:hover { border-color: var(--accent); translate: 0 -3px; box-shadow: 0 
 .brand-main { display: flex; align-items: center; gap: .5rem; }
 .brand-lema { font-size: .62rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: .22rem; }
 @media (max-width: 380px) { .brand-lema { letter-spacing: .12em; } }
+
+/* Videojuegos */
+.gm-tops { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
+.gm-top { --gm: #2dd4bf; position: relative; overflow: hidden; padding: clamp(1.1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); background: linear-gradient(135deg, color-mix(in srgb, var(--gm) 16%, var(--surface)), var(--surface) 55%); scroll-margin-top: 90px; }
+.gm-top::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--gm); }
+.gm-top.nin { --gm: #e60012; } .gm-top.ps { --gm: #2e6bff; } .gm-top.stm { --gm: #66c0f4; }
+.gm-head { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.25rem; }
+.gm-ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 10px; background: color-mix(in srgb, var(--gm) 22%, transparent); font-size: 1.3rem; }
+.gm-head h2 { margin: 0; font-size: 1.3rem; }
+.gm-head p { margin: .15rem 0 0; color: var(--muted); font-size: .85rem; }
+.gm-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.gm-card { display: flex; flex-direction: column; gap: .55rem; color: var(--ink); }
+.gm-cover { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 10px; background: var(--soft); box-shadow: 0 10px 24px -12px rgb(0 0 0 / .6); transition: translate .3s, box-shadow .3s; }
+.gm-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale .4s; }
+a.gm-card:hover .gm-cover { translate: 0 -4px; box-shadow: 0 0 0 2px var(--gm), 0 16px 30px -12px color-mix(in srgb, var(--gm) 70%, transparent); }
+a.gm-card:hover .gm-cover img { scale: 1.05; }
+.gm-rank { position: absolute; left: .5rem; bottom: .25rem; font-size: 3.2rem; font-weight: 900; line-height: 1; color: #fff; -webkit-text-stroke: 2px var(--gm); text-shadow: 0 4px 14px rgb(0 0 0 / .7); font-style: italic; }
+.gm-card strong { font-size: .9rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+a.gm-card:hover strong { color: var(--gm); }
+.gm-recomps { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
+.gm-intro { color: var(--muted); max-width: 70ch; margin: -.25rem 0 1.5rem; }
+.gm-rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+.gm-rc { display: flex; flex-direction: column; gap: .45rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: calc(var(--radius) + 2px); background: var(--surface); color: var(--ink); transition: border-color .25s, translate .25s; }
+.gm-rc:hover { border-color: var(--accent2, var(--accent)); translate: 0 -3px; }
+.gm-rc-top { display: flex; justify-content: space-between; align-items: center; }
+.gm-con { font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .5rem; border-radius: 5px; background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--muted); }
+.gm-new { font-size: .66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .5rem; border-radius: 5px; background: var(--accent2, var(--accent)); color: #062421; }
+.gm-rc strong { font-size: 1.05rem; line-height: 1.3; }
+.gm-rc-meta { color: var(--muted); font-size: .86rem; }
+.gm-rc-meta b { color: var(--ink); }
+.gm-rc-foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: .4rem; font-size: .8rem; font-weight: 600; color: var(--accent); }
+.gm-note { color: var(--muted); font-size: .82rem; margin-top: 1rem; }
+@media (max-width: 760px) { .gm-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x mandatory; } .gm-row li { scroll-snap-align: start; } }
