@@ -3,6 +3,8 @@
   "original": "",
   "tipo": "OVA",
   "anio": 2002,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 5,
   "estado": "Finalizado",
   "generos": [
@@ -14,9 +16,10 @@
   "estudio": "Satelight",
   "poster": "/images/series/macross-zero.webp",
   "banner": "/images/series/macross-zero-banner.webp",
-  "descripcion": "Año 2008, un año antes del lanzamiento del Macross. La Tierra está en plena guerra de unificación y el piloto Shin Kudo cae en Mayan, una isla del Pacífico que vive al margen del mundo moderno. Allí conoce a Sara, una sacerdotisa, y a su hermana Mao, mientras ambos bandos buscan un secreto alienígena escondido en la isla.\n\nEs la precuela de toda la saga, y sus combates aéreos en 3D siguen viéndose muy bien.",
+  "descripcion": "Año 2008, un año antes del lanzamiento del Macross. La Tierra está en plena guerra de unificación y el piloto Shin Kudo cae en Mayan, una isla del Pacífico que vive al margen del mundo moderno. Allí conoce a Sara, una sacerdotisa, y a su hermana Mao, mientras ambos bandos buscan un secreto alienígena escondido en la isla.\n\nEs la precuela de toda la saga, y sus combates aéreos en 3D siguen viéndose muy bien.\n\n**Descargar:**\n\n[https://cript.to/folder/sh9tuBtB](https://cript.to/folder/sh9tuBtB)",
+  "trailer": "",
+  "agregado": "2026-12-01T13:24:50-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-01T13:24:50-06:00"
+  "ocultar": false
 }
