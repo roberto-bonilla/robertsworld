@@ -1,6 +1,6 @@
-# Actualiza todos los días la sección «Lo que se viene» con los datos de AniList.
+# Actualiza todos los días «Lo que se viene» (anime, AniList) y las películas de «Próximamente» (Wikipedia + IMDb).
 # Si algo cambió (orden, fechas, títulos nuevos), guarda el cambio y Cloudflare publica el sitio solo.
-name: Actualizar «Lo que se viene»
+name: Actualizar estrenos (anime y películas)
 
 on:
   schedule:
@@ -23,14 +23,16 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: node scripts/temporada.mjs 12
+      - run: node scripts/proximamente.mjs
+        continue-on-error: true
       - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/temporada.json content/images/temporada
+          git add content/temporada.json content/images/temporada content/proximamente.json content/images/proximamente
           if git diff --cached --quiet; then
             echo "Sin cambios."
           else
-            git commit -m "Lo que se viene: actualización automática desde AniList"
+            git commit -m "Estrenos: actualización automática (anime y películas)"
             git push
           fi

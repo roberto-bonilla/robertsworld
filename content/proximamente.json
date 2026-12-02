@@ -16,7 +16,8 @@
       "plataforma": "Cines",
       "poster": "/images/proximamente/dune-parte-tres.webp",
       "descripcion": "Denis Villeneuve cierra su trilogía de Dune adaptando El Mesías de Dune.",
-      "enlace": ""
+      "enlace": "",
+      "original": "Dune: Part Three"
     },
     {
       "titulo": "Jumanji: Open World",
@@ -25,6 +26,15 @@
       "poster": "/images/proximamente/jumanji-open-world.webp",
       "descripcion": "La tercera aventura moderna dentro del videojuego más peligroso del mundo.",
       "enlace": ""
+    },
+    {
+      "titulo": "Children of Blood and Bone",
+      "fecha": "2027-01-15",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/children-of-blood-and-bone.webp",
+      "descripcion": "Hijos de sangre y hueso es una próxima película estadounidense de fantasía de 2027 dirigida por Gina Prince-Bythewood, quien coescribió el guion con Tomi Adeyemi, basado en la novela de Adeyemi de 2018.",
+      "enlace": "",
+      "auto": true
     },
     {
       "titulo": "Sonic the Hedgehog 4",
@@ -80,7 +90,8 @@
       "plataforma": "Cines",
       "poster": "/images/proximamente/como-entrenar-a-tu-dragon-2.webp",
       "descripcion": "La secuela en imagen real del éxito de 2025, con Hipo y Chimuelo de regreso.",
-      "enlace": ""
+      "enlace": "",
+      "original": "How to Train Your Dragon 2"
     },
     {
       "titulo": "Man of Tomorrow",
@@ -89,6 +100,24 @@
       "poster": "",
       "descripcion": "La continuación del Superman de James Gunn, dentro del nuevo universo de DC.",
       "enlace": ""
+    },
+    {
+      "titulo": "A Minecraft Movie Squared",
+      "fecha": "2027-07-23",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/a-minecraft-movie-squared.webp",
+      "descripcion": "A Minecraft Movie Squared es una próxima película de fantasía y aventura basada en el videojuego Minecraft de 2011.",
+      "enlace": "",
+      "auto": true
+    },
+    {
+      "titulo": "A Quiet Place Part III",
+      "fecha": "2027-07-30",
+      "plataforma": "Cines",
+      "poster": "",
+      "descripcion": "A Quiet Place Part III es una próxima película estadounidense de terror postapocalíptico escrito y dirigido por John Krasinski.",
+      "enlace": "",
+      "auto": true
     }
   ]
 }
