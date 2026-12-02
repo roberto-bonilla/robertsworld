@@ -16,7 +16,9 @@
       "precioNota": "Precio fijo · envío aparte",
       "estado": "Nueva · sellada en su caja",
       "vendido": false,
-      "imagenes": [],
+      "imagenes": [
+        "/images/tienda/lucy-cyberpunk-edgerunners-1-7.webp"
+      ],
       "destacados": [
         "Nueva, sellada en su caja original",
         "Escala 1/7, con su base",
