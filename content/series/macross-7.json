@@ -3,6 +3,8 @@
   "original": "",
   "tipo": "TV Anime",
   "anio": 1994,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 49,
   "estado": "Finalizado",
   "generos": [
@@ -15,9 +17,10 @@
   "estudio": "Ashi Productions",
   "poster": "/images/series/macross-7.webp",
   "banner": "/images/series/macross-7-banner.webp",
-  "descripcion": "Año 2045. La flota de colonización Macross 7 viaja por la galaxia buscando un nuevo hogar. Nekki Basara, guitarrista de la banda Fire Bomber, se niega a disparar: cuando hay batalla, sube a su Valkyrie a cantarle al enemigo.\n\nEs la Macross más ruidosa, rara y rockera, y por eso mismo una de las más queridas. Las canciones de Fire Bomber se quedan en la cabeza.",
+  "descripcion": "Año 2045. La flota de colonización Macross 7 viaja por la galaxia buscando un nuevo hogar. Nekki Basara, guitarrista de la banda Fire Bomber, se niega a disparar: cuando hay batalla, sube a su Valkyrie a cantarle al enemigo.\n\nEs la Macross más ruidosa, rara y rockera, y por eso mismo una de las más queridas. Las canciones de Fire Bomber se quedan en la cabeza.\n\n**Descargar:**\n\n[https://cript.to/folder/cxrMnFMF](https://cript.to/folder/cxrMnFMF)",
+  "trailer": "",
+  "agregado": "2026-12-01T13:24:50-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-01T13:24:50-06:00"
+  "ocultar": false
 }
