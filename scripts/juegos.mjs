@@ -42,6 +42,13 @@ async function portadaImdb(titulo) {
   return hit ? hit.i.imageUrl : "";
 }
 
+async function portadaClasica(titulo) {
+  const r = await fetch(`https://v3.sg.media-imdb.com/suggestion/x/${encodeURIComponent(titulo.toLowerCase())}.json`, { headers: UA });
+  const list = ((await r.json()).d || []).filter((x) => x.qid === "videoGame" && x.i?.imageUrl);
+  const exact = list.filter((x) => norm(x.l) === norm(titulo)).sort((a, b) => (a.y || 9999) - (b.y || 9999));
+  return (exact[0] || list[0])?.i.imageUrl || "";
+}
+
 // 1) Steam: más vendidos (solo juegos)
 try {
   const r = await fetch("https://store.steampowered.com/search/results/?filter=topsellers&category1=998&cc=us&l=spanish&json=1&count=15", { headers: UA });
@@ -88,12 +95,15 @@ for (const k of ["nintendo", "playstation"]) {
 const GH = { "User-Agent": "RobertsWorldBlog", Accept: "application/vnd.github+json", ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
 const avances = [];
 for (const p of J.recomps?.proyectos || []) {
+  if (p.consola !== "Herramienta" && !(p.imagen && fs.existsSync("content" + p.imagen))) {
+    try { const u = await portadaClasica(p.buscar || p.juego.replace(/\s*\(.*\)$/, "")); if (u) p.imagen = await guardar(u, `${DIR}/recomp-${slug(p.juego)}.webp`); } catch (e) { console.error("Portada recomp", p.juego, e.message); }
+  }
   try {
     const rel = await (await fetch(`https://api.github.com/repos/${p.repo}/releases?per_page=1`, { headers: GH })).json();
     const repo = await (await fetch(`https://api.github.com/repos/${p.repo}`, { headers: GH })).json();
     const last = Array.isArray(rel) && rel[0];
     avances.push({
-      juego: p.juego, consola: p.consola, repo: p.repo,
+      juego: p.juego, consola: p.consola, repo: p.repo, imagen: p.imagen || "",
       version: last ? last.tag_name : "", fechaVersion: last ? last.published_at.slice(0, 10) : "",
       actividad: (repo.pushed_at || "").slice(0, 10), estrellas: repo.stargazers_count || 0,
       enlace: last ? last.html_url : `https://github.com/${p.repo}`,
@@ -104,7 +114,7 @@ for (const p of J.recomps?.proyectos || []) {
 if (avances.length) J.recomps.avances = avances.sort((a, b) => (b.fechaVersion || b.actividad).localeCompare(a.fechaVersion || a.actividad));
 
 // Borra imágenes que ya nadie usa
-const usadas = new Set(["steam", "nintendo", "playstation"].flatMap((k) => (J[k]?.items || []).map((x) => x.imagen && path.basename(x.imagen))).filter(Boolean));
+const usadas = new Set([...["steam", "nintendo", "playstation"].flatMap((k) => (J[k]?.items || []).map((x) => x.imagen)), ...(J.recomps?.proyectos || []).map((p) => p.imagen)].filter(Boolean).map((f) => path.basename(f)));
 for (const f of fs.readdirSync(DIR)) if (!usadas.has(f)) fs.rmSync(path.join(DIR, f));
 
 fs.writeFileSync(FILE, JSON.stringify(J, null, 2) + "\n");

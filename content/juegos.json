@@ -101,52 +101,62 @@
       {
         "juego": "The Legend of Zelda: Majora's Mask",
         "consola": "N64",
-        "repo": "Zelda64Recomp/Zelda64Recomp"
+        "repo": "Zelda64Recomp/Zelda64Recomp",
+        "imagen": "/images/juegos/recomp-the-legend-of-zelda-majora-s-mask.webp"
       },
       {
         "juego": "Banjo-Kazooie",
         "consola": "N64",
-        "repo": "BanjoRecomp/BanjoRecomp"
+        "repo": "BanjoRecomp/BanjoRecomp",
+        "imagen": "/images/juegos/recomp-banjo-kazooie.webp"
       },
       {
         "juego": "Pokémon Snap",
         "consola": "N64",
-        "repo": "JackandBeans/Snap64Recomp"
+        "repo": "JackandBeans/Snap64Recomp",
+        "imagen": "/images/juegos/recomp-pokemon-snap.webp"
       },
       {
         "juego": "Harvest Moon 64",
         "consola": "N64",
-        "repo": "HarvestMoon64Recomp/HarvestMoon64Recomp"
+        "repo": "HarvestMoon64Recomp/HarvestMoon64Recomp",
+        "imagen": "/images/juegos/recomp-harvest-moon-64.webp"
       },
       {
         "juego": "Conker's Bad Fur Day",
         "consola": "N64",
-        "repo": "Conker64Recomp/conker64-recompiled"
+        "repo": "Conker64Recomp/conker64-recompiled",
+        "imagen": "/images/juegos/recomp-conker-s-bad-fur-day.webp"
       },
       {
         "juego": "Jet Force Gemini",
         "consola": "N64",
-        "repo": "VibinToast/JetForceGemini-Recompiled"
+        "repo": "VibinToast/JetForceGemini-Recompiled",
+        "imagen": "/images/juegos/recomp-jet-force-gemini.webp"
       },
       {
         "juego": "Star Wars: Rogue Squadron",
         "consola": "N64",
-        "repo": "MikeSemicolonD/RogueSquadron64Recomp"
+        "repo": "MikeSemicolonD/RogueSquadron64Recomp",
+        "imagen": "/images/juegos/recomp-star-wars-rogue-squadron.webp"
       },
       {
         "juego": "Sin and Punishment",
         "consola": "N64",
-        "repo": "wootbeer/snprecomp"
+        "repo": "wootbeer/snprecomp",
+        "imagen": "/images/juegos/recomp-sin-and-punishment.webp"
       },
       {
         "juego": "Castlevania: Legacy of Darkness",
         "consola": "N64",
-        "repo": "fliperama86/cvlod_recomp"
+        "repo": "fliperama86/cvlod_recomp",
+        "imagen": "/images/juegos/recomp-castlevania-legacy-of-darkness.webp"
       },
       {
         "juego": "Sonic Unleashed",
         "consola": "Xbox 360",
-        "repo": "hedge-dev/UnleashedRecomp"
+        "repo": "hedge-dev/UnleashedRecomp",
+        "imagen": "/images/juegos/recomp-sonic-unleashed.webp"
       },
       {
         "juego": "N64: Recompiled (la herramienta)",
@@ -159,6 +169,7 @@
         "juego": "Pokémon Snap",
         "consola": "N64",
         "repo": "JackandBeans/Snap64Recomp",
+        "imagen": "/images/juegos/recomp-pokemon-snap.webp",
         "version": "v1.1.9",
         "fechaVersion": "2026-11-30",
         "actividad": "2026-11-30",
@@ -169,6 +180,7 @@
         "juego": "Star Wars: Rogue Squadron",
         "consola": "N64",
         "repo": "MikeSemicolonD/RogueSquadron64Recomp",
+        "imagen": "/images/juegos/recomp-star-wars-rogue-squadron.webp",
         "version": "v1.0.1",
         "fechaVersion": "2026-11-29",
         "actividad": "2026-12-02",
@@ -179,6 +191,7 @@
         "juego": "Sin and Punishment",
         "consola": "N64",
         "repo": "wootbeer/snprecomp",
+        "imagen": "/images/juegos/recomp-sin-and-punishment.webp",
         "version": "0.2.12",
         "fechaVersion": "2026-11-19",
         "actividad": "2026-11-22",
@@ -189,6 +202,7 @@
         "juego": "Jet Force Gemini",
         "consola": "N64",
         "repo": "VibinToast/JetForceGemini-Recompiled",
+        "imagen": "/images/juegos/recomp-jet-force-gemini.webp",
         "version": "v1.3.2",
         "fechaVersion": "2026-10-30",
         "actividad": "2026-11-03",
@@ -199,6 +213,7 @@
         "juego": "Castlevania: Legacy of Darkness",
         "consola": "N64",
         "repo": "fliperama86/cvlod_recomp",
+        "imagen": "/images/juegos/recomp-castlevania-legacy-of-darkness.webp",
         "version": "v0.2.29",
         "fechaVersion": "2026-10-23",
         "actividad": "2026-10-23",
@@ -209,6 +224,7 @@
         "juego": "Harvest Moon 64",
         "consola": "N64",
         "repo": "HarvestMoon64Recomp/HarvestMoon64Recomp",
+        "imagen": "/images/juegos/recomp-harvest-moon-64.webp",
         "version": "v1.2.2",
         "fechaVersion": "2026-09-25",
         "actividad": "2026-11-09",
@@ -219,6 +235,7 @@
         "juego": "Conker's Bad Fur Day",
         "consola": "N64",
         "repo": "Conker64Recomp/conker64-recompiled",
+        "imagen": "/images/juegos/recomp-conker-s-bad-fur-day.webp",
         "version": "v0.1.0-beta",
         "fechaVersion": "2026-08-27",
         "actividad": "2026-11-16",
@@ -229,6 +246,7 @@
         "juego": "Banjo-Kazooie",
         "consola": "N64",
         "repo": "BanjoRecomp/BanjoRecomp",
+        "imagen": "/images/juegos/recomp-banjo-kazooie.webp",
         "version": "v1.0.2",
         "fechaVersion": "2026-07-31",
         "actividad": "2026-09-25",
@@ -239,6 +257,7 @@
         "juego": "The Legend of Zelda: Majora's Mask",
         "consola": "N64",
         "repo": "Zelda64Recomp/Zelda64Recomp",
+        "imagen": "/images/juegos/recomp-the-legend-of-zelda-majora-s-mask.webp",
         "version": "v1.2.2",
         "fechaVersion": "2025-08-27",
         "actividad": "2026-09-25",
@@ -249,6 +268,7 @@
         "juego": "N64: Recompiled (la herramienta)",
         "consola": "Herramienta",
         "repo": "N64Recomp/N64Recomp",
+        "imagen": "",
         "version": "mod-tool-release",
         "fechaVersion": "2025-05-04",
         "actividad": "2026-11-03",
@@ -259,6 +279,7 @@
         "juego": "Sonic Unleashed",
         "consola": "Xbox 360",
         "repo": "hedge-dev/UnleashedRecomp",
+        "imagen": "/images/juegos/recomp-sonic-unleashed.webp",
         "version": "v1.0.3",
         "fechaVersion": "2025-04-03",
         "actividad": "2026-11-28",

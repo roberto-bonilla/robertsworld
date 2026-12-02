@@ -737,12 +737,48 @@ for (const s of SECTIONS) {
   <div class="ct-grid">${anime.map(animeCard).join("")}</div></div>` : `<p class="empty">Pronto agregaremos los próximos estrenos de anime.</p>`}
 </section>`,
   }));
+  // Tienda (content/tienda.json)
+  const TI = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/tienda.json"), "utf8")); } catch { return {}; } })();
+  const prods = (TI.productos || []).filter((x) => x && x.titulo && x.slug);
+  const precio = (x) => x.precio ? `${esc(x.moneda || "₡")}${String(Math.round(Number(x.precio))).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` : "Consultar";
+  const contacto = TI.contacto || {};
+  const btn = (x) => x.vendido ? `<span class="sh-sold">Vendido</span>` : contacto.enlace ? `<a class="button sh-buy" href="${esc(contacto.enlace)}" target="_blank" rel="noopener">${esc(contacto.texto || "Me interesa")}</a>` : "";
+  const card = (x) => `<a class="sh-card${x.vendido ? " sold" : ""}" href="/tienda/${esc(x.slug)}/">
+  <span class="sh-img">${x.imagenes?.[0] ? `<img src="${esc(x.imagenes[0])}" alt="" loading="lazy" decoding="async">` : ""}${x.vendido ? `<span class="sh-flag">Vendido</span>` : ""}</span>
+  <span class="sh-info"><small>${esc(x.estado || "")}</small><strong>${esc(x.titulo)}</strong>${x.subtitulo ? `<em>${esc(x.subtitulo)}</em>` : ""}<b class="sh-price">${precio(x)}</b></span>
+</a>`;
   write("tienda/index.html", layout({
     title: "Tienda", urlPath: "/tienda/",
-    description: "La tienda de Robert's World.",
-    body: `${pageHead("Tienda", "Tienda", "")}
-<div class="shop-soon"><span class="shop-ico" aria-hidden="true">🛒</span><h2>Estamos preparando algo especial</h2><p>Muy pronto vas a encontrar aquí figuras, coleccionables y artículos geek seleccionados. ¡Vuelve pronto!</p><a class="button" href="/proximamente/">Mientras tanto, mira lo que se viene →</a></div>`,
+    description: TI.subtitulo || "La tienda de Robert's World.",
+    body: `${pageHead("Tienda", TI.titulo || "Tienda", TI.subtitulo || "")}
+${prods.length ? `<section class="sh-grid">${prods.map(card).join("")}</section>` : `<div class="shop-soon"><span class="shop-ico" aria-hidden="true">🛒</span><h2>Estamos preparando algo especial</h2><p>Muy pronto vas a encontrar aquí figuras y coleccionables.</p></div>`}`,
   }));
+  for (const x of prods) {
+    const imgs = x.imagenes || [];
+    write(`tienda/${x.slug}/index.html`, layout({
+      title: x.titulo, urlPath: `/tienda/${x.slug}/`, image: imgs[0],
+      description: `${x.titulo}. ${x.estado || ""}. ${x.vendido ? "Vendido" : precio(x)}.`,
+      body: `<nav class="crumbs"><a href="/tienda/">← Volver a la Tienda</a></nav>
+<article class="sh-prod">
+  <div class="sh-gallery">${imgs.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(x.titulo)}${imgs.length > 1 ? ` (foto ${i + 1})` : ""}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join("")}</div>
+  <div class="sh-side">
+    <p class="kicker">${esc(x.estado || "En venta")}</p>
+    <h1>${esc(x.titulo)}</h1>
+    ${x.subtitulo ? `<p class="sh-sub">${esc(x.subtitulo)}</p>` : ""}
+    <div class="sh-pricebox"><b>${x.vendido ? "Vendido" : precio(x)}</b>${x.precioNota && !x.vendido ? `<span>${esc(x.precioNota)}</span>` : ""}</div>
+    ${(x.destacados || []).length ? `<ul class="sh-points">${x.destacados.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+    ${btn(x)}
+    ${!x.vendido && contacto.nota ? `<p class="sh-contact">${esc(contacto.nota)}</p>` : ""}
+  </div>
+  <div class="sh-body prose">
+    ${md(x.descripcion || "")}
+    ${(x.incluye || []).length ? `<h2>Qué incluye</h2><ol class="sh-list">${x.incluye.map((d) => `<li>${esc(d)}</li>`).join("")}</ol>` : ""}
+    ${x.aviso ? `<div class="sh-warn"><strong>Detalle a tomar en cuenta</strong>${md(x.aviso)}</div>` : ""}
+    ${(x.referencias || []).length ? `<h2>Fotos de referencia</h2><p>Para ver cada figura en detalle, estas galerías muestran la línea completa:</p><ul>${x.referencias.map((r) => `<li><a href="${esc(r.enlace)}" target="_blank" rel="noopener">${esc(r.texto)} ↗</a></li>`).join("")}</ul>` : ""}
+  </div>
+</article>`,
+    }));
+  }
 }
 
 // Videojuegos: tops de Nintendo, PlayStation y Steam + recomps (content/juegos.json, se actualiza con scripts/juegos.mjs)
@@ -763,12 +799,13 @@ for (const s of SECTIONS) {
   const recomps = avances.length ? `<section id="recomps" class="gm-recomps">
   <div class="archive-head"><h2 class="rule-title">${esc(R.titulo || "Recomps")}</h2></div>
   ${R.intro ? `<p class="gm-intro">${esc(R.intro)}</p>` : ""}
-  <div class="gm-rgrid">${avances.map((a) => { const f = a.fechaVersion || a.actividad; const nuevo = f && dias(f) <= 14; return `<a class="gm-rc" href="${esc(a.enlace)}" target="_blank" rel="noopener">
+  <div class="gm-rgrid">${avances.map((a) => { const f = a.fechaVersion || a.actividad; const nuevo = f && dias(f) <= 14; return `<a class="gm-rc${a.imagen ? " has-img" : ""}" href="${esc(a.enlace)}" target="_blank" rel="noopener">
+    ${a.imagen ? `<span class="gm-rc-img"><img src="${esc(a.imagen)}" alt="" loading="lazy" decoding="async" width="460" height="690"></span>` : ""}<span class="gm-rc-txt">
     <span class="gm-rc-top"><span class="gm-con">${esc(a.consola || "")}</span>${nuevo ? `<span class="gm-new">Nuevo</span>` : ""}</span>
     <strong>${esc(a.juego)}</strong>
     <span class="gm-rc-meta">${a.version ? `Versión <b>${esc(a.version)}</b> · ${esc(fechaLarga(a.fechaVersion))}` : `Último avance: ${esc(fechaLarga(a.actividad))}`}</span>
     <span class="gm-rc-foot"><span>★ ${a.estrellas || 0}</span><span>Ver en GitHub ↗</span></span>
-  </a>`; }).join("")}</div>
+  </span></a>`; }).join("")}</div>
   <p class="gm-note">Se actualiza solo cada día con los avances que publican los proyectos.</p>
 </section>` : "";
   const notas = posts.filter((p) => p.tags.some((t) => /videojuego|recomp|gaming|nintendo|playstation|steam/i.test(t))).slice(0, 6);

@@ -650,6 +650,44 @@ collections:
                   - { label: Consola, name: consola, widget: string, default: N64 }
                   - { label: Proyecto en GitHub (usuario/repositorio), name: repo, widget: string }
               - { label: Avances (automático), name: avances, widget: list, required: false, fields: [{ label: Juego, name: juego, widget: string }, { label: Consola, name: consola, widget: string, required: false }, { label: Repo, name: repo, widget: string, required: false }, { label: Versión, name: version, widget: string, required: false }, { label: Fecha de versión, name: fechaVersion, widget: string, required: false }, { label: Última actividad, name: actividad, widget: string, required: false }, { label: Estrellas, name: estrellas, widget: number, required: false }, { label: Enlace, name: enlace, widget: string, required: false }] }
+  - name: tienda
+    label: Tienda
+    description: Los artículos en venta. Marca «Vendido» cuando se venda y el precio se cambia por una etiqueta.
+    files:
+      - name: tienda
+        label: Artículos en venta
+        file: content/tienda.json
+        format: json
+        fields:
+          - { label: Título de la página, name: titulo, widget: string, default: Tienda }
+          - { label: Texto debajo del título, name: subtitulo, widget: text, required: false }
+          - label: Cómo te contactan
+            name: contacto
+            widget: object
+            fields:
+              - { label: Texto del botón, name: texto, widget: string, default: Me interesa }
+              - { label: Enlace del botón, name: enlace, widget: string, required: false, hint: "Por ejemplo https://wa.me/506XXXXXXXX (WhatsApp) o el enlace a tu Instagram. Si lo dejas vacío, no sale el botón." }
+              - { label: Nota debajo del botón, name: nota, widget: string, required: false }
+          - label: Productos
+            name: productos
+            widget: list
+            label_singular: producto
+            summary: "{{titulo}}"
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Dirección (sin espacios ni tildes), name: slug, widget: string, hint: "Ejemplo: figura-sdf1-macross" }
+              - { label: Subtítulo, name: subtitulo, widget: string, required: false }
+              - { label: Precio (solo el número), name: precio, widget: number, value_type: int, required: false }
+              - { label: Moneda, name: moneda, widget: string, default: "₡" }
+              - { label: Nota del precio, name: precioNota, widget: string, required: false, hint: "Ejemplo: Precio fijo, Negociable" }
+              - { label: Estado, name: estado, widget: string, required: false }
+              - { label: Vendido, name: vendido, widget: boolean, default: false }
+              - { label: Fotos, name: imagenes, widget: image, multiple: true, required: false, media_folder: /content/images/tienda, public_folder: /images/tienda }
+              - { label: Puntos destacados, name: destacados, widget: list, required: false }
+              - { label: Qué incluye, name: incluye, widget: list, required: false }
+              - { label: Descripción, name: descripcion, widget: markdown, required: false }
+              - { label: Detalle a tomar en cuenta, name: aviso, widget: markdown, required: false }
+              - { label: Enlaces de referencia, name: referencias, widget: list, required: false, fields: [{ label: Texto, name: texto, widget: string }, { label: Enlace, name: enlace, widget: string }] }
   - name: paginas
     label: Páginas y ajustes
     files:

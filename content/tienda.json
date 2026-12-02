@@ -1,0 +1,47 @@
+{
+  "titulo": "Tienda",
+  "subtitulo": "Figuras y coleccionables de mi colección personal, cuidados como se merecen.",
+  "contacto": {
+    "texto": "Me interesa",
+    "enlace": "",
+    "nota": "Escríbeme para coordinar la compra y la entrega."
+  },
+  "productos": [
+    {
+      "slug": "transformers-junkions-kfc-eavi-metal",
+      "titulo": "Lote completo: los 11 Junkions de Transformers",
+      "subtitulo": "KFC Toys · línea E.A.V.I. Metal · escala Masterpiece",
+      "precio": 710000,
+      "moneda": "₡",
+      "precioNota": "Precio fijo",
+      "estado": "Usado · como nuevo",
+      "vendido": false,
+      "imagenes": ["/images/tienda/junkions-lote-completo.webp"],
+      "destacados": [
+        "Los 11 Junkions completos, incluidos los exclusivos",
+        "Se venden solo como lote, no por separado",
+        "Fabricante: KFC Toys, línea E.A.V.I. Metal",
+        "Escala Masterpiece, unos 20 cm cada figura"
+      ],
+      "incluye": [
+        "Crash Hog (Fase 6A)",
+        "Dumpyard (Fase 6B)",
+        "Castoff (Fase 6C)",
+        "Scraps (Fase 6D)",
+        "Dregs (Fase 6E)",
+        "Gunker (Fase 6F)",
+        "Debris (Fase 6G)",
+        "Wastor Delta (Fase 6H)",
+        "Smithereen (Fase 6I)",
+        "Stogy (Fase 6J)",
+        "Sanford (Fase 6L)"
+      ],
+      "descripcion": "En 1986, *Transformers: La Película* llegó a los cines de todo el mundo y se volvió un clásico. Entre sus personajes más queridos están los **Junkions**, los habitantes del planeta Junkion, un mundo hecho de chatarra. No son Autobots ni Decepticons: son un pueblo propio, con su estilo único y la habilidad de transformarse en motocicletas.\n\nEste es el **lote definitivo**: los 11 Junkions completos, sin que falte ni uno, **incluidos los exclusivos**. Ideal para quien quiere tener al pueblo de Junkion entero en su repisa de una sola vez.",
+      "aviso": "Cada figura lleva unas púas decorativas en las rodillas y, algunas, también en los hombros. Como es sabido, KFC a veces no envía el juego completo de púas. Por eso, **2 de los 11 personajes traen sus púas solo en una de las dos zonas**: en los hombros o en las rodillas.",
+      "referencias": [
+        { "texto": "Fotos de la primera ola (Fase 6A–6F)", "enlace": "https://tformers.com/kfc-toys-eavi-metal-phase-6-toy-photography-by-iamnofire/45193/news.html" },
+        { "texto": "Fotos de la última ola (Fase 6G–6L)", "enlace": "https://news.tfw2005.com/2021/08/11/kfc-toys-e-a-v-i-metal-phase-p-6g-debris-p-6h-wastor-delta-p-6i-smithereen-p-6j-stogy-p-6k-toecutter-p-6l-sanford-438971" }
+      ]
+    }
+  ]
+}
