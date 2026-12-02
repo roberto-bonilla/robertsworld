@@ -506,3 +506,29 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .tp-mini strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .93rem; font-weight: 600; line-height: 1.35; margin-top: .15rem; }
 .tp-mini em { display: block; font-style: normal; color: var(--muted); font-size: .78rem; margin-top: .15rem; }
 .tp-mini:hover strong { color: var(--accent); }
+
+/* Próximamente */
+.px-tabs { display: flex; gap: .6rem; flex-wrap: wrap; margin: 0 0 2rem; }
+.px-tabs a { padding: .55rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; font-size: .92rem; color: var(--ink); background: var(--surface); }
+.px-tabs a:hover { border-color: var(--accent); color: var(--accent); }
+.px-sec { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
+.px-month { margin: 1.75rem 0 .9rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.px-month::first-letter { text-transform: uppercase; }
+.px-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
+.px-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1.1rem; border: 1px solid var(--line); border-radius: calc(var(--radius) + 2px); background: var(--surface); color: var(--ink); transition: border-color .25s, translate .25s, box-shadow .25s; }
+a.px-card:hover { border-color: var(--accent); translate: 0 -3px; box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--accent) 60%, transparent); }
+.px-date { display: grid; place-items: center; align-content: center; height: 64px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); line-height: 1; }
+.px-date b { font-size: 1.6rem; font-weight: 800; }
+.px-date small { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-top: .2rem; }
+.px-body { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.px-body strong { font-size: 1.08rem; line-height: 1.3; }
+.px-tag { align-self: flex-start; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; padding: .2rem .5rem; border-radius: 5px; background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--muted); }
+.px-tag.stream { background: color-mix(in srgb, var(--accent2, var(--accent)) 18%, transparent); color: var(--accent2, var(--accent)); }
+.px-desc { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.px-more { color: var(--accent); font-weight: 600; font-size: .85rem; margin-top: .2rem; }
+.px-anime .ct-grid { margin-top: .5rem; }
+/* Tienda (en preparación) */
+.shop-soon { text-align: center; padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem; border: 1px dashed var(--line); border-radius: calc(var(--radius) + 6px); background: var(--surface); margin-bottom: 3rem; }
+.shop-ico { font-size: 3rem; }
+.shop-soon h2 { margin: .75rem 0 .5rem; }
+.shop-soon p { color: var(--muted); max-width: 46ch; margin: 0 auto 1.5rem; }

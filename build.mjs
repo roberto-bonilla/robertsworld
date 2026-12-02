@@ -202,8 +202,9 @@ const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace
   : [
     ...SECTIONS.map((s) => [`/${s.slug}/`, s.title]),
     ["/articulos/", "Artículos"],
-    ["/wallpapers/", "Wallpapers"],
+    ["/proximamente/", "Próximamente"],
     ["/descargas/", "Descargas"],
+    ["/tienda/", "Tienda"],
   ];
 
 function layout({ title, description = site.description, body, urlPath = "/", type = "website", image, head = "", bodyClass = "" }) {
@@ -697,6 +698,51 @@ for (const s of SECTIONS) {
   }));
 }
 
+// Próximamente: películas en imagen real (content/proximamente.json) y anime (content/temporada.json)
+{
+  const P = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/proximamente.json"), "utf8")); } catch { return {}; } })();
+  const hoy = new Date().toISOString().slice(0, 10);
+  const MES_LARGO = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const pelis = (P.peliculas || []).filter((x) => x && x.titulo && (!x.fecha || x.fecha >= hoy)).sort((a, b) => String(a.fecha || "9999").localeCompare(String(b.fecha || "9999")));
+  const porMes = {};
+  for (const x of pelis) { const k = x.fecha ? x.fecha.slice(0, 7) : "pendiente"; (porMes[k] ||= []).push(x); }
+  const mesTitulo = (k) => k === "pendiente" ? "Fecha por confirmar" : `${MES_LARGO[Number(k.slice(5, 7)) - 1]} ${k.slice(0, 4)}`;
+  const peliCard = (x) => {
+    const [y, m, d] = String(x.fecha || "").split("-").map(Number);
+    const ext = x.enlace && /^https?:/.test(x.enlace);
+    const inner = `<span class="px-date"><b>${d || "?"}</b><small>${m ? MESES[m - 1] : ""}</small></span>
+    <span class="px-body"><span class="px-tag${/prime|netflix|disney|max|apple|streaming/i.test(x.plataforma || "") ? " stream" : ""}">${esc(x.plataforma || "Cines")}</span><strong>${esc(x.titulo)}</strong>${x.descripcion ? `<span class="px-desc">${esc(x.descripcion)}</span>` : ""}${x.enlace ? `<span class="px-more">${ext ? "Ver tráiler ↗" : "Leer nota →"}</span>` : ""}</span>`;
+    return x.enlace ? `<a class="px-card" href="${esc(x.enlace)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>` : `<div class="px-card">${inner}</div>`;
+  };
+  const T = TEMPORADA || {};
+  const anime = (T.items || []).filter((x) => x && x.titulo && x.poster);
+  const animeCard = (x) => `<a class="ct-card" href="${esc(x.trailer || x.enlace || "#")}" target="_blank" rel="noopener">
+  <span class="ct-poster"><img src="${esc(x.poster)}" alt="" loading="lazy" decoding="async" width="360" height="540"><span class="ct-badge">${esc(fechaCorta(x.estreno))}</span><span class="tp-tag${x.secuela ? " seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"}</span>${x.trailer ? `<span class="tp-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>` : ""}</span>
+  <strong>${esc(x.titulo)}</strong>${x.estudio ? `<span class="ct-year">${esc(x.estudio)}</span>` : ""}
+</a>`;
+  write("proximamente/index.html", layout({
+    title: "Próximamente", urlPath: "/proximamente/",
+    description: "Estrenos que vienen: películas en imagen real y anime de la próxima temporada.",
+    head: `<link rel="stylesheet" href="/catalogo.css">`,
+    body: `${pageHead("Agenda", P.titulo || "Próximamente", P.subtitulo || "")}
+<nav class="px-tabs" aria-label="Secciones"><a href="#peliculas">🎬 Películas</a><a href="#anime">✨ Anime</a></nav>
+<section id="peliculas" class="px-sec">
+  <h2 class="rule-title">Películas en imagen real</h2>
+  ${Object.entries(porMes).map(([k, xs]) => `<h3 class="px-month">${esc(mesTitulo(k))}</h3><div class="px-grid">${xs.map(peliCard).join("")}</div>`).join("") || `<p class="empty">Pronto agregaremos los próximos estrenos.</p>`}
+</section>
+<section id="anime" class="px-sec">
+  ${anime.length ? `<div class="ct ct-strip tp px-anime"><div class="ct-top"><div><h2 class="ct-title">${esc(T.titulo || "Anime de la próxima temporada")}</h2><p class="tp-sub">${esc(T.subtitulo || "")} · Se actualiza solo cada día con datos de AniList.</p></div><span class="tp-note">Toca un póster para ver su tráiler</span></div>
+  <div class="ct-grid">${anime.map(animeCard).join("")}</div></div>` : `<p class="empty">Pronto agregaremos los próximos estrenos de anime.</p>`}
+</section>`,
+  }));
+  write("tienda/index.html", layout({
+    title: "Tienda", urlPath: "/tienda/",
+    description: "La tienda de Robert's World.",
+    body: `${pageHead("Tienda", "Tienda", "")}
+<div class="shop-soon"><span class="shop-ico" aria-hidden="true">🛒</span><h2>Estamos preparando algo especial</h2><p>Muy pronto vas a encontrar aquí figuras, coleccionables y artículos geek seleccionados. ¡Vuelve pronto!</p><a class="button" href="/proximamente/">Mientras tanto, mira lo que se viene →</a></div>`,
+  }));
+}
+
 // Wallpapers
 const wallCats = [...new Set(wallpapers.map((w) => w.cat))];
 write("wallpapers/index.html", layout({
@@ -783,6 +829,7 @@ const latest = posts[0] ? day(posts[0].date) : "";
 const urls = [
   ["/", latest], ["/articulos/", latest], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
+  ["/proximamente/", ""],
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),
 ];
