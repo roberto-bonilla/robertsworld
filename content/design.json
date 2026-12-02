@@ -29,13 +29,13 @@
   },
   "cabecera": {
     "texto": "",
+    "lema": "Tu espacio geek-otaku",
     "resaltar": true,
     "logo": "",
     "logoAlto": 32,
     "logoYTexto": true,
     "fija": true,
-    "fondo": "",
-    "lema": "Tu espacio geek-otaku"
+    "fondo": ""
   },
   "aviso": {
     "mostrar": false,
@@ -53,20 +53,20 @@
         "tituloLoUltimo": "Otras publicaciones",
         "cantidad": 4,
         "debajo": 3,
+        "loQueViene": true,
+        "cantidadLoQueViene": 6,
         "sobreMi": false,
         "textoSobreMi": "",
         "lado": "derecha",
         "ocultar": false,
-        "animeSemana": true,
-        "loQueViene": true,
-        "cantidadLoQueViene": 6
+        "animeSemana": true
       },
       {
         "tipo": "temporada",
-        "titulo": "",
-        "subtitulo": "",
         "cantidad": 12,
-        "ocultar": true
+        "ocultar": true,
+        "titulo": "",
+        "subtitulo": ""
       },
       {
         "tipo": "catalogo",
@@ -98,6 +98,6 @@
     "redes": true,
     "texto": "Hecho con café y curiosidad."
   },
-  "css": "",
+  "css": "<meta name=\"google-site-verification\" content=\"-pQL81fb96lFjASNwgU084cbwIjXtilLHJvleUo5uo0\" />",
   "head": ""
 }
