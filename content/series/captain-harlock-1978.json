@@ -3,6 +3,8 @@
   "original": "Uchuu Kaizoku Captain Harlock",
   "tipo": "TV Anime",
   "anio": 1978,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 42,
   "estado": "Finalizado",
   "generos": [
@@ -13,10 +15,11 @@
   "estudio": "Toei Animation",
   "poster": "/images/series/captain-harlock-1978.webp",
   "banner": "/images/series/captain-harlock-1978-banner.webp",
-  "descripcion": "En el año 2977 la humanidad vive adormecida y no ve la amenaza que se acerca a la Tierra. Solo un hombre se levanta: Harlock, el pirata del espacio, que con su nave Arcadia y una tripulación leal lucha bajo su propia bandera por la libertad.\n\nLa serie original basada en el manga de Leiji Matsumoto y dirigida por Rintaro. Un clásico absoluto del anime de ciencia ficción.\n\n**Descargar:**\n\n[https://cript.to/folder/rW5fYnyQ](https://cript.to/folder/rW5fYnyQ)",
+  "descripcion": "En el año 2977 la humanidad vive adormecida y no ve la amenaza que se acerca a la Tierra. Solo un hombre se levanta: Harlock, el pirata del espacio, que con su nave Arcadia y una tripulación leal lucha bajo su propia bandera por la libertad.\n\nLa serie original basada en el manga de Leiji Matsumoto y dirigida por Rintaro. Un clásico absoluto del anime de ciencia ficción.\n\n**Descargar:**\n\n[https://cript.to/folder/TRakCYnV](https://cript.to/folder/TRakCYnV)",
+  "trailer": "",
+  "agregado": "2026-12-01T08:58:08-06:00",
   "wallpapers": "harlock",
-  "donde": [],
   "destacado": true,
   "ocultar": false,
-  "agregado": "2026-12-01T08:58:08-06:00"
+  "donde": []
 }
