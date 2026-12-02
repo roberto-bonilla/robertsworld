@@ -1,5 +1,6 @@
 // Actualiza «Lo que viene»: los animes más esperados de la próxima temporada, según AniList.
 // Uso: node scripts/temporada.mjs [cantidad]   (por defecto 12)
+// Se ejecuta solo todos los días con GitHub Actions (.github/workflows/temporada.yml).
 // Escribe content/temporada.json y guarda los pósters en content/images/temporada/.
 import fs from "node:fs";
 import path from "node:path";
@@ -23,16 +24,18 @@ const res = await fetch("https://graphql.anilist.co", {
   body: JSON.stringify({ query }),
 });
 const list = (await res.json()).data.Page.media.filter((m) => m.coverImage?.extraLarge).slice(0, N);
+if (list.length < 4) { console.error("AniList devolvió muy pocos títulos; no cambio nada."); process.exit(1); }
 
 const dir = "content/images/temporada";
-fs.rmSync(dir, { recursive: true, force: true });
 fs.mkdirSync(dir, { recursive: true });
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 
 const items = [];
+const keep = new Set();
 for (const m of list) {
   const title = m.title.english || m.title.romaji;
   const file = `${dir}/${slug(title)}.webp`;
+  keep.add(path.basename(file));
   const tmp = path.join(dir, "tmp.jpg");
   fs.writeFileSync(tmp, Buffer.from(await (await fetch(m.coverImage.extraLarge, { headers: { "User-Agent": "Mozilla/5.0" } })).arrayBuffer()));
   execFileSync("python", ["-c", `from PIL import Image
@@ -54,8 +57,11 @@ w=min(460,im.width); im=im.resize((w,round(w*im.height/im.width)),Image.LANCZOS)
   console.log("✔", title);
 }
 
+// Borra los pósters de títulos que ya no están en la lista
+for (const f of fs.readdirSync(dir)) if (!keep.has(f)) fs.rmSync(path.join(dir, f));
+
 fs.writeFileSync("content/temporada.json", JSON.stringify({
-  titulo: `Lo que viene: ${NOMBRES[season]} ${year}`,
+  titulo: `Lo que se viene nuevo en anime para ${NOMBRES[season].toLowerCase()} ${year}`,
   subtitulo: "Los estrenos más esperados de la próxima temporada",
   items,
 }, null, 2) + "\n");

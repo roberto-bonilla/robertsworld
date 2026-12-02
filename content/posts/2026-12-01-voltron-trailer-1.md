@@ -62,5 +62,3 @@ La dirección es de **Rawson Marshall Thurber**, que también coescribió el gui
 Junto al tráiler llegó el **póster oficial**, con Voltron gigante detrás de los cinco pilotos y el lema *«No one stands alone»* («Nadie está solo»). La película se estrena el **5 de mayo de 2027**, directo en **Prime Video** y sin pasar por cines.
 
 Faltan unos meses, así que seguramente veremos un segundo tráiler con más acción y, ojalá, la transformación completa. Cuando salga, aquí lo comentamos.
-
-*Si te perdiste lo anterior, aquí está todo lo que se sabía antes del tráiler: [Voltron en live action: lo que sabemos](/posts/voltron-live-action-lo-que-sabemos/).*
