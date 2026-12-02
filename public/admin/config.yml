@@ -402,6 +402,8 @@ collections:
                       - { label: Título de «Lo último», name: tituloLoUltimo, widget: string, default: Lo último, required: false }
                       - { label: Cuántos artículos en «Lo último», name: cantidad, widget: number, value_type: int, min: 1, max: 10, default: 4, required: false }
                       - { label: Publicaciones debajo de la portada, name: debajo, widget: number, value_type: int, min: 0, max: 4, default: 2, required: false, hint: "Cuántas notas se muestran en fila debajo de la nota principal (0 para ninguna)." }
+                      - { label: Mostrar «Lo que viene» en la columna, name: loQueViene, widget: boolean, default: true, required: false, hint: "Estrenos de la próxima temporada, debajo de «Lo último»." }
+                      - { label: Cuántos estrenos en la columna, name: cantidadLoQueViene, widget: number, value_type: int, min: 3, max: 12, default: 6, required: false }
                       - { label: Mostrar cuadro «Sobre mí», name: sobreMi, widget: boolean, default: false }
                       - { label: Texto del cuadro «Sobre mí», name: textoSobreMi, widget: text, required: false }
                       - label: Columna «Lo último» a la

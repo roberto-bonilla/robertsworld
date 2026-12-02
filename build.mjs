@@ -520,6 +520,12 @@ const renderBlock = {
       on(b.loUltimo) ? `<h2 class="rule-title">${esc(b.tituloLoUltimo || "Lo último")}</h2>
     ${rest.slice(0, num(b.cantidad, 1, 10) || 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
     <a class="more-link" href="/articulos/">Ver todos los artículos →</a>` : "",
+      on(b.loQueViene) && TEMPORADA?.items?.length ? (() => {
+        const [t1, t2] = String(TEMPORADA.titulo || "Lo que viene").split(/:\s*/);
+        const list = TEMPORADA.items.filter((x) => x && x.titulo && x.poster).slice(0, num(b.cantidadLoQueViene, 3, 12) || 6);
+        return `<div class="tp-side"><h2 class="rule-title">${esc(t1)}${t2 ? ` <span>${esc(t2)}</span>` : ""}</h2>
+    ${list.map((x) => `<a class="tp-mini" href="${esc(x.trailer || x.enlace || "#")}" target="_blank" rel="noopener"><span class="tp-mini-img"><img src="${esc(x.poster)}" alt="" loading="lazy" decoding="async"></span><span><small class="${x.secuela ? "seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"} · ${esc(fechaCorta(x.estreno))}</small><strong>${esc(x.titulo)}</strong>${x.estudio ? `<em>${esc(x.estudio)}${x.trailer ? " · ▶ Tráiler" : ""}</em>` : ""}</span></a>`).join("")}</div>`;
+      })() : "",
       b.sobreMi === true ? `<p class="about-box"><b>${esc(site.title)}</b> ${esc(b.textoSobreMi || site.description)}</p>` : "",
     ].filter(Boolean).join("\n    ");
     return `<section class="front${aside ? "" : " solo"}${b.lado === "izquierda" ? " left" : ""}">

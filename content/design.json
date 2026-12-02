@@ -56,14 +56,16 @@
         "textoSobreMi": "",
         "lado": "derecha",
         "ocultar": false,
-        "animeSemana": true
+        "animeSemana": true,
+        "loQueViene": true,
+        "cantidadLoQueViene": 6
       },
       {
         "tipo": "temporada",
         "titulo": "",
         "subtitulo": "",
         "cantidad": 12,
-        "ocultar": false
+        "ocultar": true
       },
       {
         "tipo": "catalogo",
