@@ -206,6 +206,7 @@ const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace
     ["/videojuegos/", "Videojuegos"],
     ["/descargas/", "Descargas"],
     ["/tienda/", "Tienda"],
+    ["/enlaces/", "Sobre mí"],
   ];
 
 function layout({ title, description = site.description, body, urlPath = "/", type = "website", image, head = "", bodyClass = "" }) {
