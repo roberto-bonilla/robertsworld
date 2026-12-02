@@ -65,7 +65,7 @@
       "subtitulo": "Fans Toys · escala Masterpiece · Transformers",
       "precio": 150000,
       "moneda": "₡",
-      "precioNota": "Precio fijo",
+      "precioNota": "Envío incluido",
       "estado": "Como nuevo",
       "vendido": false,
       "imagenes": [
@@ -75,7 +75,8 @@
         "Figura completa, con todos sus accesorios",
         "Estado como nuevo",
         "Fabricante: Fans Toys",
-        "Escala Masterpiece"
+        "Escala Masterpiece",
+        "Envío incluido en el precio"
       ],
       "incluye": [
         "Figura FT-40A Hannibal (Cerebros)",
