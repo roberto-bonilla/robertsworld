@@ -285,7 +285,7 @@ const FX_DEFAULTS = { focus: "centro", zoom: "100", effect: "ninguno" };
 const cvAttrs = (p) => Object.entries(p.coverFx || {})
   .filter(([k, v]) => v && String(v) !== FX_DEFAULTS[k])
   .map(([k, v]) => ` data-${k}="${esc(v)}"`).join("");
-const coverImg = (p, eager = false, alt = "") =>
+const coverImg = (p, eager = false, alt = p.title || "") =>
   `<img class="cv" src="${esc(p.cover)}" alt="${esc(alt)}"${cvAttrs(p)}${eager ? "" : ' loading="lazy"'}>`;
 const coverInner = (p, eager = false) => {
   if (p.cover) return coverImg(p, eager);
@@ -526,7 +526,7 @@ const renderBlock = {
         const [t1, t2] = String(TEMPORADA.titulo || "Lo que viene").split(/:\s*/);
         const list = TEMPORADA.items.filter((x) => x && x.titulo && x.poster).slice(0, num(b.cantidadLoQueViene, 3, 12) || 6);
         return `<div class="tp-side"><h2 class="rule-title">${esc(t1)}${t2 ? ` <span>${esc(t2)}</span>` : ""}</h2>
-    ${list.map((x) => `<a class="tp-mini" href="${esc(x.trailer || x.enlace || "#")}" target="_blank" rel="noopener"><span class="tp-mini-img"><img src="${esc(x.poster)}" alt="" loading="lazy" decoding="async"></span><span><small class="${x.secuela ? "seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"} · ${esc(fechaCorta(x.estreno))}</small><strong>${esc(x.titulo)}</strong>${x.estudio ? `<em>${esc(x.estudio)}${x.trailer ? " · ▶ Tráiler" : ""}</em>` : ""}</span></a>`).join("")}</div>`;
+    ${list.map((x) => `<a class="tp-mini" href="${esc(x.trailer || x.enlace || "#")}" target="_blank" rel="noopener"><span class="tp-mini-img"><img src="${esc(x.poster)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async"></span><span><small class="${x.secuela ? "seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"} · ${esc(fechaCorta(x.estreno))}</small><strong>${esc(x.titulo)}</strong>${x.estudio ? `<em>${esc(x.estudio)}${x.trailer ? " · ▶ Tráiler" : ""}</em>` : ""}</span></a>`).join("")}</div>`;
       })() : "",
       b.sobreMi === true ? `<p class="about-box"><b>${esc(site.title)}</b> ${esc(b.textoSobreMi || site.description)}</p>` : "",
     ].filter(Boolean).join("\n    ");
@@ -574,7 +574,7 @@ const renderBlock = {
     return `<section class="ct ct-strip tp" aria-labelledby="tp-title">
   <div class="ct-top"><div><h2 id="tp-title" class="ct-title">${esc(b.titulo || T.titulo || "Lo que viene")}</h2>${(b.subtitulo || T.subtitulo) ? `<p class="tp-sub">${esc(b.subtitulo || T.subtitulo)}</p>` : ""}</div><span class="tp-note">Toca un póster para ver su tráiler</span></div>
   <div class="ct-row">${items.map((x) => `<a class="ct-card" href="${esc(x.trailer || x.enlace || "#")}" target="_blank" rel="noopener">
-  <span class="ct-poster"><img src="${esc(x.poster)}" alt="" loading="lazy" decoding="async" width="360" height="540"><span class="ct-badge">${esc(fechaCorta(x.estreno))}</span><span class="tp-tag${x.secuela ? " seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"}</span>${x.trailer ? `<span class="tp-play">${play}</span>` : ""}</span>
+  <span class="ct-poster"><img src="${esc(x.poster)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" width="360" height="540"><span class="ct-badge">${esc(fechaCorta(x.estreno))}</span><span class="tp-tag${x.secuela ? " seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"}</span>${x.trailer ? `<span class="tp-play">${play}</span>` : ""}</span>
   <strong>${esc(x.titulo)}</strong>${x.estudio ? `<span class="ct-year">${esc(x.estudio)}</span>` : ""}
 </a>`).join("")}</div>
 </section>`;
@@ -712,14 +712,14 @@ for (const s of SECTIONS) {
     const ext = x.enlace && /^https?:/.test(x.enlace);
     const stream = /prime|netflix|disney|max|apple|streaming/i.test(x.plataforma || "");
     const [y] = String(x.fecha || "").split("-");
-    const inner = `<span class="ct-poster">${x.poster ? `<img src="${esc(x.poster)}" alt="" loading="lazy" decoding="async" width="360" height="540">` : `<span class="px-ph"><b>${esc(x.titulo)}</b></span>`}<span class="ct-badge">${esc(fechaCorta(x.fecha))}${y ? " " + y : ""}</span><span class="tp-tag px-plat${stream ? " stream" : ""}">${esc(x.plataforma || "Cines")}</span></span>
+    const inner = `<span class="ct-poster">${x.poster ? `<img src="${esc(x.poster)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" width="360" height="540">` : `<span class="px-ph"><b>${esc(x.titulo)}</b></span>`}<span class="ct-badge">${esc(fechaCorta(x.fecha))}${y ? " " + y : ""}</span><span class="tp-tag px-plat${stream ? " stream" : ""}">${esc(x.plataforma || "Cines")}</span></span>
   <strong>${esc(x.titulo)}</strong>${x.descripcion ? `<span class="px-desc">${esc(x.descripcion)}</span>` : ""}${x.enlace ? `<span class="px-more">${ext ? "Ver tráiler ↗" : "Leer nota →"}</span>` : ""}`;
     return x.enlace ? `<a class="ct-card px-movie" href="${esc(x.enlace)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>` : `<div class="ct-card px-movie">${inner}</div>`;
   };
   const T = TEMPORADA || {};
   const anime = (T.items || []).filter((x) => x && x.titulo && x.poster);
   const animeCard = (x) => `<a class="ct-card" href="${esc(x.trailer || x.enlace || "#")}" target="_blank" rel="noopener">
-  <span class="ct-poster"><img src="${esc(x.poster)}" alt="" loading="lazy" decoding="async" width="360" height="540"><span class="ct-badge">${esc(fechaCorta(x.estreno))}</span><span class="tp-tag${x.secuela ? " seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"}</span>${x.trailer ? `<span class="tp-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>` : ""}</span>
+  <span class="ct-poster"><img src="${esc(x.poster)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" width="360" height="540"><span class="ct-badge">${esc(fechaCorta(x.estreno))}</span><span class="tp-tag${x.secuela ? " seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"}</span>${x.trailer ? `<span class="tp-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>` : ""}</span>
   <strong>${esc(x.titulo)}</strong>${x.estudio ? `<span class="ct-year">${esc(x.estudio)}</span>` : ""}
 </a>`;
   write("proximamente/index.html", layout({
@@ -747,7 +747,7 @@ for (const s of SECTIONS) {
   const waIcon = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg>`;
   const btn = (x) => x.vendido ? `<span class="sh-sold">Vendido</span>` : contacto.enlace ? `<a class="button sh-buy${/wa\.me\//.test(contacto.enlace) ? " wa" : ""}" href="${esc(contactoUrl(x))}" target="_blank" rel="noopener">${/wa\.me\//.test(contacto.enlace) ? waIcon : ""}${esc(contacto.texto || "Me interesa")}</a>` : "";
   const card = (x) => `<a class="sh-card${x.vendido ? " sold" : ""}" href="/tienda/${esc(x.slug)}/">
-  <span class="sh-img"${x.imagenes?.[0] ? ` style="--bg:url('${esc(x.imagenes[0])}')"` : ""}>${x.imagenes?.[0] ? `<img src="${esc(x.imagenes[0])}" alt="" loading="lazy" decoding="async">` : ""}${x.vendido ? `<span class="sh-flag">Vendido</span>` : ""}</span>
+  <span class="sh-img"${x.imagenes?.[0] ? ` style="--bg:url('${esc(x.imagenes[0])}')"` : ""}>${x.imagenes?.[0] ? `<img src="${esc(x.imagenes[0])}" alt="${esc(x.titulo)}" loading="lazy" decoding="async">` : ""}${x.vendido ? `<span class="sh-flag">Vendido</span>` : ""}</span>
   <span class="sh-info"><small>${esc(x.estado || "")}</small><strong>${esc(x.titulo)}</strong>${x.subtitulo ? `<em>${esc(x.subtitulo)}</em>` : ""}<b class="sh-price">${precio(x)}</b></span>
 </a>`;
   write("tienda/index.html", layout({
@@ -803,7 +803,7 @@ ${prods.length ? `<section class="sh-grid">${prods.map(card).join("")}</section>
   <div class="archive-head"><h2 class="rule-title">${esc(R.titulo || "Recomps")}</h2></div>
   ${R.intro ? `<p class="gm-intro">${esc(R.intro)}</p>` : ""}
   <div class="gm-rgrid">${avances.map((a) => { const f = a.fechaVersion || a.actividad; const nuevo = f && dias(f) <= 14; return `<a class="gm-rc${a.imagen ? " has-img" : ""}" href="${esc(a.enlace)}" target="_blank" rel="noopener">
-    ${a.imagen ? `<span class="gm-rc-img"><img src="${esc(a.imagen)}" alt="" loading="lazy" decoding="async" width="460" height="690"></span>` : ""}<span class="gm-rc-txt">
+    ${a.imagen ? `<span class="gm-rc-img"><img src="${esc(a.imagen)}" alt="${esc(a.juego)}" loading="lazy" decoding="async" width="460" height="690"></span>` : ""}<span class="gm-rc-txt">
     <span class="gm-rc-top"><span class="gm-con">${esc(a.consola || "")}</span>${nuevo ? `<span class="gm-new">Nuevo</span>` : ""}</span>
     <strong>${esc(a.juego)}</strong>
     <span class="gm-rc-meta">${a.version ? `Versión <b>${esc(a.version)}</b> · ${esc(fechaLarga(a.fechaVersion))}` : `Último avance: ${esc(fechaLarga(a.actividad))}`}</span>
