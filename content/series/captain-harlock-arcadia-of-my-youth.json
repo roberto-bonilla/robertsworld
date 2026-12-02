@@ -3,6 +3,8 @@
   "original": "Waga Seishun no Arcadia",
   "tipo": "Película",
   "anio": 1982,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 1,
   "estado": "Finalizado",
   "generos": [
@@ -14,9 +16,10 @@
   "estudio": "Toei Animation",
   "poster": "/images/series/arcadia-of-my-youth.webp",
   "banner": "/images/series/arcadia-of-my-youth-banner.webp",
-  "descripcion": "La Tierra ha caído bajo el dominio del Imperio Illumidas. Harlock regresa derrotado a un planeta ocupado y, junto a su amigo el ingeniero Tochiro, decide no arrodillarse ante nadie.\n\nEs la película que cuenta el origen del pirata espacial: cómo nace el Arcadia, de dónde viene la bandera de la calavera y por qué Harlock pelea solo por su propia libertad. Imprescindible para entender al personaje.\n\nDescargar:\n\n[https://cript.to/folder/gSMVSnCu](https://cript.to/folder/gSMVSnCu)",
+  "descripcion": "La Tierra ha caído bajo el dominio del Imperio Illumidas. Harlock regresa derrotado a un planeta ocupado y, junto a su amigo el ingeniero Tochiro, decide no arrodillarse ante nadie.\n\nEs la película que cuenta el origen del pirata espacial: cómo nace el Arcadia, de dónde viene la bandera de la calavera y por qué Harlock pelea solo por su propia libertad. Imprescindible para entender al personaje.\n\n**Descargar:**\n\n[https://cript.to/folder/tEhNqbOL](https://cript.to/folder/tEhNqbOL)",
+  "trailer": "",
+  "agregado": "2026-12-01T13:13:52-06:00",
   "wallpapers": "harlock",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-01T13:13:52-06:00"
+  "ocultar": false
 }
