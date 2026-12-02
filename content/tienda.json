@@ -8,6 +8,32 @@
   },
   "productos": [
     {
+      "slug": "fans-toys-ft-51-troop-builder",
+      "titulo": "Fans Toys FT-51 Troop Builder: set de 3 figuras",
+      "subtitulo": "Fans Toys · Transformers",
+      "precio": null,
+      "moneda": "₡",
+      "precioNota": "",
+      "estado": "Como nuevos · completos",
+      "vendido": false,
+      "imagenes": [
+        "/images/tienda/fans-toys-ft51-troop-builder.webp"
+      ],
+      "destacados": [
+        "Las 3 figuras del set FT-51 Troop Builder",
+        "Completos, con todos sus accesorios",
+        "Estado como nuevos",
+        "Fabricante: Fans Toys",
+        "Se venden solo como set, no por separado"
+      ],
+      "incluye": [
+        "Las 3 figuras del set, cada una con sus accesorios originales"
+      ],
+      "descripcion": "El **FT-51 Troop Builder** de **Fans Toys** reúne a tres guerreros llenos de color en un solo set, con el nivel de detalle, la articulación y los acabados que hicieron de Fans Toys uno de los fabricantes más respetados entre los coleccionistas de Transformers.\n\nLas tres figuras están **como nuevas y completas**, listas para formar escuadrón en tu repisa.",
+      "aviso": "**No se venden por separado:** el set se entrega completo, con las 3 figuras.",
+      "referencias": []
+    },
+    {
       "slug": "fans-toys-ft-40a-hannibal-cerebros",
       "titulo": "Cerebros: Fans Toys FT-40A Hannibal",
       "subtitulo": "Fans Toys · escala Masterpiece · Transformers",
