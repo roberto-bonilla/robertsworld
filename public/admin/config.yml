@@ -249,6 +249,8 @@ collections:
       - { label: Nombre original, name: original, widget: string, required: false }
       - { label: Tipo, name: tipo, widget: select, options: [TV Anime, Película, OVA, ONA, Especial], default: TV Anime }
       - { label: Año, name: anio, widget: number, value_type: int, required: false }
+      - { label: Años a mostrar (opcional), name: anioTexto, widget: string, required: false, hint: "Ejemplo: 1982–1983. Si lo dejas vacío, se muestra el año de arriba." }
+      - { label: Orden dentro de la saga (opcional), name: orden, widget: number, value_type: float, required: false, hint: "Para ordenar la saga distinto al año. Ejemplo: 1, 2, 3." }
       - { label: Episodios, name: episodios, widget: number, value_type: int, required: false }
       - { label: Estado, name: estado, widget: select, options: [Finalizado, En emisión, Próximamente], default: Finalizado }
       - { label: Géneros, name: generos, widget: list, required: false, hint: "Separa con comas. Ej.: Ciencia ficción, Aventura" }

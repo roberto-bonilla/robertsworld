@@ -1,8 +1,8 @@
 {
-  "title": "Robotech: The Masters – Southern Cross",
+  "title": "Robotech - S02 - The Masters",
   "original": "Chōjikū Kidan Southern Cross",
   "tipo": "TV Anime",
-  "anio": 1985,
+  "anio": 1984,
   "episodios": 24,
   "estado": "Finalizado",
   "generos": [
@@ -18,5 +18,7 @@
   "wallpapers": "macross",
   "destacado": false,
   "ocultar": false,
-  "agregado": "2026-12-02T10:55:04-06:00"
+  "agregado": "2026-12-02T10:55:04-06:00",
+  "anioTexto": "1984",
+  "orden": 1984.1
 }

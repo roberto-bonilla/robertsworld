@@ -1,5 +1,5 @@
 {
-  "title": "Robotech (La Saga de Macross)",
+  "title": "Robotech - S01 - Macross Saga",
   "original": "Choujikuu Yousai Macross",
   "tipo": "TV Anime",
   "anio": 1982,
@@ -20,5 +20,7 @@
   "agregado": "2026-12-01T13:24:50-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false
+  "ocultar": false,
+  "anioTexto": "1982–1983",
+  "orden": 1982
 }

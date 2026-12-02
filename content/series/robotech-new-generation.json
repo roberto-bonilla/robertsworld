@@ -1,0 +1,24 @@
+{
+  "title": "Robotech - S03 - New Generation",
+  "original": "Kikou Souseiki Mospeada (Genesis Climber Mospeada)",
+  "tipo": "TV Anime",
+  "anio": 1983,
+  "anioTexto": "1983–1984",
+  "orden": 1984.2,
+  "episodios": 25,
+  "estado": "Finalizado",
+  "generos": [
+    "Mecha",
+    "Ciencia ficción",
+    "Acción",
+    "Drama"
+  ],
+  "estudio": "Harmony Gold / Tatsunoko Production",
+  "poster": "/images/series/robotech-new-generation.webp",
+  "banner": "/images/series/robotech-new-generation-banner.webp",
+  "descripcion": "Los Invid han conquistado la Tierra y la humanidad sobrevive escondida entre las ruinas. Scott Bernard, un soldado de la Fuerza Expedicionaria que regresa del espacio, pierde a su escuadrón en el ataque y emprende un largo viaje hacia Reflex Point, la colmena central de los Invid. En el camino forma un grupo de rebeldes muy distintos entre sí, a bordo de motocicletas que se transforman en armaduras de combate.\n\nEs la tercera saga de *Robotech* (episodios 61 al 85), adaptada de la serie japonesa *Genesis Climber Mospeada* de Tatsunoko (1983–1984): una historia de viaje, pérdida y esperanza que cierra la trilogía clásica.",
+  "wallpapers": "macross",
+  "destacado": false,
+  "ocultar": false,
+  "agregado": "2026-12-02T11:24:40-06:00"
+}
