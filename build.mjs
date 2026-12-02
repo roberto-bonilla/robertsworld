@@ -760,7 +760,7 @@ ${prods.length ? `<section class="sh-grid">${prods.map(card).join("")}</section>
       description: `${x.titulo}. ${x.estado || ""}. ${x.vendido ? "Vendido" : precio(x)}.`,
       body: `<nav class="crumbs"><a href="/tienda/">← Volver a la Tienda</a></nav>
 <article class="sh-prod">
-  <div class="sh-gallery">${imgs.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(x.titulo)}${imgs.length > 1 ? ` (foto ${i + 1})` : ""}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join("")}</div>
+  <div class="sh-gallery">${imgs.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(x.titulo)}${imgs.length > 1 ? ` (foto ${i + 1})` : ""}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join("") || `<div class="sh-noimg"><span aria-hidden="true">📷</span>Foto muy pronto</div>`}</div>
   <div class="sh-side">
     <p class="kicker">${esc(x.estado || "En venta")}</p>
     <h1>${esc(x.titulo)}</h1>

@@ -8,6 +8,30 @@
   },
   "productos": [
     {
+      "slug": "sh-figuarts-broly-dos-ediciones",
+      "titulo": "Broly S.H.Figuarts: dos ediciones, una sola venta",
+      "subtitulo": "Bandai · S.H.Figuarts · Dragon Ball Z",
+      "precio": 135000,
+      "moneda": "₡",
+      "precioNota": "Precio mínimo · envío aparte",
+      "estado": "Como nuevos",
+      "vendido": false,
+      "imagenes": [],
+      "destacados": [
+        "Dos figuras de Broly en un solo lote",
+        "Ambas con su caja original",
+        "Fabricante: Bandai, línea S.H.Figuarts",
+        "El precio no incluye el envío"
+      ],
+      "incluye": [
+        "Broly, edición reedición del 40 aniversario de Dragon Ball (caja roja)",
+        "Broly, edición exclusiva de evento con colores especiales (caja rosa)"
+      ],
+      "descripcion": "Broly, el **Super Saiyajin legendario**, es uno de los villanos más queridos de *Dragon Ball Z*: un poder desbordado que no conoce límites y que se ganó a toda una generación desde su primera película en 1993.\n\nEste lote reúne **dos ediciones de colección** de la línea S.H.Figuarts de Bandai, famosa por su articulación y su nivel de detalle: la **reedición del 40 aniversario** de Dragon Ball y la **edición exclusiva de evento**, con su caja de colores especiales. Ambas están como nuevas y con su empaque original. Una oportunidad ideal para completar tu colección de Dragon Ball de una sola vez.",
+      "aviso": "**¡135 mil por las dos!** Es el precio más bajo, y el envío corre por cuenta del comprador. **No se aceptan cambios por otras figuras.**",
+      "referencias": []
+    },
+    {
       "slug": "transformers-junkions-kfc-eavi-metal",
       "titulo": "Lote completo: los 11 Junkions de Transformers",
       "subtitulo": "KFC Toys · línea E.A.V.I. Metal · escala Masterpiece",
@@ -16,7 +40,9 @@
       "precioNota": "Precio fijo",
       "estado": "Usado · como nuevo",
       "vendido": false,
-      "imagenes": ["/images/tienda/junkions-lote-completo.webp"],
+      "imagenes": [
+        "/images/tienda/junkions-lote-completo.webp"
+      ],
       "destacados": [
         "Los 11 Junkions completos, incluidos los exclusivos",
         "Se venden solo como lote, no por separado",
@@ -39,8 +65,14 @@
       "descripcion": "En 1986, *Transformers: La Película* llegó a los cines de todo el mundo y se volvió un clásico. Entre sus personajes más queridos están los **Junkions**, los habitantes del planeta Junkion, un mundo hecho de chatarra. No son Autobots ni Decepticons: son un pueblo propio, con su estilo único y la habilidad de transformarse en motocicletas.\n\nEste es el **lote definitivo**: los 11 Junkions completos, sin que falte ni uno, **incluidos los exclusivos**. Ideal para quien quiere tener al pueblo de Junkion entero en su repisa de una sola vez.",
       "aviso": "Cada figura lleva unas púas decorativas en las rodillas y, algunas, también en los hombros. Como es sabido, KFC a veces no envía el juego completo de púas. Por eso, **2 de los 11 personajes traen sus púas solo en una de las dos zonas**: en los hombros o en las rodillas.",
       "referencias": [
-        { "texto": "Fotos de la primera ola (Fase 6A–6F)", "enlace": "https://tformers.com/kfc-toys-eavi-metal-phase-6-toy-photography-by-iamnofire/45193/news.html" },
-        { "texto": "Fotos de la última ola (Fase 6G–6L)", "enlace": "https://news.tfw2005.com/2021/08/11/kfc-toys-e-a-v-i-metal-phase-p-6g-debris-p-6h-wastor-delta-p-6i-smithereen-p-6j-stogy-p-6k-toecutter-p-6l-sanford-438971" }
+        {
+          "texto": "Fotos de la primera ola (Fase 6A–6F)",
+          "enlace": "https://tformers.com/kfc-toys-eavi-metal-phase-6-toy-photography-by-iamnofire/45193/news.html"
+        },
+        {
+          "texto": "Fotos de la última ola (Fase 6G–6L)",
+          "enlace": "https://news.tfw2005.com/2021/08/11/kfc-toys-e-a-v-i-metal-phase-p-6g-debris-p-6h-wastor-delta-p-6i-smithereen-p-6j-stogy-p-6k-toecutter-p-6l-sanford-438971"
+        }
       ]
     }
   ]

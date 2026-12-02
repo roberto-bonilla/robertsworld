@@ -637,3 +637,5 @@ a.gm-card:hover strong { color: var(--gm); }
   .nav a { font-size: .86rem; }
   html { scroll-padding-top: 140px; }
 }
+.sh-noimg { display: grid; place-items: center; align-content: center; gap: .5rem; aspect-ratio: 1; border: 1px dashed var(--line); border-radius: calc(var(--radius) + 4px); background: var(--surface); color: var(--muted); font-weight: 600; }
+.sh-noimg span { font-size: 2.5rem; }
