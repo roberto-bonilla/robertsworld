@@ -42,7 +42,9 @@
       "precioNota": "Precio mínimo · envío aparte",
       "estado": "Como nuevos",
       "vendido": false,
-      "imagenes": [],
+      "imagenes": [
+        "/images/tienda/broly-sh-figuarts-dos-ediciones.webp"
+      ],
       "destacados": [
         "Dos figuras de Broly en un solo lote",
         "Ambas con su caja original",
