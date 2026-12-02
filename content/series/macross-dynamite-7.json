@@ -3,6 +3,8 @@
   "original": "",
   "tipo": "OVA",
   "anio": 1997,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 4,
   "estado": "Finalizado",
   "generos": [
@@ -14,9 +16,10 @@
   "estudio": "Ashi Productions",
   "poster": "/images/series/macross-dynamite-7.webp",
   "banner": "/images/series/macross-dynamite-7-banner.webp",
-  "descripcion": "Basara deja la flota y viaja solo a Zola, un planeta cubierto de agua donde se cazan ballenas espaciales. Allí conoce a Elma, una chica que sueña con ser cantante.\n\nCuatro episodios más tranquilos que la serie, con Basara y su guitarra lejos de la guerra.",
+  "descripcion": "Basara deja la flota y viaja solo a Zola, un planeta cubierto de agua donde se cazan ballenas espaciales. Allí conoce a Elma, una chica que sueña con ser cantante.\n\nCuatro episodios más tranquilos que la serie, con Basara y su guitarra lejos de la guerra.\n\n**Descargar:**\n\n[https://cript.to/folder/l7ucPgZ2](https://cript.to/folder/l7ucPgZ2)",
+  "trailer": "",
+  "agregado": "2026-12-01T13:24:50-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-01T13:24:50-06:00"
+  "ocultar": false
 }
