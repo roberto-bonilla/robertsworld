@@ -3,6 +3,8 @@
   "original": "",
   "tipo": "OVA",
   "anio": 1994,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 4,
   "estado": "Finalizado",
   "generos": [
@@ -15,9 +17,10 @@
   "estudio": "Triangle Staff",
   "poster": "/images/series/macross-plus.webp",
   "banner": "/images/series/macross-plus-banner.webp",
-  "descripcion": "Año 2040, planeta Edén. Dos pilotos de prueba que fueron amigos, Isamu Dyson y Guld Bowman, compiten por el proyecto del nuevo caza. Entre ellos reaparece Myung, su amiga de la infancia, ahora productora de Sharon Apple, una cantante virtual que tiene a toda la galaxia hipnotizada.\n\nCon Shinichiro Watanabe en la codirección y música de Yoko Kanno, tiene algunos de los combates aéreos más espectaculares del anime. Para muchos, la mejor de la saga.",
+  "descripcion": "Año 2040, planeta Edén. Dos pilotos de prueba que fueron amigos, Isamu Dyson y Guld Bowman, compiten por el proyecto del nuevo caza. Entre ellos reaparece Myung, su amiga de la infancia, ahora productora de Sharon Apple, una cantante virtual que tiene a toda la galaxia hipnotizada.\n\nCon Shinichiro Watanabe en la codirección y música de Yoko Kanno, tiene algunos de los combates aéreos más espectaculares del anime. Para muchos, la mejor de la saga.\n\n**Descargar:**\n\n[https://cript.to/folder/GMe9ezxC](https://cript.to/folder/GMe9ezxC)",
+  "trailer": "",
+  "agregado": "2026-12-01T13:24:50-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-01T13:24:50-06:00"
+  "ocultar": false
 }
