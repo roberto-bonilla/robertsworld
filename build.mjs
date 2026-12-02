@@ -527,7 +527,7 @@ const renderBlock = {
     <p class="dek">${esc(top.description)}</p>
     <div class="meta">${byline(top)}</div>
   </article>
-  ${below.length ? `<div class="front-below">${below.map((p) => `<article class="fb-card"><a class="fb-cover" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p)}</a>${kicker(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><div class="meta">${timeTag(p)}<span>${p.minutes} min</span></div></article>`).join("")}</div>` : ""}
+  ${below.length ? `<div class="front-below" style="--n:${Math.min(below.length, 3)}">${below.map((p) => `<article class="fb-card"><a class="fb-cover" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p)}</a>${kicker(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><div class="meta">${timeTag(p)}<span>${p.minutes} min</span></div></article>`).join("")}</div>` : ""}
   </div>
   ${aside ? `<aside class="latest">
     ${aside}

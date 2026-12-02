@@ -456,7 +456,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* Notas debajo de la portada */
 .front-main { min-width: 0; }
 .front.solo .front-main { max-width: 920px; }
-.front-below { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid rgba(127,127,127,.25); }
+.front-below { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 1.75rem; margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid rgba(127,127,127,.25); }
 .fb-card .fb-cover { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; margin-bottom: .75rem; container-type: inline-size; }
 .fb-card .fb-cover img, .fb-card .fb-cover .ph { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale .35s ease; }
 .fb-card:hover .fb-cover img { scale: 1.04; }
@@ -464,3 +464,4 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .fb-card h2 a:hover { color: var(--accent); }
 .fb-card .meta { margin-top: .5rem; }
 @media (max-width: 560px) { .front-below { grid-template-columns: 1fr; } }
+@media (min-width: 561px) and (max-width: 1100px) { .front-below[style*="--n:3"] .fb-card h2 { font-size: 1.02rem; } }
