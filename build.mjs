@@ -858,8 +858,8 @@ write("descargas/index.html", layout({
   head: '<link rel="stylesheet" href="/catalogo.css">',
   body: `${pageHead("Recursos", "Descargas", "Acá tienes todas aquellas series que nunca nos cansaremos de volver a ver. ¡Que las disfrutes!")}
 ${catalogSection(SERIES, { esc })}
-<section class="dl-files"><h2 class="rule-title">Archivos</h2>
-<div class="dl-list">${downloads.map(dlItem).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Todavía no hay descargas.</p></div>`}</div></section>`,
+${downloads.length ? `<section class="dl-files"><h2 class="rule-title">Archivos</h2>
+<div class="dl-list">${downloads.map(dlItem).join("")}</div></section>` : ""}`,
 }));
 const seriesOut = renderSeries(SERIES, { esc, write, slugify, md, downloads, wallpapers, dlItem, baseUrl,
   layout: (o) => layout({ ...o, head: '<link rel="stylesheet" href="/catalogo.css">' + (o.head || "") }) });
