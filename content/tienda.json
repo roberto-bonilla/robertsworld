@@ -8,6 +8,32 @@
   },
   "productos": [
     {
+      "slug": "fans-toys-ft-40a-hannibal-cerebros",
+      "titulo": "Cerebros: Fans Toys FT-40A Hannibal",
+      "subtitulo": "Fans Toys · escala Masterpiece · Transformers",
+      "precio": 150000,
+      "moneda": "₡",
+      "precioNota": "Precio fijo",
+      "estado": "Como nuevo",
+      "vendido": false,
+      "imagenes": [
+        "/images/tienda/fans-toys-ft40a-hannibal-cerebros.webp"
+      ],
+      "destacados": [
+        "Figura completa, con todos sus accesorios",
+        "Estado como nuevo",
+        "Fabricante: Fans Toys",
+        "Escala Masterpiece"
+      ],
+      "incluye": [
+        "Figura FT-40A Hannibal (Cerebros)",
+        "Todos sus accesorios originales, incluida su espada"
+      ],
+      "descripcion": "En la era *Headmasters* de Transformers, **Cerebros** era mucho más que un Autobot: era el corazón y la cabeza del gigantesco **Fortress Maximus**, la fortaleza autobot más grande de toda la línea clásica.\n\nEsta es su versión de **Fans Toys**, uno de los fabricantes más respetados en figuras de **escala Masterpiece**, con un diseño fiel a la animación, buena articulación y acabados de calidad. Está **completa y como nueva**, lista para tu repisa.",
+      "aviso": "Se vende tal como aparece en la foto, **completa y en estado como nuevo**.",
+      "referencias": []
+    },
+    {
       "slug": "sh-figuarts-broly-dos-ediciones",
       "titulo": "Broly S.H.Figuarts: dos ediciones, una sola venta",
       "subtitulo": "Bandai · S.H.Figuarts · Dragon Ball Z",
