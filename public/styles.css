@@ -645,3 +645,8 @@ a.gm-card:hover strong { color: var(--gm); }
 .sh-img::before { content: ""; position: absolute; inset: -20px; z-index: -1; background: var(--bg) center / cover; filter: blur(22px) brightness(.45) saturate(1.2); }
 .sh-img img { object-fit: contain; }
 .sh-card:hover .sh-img img { scale: 1.02; }
+
+/* Botón de WhatsApp en las ventas */
+.sh-buy { display: inline-flex; align-items: center; gap: .55rem; }
+.sh-buy.wa { background: #25d366; color: #06301a; font-weight: 800; box-shadow: 0 10px 26px -12px rgb(37 211 102 / .8); }
+.sh-buy.wa:hover { background: #1ebe5b; color: #04230f; }
