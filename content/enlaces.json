@@ -21,20 +21,6 @@
       "destacado": false
     },
     {
-      "icono": "🛒",
-      "texto": "Tienda",
-      "descripcion": "Figuras y coleccionables a la venta",
-      "enlace": "/tienda/",
-      "destacado": false
-    },
-    {
-      "icono": "📼",
-      "texto": "Catálogo de descargas",
-      "descripcion": "Anime clásico, películas y más",
-      "enlace": "/descargas/",
-      "destacado": false
-    },
-    {
       "icono": "🎬",
       "texto": "Próximamente",
       "descripcion": "Estrenos de cine y anime de los próximos meses",
@@ -46,6 +32,20 @@
       "texto": "Videojuegos",
       "descripcion": "Tops de Nintendo, PlayStation y Steam",
       "enlace": "/videojuegos/",
+      "destacado": false
+    },
+    {
+      "icono": "📼",
+      "texto": "Catálogo de descargas",
+      "descripcion": "Anime clásico, películas y más",
+      "enlace": "/descargas/",
+      "destacado": false
+    },
+    {
+      "icono": "🛒",
+      "texto": "Tienda",
+      "descripcion": "Figuras y coleccionables a la venta",
+      "enlace": "/tienda/",
       "destacado": false
     },
     {
