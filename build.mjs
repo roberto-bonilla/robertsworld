@@ -519,7 +519,7 @@ const renderBlock = {
     const below = others.slice(0, nBelow);
     const rest = others.slice(nBelow);
     const aside = [
-      on(b.loUltimo) ? `<h2 class="rule-title">${esc(b.tituloLoUltimo || "Lo último")}</h2>
+      on(b.loUltimo) ? `<h2 class="rule-title">${esc(b.tituloLoUltimo || "Otras publicaciones")}</h2>
     ${rest.slice(0, num(b.cantidad, 1, 10) || 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
     <a class="more-link" href="/articulos/">Ver todos los artículos →</a>` : "",
       on(b.loQueViene) && TEMPORADA?.items?.length ? (() => {
