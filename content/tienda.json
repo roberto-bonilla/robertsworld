@@ -13,7 +13,7 @@
       "subtitulo": "Animester · figura de escala 1/7",
       "precio": 70000,
       "moneda": "₡",
-      "precioNota": "Precio fijo",
+      "precioNota": "Precio fijo · envío aparte",
       "estado": "Nueva · sellada en su caja",
       "vendido": false,
       "imagenes": [],
@@ -21,7 +21,8 @@
         "Nueva, sellada en su caja original",
         "Escala 1/7, con su base",
         "Fabricante: Animester",
-        "Escultura detallada y acabados de calidad"
+        "Escultura detallada y acabados de calidad",
+        "El precio no incluye el envío"
       ],
       "incluye": [
         "Figura de Lucy a escala 1/7",
