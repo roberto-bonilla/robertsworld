@@ -14,11 +14,11 @@
   ],
   "enlaces": [
     {
-      "icono": "💬",
-      "texto": "Escríbeme por WhatsApp",
-      "descripcion": "Consultas, ventas o solo para hablar de anime",
-      "enlace": "https://wa.me/50683106820",
-      "destacado": true
+      "icono": "📰",
+      "texto": "Artículos",
+      "descripcion": "Reseñas, noticias y opiniones",
+      "enlace": "/articulos/",
+      "destacado": false
     },
     {
       "icono": "🛒",
@@ -49,11 +49,11 @@
       "destacado": false
     },
     {
-      "icono": "📰",
-      "texto": "Artículos",
-      "descripcion": "Reseñas, noticias y opiniones",
-      "enlace": "/articulos/",
-      "destacado": false
+      "icono": "💬",
+      "texto": "Escríbeme por WhatsApp",
+      "descripcion": "Consultas, ventas o solo para hablar de anime",
+      "enlace": "https://wa.me/50683106820",
+      "destacado": true
     }
   ]
 }
