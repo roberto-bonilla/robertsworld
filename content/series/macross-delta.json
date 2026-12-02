@@ -3,6 +3,8 @@
   "original": "Macross Δ",
   "tipo": "TV Anime",
   "anio": 2016,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 26,
   "estado": "Finalizado",
   "generos": [
@@ -15,9 +17,10 @@
   "estudio": "Satelight",
   "poster": "/images/series/macross-delta.webp",
   "banner": "/images/series/macross-delta-banner.webp",
-  "descripcion": "Año 2067. Un extraño síndrome vuelve violentas a las personas sin previo aviso, y la única forma de calmarlo es con música. Para eso existe Walküre, un grupo de cantantes que sale a escena en medio de las batallas.\n\nFreyja Wion, una chica de un planeta lejano, quiere unirse al grupo, y Hayate Immelman, un muchacho sin rumbo, termina como piloto. Colores vivos, mucha música y combates muy rápidos.",
+  "descripcion": "Año 2067. Un extraño síndrome vuelve violentas a las personas sin previo aviso, y la única forma de calmarlo es con música. Para eso existe Walküre, un grupo de cantantes que sale a escena en medio de las batallas.\n\nFreyja Wion, una chica de un planeta lejano, quiere unirse al grupo, y Hayate Immelman, un muchacho sin rumbo, termina como piloto. Colores vivos, mucha música y combates muy rápidos.\n\n**Descargar:**\n\n[https://cript.to/folder/Ql9rUjSN](https://cript.to/folder/Ql9rUjSN)",
+  "trailer": "",
+  "agregado": "2026-12-01T13:24:50-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-01T13:24:50-06:00"
+  "ocultar": false
 }
