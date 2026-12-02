@@ -402,6 +402,7 @@ collections:
                     summary: Nota destacada
                     fields:
                       - { label: Mostrar «Lo último», name: loUltimo, widget: boolean, default: true }
+                      - { label: Texto del artículo en la portada (caracteres), name: textoPortada, widget: number, value_type: int, default: 700, required: false, hint: "Cuánto texto de la nota principal se ve en la portada. 0 = solo el resumen." }
                       - { label: Título de «Lo último», name: tituloLoUltimo, widget: string, default: Lo último, required: false }
                       - { label: Cuántos artículos en «Lo último», name: cantidad, widget: number, value_type: int, min: 1, max: 10, default: 4, required: false }
                       - { label: Publicaciones debajo de la portada, name: debajo, widget: number, value_type: int, min: 0, max: 4, default: 2, required: false, hint: "Cuántas notas se muestran en fila debajo de la nota principal (0 para ninguna)." }

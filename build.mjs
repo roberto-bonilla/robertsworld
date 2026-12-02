@@ -538,6 +538,17 @@ const renderBlock = {
     ${kicker(top)}
     <h1><a href="${top.url}">${esc(top.title)}</a></h1>
     <p class="dek">${esc(top.description)}</p>
+    ${(() => {
+      // Primeros párrafos del artículo, hasta unos 700 caracteres (se ajusta en el panel)
+      const max = num(b.textoPortada, 0, 3000) ?? 700;
+      if (!max) return "";
+      // Se saltan tablas (y la nota que va justo debajo), listas y citas
+      const intro = top.html.replace(/<table[\s\S]*?<\/table>\s*(<p>[\s\S]*?<\/p>)?|<(ul|ol|blockquote)[\s>][\s\S]*?<\/\2>/g, "");
+      const paras = [...intro.matchAll(/<p>([\s\S]*?)<\/p>/g)].filter((m) => !/^<em>[\s\S]*<\/em>$/.test(m[1].trim())).map((m) => m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()).filter((t) => t.length > 40 && t !== top.description);
+      const out = []; let n = 0;
+      for (const t of paras) { if (n >= max) break; const cut = n + t.length > max && out.length ? null : t.length > max ? t.slice(0, t.lastIndexOf(" ", max)) + "…" : t; if (!cut) break; out.push(cut); n += cut.length; }
+      return out.length ? `<div class="lead-text">${out.map((t) => `<p>${t}</p>`).join("")}<a class="lead-more" href="${top.url}">Seguir leyendo →</a></div>` : "";
+    })()}
     <div class="meta">${byline(top)}</div>
   </article>
   ${below.length ? `<div class="front-below" style="--n:${Math.min(below.length, 3)}">${below.map((p) => `<article class="fb-card"><a class="fb-cover" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p)}</a>${kicker(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><div class="meta">${timeTag(p)}<span>${p.minutes} min</span></div></article>`).join("")}</div>` : ""}

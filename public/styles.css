@@ -686,3 +686,9 @@ a.gm-card:hover strong { color: var(--gm); }
 .me-socials a { color: var(--muted); }
 .me-socials a:hover { color: var(--accent); }
 @media (max-width: 600px) { .me { margin-top: 1.2rem; } .me-card { padding: 1.8rem 1.1rem 1.4rem; } }
+
+/* Portada: más texto de la nota principal */
+.lead-text { margin-top: .9rem; max-width: 68ch; }
+.lead-text p { margin: 0 0 .75rem; line-height: 1.7; font-size: 1.02rem; }
+.lead-more { display: inline-block; margin-top: .1rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+.lead-more:hover { text-decoration: underline; }
