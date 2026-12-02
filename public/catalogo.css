@@ -104,3 +104,14 @@
 .sr-saga-nav span { color: var(--muted); font-size: .82rem; }
 @media (max-width: 860px) { .ct-filters { grid-template-columns: 1fr 1fr; } .ct-search { flex-basis: 100%; } }
 @media (max-width: 520px) { .sr-saga-nav { grid-template-columns: 1fr; } .sr-saga-nav .next { text-align: left; } }
+
+/* Lo que viene: estrenos de la próxima temporada */
+.tp-sub { margin: .3rem 0 0; color: var(--ct-muted); font-size: .9rem; }
+.tp-note { color: var(--ct-muted); font-size: .82rem; }
+.tp-tag { position: absolute; top: .5rem; left: .5rem; padding: .22rem .55rem; border-radius: 6px; background: var(--ct-hi, #2dd4bf); color: #062421; font-size: .68rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; box-shadow: 0 4px 12px rgb(0 0 0 / .3); }
+.tp-tag.seq { background: #f5b83d; color: #1a1204; }
+.tp-play { position: absolute; inset: 0; margin: auto; width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 50%; background: rgb(0 0 0 / .55); color: #fff; opacity: 0; transition: opacity .25s, scale .25s; scale: .85; backdrop-filter: blur(4px); }
+.tp-play svg { width: 1.3rem; height: 1.3rem; margin-left: 2px; }
+.ct-card:hover .tp-play, .ct-card:focus-visible .tp-play { opacity: 1; scale: 1; }
+.hb + .hb .tp { margin-top: .5rem; }
+@media (hover: none) { .tp-play { opacity: .85; scale: .8; } .tp-note { display: none; } }

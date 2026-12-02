@@ -410,6 +410,15 @@ collections:
                         default: derecha
                         options: [{ label: Derecha, value: derecha }, { label: Izquierda, value: izquierda }]
                       - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
+                  - label: Lo que viene (estrenos de la próxima temporada)
+                    name: temporada
+                    widget: object
+                    summary: "Lo que viene"
+                    fields:
+                      - { label: Título (vacío = el de la temporada), name: titulo, widget: string, required: false }
+                      - { label: Subtítulo (vacío = el de la temporada), name: subtitulo, widget: string, required: false }
+                      - { label: Cuántos pósters mostrar, name: cantidad, widget: number, value_type: int, min: 4, max: 30, default: 12, required: false }
+                      - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
                   - label: Franja del catálogo de anime (pósters)
                     name: catalogo
                     widget: object

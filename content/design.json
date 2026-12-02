@@ -59,6 +59,13 @@
         "animeSemana": true
       },
       {
+        "tipo": "temporada",
+        "titulo": "",
+        "subtitulo": "",
+        "cantidad": 12,
+        "ocultar": false
+      },
+      {
         "tipo": "catalogo",
         "cantidad": 12,
         "ocultar": false,

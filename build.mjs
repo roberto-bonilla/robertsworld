@@ -467,6 +467,10 @@ copyDir(path.join(ROOT, "content", "files"), path.join(OUT, "files"));
 
 // Catálogo de series (se usa en la portada y en Descargas)
 const SERIES = loadSeries({ ROOT, slugify });
+// «Lo que viene»: estrenos de la próxima temporada (se actualiza con node scripts/temporada.mjs).
+const TEMPORADA = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/temporada.json"), "utf8")); } catch { return null; } })();
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const fechaCorta = (f) => { const [y, m, d] = String(f || "").split("-").map(Number); return m ? (d ? `${d} ${MESES[m - 1]}` : `${MESES[m - 1]} ${y}`) : "Por confirmar"; };
 
 // Accesos directos a las secciones (portada)
 const postsWithTag = (tag) => posts.filter((p) => p.tags.some((t) => slugify(t) === slugify(tag)));
@@ -554,6 +558,19 @@ const renderBlock = {
   },
   wallpapers: (b) => wallpapers.length ? `<section class="hb-walls"><div class="archive-head"><h2 class="rule-title">${esc(b.titulo || "Wallpapers")}</h2><a class="more" href="/wallpapers/">Ver todos →</a></div>
   <div class="hb-walls-grid">${wallpapers.slice(0, num(b.cantidad, 2, 12) || 4).map((w) => `<a href="/wallpapers/" title="${esc(w.title)}"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy"></a>`).join("")}</div></section>` : "",
+  temporada: (b) => {
+    const T = TEMPORADA;
+    const items = (T?.items || []).filter((x) => x && x.titulo && x.poster).slice(0, num(b.cantidad, 4, 30) || 12);
+    if (!items.length) return "";
+    const play = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+    return `<section class="ct ct-strip tp" aria-labelledby="tp-title">
+  <div class="ct-top"><div><h2 id="tp-title" class="ct-title">${esc(b.titulo || T.titulo || "Lo que viene")}</h2>${(b.subtitulo || T.subtitulo) ? `<p class="tp-sub">${esc(b.subtitulo || T.subtitulo)}</p>` : ""}</div><span class="tp-note">Toca un póster para ver su tráiler</span></div>
+  <div class="ct-row">${items.map((x) => `<a class="ct-card" href="${esc(x.trailer || x.enlace || "#")}" target="_blank" rel="noopener">
+  <span class="ct-poster"><img src="${esc(x.poster)}" alt="" loading="lazy" decoding="async" width="360" height="540"><span class="ct-badge">${esc(fechaCorta(x.estreno))}</span><span class="tp-tag${x.secuela ? " seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"}</span>${x.trailer ? `<span class="tp-play">${play}</span>` : ""}</span>
+  <strong>${esc(x.titulo)}</strong>${x.estudio ? `<span class="ct-year">${esc(x.estudio)}</span>` : ""}
+</a>`).join("")}</div>
+</section>`;
+  },
   catalogo: (b) => catalogStrip(SERIES, { esc, titulo: b.titulo, cantidad: num(b.cantidad, 4, 30) || 12, orden: b.orden }),
   espacio: (b) => `<div class="hb-space size-${["chico", "grande"].includes(b.alto) ? b.alto : "mediano"}"></div>`,
 };
@@ -574,7 +591,7 @@ for (let i = 0; i < pages; i++) {
   if (i === 0 && !BLOCKS.some((b) => b.tipo === "articulos")) firstArchive = false;
   const body = `${blocks.filter(Boolean).map((h) => `<div class="hb">${h}</div>`).join("\n")}
 ${pages > 1 && (i > 0 || BLOCKS.some((b) => b.tipo === "articulos")) ? `<nav class="pager">${prev ? `<a href="${prev}">← Más recientes</a>` : "<span></span>"}${next ? `<a href="${next}">Anteriores →</a>` : ""}</nav>` : ""}`;
-  write(urlPath + "index.html", layout({ body, urlPath, head: i === 0 && BLOCKS.some((b) => b.tipo === "catalogo") ? `<link rel="stylesheet" href="/catalogo.css">` : "" }));
+  write(urlPath + "index.html", layout({ body, urlPath, head: i === 0 && BLOCKS.some((b) => b.tipo === "catalogo" || b.tipo === "temporada") ? `<link rel="stylesheet" href="/catalogo.css">` : "" }));
 }
 
 // Artículos
