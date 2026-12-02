@@ -3,6 +3,8 @@
   "original": "Gekijouban Macross 7: Ginga ga Ore wo Yondeiru!",
   "tipo": "Película",
   "anio": 1995,
+  "anioTexto": "",
+  "orden": null,
   "episodios": 1,
   "estado": "Finalizado",
   "generos": [
@@ -14,9 +16,10 @@
   "estudio": "Ashi Productions",
   "poster": "/images/series/macross-7-ginga-ga-ore-wo-yondeiru.webp",
   "banner": "",
-  "descripcion": "Basara escucha una canción que llega desde muy lejos y la sigue hasta un planeta helado, donde se cruza con una Zentradi gigante que tiene su propia relación con la música.\n\nUna película corta y alegre, pensada para quienes ya conocen a Fire Bomber.",
+  "descripcion": "Basara escucha una canción que llega desde muy lejos y la sigue hasta un planeta helado, donde se cruza con una Zentradi gigante que tiene su propia relación con la música.\n\nUna película corta y alegre, pensada para quienes ya conocen a Fire Bomber.\n\n**Descargar:**\n\n[https://cript.to/folder/81ZAkEP3](https://cript.to/folder/81ZAkEP3)",
+  "trailer": "",
+  "agregado": "2026-12-01T13:24:50-06:00",
   "wallpapers": "macross",
   "destacado": false,
-  "ocultar": false,
-  "agregado": "2026-12-01T13:24:50-06:00"
+  "ocultar": false
 }
