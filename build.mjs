@@ -253,7 +253,7 @@ ${DA.mostrar === true && DA.texto ? `<div class="announce"${hex(DA.color) ? ` st
   <div class="wrap header-inner">
     <a class="brand${DH.lema ? " has-lema" : ""}" href="/" aria-label="${esc(site.title)}: inicio">${DH.lema ? `<span class="brand-main">${brandHtml}</span><small class="brand-lema">${esc(DH.lema)}</small>` : brandHtml}</a>
     <nav class="nav" aria-label="Secciones">
-      ${NAV.map(([href, label]) => `<a href="${esc(href)}"${href !== "/" && urlPath.startsWith(href) ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("\n      ")}
+      ${NAV.map(([href, label]) => `<a href="${esc(href)}"${href !== "/" && (urlPath.startsWith(href) || (href === "/descargas/" && urlPath.startsWith("/wallpapers/"))) ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("\n      ")}
     </nav>
     <button class="search-btn" type="button" aria-label="Buscar en el sitio" aria-haspopup="dialog" aria-keyshortcuts="Control+K">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -871,7 +871,7 @@ for (const p of PERSONAJES) {
   write(`wallpapers/${p.slug}/index.html`, layout({
     title: `${p.nombre}: wallpapers y ficha`, urlPath: `/wallpapers/${p.slug}/`, image: p.portada,
     description: `${p.nombre} (${p.franquicia || ""}): ficha del personaje y ${walls.length} wallpapers en alta calidad para descargar.`,
-    body: `<nav class="crumbs"><a href="/wallpapers/">← Volver a Wallpapers</a></nav>
+    body: `<nav class="crumbs"><a href="/descargas/">Descargas</a> / <a href="/wallpapers/">Wallpapers</a></nav>
 <article class="pj">
   <div class="pj-hero">
     <a class="pj-hero-img" href="${esc(p.portada)}" target="_blank" rel="noopener" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}, ${esc(p.franquicia || "")}" fetchpriority="high" decoding="async"></a>
@@ -903,7 +903,8 @@ const wallCats = [...new Set(wallpapers.map((w) => w.cat))];
 write("wallpapers/index.html", layout({
   title: "Wallpapers", urlPath: "/wallpapers/",
   description: "Fondos de pantalla para descargar gratis.",
-  body: `${pageHead("Galería", "Wallpapers", "Fondos de pantalla para tu compu y tu celular. Haz clic para verlos en grande o descárgalos directo.")}
+  body: `<nav class="crumbs"><a href="/descargas/">← Volver a Descargas</a></nav>
+${pageHead("Descargas", "Wallpapers", "Fondos de pantalla para tu compu y tu celular. Haz clic para verlos en grande o descárgalos directo.")}
 ${PERSONAJES.length ? `<section class="pj-strip"><h2 class="rule-title">Galerías de personajes</h2><div class="pj-grid">${PERSONAJES.map((p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ficha →</em></span></a>`).join("")}</div></section>` : ""}
 ${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar por categoría"><button type="button" class="chip" aria-pressed="true" data-filter="*">Todos</button>${wallCats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
 <section class="wall-grid">${wallpapers.map((w) => `
@@ -932,8 +933,31 @@ write("descargas/index.html", layout({
   title: "Descargas", urlPath: "/descargas/",
   description: "Catálogo de descargas: anime clásico y recursos gratis para descargar: wallpapers, guías y plantillas.",
   head: '<link rel="stylesheet" href="/catalogo.css">',
-  body: `${pageHead("Recursos", "Descargas", "Acá tienes todas aquellas series que nunca nos cansaremos de volver a ver. ¡Que las disfrutes!")}
+  body: `${pageHead("Recursos", "Descargas", "Acá tienes todas aquellas series que nunca nos cansaremos de volver a ver, y fondos de pantalla en alta calidad. ¡Que los disfrutes!")}
+<nav class="px-tabs dl-tabs" role="tablist" aria-label="Secciones"><a href="#anime" role="tab" aria-selected="true">📼 Anime</a><a href="#wallpapers" role="tab" aria-selected="false">🖼️ Wallpapers</a></nav>
+<section id="anime" class="px-sec">
 ${catalogSection(SERIES, { esc })}
+</section>
+${wallpapers.length ? `<section id="wallpapers" class="px-sec dl-walls">
+  <div class="archive-head"><h2 class="rule-title">Wallpapers</h2><a class="more" href="/wallpapers/">Ver todos (${wallpapers.length}) →</a></div>
+  ${PERSONAJES.length ? `<div class="pj-grid">${PERSONAJES.map((p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ficha →</em></span></a>`).join("")}</div>` : ""}
+  <div class="dl-walls-grid">${wallpapers.slice(0, 8).map((w) => `<a class="wall-img" href="/wallpapers/" style="--bg:url('${w.url}')" title="${esc(w.title)}"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"></a>`).join("")}</div>
+</section>` : ""}
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll(".dl-tabs a")];
+  const show = (id) => {
+    if (!document.getElementById(id)) id = "anime";
+    for (const t of tabs) {
+      const on = t.hash === "#" + id;
+      t.setAttribute("aria-selected", on);
+      document.getElementById(t.hash.slice(1)).hidden = !on;
+    }
+  };
+  tabs.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", t.hash); show(t.hash.slice(1)); }));
+  show(location.hash.slice(1));
+})();
+</script>
 ${downloads.length ? `<section class="dl-files"><h2 class="rule-title">Archivos</h2>
 <div class="dl-list">${downloads.map(dlItem).join("")}</div></section>` : ""}`,
 }));

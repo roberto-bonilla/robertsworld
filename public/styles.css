@@ -807,3 +807,12 @@ html.sx-open { overflow: hidden; }
 .pj-apps li { padding: .4rem .8rem; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); font-size: .88rem; font-weight: 600; }
 .pj-walls .wall-img img { aspect-ratio: 9 / 16; }
 @media (max-width: 760px) { .pj-hero { grid-template-columns: 1fr; } .pj-hero-img { max-width: 360px; margin: 0 auto; width: 100%; } }
+
+/* Descargas: pestaña de Wallpapers */
+.dl-walls .pj-grid { margin-bottom: 1.2rem; }
+.dl-walls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: .7rem; }
+.dl-walls-grid .wall-img { border-radius: 12px; }
+.dl-walls-grid .wall-img img { aspect-ratio: 2 / 3; width: 100%; height: auto; }
+.dl-tabs a[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #1a1205; }
+.dl-walls-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+@media (max-width: 900px) { .dl-walls-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

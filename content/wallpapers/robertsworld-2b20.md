@@ -1,0 +1,6 @@
+---
+title: "2B en una catedral iluminada"
+category: 2B
+image: /wallpapers/2b/robertsworld_2b20.webp
+draft: false
+---
