@@ -73,30 +73,30 @@
         "enlace": "https://store.steampowered.com/app/2272360/"
       },
       {
+        "titulo": "HUNGER",
+        "imagen": "/images/juegos/steam-1752080.webp",
+        "enlace": "https://store.steampowered.com/app/1752080/"
+      },
+      {
         "titulo": "ROB RUN",
         "imagen": "/images/juegos/steam-4262460.webp",
         "enlace": "https://store.steampowered.com/app/4262460/"
       },
       {
-        "titulo": "Tom Clancy's Rainbow Six Siege",
-        "imagen": "/images/juegos/steam-359550.webp",
-        "enlace": "https://store.steampowered.com/app/359550/"
-      },
-      {
-        "titulo": "Zenless Zone Zero",
-        "imagen": "/images/juegos/steam-4162040.webp",
-        "enlace": "https://store.steampowered.com/app/4162040/"
-      },
-      {
         "titulo": "AION 2",
         "imagen": "/images/juegos/steam-3393110.webp",
         "enlace": "https://store.steampowered.com/app/3393110/"
+      },
+      {
+        "titulo": "Tom Clancy's Rainbow Six Siege",
+        "imagen": "/images/juegos/steam-359550.webp",
+        "enlace": "https://store.steampowered.com/app/359550/"
       }
     ]
   },
   "recomps": {
-    "titulo": "Recomps: clásicos que reviven en PC",
-    "intro": "Los recomps son versiones nativas para PC de juegos clásicos, creadas «traduciendo» el código original. Corren a más cuadros por segundo, en pantalla ancha y con mejoras modernas. Para jugarlos necesitas tu propia copia del juego original.",
+    "titulo": "Recomps y ports: clásicos que reviven en PC",
+    "intro": "Proyectos de fans que convierten juegos clásicos de N64, SNES, PlayStation, GameCube, Xbox 360 y más en versiones nativas para PC, reconstruyendo o «traduciendo» su código original. Corren a más cuadros por segundo, en pantalla ancha y con mejoras modernas. Para jugarlos necesitas tu propia copia del juego original.",
     "proyectos": [
       {
         "juego": "The Legend of Zelda: Majora's Mask",
@@ -159,12 +159,127 @@
         "imagen": "/images/juegos/recomp-sonic-unleashed.webp"
       },
       {
+        "juego": "The Legend of Zelda: Twilight Princess",
+        "consola": "GameCube",
+        "repo": "TwilitRealm/dusklight",
+        "imagen": "/images/juegos/recomp-the-legend-of-zelda-twilight-princess.webp"
+      },
+      {
+        "juego": "Jak and Daxter: The Precursor Legacy",
+        "consola": "PS2",
+        "repo": "open-goal/jak-project",
+        "imagen": "/images/juegos/recomp-jak-and-daxter-the-precursor-legacy.webp"
+      },
+      {
+        "juego": "The Legend of Zelda: A Link to the Past",
+        "consola": "SNES",
+        "repo": "snesrev/zelda3",
+        "imagen": "/images/juegos/recomp-the-legend-of-zelda-a-link-to-the-past.webp"
+      },
+      {
+        "juego": "Super Metroid",
+        "consola": "SNES",
+        "repo": "snesrev/sm",
+        "imagen": "/images/juegos/recomp-super-metroid.webp"
+      },
+      {
+        "juego": "Tomb Raider I, II y III",
+        "buscar": "Tomb Raider",
+        "consola": "PS1",
+        "repo": "LostArtefacts/TRX",
+        "imagen": "/images/juegos/recomp-tomb-raider-i-ii-y-iii.webp"
+      },
+      {
+        "juego": "Wipeout",
+        "consola": "PS1",
+        "repo": "phoboslab/wipeout-rewrite",
+        "imagen": "/images/juegos/recomp-wipeout.webp"
+      },
+      {
+        "juego": "Sonic 3 & Knuckles (Sonic 3 A.I.R.)",
+        "buscar": "Sonic 3 & Knuckles",
+        "consola": "Genesis",
+        "repo": "Eukaryot/sonic3air",
+        "imagen": "/images/juegos/recomp-sonic-3-knuckles-sonic-3-a-i-r.webp"
+      },
+      {
+        "juego": "Sonic Mania",
+        "consola": "PS4 / Switch",
+        "repo": "RSDKModding/RSDKv5-Decompilation",
+        "imagen": "/images/juegos/recomp-sonic-mania.webp"
+      },
+      {
+        "juego": "Sonic the Hedgehog 1 y 2 (remasters)",
+        "buscar": "Sonic the Hedgehog 2",
+        "consola": "Móvil",
+        "repo": "RSDKModding/RSDKv4-Decompilation",
+        "imagen": "/images/juegos/recomp-sonic-the-hedgehog-1-y-2-remasters.webp"
+      },
+      {
+        "juego": "Sonic the Hedgehog (2006)",
+        "consola": "Xbox 360",
+        "repo": "sonicnext-dev/MarathonRecomp",
+        "imagen": "/images/juegos/recomp-sonic-the-hedgehog-2006.webp"
+      },
+      {
+        "juego": "Diablo",
+        "consola": "PC / PS1",
+        "repo": "diasurgical/devilutionX",
+        "imagen": "/images/juegos/recomp-diablo.webp"
+      },
+      {
+        "juego": "Star Fox 64",
+        "consola": "N64",
+        "repo": "HarbourMasters/Starship",
+        "imagen": "/images/juegos/recomp-star-fox-64.webp"
+      },
+      {
+        "juego": "Mario Kart 64",
+        "consola": "N64",
+        "repo": "HarbourMasters/SpaghettiKart",
+        "imagen": "/images/juegos/recomp-mario-kart-64.webp"
+      },
+      {
+        "juego": "The Legend of Zelda: Ocarina of Time",
+        "consola": "N64",
+        "repo": "HarbourMasters/Shipwright",
+        "imagen": "/images/juegos/recomp-the-legend-of-zelda-ocarina-of-time.webp"
+      },
+      {
+        "juego": "Perfect Dark",
+        "consola": "N64",
+        "repo": "perfect-dark-pc-port/perfect_dark",
+        "imagen": "/images/juegos/recomp-perfect-dark.webp"
+      },
+      {
         "juego": "N64: Recompiled (la herramienta)",
         "consola": "Herramienta",
         "repo": "N64Recomp/N64Recomp"
       }
     ],
     "avances": [
+      {
+        "juego": "Tomb Raider I, II y III",
+        "consola": "PS1",
+        "repo": "LostArtefacts/TRX",
+        "imagen": "/images/juegos/recomp-tomb-raider-i-ii-y-iii.webp",
+        "version": "",
+        "fechaVersion": "",
+        "actividad": "2026-12-03",
+        "estrellas": 1050,
+        "enlace": "https://github.com/LostArtefacts/TRX/releases/tag/latest"
+      },
+      {
+        "juego": "Sonic the Hedgehog (2006)",
+        "consola": "Xbox 360",
+        "repo": "sonicnext-dev/MarathonRecomp",
+        "imagen": "/images/juegos/recomp-sonic-the-hedgehog-2006.webp",
+        "version": "v1.0.1",
+        "fechaVersion": "2026-12-03",
+        "actividad": "2026-12-03",
+        "estrellas": 1026,
+        "enlace": "https://github.com/sonicnext-dev/MarathonRecomp/releases/tag/v1.0.1"
+      },
       {
         "juego": "Pokémon Snap",
         "consola": "N64",
@@ -183,8 +298,8 @@
         "imagen": "/images/juegos/recomp-star-wars-rogue-squadron.webp",
         "version": "v1.0.1",
         "fechaVersion": "2026-11-29",
-        "actividad": "2026-12-02",
-        "estrellas": 60,
+        "actividad": "2026-12-03",
+        "estrellas": 62,
         "enlace": "https://github.com/MikeSemicolonD/RogueSquadron64Recomp/releases/tag/v1.0.1"
       },
       {
@@ -199,6 +314,17 @@
         "enlace": "https://github.com/wootbeer/snprecomp/releases/tag/0.2.12"
       },
       {
+        "juego": "N64: Recompiled (la herramienta)",
+        "consola": "Herramienta",
+        "repo": "N64Recomp/N64Recomp",
+        "imagen": "",
+        "version": "",
+        "fechaVersion": "",
+        "actividad": "2026-11-03",
+        "estrellas": 8470,
+        "enlace": "https://github.com/N64Recomp/N64Recomp/releases/tag/mod-tool-release"
+      },
+      {
         "juego": "Jet Force Gemini",
         "consola": "N64",
         "repo": "VibinToast/JetForceGemini-Recompiled",
@@ -208,6 +334,17 @@
         "actividad": "2026-11-03",
         "estrellas": 49,
         "enlace": "https://github.com/VibinToast/JetForceGemini-Recompiled/releases/tag/v1.3.2"
+      },
+      {
+        "juego": "Perfect Dark",
+        "consola": "N64",
+        "repo": "perfect-dark-pc-port/perfect_dark",
+        "imagen": "/images/juegos/recomp-perfect-dark.webp",
+        "version": "",
+        "fechaVersion": "",
+        "actividad": "2026-10-27",
+        "estrellas": 2128,
+        "enlace": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/tag/ci-dev-build"
       },
       {
         "juego": "Castlevania: Legacy of Darkness",
@@ -221,6 +358,50 @@
         "enlace": "https://github.com/fliperama86/cvlod_recomp/releases/tag/v0.2.29"
       },
       {
+        "juego": "The Legend of Zelda: Ocarina of Time",
+        "consola": "N64",
+        "repo": "HarbourMasters/Shipwright",
+        "imagen": "/images/juegos/recomp-the-legend-of-zelda-ocarina-of-time.webp",
+        "version": "9.3.1",
+        "fechaVersion": "2026-10-18",
+        "actividad": "2026-12-03",
+        "estrellas": 6206,
+        "enlace": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.1"
+      },
+      {
+        "juego": "Jak and Daxter: The Precursor Legacy",
+        "consola": "PS2",
+        "repo": "open-goal/jak-project",
+        "imagen": "/images/juegos/recomp-jak-and-daxter-the-precursor-legacy.webp",
+        "version": "v0.3.9",
+        "fechaVersion": "2026-10-15",
+        "actividad": "2026-12-01",
+        "estrellas": 3680,
+        "enlace": "https://github.com/open-goal/jak-project/releases/tag/v0.3.9"
+      },
+      {
+        "juego": "The Legend of Zelda: Twilight Princess",
+        "consola": "GameCube",
+        "repo": "TwilitRealm/dusklight",
+        "imagen": "/images/juegos/recomp-the-legend-of-zelda-twilight-princess.webp",
+        "version": "v2.0.3",
+        "fechaVersion": "2026-09-30",
+        "actividad": "2026-12-01",
+        "estrellas": 6613,
+        "enlace": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.3"
+      },
+      {
+        "juego": "Wipeout",
+        "consola": "PS1",
+        "repo": "phoboslab/wipeout-rewrite",
+        "imagen": "/images/juegos/recomp-wipeout.webp",
+        "version": "",
+        "fechaVersion": "",
+        "actividad": "2026-09-27",
+        "estrellas": 3017,
+        "enlace": "https://github.com/phoboslab/wipeout-rewrite"
+      },
+      {
         "juego": "Harvest Moon 64",
         "consola": "N64",
         "repo": "HarvestMoon64Recomp/HarvestMoon64Recomp",
@@ -228,7 +409,7 @@
         "version": "v1.2.2",
         "fechaVersion": "2026-09-25",
         "actividad": "2026-11-09",
-        "estrellas": 186,
+        "estrellas": 185,
         "enlace": "https://github.com/HarvestMoon64Recomp/HarvestMoon64Recomp/releases/tag/v1.2.2"
       },
       {
@@ -243,6 +424,17 @@
         "enlace": "https://github.com/Conker64Recomp/conker64-recompiled/releases/tag/v0.1.0-beta"
       },
       {
+        "juego": "Sonic 3 & Knuckles (Sonic 3 A.I.R.)",
+        "consola": "Genesis",
+        "repo": "Eukaryot/sonic3air",
+        "imagen": "/images/juegos/recomp-sonic-3-knuckles-sonic-3-a-i-r.webp",
+        "version": "v26.08.15.0-test",
+        "fechaVersion": "2026-08-15",
+        "actividad": "2026-12-02",
+        "estrellas": 698,
+        "enlace": "https://github.com/Eukaryot/sonic3air/releases/tag/v26.08.15.0-test"
+      },
+      {
         "juego": "Banjo-Kazooie",
         "consola": "N64",
         "repo": "BanjoRecomp/BanjoRecomp",
@@ -250,8 +442,52 @@
         "version": "v1.0.2",
         "fechaVersion": "2026-07-31",
         "actividad": "2026-09-25",
-        "estrellas": 2161,
+        "estrellas": 2162,
         "enlace": "https://github.com/BanjoRecomp/BanjoRecomp/releases/tag/v1.0.2"
+      },
+      {
+        "juego": "Mario Kart 64",
+        "consola": "N64",
+        "repo": "HarbourMasters/SpaghettiKart",
+        "imagen": "/images/juegos/recomp-mario-kart-64.webp",
+        "version": "1.0.0",
+        "fechaVersion": "2026-02-25",
+        "actividad": "2026-10-22",
+        "estrellas": 2520,
+        "enlace": "https://github.com/HarbourMasters/SpaghettiKart/releases/tag/1.0.0"
+      },
+      {
+        "juego": "Sonic the Hedgehog 1 y 2 (remasters)",
+        "consola": "Móvil",
+        "repo": "RSDKModding/RSDKv4-Decompilation",
+        "imagen": "/images/juegos/recomp-sonic-the-hedgehog-1-y-2-remasters.webp",
+        "version": "1.3.3",
+        "fechaVersion": "2025-11-02",
+        "actividad": "2026-11-28",
+        "estrellas": 1171,
+        "enlace": "https://github.com/RSDKModding/RSDKv4-Decompilation/releases/tag/1.3.3"
+      },
+      {
+        "juego": "Sonic Mania",
+        "consola": "PS4 / Switch",
+        "repo": "RSDKModding/RSDKv5-Decompilation",
+        "imagen": "/images/juegos/recomp-sonic-mania.webp",
+        "version": "v1.1.1",
+        "fechaVersion": "2025-11-01",
+        "actividad": "2026-11-08",
+        "estrellas": 590,
+        "enlace": "https://github.com/RSDKModding/RSDKv5-Decompilation/releases/tag/v1.1.1"
+      },
+      {
+        "juego": "Diablo",
+        "consola": "PC / PS1",
+        "repo": "diasurgical/devilutionX",
+        "imagen": "/images/juegos/recomp-diablo.webp",
+        "version": "1.5.5",
+        "fechaVersion": "2025-10-30",
+        "actividad": "2026-12-03",
+        "estrellas": 10077,
+        "enlace": "https://github.com/diasurgical/DevilutionX/releases/tag/1.5.5"
       },
       {
         "juego": "The Legend of Zelda: Majora's Mask",
@@ -265,15 +501,15 @@
         "enlace": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2"
       },
       {
-        "juego": "N64: Recompiled (la herramienta)",
-        "consola": "Herramienta",
-        "repo": "N64Recomp/N64Recomp",
-        "imagen": "",
-        "version": "mod-tool-release",
-        "fechaVersion": "2025-05-04",
-        "actividad": "2026-11-03",
-        "estrellas": 8468,
-        "enlace": "https://github.com/N64Recomp/N64Recomp/releases/tag/mod-tool-release"
+        "juego": "Star Fox 64",
+        "consola": "N64",
+        "repo": "HarbourMasters/Starship",
+        "imagen": "/images/juegos/recomp-star-fox-64.webp",
+        "version": "v2.0.0",
+        "fechaVersion": "2025-05-25",
+        "actividad": "2026-09-15",
+        "estrellas": 2164,
+        "enlace": "https://github.com/HarbourMasters/Starship/releases/tag/v2.0.0"
       },
       {
         "juego": "Sonic Unleashed",
@@ -283,8 +519,30 @@
         "version": "v1.0.3",
         "fechaVersion": "2025-04-03",
         "actividad": "2026-11-28",
-        "estrellas": 5450,
+        "estrellas": 5453,
         "enlace": "https://github.com/hedge-dev/UnleashedRecomp/releases/tag/v1.0.3"
+      },
+      {
+        "juego": "Super Metroid",
+        "consola": "SNES",
+        "repo": "snesrev/sm",
+        "imagen": "/images/juegos/recomp-super-metroid.webp",
+        "version": "",
+        "fechaVersion": "",
+        "actividad": "2023-08-21",
+        "estrellas": 563,
+        "enlace": "https://github.com/snesrev/sm"
+      },
+      {
+        "juego": "The Legend of Zelda: A Link to the Past",
+        "consola": "SNES",
+        "repo": "snesrev/zelda3",
+        "imagen": "/images/juegos/recomp-the-legend-of-zelda-a-link-to-the-past.webp",
+        "version": "v0.3",
+        "fechaVersion": "2023-08-17",
+        "actividad": "2026-10-02",
+        "estrellas": 5045,
+        "enlace": "https://github.com/snesrev/zelda3/releases/tag/v0.3"
       }
     ]
   }

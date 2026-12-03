@@ -102,9 +102,16 @@ for (const p of J.recomps?.proyectos || []) {
     const rel = await (await fetch(`https://api.github.com/repos/${p.repo}/releases?per_page=1`, { headers: GH })).json();
     const repo = await (await fetch(`https://api.github.com/repos/${p.repo}`, { headers: GH })).json();
     const last = Array.isArray(rel) && rel[0];
+    // Si GitHub no respondió bien (límite de consultas, caído…), se conservan los datos anteriores
+    if (!repo.id || !(Array.isArray(rel) || rel.message === "Not Found")) {
+      const prev = (J.recomps.avances || []).find((a) => a.repo === p.repo && (a.actividad || a.version));
+      if (prev) avances.push({ ...prev, juego: p.juego, consola: p.consola, imagen: p.imagen || prev.imagen || "" });
+      console.error("Recomp (sin respuesta de GitHub, se mantienen los datos)", p.repo, repo.message || rel.message || "");
+      continue;
+    }
     avances.push({
       juego: p.juego, consola: p.consola, repo: p.repo, imagen: p.imagen || "",
-      version: last ? last.tag_name : "", fechaVersion: last ? last.published_at.slice(0, 10) : "",
+      version: last && /\d/.test(last.tag_name) ? last.tag_name : "", fechaVersion: last && /\d/.test(last.tag_name) ? last.published_at.slice(0, 10) : "",
       actividad: (repo.pushed_at || "").slice(0, 10), estrellas: repo.stargazers_count || 0,
       enlace: last ? last.html_url : `https://github.com/${p.repo}`,
     });

@@ -815,7 +815,21 @@ ${prods.length ? `<section class="sh-grid">${prods.map(card).join("")}</section>
 </section>`;
   };
   const R = J.recomps || {};
-  const avances = (R.avances || []).slice(0, 12);
+  // Variedad: se alternan las consolas (el avance más reciente de cada una primero) en vez de amontonar las de N64
+  const avances = (() => {
+    const grupos = new Map();
+    for (const a of (R.avances || []).filter((a) => a && a.juego && a.consola !== "Herramienta")) {
+      const k = a.consola || "Otra"; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(a);
+    }
+    const fecha = (a) => a.fechaVersion || a.actividad || "";
+    const gs = [...grupos.values()].map((g) => g.sort((a, b) => fecha(b).localeCompare(fecha(a))));
+    const out = [];
+    while (out.length < 16 && gs.some((g) => g.length)) {
+      gs.sort((a, b) => fecha(b[0] || {}).localeCompare(fecha(a[0] || {})));
+      for (const g of gs) if (g.length && out.length < 16) out.push(g.shift());
+    }
+    return out;
+  })();
   const recomps = avances.length ? `<section id="recomps" class="gm-recomps">
   <div class="archive-head"><h2 class="rule-title">${esc(R.titulo || "Recomps")}</h2></div>
   ${R.intro ? `<p class="gm-intro">${esc(R.intro)}</p>` : ""}
