@@ -858,6 +858,26 @@ ${notas.length ? `<section id="noticias" class="archive"><div class="archive-hea
   }));
 }
 
+// Aviso de contenido sensible (Wallpapers): verificación de edad antes de mostrar las imágenes.
+// La elección se recuerda en el navegador (localStorage «rw-edad»).
+const GATE_HEAD = `<script>try{if(localStorage.getItem("rw-edad")!=="ok")document.documentElement.classList.add("gate")}catch(e){document.documentElement.classList.add("gate")}</script>`;
+const gateBox = (completo) => `<div class="age-gate${completo ? " full" : ""}" role="dialog" aria-modal="${completo}" aria-labelledby="ag-t">
+  <div class="ag-card">
+    <span class="ag-ico" aria-hidden="true">18+</span>
+    <h2 id="ag-t">Aviso de contenido sensible</h2>
+    <p>Esta galería contiene <strong>ilustraciones y arte digital con alto contenido sensual</strong>: personajes con ropa reveladora, lencería, trajes ajustados y poses provocativas. Algunas imágenes pueden incluir <strong>desnudez parcial</strong>.</p>
+    <ul>
+      <li>Es arte de ficción, en su mayoría creado con inteligencia artificial por creadores de contenido.</li>
+      <li>Todos los personajes representados son adultos.</li>
+      <li>No es apto para menores de edad ni recomendable para verlo en el trabajo o en lugares públicos.</li>
+    </ul>
+    <p class="ag-q">Al continuar, confirmas que tienes <strong>18 años o más</strong> y que deseas ver este contenido.</p>
+    <div class="ag-btns"><button type="button" class="button ag-ok">Tengo 18 años o más, ver galería</button><a class="ag-no" href="/">Salir</a></div>
+    <small>Recordaremos tu elección en este navegador.</small>
+  </div>
+</div>
+<script>document.querySelectorAll(".ag-ok").forEach(function(b){b.addEventListener("click",function(){try{localStorage.setItem("rw-edad","ok")}catch(e){}document.documentElement.classList.remove("gate")})})</script>`;
+
 // Personajes: galería + ficha en /wallpapers/<slug>/ (content/personajes/*.json)
 const PERSONAJES = (() => {
   const dir = path.join(ROOT, "content", "personajes");
@@ -872,7 +892,8 @@ for (const p of PERSONAJES) {
   write(`wallpapers/${p.slug}/index.html`, layout({
     title: `${p.nombre}: wallpapers y ficha`, urlPath: `/wallpapers/${p.slug}/`, image: p.portada,
     description: `${p.nombre} (${p.franquicia || ""}): ficha del personaje y ${walls.length} wallpapers en alta calidad para descargar.`,
-    body: `<nav class="crumbs"><a href="/descargas/">Descargas</a> / <a href="/wallpapers/">Wallpapers</a></nav>
+    head: GATE_HEAD, bodyClass: "gated",
+    body: `${gateBox(true)}<nav class="crumbs"><a href="/descargas/">Descargas</a> / <a href="/wallpapers/">Wallpapers</a></nav>
 <article class="pj">
   <div class="pj-hero">
     <a class="pj-hero-img" href="${esc(p.portada)}" target="_blank" rel="noopener" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}, ${esc(p.franquicia || "")}" fetchpriority="high" decoding="async"></a>
@@ -905,7 +926,8 @@ const wallCats = [...new Set(wallpapers.map((w) => w.cat))];
 write("wallpapers/index.html", layout({
   title: "Wallpapers", urlPath: "/wallpapers/",
   description: "Fondos de pantalla para descargar gratis.",
-  body: `<nav class="crumbs"><a href="/descargas/">← Volver a Descargas</a></nav>
+  head: GATE_HEAD, bodyClass: "gated",
+  body: `${gateBox(true)}<nav class="crumbs"><a href="/descargas/">← Volver a Descargas</a></nav>
 ${pageHead("Descargas", "Wallpapers", "Fondos de pantalla para tu compu y tu celular, en alta calidad. Casi todos son arte original de creadores de contenido hecho con IA; cuando el autor firma, lo indicamos como crédito.")}
 ${PERSONAJES.length ? `<section class="pj-strip"><h2 class="rule-title">Galerías de personajes</h2><div class="pj-grid">${PERSONAJES.map((p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ficha →</em></span></a>`).join("")}</div></section>` : ""}
 ${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar por categoría"><button type="button" class="chip" aria-pressed="true" data-filter="*">Todos</button>${wallCats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
@@ -934,13 +956,13 @@ const dlItem = (d) => `
 write("descargas/index.html", layout({
   title: "Descargas", urlPath: "/descargas/",
   description: "Catálogo de descargas: anime clásico y recursos gratis para descargar: wallpapers, guías y plantillas.",
-  head: '<link rel="stylesheet" href="/catalogo.css">',
+  head: GATE_HEAD + '<link rel="stylesheet" href="/catalogo.css">',
   body: `${pageHead("Recursos", "Descargas", "Acá tienes todas aquellas series que nunca nos cansaremos de volver a ver, y fondos de pantalla en alta calidad. ¡Que los disfrutes!")}
 <nav class="px-tabs dl-tabs" role="tablist" aria-label="Secciones"><a href="#anime" role="tab" aria-selected="true">📼 Anime</a><a href="#wallpapers" role="tab" aria-selected="false">🖼️ Wallpapers</a></nav>
 <section id="anime" class="px-sec">
 ${catalogSection(SERIES, { esc })}
 </section>
-${wallpapers.length ? `<section id="wallpapers" class="px-sec dl-walls">
+${wallpapers.length ? `<section id="wallpapers" class="px-sec dl-walls">${gateBox(false)}
   <div class="archive-head"><h2 class="rule-title">Wallpapers</h2><a class="more" href="/wallpapers/">Ver todos (${wallpapers.length}) →</a></div>
   ${PERSONAJES.length ? `<div class="pj-grid">${PERSONAJES.map((p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ficha →</em></span></a>`).join("")}</div>` : ""}
   <div class="dl-walls-grid">${wallpapers.slice(0, 8).map((w) => `<a class="wall-img" href="/wallpapers/" style="--bg:url('${w.url}')" title="${esc(w.title)}"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"></a>`).join("")}</div>
