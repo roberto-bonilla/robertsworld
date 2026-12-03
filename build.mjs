@@ -435,6 +435,7 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
     wallpapers.push({
       title: info.title || titleFromFile(e.name),
       credito: info.credito || "", creditoEnlace: info.creditoEnlace || "",
+      orden: Number(info.orden) || 9999,
       cat: info.category || (cat ? titleFromFile(cat) : "General"),
       url: `/wallpapers/${rel}`,
       size: fmtSize(buf.length), dim: imageSize(buf), ext: path.extname(e.name).slice(1).toUpperCase(),
@@ -910,7 +911,7 @@ const PERSONAJES = (() => {
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 })();
 for (const p of PERSONAJES) {
-  const walls = wallpapers.filter((w) => w.cat === p.categoria).sort((a, b) => a.url.localeCompare(b.url));
+  const walls = wallpapers.filter((w) => w.cat === p.categoria).sort((a, b) => (a.orden - b.orden) || a.url.localeCompare(b.url));
   write(`wallpapers/${p.slug}/index.html`, layout({
     title: `${p.nombre}: wallpapers y ficha`, urlPath: `/wallpapers/${p.slug}/`, image: p.portada,
     description: `${p.nombre} (${p.franquicia || ""}): ficha del personaje y ${walls.length} wallpapers en alta calidad para descargar.`,
