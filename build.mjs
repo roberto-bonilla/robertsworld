@@ -929,7 +929,7 @@ for (const p of PERSONAJES) {
     </div>
   </div>
   ${p.descripcion ? `<div class="pj-body prose">${md(p.descripcion)}</div>` : ""}
-  ${(p.apariciones || []).length ? `<h2 class="rule-title">${esc(p.tituloLista || "Apariciones")}</h2><ul class="pj-apps">${p.apariciones.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+  ${p.tituloLista && (p.apariciones || []).length ? `<h2 class="rule-title">${esc(p.tituloLista || "Apariciones")}</h2><ul class="pj-apps">${p.apariciones.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
   <h2 class="rule-title">Galería · ${plural(walls.length, "wallpaper", "wallpapers")}</h2>
   <section class="wall-grid pj-walls">${walls.map((w) => `
   <figure class="wall">
