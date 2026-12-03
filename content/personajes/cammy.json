@@ -1,0 +1,27 @@
+{
+  "nombre": "Cammy White",
+  "slug": "cammy",
+  "japones": "キャミィ・ホワイト",
+  "franquicia": "Street Fighter",
+  "categoria": "Cammy",
+  "portada": "/wallpapers/cammy/robertsworld_cammy02.webp",
+  "frase": "La agente de Delta Red con las trenzas más famosas del arcade.",
+  "descripcion": "**Cammy White** es agente de **Delta Red**, una unidad de operaciones especiales del ejército británico. Pero su pasado es más oscuro: fue creada por **Shadaloo** como una de las Dolls de M. Bison, y por mucho tiempo no recordó quién era.\n\nDebutó en **Super Street Fighter II** (1993) y se volvió una de las peleadoras más queridas de Capcom: rápida, precisa y con un estilo de patadas que castiga cualquier error. Su boina roja, sus trenzas rubias y el traje verde son inconfundibles.",
+  "datos": [
+    { "dato": "Primera aparición", "valor": "Super Street Fighter II (1993)" },
+    { "dato": "Desarrolladora", "valor": "Capcom" },
+    { "dato": "Nacionalidad", "valor": "Británica" },
+    { "dato": "Ocupación", "valor": "Agente de Delta Red" },
+    { "dato": "Origen", "valor": "Creada por Shadaloo como Doll de M. Bison" },
+    { "dato": "Estilo de pelea", "valor": "Rápido, basado en patadas y agarres" },
+    { "dato": "Ataques famosos", "valor": "Spiral Arrow, Cannon Spike y Hooligan Combination" }
+  ],
+  "apariciones": [
+    "Super Street Fighter II (1993)",
+    "X-Men vs. Street Fighter (1996)",
+    "Street Fighter Alpha 3 (1998)",
+    "Super Street Fighter IV (2010)",
+    "Street Fighter V (2016)",
+    "Street Fighter 6 (2023)"
+  ]
+}

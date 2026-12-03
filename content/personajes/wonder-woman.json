@@ -1,0 +1,31 @@
+{
+  "nombre": "Wonder Woman",
+  "slug": "wonder-woman",
+  "japones": "Diana de Themyscira",
+  "franquicia": "DC Comics",
+  "categoria": "Wonder Woman",
+  "portada": "/wallpapers/wonder-woman/robertsworld_wonderwoman02.webp",
+  "frase": "La princesa amazona y una de las heroínas más importantes del cómic.",
+  "descripcion": "**Wonder Woman** es Diana, princesa de las amazonas de **Themyscira**, una isla oculta del resto del mundo. Cuando un piloto estadounidense cae en sus costas, Diana deja su hogar para llevar al mundo de los hombres un mensaje de paz y justicia… y para pelear cuando hace falta.\n\nCreada en 1941, es parte de la **Trinidad** de DC junto a Superman y Batman, y miembro fundadora de la **Liga de la Justicia**. Su lazo de la verdad, sus brazaletes indestructibles y su tiara se volvieron íconos de la cultura pop.",
+  "datos": [
+    { "dato": "Nombre real", "valor": "Diana de Themyscira (Diana Prince)" },
+    { "dato": "Primera aparición", "valor": "All Star Comics #8 (1941)" },
+    { "dato": "Creador", "valor": "William Moulton Marston, con arte de Harry G. Peter" },
+    { "dato": "Editorial", "valor": "DC Comics" },
+    { "dato": "Origen", "valor": "Themyscira, la isla de las amazonas" },
+    { "dato": "Madre", "valor": "Hipólita, reina de las amazonas" },
+    { "dato": "Equipo", "valor": "Liga de la Justicia (miembro fundadora)" },
+    { "dato": "Armas", "valor": "Lazo de la verdad, brazaletes indestructibles y tiara" },
+    { "dato": "Poderes", "valor": "Fuerza y velocidad sobrehumanas, vuelo y entrenamiento de guerrera amazona" }
+  ],
+  "apariciones": [
+    "All Star Comics #8 (1941)",
+    "Wonder Woman, serie de TV con Lynda Carter (1975)",
+    "Justice League, animada (2001)",
+    "Injustice: Gods Among Us (2013)",
+    "Wonder Woman, película (2017)",
+    "Justice League (2017)",
+    "Wonder Woman 1984 (2020)",
+    "MultiVersus (2022)"
+  ]
+}
