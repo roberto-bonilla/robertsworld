@@ -857,16 +857,58 @@ ${notas.length ? `<section id="noticias" class="archive"><div class="archive-hea
   }));
 }
 
+// Personajes: galería + ficha en /wallpapers/<slug>/ (content/personajes/*.json)
+const PERSONAJES = (() => {
+  const dir = path.join(ROOT, "content", "personajes");
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { return null; } })
+    .filter((p) => p && p.nombre && p.slug && p.ocultar !== true)
+    .map((p) => ({ ...p, categoria: p.categoria || p.nombre, portada: p.portada || (wallpapers.find((w) => w.cat === (p.categoria || p.nombre)) || {}).url || "" }))
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+})();
+for (const p of PERSONAJES) {
+  const walls = wallpapers.filter((w) => w.cat === p.categoria).sort((a, b) => a.url.localeCompare(b.url));
+  write(`wallpapers/${p.slug}/index.html`, layout({
+    title: `${p.nombre}: wallpapers y ficha`, urlPath: `/wallpapers/${p.slug}/`, image: p.portada,
+    description: `${p.nombre} (${p.franquicia || ""}): ficha del personaje y ${walls.length} wallpapers en alta calidad para descargar.`,
+    body: `<nav class="crumbs"><a href="/wallpapers/">← Volver a Wallpapers</a></nav>
+<article class="pj">
+  <div class="pj-hero">
+    <a class="pj-hero-img" href="${esc(p.portada)}" target="_blank" rel="noopener" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}, ${esc(p.franquicia || "")}" fetchpriority="high" decoding="async"></a>
+    <div class="pj-side">
+      <p class="kicker">${esc(p.franquicia || "Personaje")}</p>
+      <h1>${esc(p.nombre)}</h1>
+      ${p.japones ? `<p class="pj-jp" lang="ja">${esc(p.japones)}</p>` : ""}
+      ${p.frase ? `<p class="pj-frase">${esc(p.frase)}</p>` : ""}
+      ${(p.datos || []).length ? `<dl class="pj-ficha">${p.datos.filter((d) => d && d.dato).map((d) => `<div><dt>${esc(d.dato)}</dt><dd>${esc(d.valor || "")}</dd></div>`).join("")}</dl>` : ""}
+    </div>
+  </div>
+  ${p.descripcion ? `<div class="pj-body prose">${md(p.descripcion)}</div>` : ""}
+  ${(p.apariciones || []).length ? `<h2 class="rule-title">Apariciones</h2><ul class="pj-apps">${p.apariciones.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+  <h2 class="rule-title">Galería · ${plural(walls.length, "wallpaper", "wallpapers")}</h2>
+  <section class="wall-grid pj-walls">${walls.map((w) => `
+  <figure class="wall">
+    <a class="wall-img" href="${w.url}" target="_blank" rel="noopener" style="--bg:url('${w.url}')"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}></a>
+    <figcaption>
+      <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small></div>
+      <a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a>
+    </figcaption>
+  </figure>`).join("")}</section>
+</article>`,
+  }));
+}
+
 // Wallpapers
 const wallCats = [...new Set(wallpapers.map((w) => w.cat))];
 write("wallpapers/index.html", layout({
   title: "Wallpapers", urlPath: "/wallpapers/",
   description: "Fondos de pantalla para descargar gratis.",
   body: `${pageHead("Galería", "Wallpapers", "Fondos de pantalla para tu compu y tu celular. Haz clic para verlos en grande o descárgalos directo.")}
+${PERSONAJES.length ? `<section class="pj-strip"><h2 class="rule-title">Galerías de personajes</h2><div class="pj-grid">${PERSONAJES.map((p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ficha →</em></span></a>`).join("")}</div></section>` : ""}
 ${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar por categoría"><button type="button" class="chip" aria-pressed="true" data-filter="*">Todos</button>${wallCats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
 <section class="wall-grid">${wallpapers.map((w) => `
 <figure class="wall" data-cat="${esc(w.cat)}">
-  <a class="wall-img" href="${w.url}" target="_blank" rel="noopener"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}></a>
+  <a class="wall-img" href="${w.url}" target="_blank" rel="noopener" style="--bg:url('${w.url}')"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}></a>
   <figcaption>
     <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small></div>
     <a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a>
@@ -997,7 +1039,7 @@ ${rssItems}
 const day = (d) => d.toISOString().slice(0, 10);
 const latest = posts[0] ? day(posts[0].date) : "";
 const urls = [
-  ["/", latest], ["/articulos/", latest], ["/wallpapers/", ""], ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
+  ["/", latest], ["/articulos/", latest], ["/wallpapers/", ""], ...PERSONAJES.map((p) => [`/wallpapers/${p.slug}/`, ""]), ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
   ["/proximamente/", ""],
   ["/videojuegos/", ""],

@@ -656,6 +656,28 @@ collections:
                   - { label: Agregado solo, name: auto, widget: boolean, required: false, default: false }
                   - { label: Nombre para buscar la portada (opcional), name: buscar, widget: string, required: false }
               - { label: Avances (automático), name: avances, widget: list, required: false, fields: [{ label: Juego, name: juego, widget: string }, { label: Consola, name: consola, widget: string, required: false }, { label: Repo, name: repo, widget: string, required: false }, { label: Versión, name: version, widget: string, required: false }, { label: Fecha de versión, name: fechaVersion, widget: string, required: false }, { label: Última actividad, name: actividad, widget: string, required: false }, { label: Estrellas, name: estrellas, widget: number, required: false }, { label: Enlace, name: enlace, widget: string, required: false }] }
+  - name: personajes
+    label: Personajes (galerías)
+    label_singular: personaje
+    description: Galerías de personajes en Wallpapers, con su ficha. Los wallpapers se asocian por su categoría (la misma que pongas aquí).
+    folder: content/personajes
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: nombre
+    fields:
+      - { label: Nombre, name: nombre, widget: string }
+      - { label: Dirección (sin espacios ni tildes), name: slug, widget: string, hint: "Ejemplo: tifa-lockhart" }
+      - { label: Nombre en japonés, name: japones, widget: string, required: false }
+      - { label: Franquicia, name: franquicia, widget: string, required: false }
+      - { label: Categoría de sus wallpapers, name: categoria, widget: string, hint: "Debe ser igual a la categoría de los wallpapers (ejemplo: Tifa Lockhart)." }
+      - { label: Imagen principal, name: portada, widget: string, required: false, hint: "Ruta de uno de sus wallpapers, por ejemplo /wallpapers/tifa-lockhart/robertsworld_tifa03.webp. Si la dejas vacía, se usa el primero." }
+      - { label: Frase corta, name: frase, widget: string, required: false }
+      - { label: Descripción, name: descripcion, widget: markdown, required: false }
+      - { label: Ficha de datos, name: datos, widget: list, required: false, summary: "{{dato}}: {{valor}}", fields: [{ label: Dato, name: dato, widget: string }, { label: Valor, name: valor, widget: string }] }
+      - { label: Apariciones, name: apariciones, widget: list, required: false }
+      - { label: Ocultar, name: ocultar, widget: boolean, default: false, required: false }
   - name: tienda
     label: Tienda
     description: Los artículos en venta. Marca «Vendido» cuando se venda y el precio se cambia por una etiqueta.

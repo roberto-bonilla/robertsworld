@@ -1,0 +1,73 @@
+{
+  "nombre": "Tifa Lockhart",
+  "slug": "tifa-lockhart",
+  "japones": "ティファ・ロックハート",
+  "franquicia": "Final Fantasy VII",
+  "categoria": "Tifa Lockhart",
+  "portada": "/wallpapers/tifa-lockhart/robertsworld_tifa03.webp",
+  "frase": "La luchadora de corazón noble de Final Fantasy VII.",
+  "descripcion": "Tifa es la amiga de la infancia de Cloud Strife y una de las caras más queridas de **Final Fantasy VII**. Creció en Nibelheim, aprendió artes marciales con el maestro Zangan y, tras perderlo todo, terminó en Midgar al frente del bar **Séptimo Cielo**, que también sirve de guarida secreta para **Avalancha**.\n\nPelea a puño limpio, con guantes y patadas, y es el corazón del grupo: la que sostiene a Cloud cuando su memoria se rompe. Casi 30 años después sigue siendo una de las heroínas más icónicas del videojuego.",
+  "datos": [
+    {
+      "dato": "Primera aparición",
+      "valor": "Final Fantasy VII (1997)"
+    },
+    {
+      "dato": "Diseño",
+      "valor": "Tetsuya Nomura"
+    },
+    {
+      "dato": "Edad",
+      "valor": "20 años"
+    },
+    {
+      "dato": "Estatura",
+      "valor": "1,67 m"
+    },
+    {
+      "dato": "Cumpleaños",
+      "valor": "3 de mayo"
+    },
+    {
+      "dato": "Tipo de sangre",
+      "valor": "B"
+    },
+    {
+      "dato": "Lugar de nacimiento",
+      "valor": "Nibelheim"
+    },
+    {
+      "dato": "Ocupación",
+      "valor": "Dueña del bar Séptimo Cielo y miembro de Avalancha"
+    },
+    {
+      "dato": "Estilo de pelea",
+      "valor": "Artes marciales del estilo Zangan"
+    },
+    {
+      "dato": "Arma",
+      "valor": "Guantes de combate"
+    },
+    {
+      "dato": "Límite más poderoso",
+      "valor": "Final Heaven"
+    },
+    {
+      "dato": "Voz japonesa",
+      "valor": "Ayumi Ito (Advent Children, Remake y Rebirth)"
+    },
+    {
+      "dato": "Voz en inglés",
+      "valor": "Britt Baron (Remake y Rebirth)"
+    }
+  ],
+  "apariciones": [
+    "Final Fantasy VII (1997)",
+    "Kingdom Hearts II (2005)",
+    "Final Fantasy VII: Advent Children (2005)",
+    "Dissidia 012 Final Fantasy (2011)",
+    "Final Fantasy VII Remake (2020)",
+    "Final Fantasy VII: Ever Crisis (2023)",
+    "Final Fantasy VII Rebirth (2024)"
+  ]
+}

@@ -1,0 +1,6 @@
+---
+title: "Tifa Lockhart mirando sobre el hombro, fondo negro"
+category: Tifa Lockhart
+image: /wallpapers/tifa-lockhart/robertsworld_tifa05.webp
+draft: false
+---
