@@ -1,0 +1,8 @@
+---
+title: "2B sentada sobre un muro con máquinas voladoras"
+category: 2B
+image: /wallpapers/2b/robertsworld_2b40.webp
+credito: "Nefrubi"
+creditoEnlace: "https://www.patreon.com/nefrubi"
+draft: false
+---

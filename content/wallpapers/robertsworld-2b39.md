@@ -1,0 +1,8 @@
+---
+title: "2B blandiendo su espada sobre fondo blanco"
+category: 2B
+image: /wallpapers/2b/robertsworld_2b39.webp
+credito: "Axsikio"
+creditoEnlace: ""
+draft: false
+---
