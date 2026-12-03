@@ -982,7 +982,6 @@ ${pageHead("Descargas", "Wallpapers", `${wallpapers.length} fondos de pantalla e
 ${PERSONAJES.length ? `<section class="pj-strip"><h2 class="rule-title">Galerías de personajes</h2><div class="pj-grid big">${PERSONAJES.map(pjCard).join("")}</div></section>` : ""}
 <section id="favoritos" class="wall-sec" hidden><h2 class="rule-title">❤ Mis favoritos</h2><div class="wall-grid fav-grid"></div></section>
 ${recientes.length ? `<section class="wall-sec"><h2 class="rule-title">Recién agregados</h2><div class="wall-grid">${recientes.map(wallFig).join("")}</div></section>` : ""}
-${otros.length ? `<section class="wall-sec"><h2 class="rule-title">Más fondos</h2><div class="wall-grid">${otros.map(wallFig).join("")}</div></section>` : ""}
 <script type="application/json" id="wall-data">${favData}</script>`,
   }));
 }
