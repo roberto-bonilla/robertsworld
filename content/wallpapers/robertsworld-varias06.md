@@ -5,5 +5,7 @@ image: /wallpapers/varias/robertsworld_varias06.webp
 credito: ""
 creditoEnlace: ""
 orden: 9
+estilo: pintado
+fecha: 2026-12-03
 draft: false
 ---

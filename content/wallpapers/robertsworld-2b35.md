@@ -5,5 +5,7 @@ image: /wallpapers/2b/robertsworld_2b35.webp
 credito: "Hlulani"
 creditoEnlace: "https://www.patreon.com/hlulani"
 orden: 13
+estilo: pintado
+fecha: 2026-12-03
 draft: false
 ---

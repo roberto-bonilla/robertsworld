@@ -5,5 +5,7 @@ image: /wallpapers/lucy/robertsworld_lucy02.webp
 credito: ""
 creditoEnlace: ""
 orden: 1
+estilo: anime
+fecha: 2026-12-03
 draft: false
 ---

@@ -5,5 +5,7 @@ image: /wallpapers/tifa-lockhart/robertsworld_tifa12.webp
 credito: ""
 creditoEnlace: ""
 orden: 5
+estilo: realista
+fecha: 2026-12-03
 draft: false
 ---

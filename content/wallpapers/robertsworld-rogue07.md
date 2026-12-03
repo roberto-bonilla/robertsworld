@@ -5,5 +5,7 @@ image: /wallpapers/rogue/robertsworld_rogue07.webp
 credito: ""
 creditoEnlace: ""
 orden: 2
+estilo: realista
+fecha: 2026-12-03
 draft: false
 ---

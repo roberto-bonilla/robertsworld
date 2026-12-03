@@ -424,7 +424,7 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
   if (!fs.existsSync(dir)) return;
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     const full = path.join(dir, e.name);
-    if (e.isDirectory()) { scan(full, e.name); continue; }
+    if (e.isDirectory()) { if (e.name !== "thumbs") scan(full, e.name); continue; }
     if (!/\.(jpe?g|png|webp)$/i.test(e.name)) continue;
     const info = wallInfo.get(path.resolve(full)) || (wallInfo.size ? null : {});
     // Con fichas del panel, solo se muestran las imágenes que tienen ficha (así, borrar en el panel la quita).
@@ -436,6 +436,9 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
       title: info.title || titleFromFile(e.name),
       credito: info.credito || "", creditoEnlace: info.creditoEnlace || "",
       orden: Number(info.orden) || 9999,
+      estilo: String(info.estilo || "").trim(), fecha: String(info.fecha || "").slice(0, 10),
+      thumb: fs.existsSync(path.join(path.dirname(full), "thumbs", e.name.replace(/\.[^.]+$/, ".webp")))
+        ? `/wallpapers/${path.relative(wallDir, path.join(path.dirname(full), "thumbs", e.name.replace(/\.[^.]+$/, ".webp"))).split(path.sep).map(encodeURIComponent).join("/")}` : "",
       cat: info.category || (cat ? titleFromFile(cat) : "General"),
       url: `/wallpapers/${rel}`,
       size: fmtSize(buf.length), dim: imageSize(buf), ext: path.extname(e.name).slice(1).toUpperCase(),
@@ -443,7 +446,31 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
     });
   }
 })(wallDir, "");
+for (const w of wallpapers) { w.thumb ||= w.url; w.formato = w.dim && w.dim.w > w.dim.h ? "pc" : "celular"; }
 wallpapers.sort((a, b) => b.mtime - a.mtime);
+// Tarjeta de wallpaper (galerías): miniatura liviana, visor, favoritos, etiqueta «Nuevo»
+const HOY_ISO = new Date().toISOString().slice(0, 10);
+const esNuevo = (w) => w.fecha && (Date.parse(HOY_ISO) - Date.parse(w.fecha)) / 864e5 <= 7;
+const ESTILOS = { realista: "Realista", pintado: "Pintado", anime: "Anime / Cómic" };
+const wallFig = (w) => `
+  <figure class="wall" data-cat="${esc(w.cat)}" data-estilo="${esc(w.estilo)}" data-formato="${w.formato}" data-full="${w.url}" data-title="${esc(w.title)}" data-meta="${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}" data-cred="${esc(w.credito)}" data-credurl="${esc(w.creditoEnlace)}">
+    <a class="wall-img" href="${w.url}" target="_blank" rel="noopener" style="--bg:url('${w.thumb}')"><img src="${w.thumb}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}>${esNuevo(w) ? `<span class="wall-new">Nuevo</span>` : ""}<span class="wall-fmt" title="${w.formato === "pc" ? "Para PC" : "Para celular"}">${w.formato === "pc" ? "🖥️" : "📱"}</span></a>
+    <figcaption>
+      <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small>${w.credito ? `<small class="wall-cred">Arte: ${w.creditoEnlace ? `<a href="${esc(w.creditoEnlace)}" target="_blank" rel="noopener">${esc(w.credito)}</a>` : esc(w.credito)}</small>` : ""}</div>
+      <span class="wall-acts"><button type="button" class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos" title="Favorito">♥</button><a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a></span>
+    </figcaption>
+  </figure>`;
+const wallFilters = (ws) => {
+  const est = Object.keys(ESTILOS).filter((k) => ws.some((w) => w.estilo === k));
+  const fmts = ["celular", "pc"].filter((k) => ws.some((w) => w.formato === k));
+  if (est.length < 2 && fmts.length < 2) return "";
+  return `<div class="wall-filters" role="toolbar" aria-label="Filtrar wallpapers">
+    ${est.length > 1 ? `<div class="wf-group"><span>Estilo</span><button type="button" class="chip" data-f="estilo" data-v="*" aria-pressed="true">Todos</button>${est.map((k) => `<button type="button" class="chip" data-f="estilo" data-v="${k}" aria-pressed="false">${ESTILOS[k]}</button>`).join("")}</div>` : ""}
+    ${fmts.length > 1 ? `<div class="wf-group"><span>Formato</span><button type="button" class="chip" data-f="formato" data-v="*" aria-pressed="true">Todos</button><button type="button" class="chip" data-f="formato" data-v="celular" aria-pressed="false">📱 Celular</button><button type="button" class="chip" data-f="formato" data-v="pc" aria-pressed="false">🖥️ PC</button></div>` : ""}
+    <span class="wf-count" aria-live="polite"></span>
+  </div>`;
+};
+const GALERIA_JS = `<script src="/galeria.js" defer></script>`;
 
 // content/descargas/*.md (cabecera con title, description, file, version...) → /descargas/
 const dlDir = path.join(ROOT, "content", "descargas");
@@ -584,7 +611,7 @@ const renderBlock = {
     return b.enlace ? `<a class="${cls}" href="${esc(b.enlace)}" style="${style}">${inner}</a>` : `<div class="${cls}" style="${style}">${inner}</div>`;
   },
   wallpapers: (b) => wallpapers.length ? `<section class="hb-walls"><div class="archive-head"><h2 class="rule-title">${esc(b.titulo || "Wallpapers")}</h2><a class="more" href="/wallpapers/">Ver todos →</a></div>
-  <div class="hb-walls-grid">${wallpapers.slice(0, num(b.cantidad, 2, 12) || 4).map((w) => `<a href="/wallpapers/" title="${esc(w.title)}"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy"></a>`).join("")}</div></section>` : "",
+  <div class="hb-walls-grid">${wallpapers.slice(0, num(b.cantidad, 2, 12) || 4).map((w) => `<a href="/wallpapers/" title="${esc(w.title)}"><img src="${w.thumb}" alt="${esc(w.title)}" loading="lazy"></a>`).join("")}</div></section>` : "",
   temporada: (b) => {
     const T = TEMPORADA;
     const items = (T?.items || []).filter((x) => x && x.titulo && x.poster).slice(0, num(b.cantidad, 4, 30) || 12);
@@ -908,18 +935,20 @@ const PERSONAJES = (() => {
   return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { return null; } })
     .filter((p) => p && p.nombre && p.slug && p.ocultar !== true)
     .map((p) => ({ ...p, categoria: p.categoria || p.nombre, portada: p.portada || (wallpapers.find((w) => w.cat === (p.categoria || p.nombre)) || {}).url || "" }))
-    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+    .sort((a, b) => ((a.slug === "varias") - (b.slug === "varias")) || a.nombre.localeCompare(b.nombre, "es"));
 })();
+const thumbDe = (u) => (wallpapers.find((w) => w.url === u) || {}).thumb || u;
+const pjCard = (p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(thumbDe(p.portada))}')"><img src="${esc(thumbDe(p.portada))}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ver galería →</em></span></a>`;
 for (const p of PERSONAJES) {
   const walls = wallpapers.filter((w) => w.cat === p.categoria).sort((a, b) => (a.orden - b.orden) || a.url.localeCompare(b.url));
   write(`wallpapers/${p.slug}/index.html`, layout({
     title: `${p.nombre}: wallpapers y ficha`, urlPath: `/wallpapers/${p.slug}/`, image: p.portada,
     description: `${p.nombre} (${p.franquicia || ""}): ficha del personaje y ${walls.length} wallpapers en alta calidad para descargar.`,
-    head: GATE_HEAD, bodyClass: "gated",
+    head: GATE_HEAD + GALERIA_JS, bodyClass: "gated",
     body: `${gateBox(true)}<nav class="crumbs"><a href="/descargas/">Descargas</a> / <a href="/wallpapers/">Wallpapers</a></nav>
 <article class="pj">
   <div class="pj-hero">
-    <a class="pj-hero-img" href="${esc(p.portada)}" target="_blank" rel="noopener" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}, ${esc(p.franquicia || "")}" fetchpriority="high" decoding="async"></a>
+    <a class="pj-hero-img" href="${esc(p.portada)}" target="_blank" rel="noopener" style="--bg:url('${esc(thumbDe(p.portada))}')"><img src="${esc(thumbDe(p.portada))}" alt="${esc(p.nombre)}, ${esc(p.franquicia || "")}" fetchpriority="high" decoding="async"></a>
     <div class="pj-side">
       <p class="kicker">${esc(p.franquicia || "Personaje")}</p>
       <h1>${esc(p.nombre)}</h1>
@@ -931,38 +960,32 @@ for (const p of PERSONAJES) {
   ${p.descripcion ? `<div class="pj-body prose">${md(p.descripcion)}</div>` : ""}
   ${p.tituloLista && (p.apariciones || []).length ? `<h2 class="rule-title">${esc(p.tituloLista || "Apariciones")}</h2><ul class="pj-apps">${p.apariciones.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
   <h2 class="rule-title">Galería · ${plural(walls.length, "wallpaper", "wallpapers")}</h2>
-  <section class="wall-grid pj-walls">${walls.map((w) => `
-  <figure class="wall">
-    <a class="wall-img" href="${w.url}" target="_blank" rel="noopener" style="--bg:url('${w.url}')"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}></a>
-    <figcaption>
-      <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small>${w.credito ? `<small class="wall-cred">Arte: ${w.creditoEnlace ? `<a href="${esc(w.creditoEnlace)}" target="_blank" rel="noopener">${esc(w.credito)}</a>` : esc(w.credito)}</small>` : ""}</div>
-      <a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a>
-    </figcaption>
-  </figure>`).join("")}</section>
+  ${wallFilters(walls)}
+  <section class="wall-grid pj-walls">${walls.map(wallFig).join("")}</section>
   <p class="pj-nota">Las imágenes son arte original de creadores de contenido, en su mayoría hecho con inteligencia artificial. Cuando traen la firma de su autor, la conservamos y la indicamos como crédito. Los derechos pertenecen a sus creadores; aquí solo mejoramos la resolución, la nitidez y el color.</p>
 </article>`,
   }));
 }
 
-// Wallpapers
-const wallCats = [...new Set(wallpapers.map((w) => w.cat))];
-write("wallpapers/index.html", layout({
-  title: "Wallpapers", urlPath: "/wallpapers/",
-  description: "Fondos de pantalla para descargar gratis.",
-  head: GATE_HEAD, bodyClass: "gated",
-  body: `${gateBox(true)}<nav class="crumbs"><a href="/descargas/">← Volver a Descargas</a></nav>
-${pageHead("Descargas", "Wallpapers", "Fondos de pantalla para tu compu y tu celular, en alta calidad. Casi todos son arte original de creadores de contenido hecho con IA; cuando el autor firma, lo indicamos como crédito.")}
-${PERSONAJES.length ? `<section class="pj-strip"><h2 class="rule-title">Galerías de personajes</h2><div class="pj-grid">${PERSONAJES.map((p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ficha →</em></span></a>`).join("")}</div></section>` : ""}
-${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar por categoría"><button type="button" class="chip" aria-pressed="true" data-filter="*">Todos</button>${wallCats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
-<section class="wall-grid">${wallpapers.map((w) => `
-<figure class="wall" data-cat="${esc(w.cat)}">
-  <a class="wall-img" href="${w.url}" target="_blank" rel="noopener" style="--bg:url('${w.url}')"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}></a>
-  <figcaption>
-    <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small>${w.credito ? `<small class="wall-cred">Arte: ${w.creditoEnlace ? `<a href="${esc(w.creditoEnlace)}" target="_blank" rel="noopener">${esc(w.credito)}</a>` : esc(w.credito)}</small>` : ""}</div>
-    <a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a>
-  </figcaption>
-</figure>`).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Pon imágenes en <code>content/wallpapers/</code> y aparecerán aquí.</p></div>`}</section>`,
-}));
+// Wallpapers (índice): personajes, recién agregados, favoritos y otros fondos
+{
+  const catsPj = new Set(PERSONAJES.map((p) => p.categoria));
+  const recientes = [...wallpapers].filter((w) => catsPj.has(w.cat)).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "") || b.mtime - a.mtime).slice(0, 12);
+  const otros = wallpapers.filter((w) => !catsPj.has(w.cat));
+  const favData = JSON.stringify(wallpapers.map((w) => ({ u: w.url, t: w.thumb, n: w.title, c: w.cat }))).replace(/</g, "\\u003c");
+  write("wallpapers/index.html", layout({
+    title: "Wallpapers", urlPath: "/wallpapers/",
+    description: "Fondos de pantalla en alta calidad para celular y PC: galerías de personajes de anime y videojuegos.",
+    head: GATE_HEAD + GALERIA_JS, bodyClass: "gated",
+    body: `${gateBox(true)}<nav class="crumbs"><a href="/descargas/">← Volver a Descargas</a></nav>
+${pageHead("Descargas", "Wallpapers", `${wallpapers.length} fondos de pantalla en alta calidad para tu celular y tu PC. Casi todos son arte original de creadores de contenido hecho con IA; cuando el autor firma, lo indicamos como crédito.`)}
+${PERSONAJES.length ? `<section class="pj-strip"><h2 class="rule-title">Galerías de personajes</h2><div class="pj-grid big">${PERSONAJES.map(pjCard).join("")}</div></section>` : ""}
+<section id="favoritos" class="wall-sec" hidden><h2 class="rule-title">❤ Mis favoritos</h2><div class="wall-grid fav-grid"></div></section>
+${recientes.length ? `<section class="wall-sec"><h2 class="rule-title">Recién agregados</h2><div class="wall-grid">${recientes.map(wallFig).join("")}</div></section>` : ""}
+${otros.length ? `<section class="wall-sec"><h2 class="rule-title">Más fondos</h2><div class="wall-grid">${otros.map(wallFig).join("")}</div></section>` : ""}
+<script type="application/json" id="wall-data">${favData}</script>`,
+  }));
+}
 
 // Descargas: catálogo de series (content/series) + archivos (content/descargas)
 const dlItem = (d) => `
@@ -987,8 +1010,8 @@ ${catalogSection(SERIES, { esc })}
 </section>
 ${wallpapers.length ? `<section id="wallpapers" class="px-sec dl-walls">${gateBox(false)}
   <div class="archive-head"><h2 class="rule-title">Wallpapers</h2><a class="more" href="/wallpapers/">Ver todos (${wallpapers.length}) →</a></div>
-  ${PERSONAJES.length ? `<div class="pj-grid">${PERSONAJES.map((p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ficha →</em></span></a>`).join("")}</div>` : ""}
-  <div class="dl-walls-grid">${wallpapers.slice(0, 8).map((w) => `<a class="wall-img" href="/wallpapers/" style="--bg:url('${w.url}')" title="${esc(w.title)}"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"></a>`).join("")}</div>
+  ${PERSONAJES.length ? `<div class="pj-grid">${PERSONAJES.map(pjCard).join("")}</div>` : ""}
+  <div class="dl-walls-grid">${wallpapers.slice(0, 8).map((w) => `<a class="wall-img" href="/wallpapers/" style="--bg:url('${w.thumb}')" title="${esc(w.title)}"><img src="${w.thumb}" alt="${esc(w.title)}" loading="lazy" decoding="async"></a>`).join("")}</div>
 </section>` : ""}
 <script>
 (() => {

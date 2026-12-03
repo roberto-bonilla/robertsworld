@@ -5,5 +5,7 @@ image: /wallpapers/varias/robertsworld_varias03.webp
 credito: "@HAIGraphics"
 creditoEnlace: "https://x.com/HAIGraphics"
 orden: 3
+estilo: realista
+fecha: 2026-12-03
 draft: false
 ---

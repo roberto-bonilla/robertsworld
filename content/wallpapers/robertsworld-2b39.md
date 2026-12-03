@@ -5,5 +5,7 @@ image: /wallpapers/2b/robertsworld_2b39.webp
 credito: "Axsikio"
 creditoEnlace: ""
 orden: 10
+estilo: pintado
+fecha: 2026-12-03
 draft: false
 ---

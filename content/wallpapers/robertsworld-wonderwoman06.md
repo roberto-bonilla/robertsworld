@@ -5,5 +5,7 @@ image: /wallpapers/wonder-woman/robertsworld_wonderwoman06.webp
 credito: "LethalDroid"
 creditoEnlace: ""
 orden: 5
+estilo: realista
+fecha: 2026-12-03
 draft: false
 ---

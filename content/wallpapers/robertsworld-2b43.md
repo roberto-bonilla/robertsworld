@@ -5,5 +5,7 @@ image: /wallpapers/2b/robertsworld_2b43.webp
 credito: "Rachta Lin"
 creditoEnlace: "https://www.patreon.com/rachtalin"
 orden: 18
+estilo: pintado
+fecha: 2026-12-03
 draft: false
 ---

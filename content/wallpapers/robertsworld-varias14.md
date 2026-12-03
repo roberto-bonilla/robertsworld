@@ -5,5 +5,7 @@ image: /wallpapers/varias/robertsworld_varias14.webp
 credito: ""
 creditoEnlace: ""
 orden: 8
+estilo: anime
+fecha: 2026-12-03
 draft: false
 ---

@@ -5,5 +5,7 @@ image: /wallpapers/2b/robertsworld_2b37.webp
 credito: ""
 creditoEnlace: ""
 orden: 19
+estilo: anime
+fecha: 2026-12-03
 draft: false
 ---

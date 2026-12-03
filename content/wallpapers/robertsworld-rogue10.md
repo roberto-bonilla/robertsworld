@@ -5,5 +5,7 @@ image: /wallpapers/rogue/robertsworld_rogue10.webp
 credito: "MaxArtison"
 creditoEnlace: ""
 orden: 1
+estilo: realista
+fecha: 2026-12-03
 draft: false
 ---

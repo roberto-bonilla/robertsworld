@@ -5,5 +5,7 @@ image: /wallpapers/wonder-woman/robertsworld_wonderwoman03.webp
 credito: ""
 creditoEnlace: ""
 orden: 6
+estilo: anime
+fecha: 2026-12-03
 draft: false
 ---

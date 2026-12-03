@@ -5,5 +5,7 @@ image: /wallpapers/cammy/robertsworld_cammy02.webp
 credito: "End of Line Art"
 creditoEnlace: ""
 orden: 1
+estilo: realista
+fecha: 2026-12-03
 draft: false
 ---

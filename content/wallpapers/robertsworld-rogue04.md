@@ -5,5 +5,7 @@ image: /wallpapers/rogue/robertsworld_rogue04.webp
 credito: ""
 creditoEnlace: ""
 orden: 6
+estilo: pintado
+fecha: 2026-12-03
 draft: false
 ---

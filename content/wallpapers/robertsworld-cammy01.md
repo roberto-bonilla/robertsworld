@@ -5,5 +5,7 @@ image: /wallpapers/cammy/robertsworld_cammy01.webp
 credito: ""
 creditoEnlace: ""
 orden: 2
+estilo: realista
+fecha: 2026-12-03
 draft: false
 ---

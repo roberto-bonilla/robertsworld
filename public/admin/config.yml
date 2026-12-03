@@ -193,6 +193,8 @@ collections:
                 raster_image:
                   format: webp
                   quality: 92
+      - { label: Estilo, name: estilo, widget: select, options: [{ label: Realista, value: realista }, { label: Pintado, value: pintado }, { label: Anime / Cómic, value: anime }], required: false }
+      - { label: Fecha en que se agregó, name: fecha, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Durante 7 días sale con la etiqueta «Nuevo»." }
       - { label: Orden en la galería (1 = primero), name: orden, widget: number, value_type: int, required: false }
       - { label: Crédito del artista, name: credito, widget: string, required: false, hint: "Si la imagen es de otro artista, su nombre (ej. @HAIGraphics)." }
       - { label: Enlace del artista, name: creditoEnlace, widget: string, required: false }

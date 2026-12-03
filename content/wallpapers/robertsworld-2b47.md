@@ -5,5 +5,7 @@ image: /wallpapers/2b/robertsworld_2b47.webp
 credito: ""
 creditoEnlace: ""
 orden: 2
+estilo: realista
+fecha: 2026-12-03
 draft: false
 ---

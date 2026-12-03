@@ -5,5 +5,7 @@ image: /wallpapers/2b/robertsworld_2b41.webp
 credito: "End of Line Art"
 creditoEnlace: ""
 orden: 7
+estilo: realista
+fecha: 2026-12-03
 draft: false
 ---

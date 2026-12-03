@@ -5,5 +5,7 @@ image: /wallpapers/tifa-lockhart/robertsworld_tifa09.webp
 credito: "Juandissa"
 creditoEnlace: "https://www.patreon.com/juandissa"
 orden: 10
+estilo: pintado
+fecha: 2026-12-03
 draft: false
 ---

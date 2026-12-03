@@ -5,5 +5,7 @@ image: /wallpapers/rogue/robertsworld_rogue01.webp
 credito: ""
 creditoEnlace: ""
 orden: 7
+estilo: anime
+fecha: 2026-12-03
 draft: false
 ---
