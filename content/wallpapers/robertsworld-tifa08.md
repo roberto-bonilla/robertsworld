@@ -1,0 +1,6 @@
+---
+title: "Tifa Lockhart sonriendo con su top blanco en Midgar"
+category: Tifa Lockhart
+image: /wallpapers/tifa-lockhart/robertsworld_tifa08.webp
+draft: false
+---
