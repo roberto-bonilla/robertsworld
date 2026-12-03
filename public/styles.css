@@ -816,3 +816,4 @@ html.sx-open { overflow: hidden; }
 .dl-tabs a[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #1a1205; }
 .dl-walls-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 @media (max-width: 900px) { .dl-walls-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.wall-cred { display: block; margin-top: .15rem; font-size: .76rem; color: var(--muted); } .wall-cred a { color: var(--accent); }

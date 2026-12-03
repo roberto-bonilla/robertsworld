@@ -434,6 +434,7 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
     const rel = path.relative(wallDir, full).split(path.sep).map(encodeURIComponent).join("/");
     wallpapers.push({
       title: info.title || titleFromFile(e.name),
+      credito: info.credito || "", creditoEnlace: info.creditoEnlace || "",
       cat: info.category || (cat ? titleFromFile(cat) : "General"),
       url: `/wallpapers/${rel}`,
       size: fmtSize(buf.length), dim: imageSize(buf), ext: path.extname(e.name).slice(1).toUpperCase(),
@@ -890,7 +891,7 @@ for (const p of PERSONAJES) {
   <figure class="wall">
     <a class="wall-img" href="${w.url}" target="_blank" rel="noopener" style="--bg:url('${w.url}')"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}></a>
     <figcaption>
-      <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small></div>
+      <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small>${w.credito ? `<small class="wall-cred">Arte: ${w.creditoEnlace ? `<a href="${esc(w.creditoEnlace)}" target="_blank" rel="noopener">${esc(w.credito)}</a>` : esc(w.credito)}</small>` : ""}</div>
       <a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a>
     </figcaption>
   </figure>`).join("")}</section>
@@ -911,7 +912,7 @@ ${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar
 <figure class="wall" data-cat="${esc(w.cat)}">
   <a class="wall-img" href="${w.url}" target="_blank" rel="noopener" style="--bg:url('${w.url}')"><img src="${w.url}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}></a>
   <figcaption>
-    <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small></div>
+    <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small>${w.credito ? `<small class="wall-cred">Arte: ${w.creditoEnlace ? `<a href="${esc(w.creditoEnlace)}" target="_blank" rel="noopener">${esc(w.credito)}</a>` : esc(w.credito)}</small>` : ""}</div>
     <a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a>
   </figcaption>
 </figure>`).join("") || `<div class="empty-box"><strong>¡Muy pronto!</strong><p>Pon imágenes en <code>content/wallpapers/</code> y aparecerán aquí.</p></div>`}</section>`,

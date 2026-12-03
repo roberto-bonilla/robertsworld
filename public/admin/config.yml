@@ -193,6 +193,8 @@ collections:
                 raster_image:
                   format: webp
                   quality: 92
+      - { label: Crédito del artista, name: credito, widget: string, required: false, hint: "Si la imagen es de otro artista, su nombre (ej. @HAIGraphics)." }
+      - { label: Enlace del artista, name: creditoEnlace, widget: string, required: false }
       - label: Oculto (no mostrar en la galería)
         name: draft
         widget: boolean
