@@ -1,0 +1,26 @@
+{
+  "nombre": "Lucy",
+  "slug": "lucy",
+  "japones": "Lucyna Kushinada",
+  "franquicia": "Cyberpunk: Edgerunners",
+  "categoria": "Lucy",
+  "portada": "/wallpapers/lucy/robertsworld_lucy02.webp",
+  "frase": "La netrunner que soñaba con escapar de Night City… hasta la Luna.",
+  "descripcion": "**Lucy** (Lucyna Kushinada) es una de las netrunners más talentosas de **Night City**. Escapó de un programa de Arasaka que entrenaba niños para entrar a la red, y desde entonces vive al margen de la ley, robando datos y desconfiando de todo el mundo.\n\nEn **Cyberpunk: Edgerunners** (2022) conoce a **David Martinez** y se une al equipo de mercenarios de Maine. Callada, misteriosa y con un sueño imposible —ir a la **Luna**—, se convirtió en uno de los personajes de anime más queridos de los últimos años.",
+  "datos": [
+    { "dato": "Nombre completo", "valor": "Lucyna Kushinada" },
+    { "dato": "Primera aparición", "valor": "Cyberpunk: Edgerunners (2022)" },
+    { "dato": "Estudio", "valor": "Studio Trigger, con CD Projekt Red" },
+    { "dato": "Director", "valor": "Hiroyuki Imaishi" },
+    { "dato": "Ciudad", "valor": "Night City" },
+    { "dato": "Ocupación", "valor": "Netrunner y mercenaria (edgerunner)" },
+    { "dato": "Equipo", "valor": "El grupo de Maine, junto a David Martinez" },
+    { "dato": "Su sueño", "valor": "Llegar a la Luna" },
+    { "dato": "Voz japonesa", "valor": "Aoi Yūki" },
+    { "dato": "Voz en inglés", "valor": "Emi Lo" }
+  ],
+  "apariciones": [
+    "Cyberpunk: Edgerunners (2022)",
+    "Cyberpunk 2077, referencias en la actualización 1.6 (2022)"
+  ]
+}
