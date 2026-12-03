@@ -1,0 +1,31 @@
+{
+  "nombre": "Morrigan Aensland",
+  "slug": "morrigan",
+  "japones": "モリガン・アーンスランド",
+  "franquicia": "Darkstalkers",
+  "categoria": "Morrigan",
+  "portada": "/wallpapers/morrigan/robertsworld_morrigan01.webp",
+  "frase": "La súcubo más famosa de los juegos de pelea.",
+  "descripcion": "**Morrigan Aensland** es la heredera del clan Aensland, una de las familias más poderosas del **Makai**, el mundo de las tinieblas. Es una súcubo que vive para divertirse y buscar emociones fuertes, y por eso deja su castillo para meterse en las peleas del mundo humano.\n\nApareció por primera vez en **Darkstalkers** (1994) de Capcom y se convirtió en la cara de la saga. Su diseño, con alas que cambian de forma y medias con murciélagos, la llevó a casi todos los crossovers de Capcom, sobre todo a **Marvel vs. Capcom**.",
+  "datos": [
+    { "dato": "Primera aparición", "valor": "Darkstalkers: The Night Warriors (1994)" },
+    { "dato": "Desarrolladora", "valor": "Capcom" },
+    { "dato": "Especie", "valor": "Súcubo" },
+    { "dato": "Hogar", "valor": "Makai, el castillo Aensland" },
+    { "dato": "Familia", "valor": "Belial Aensland (padre adoptivo) y Lilith, nacida de una parte de su alma" },
+    { "dato": "Poderes", "valor": "Alas que cambian de forma y ataques de energía oscura" },
+    { "dato": "Ataques famosos", "valor": "Soul Fist, Shadow Blade y Darkness Illusion" },
+    { "dato": "Estilo", "valor": "Ágil, de aire y con mucha provocación" }
+  ],
+  "apariciones": [
+    "Darkstalkers: The Night Warriors (1994)",
+    "Night Warriors: Darkstalkers' Revenge (1995)",
+    "Darkstalkers 3 / Vampire Savior (1997)",
+    "Marvel vs. Capcom (1998)",
+    "Marvel vs. Capcom 2 (2000)",
+    "Capcom Fighting Evolution (2004)",
+    "Marvel vs. Capcom 3 (2011)",
+    "Project X Zone (2012)",
+    "Marvel vs. Capcom: Infinite (2017)"
+  ]
+}
