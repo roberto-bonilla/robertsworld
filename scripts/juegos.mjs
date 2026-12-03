@@ -24,11 +24,11 @@ async function guardar(url, file) {
   execFileSync("python", ["-c", `from PIL import Image, ImageFilter
 im=Image.open(r"${tmp}").convert("RGB"); w,h=im.size
 if abs(w/h-2/3)>0.04:
-    if w/h<2/3:
-        nh=int(w*1.5); y=(h-nh)//2; im=im.crop((0,y,w,y+nh))
-    else:
-        bg=im.resize((920,1380)).filter(ImageFilter.GaussianBlur(40)); bg=Image.blend(bg,Image.new("RGB",bg.size,(10,14,24)),0.45)
-        t=im.copy(); t.thumbnail((920,1380),Image.LANCZOS); bg.paste(t,(0,(1380-t.height)//2)); im=bg
+    # Nunca se recorta: la imagen completa va centrada sobre una versión difuminada de sí misma
+    bg=im.resize((920,1380)).filter(ImageFilter.GaussianBlur(40)); bg=Image.blend(bg,Image.new("RGB",bg.size,(10,14,24)),0.45)
+    t=im.copy(); t.thumbnail((920,1380),Image.LANCZOS)
+    if t.width<920 and t.height<1380: t=im.resize((920,round(h*920/w))) if w/h>2/3 else im.resize((round(w*1380/h),1380))
+    bg.paste(t,((920-t.width)//2,(1380-t.height)//2)); im=bg
 im.resize((460,690),Image.LANCZOS).save(r"${file}",quality=86)`]);
   fs.rmSync(tmp);
   return "/" + file.replace(/^content\//, "");
@@ -93,6 +93,102 @@ for (const k of ["nintendo", "playstation"]) {
 
 // 3) Recomps: últimos avances en GitHub
 const GH = { "User-Agent": "RobertsWorldBlog", Accept: "application/vnd.github+json", ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
+const HOY = new Date().toISOString().slice(0, 10);
+const haceDias = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+J.recomps ||= {}; J.recomps.proyectos ||= [];
+
+// 3a) Descubrimiento: busca proyectos nuevos de recomps y ports en GitHub y los agrega solos
+//     (con versión publicada, un mínimo de estrellas, actividad reciente y portada encontrada)
+const CONSOLAS = [
+  [/\bn64\b|nintendo 64|64recomp/i, "N64"], [/xbox 360|xenon/i, "Xbox 360"], [/gamecube|\bgcn?\b|dolphin/i, "GameCube"],
+  [/\bps3\b|playstation ?3/i, "PS3"], [/\bps2\b|playstation ?2/i, "PS2"], [/\bps1\b|\bpsx\b|playstation(?! ?[2-5])/i, "PS1"], [/\bsnes\b|super nintendo|super famicom/i, "SNES"],
+  [/genesis|mega drive/i, "Genesis"], [/dreamcast/i, "Dreamcast"], [/\bwii\b/i, "Wii"], [/\bgba\b|game boy advance/i, "GBA"],
+  [/\bnes\b|famicom/i, "NES"], [/\bpsp\b/i, "PSP"], [/\bds\b|nintendo ds/i, "DS"], [/\bxbox\b/i, "Xbox"], [/saturn/i, "Saturn"],
+];
+const ignorar = new Set((J.recomps.ignorar || []).map((r) => String(r).toLowerCase()));
+const esHerramienta = (r) => /\b(awesome|list|tool|tools|recompiler|library|framework|template|sdk|runtime|toolchain|emulator|mod ?loader|modding|launcher|installer|patcher)\b/i.test(`${r.name} ${r.description || ""}`) || /^(n64recomp|xenonrecomp|xenosrecomp|ps2recomp|rexglue)$/i.test(r.name);
+// Posibles nombres del juego, sacados de la descripción y del nombre del repositorio
+function candidatos(r) {
+  const out = [];
+  const d = (r.description || "").replace(/\s+/g, " ").trim();
+  const m = d.match(/(?:port|recompilation|recomp|re-?implementation|decompilation|remake|version)\s+of\s+(?:the\s+)?(.{3,90})/i);
+  if (m) {
+    let t = m[1]
+      .replace(/\s+(?:(?:for|to|on)\s+(?:the\s+)?(?:pc|windows|linux|mac|macos|modern|native|desktop|x86|x64|arm)\b|from|with|that|using|in|into|via|achieved|built|created|running|which|by)\b.*$/i, "")
+      .replace(/,.*$/, "")
+      .replace(/\s*[(\[].*$/, "").replace(/[.!;,]\s*$/, "")
+      .replace(/^(?:an?\s+|the\s+)?(?:\d{4}\s+)?(?:xbox 360|xbox|n64|nintendo 64|gamecube|wii|ps[1-5]|playstation(?: [2-5])?|snes|psp|sega \w+)\s+(?:version\s+of\s+|game\s+)?/i, "")
+      .replace(/^(?:the\s+)?(?:\d{4}\s+)?\w+\s+game\s+/i, "").trim();
+    // "Bros." o "Mr." no cortan el nombre; un punto seguido de otra frase sí
+    t = t.replace(/\.\s+(?=[A-Z][a-z]+\s+[a-z])/, "|").split("|")[0].trim();
+    if (t) out.push(t);
+  }
+  const n = r.name.replace(/[-_]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Za-z])(\d)/g, "$1 $2")
+    .replace(/(recomp(iled|ilation)?|pc ?port|decomp(ilation)?|native|\bxbe\b|\bhd\b)/gi, " ").replace(/\b(port)\b/gi, " ").replace(/\s+/g, " ").trim();
+  if (n) out.push(n);
+  return [...new Set(out)].filter((x) => x.length >= 3);
+}
+// Confirma el juego en IMDb: solo se acepta si el título coincide de verdad (así el nombre y la portada son los correctos)
+async function identificar(r) {
+  const pal = (s) => norm(s.replace(/'s\b/g, "")).split(" ").filter((w) => (w.length > 1 || /\d/.test(w)) && !["the", "of", "and"].includes(w));
+  const nums = (ws) => ws.filter((w) => /^\d+$|^(ii|iii|iv|v|vi|vii|viii|ix|x)$/.test(w)).sort().join(",");
+  for (const c of candidatos(r)) {
+    try {
+      const res = await fetch(`https://v3.sg.media-imdb.com/suggestion/x/${encodeURIComponent(c.toLowerCase().slice(0, 60))}.json`, { headers: UA });
+      const list = ((await res.json()).d || []).filter((x) => x.qid === "videoGame" && x.i?.imageUrl);
+      const cw = pal(c);
+      const hit = list.map((x) => {
+        const tw = pal(x.l.split(":")[0].length >= 4 && cw.length <= pal(x.l.split(":")[0]).length ? x.l.split(":")[0] : x.l);
+        const comun = cw.filter((w) => tw.includes(w)).length;
+        return { x, s: nums(cw) === nums(tw) ? comun / Math.max(cw.length, tw.length) : 0, dif: Math.abs(tw.length - cw.length) };
+      }).filter((o) => o.s >= 0.75).sort((a, b) => b.s - a.s || a.dif - b.dif || (a.x.y || 9999) - (b.x.y || 9999))[0];
+      if (hit) return { juego: hit.x.l, img: hit.x.i.imageUrl, anio: hit.x.y || 0 };
+    } catch {}
+  }
+  return null;
+}
+async function ghJson(url) { const r = await fetch(url, { headers: GH }); return r.json(); }
+try {
+  const desde = haceDias(180);
+  const consultas = [
+    `recomp in:name stars:>=40 pushed:>${desde} fork:false archived:false`,
+    `recompiled in:name stars:>=40 pushed:>${desde} fork:false archived:false`,
+    `topic:recompilation stars:>=40 pushed:>${desde} fork:false archived:false`,
+    `"pc port" in:description stars:>=150 pushed:>${desde} fork:false archived:false`,
+  ];
+  const conocidos = new Set(J.recomps.proyectos.map((p) => p.repo.toLowerCase()));
+  let agregados = 0;
+  for (const q of consultas) {
+    const res = await ghJson(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=30`);
+    for (const r of res.items || []) {
+      const full = r.full_name.toLowerCase();
+      if (agregados >= 5 || conocidos.has(full) || ignorar.has(full) || esHerramienta(r)) continue;
+      conocidos.add(full);
+      const texto = `${r.name} ${r.description || ""} ${(r.topics || []).join(" ")}`;
+      const consola = (CONSOLAS.find(([re]) => re.test(texto)) || [])[1];
+      if (!consola) continue; // sin consola clara, mejor no adivinar
+      if (process.env.PRUEBA) { const id = await identificar(r); console.log("PRUEBA", r.full_name, r.stargazers_count, consola, "→", id ? id.juego : "(no identificado: " + candidatos(r).join(" / ") + ")"); continue; }
+      const id = await identificar(r);
+      if (!id) { console.log("Descubierto pero no se pudo identificar el juego (no se agrega):", r.full_name, "→", candidatos(r).join(" / ")); continue; }
+      // Solo clásicos: juegos con 10 años o más (los recientes y las consolas actuales no entran)
+      if (!id.anio || id.anio > new Date().getFullYear() - 10 || /\b(switch|3ds|wii u|ps4|ps5|xbox one|series x)\b/i.test(`${r.name} ${r.description || ""}`)) { console.log("Descubierto pero no es un clásico (no se agrega):", r.full_name, "→", id.juego, id.anio); continue; }
+      const juego = id.juego;
+      const rel = await ghJson(`https://api.github.com/repos/${r.full_name}/releases?per_page=1`);
+      if (!Array.isArray(rel) || !rel[0]) continue; // solo proyectos que ya se pueden jugar
+      if (J.recomps.proyectos.some((p) => norm(p.juego) === norm(juego) && p.consola === consola)) continue; // ya hay uno de ese juego
+      let imagen = "";
+      try { imagen = await guardar(id.img, `${DIR}/recomp-${slug(juego)}.webp`); } catch {}
+      if (!imagen) continue;
+      J.recomps.proyectos.splice(J.recomps.proyectos.findIndex((p) => p.consola === "Herramienta") >>> 0, 0,
+        { juego, consola, repo: r.full_name, imagen, auto: true, agregado: HOY });
+      agregados++;
+      console.log("Recomp nuevo descubierto ✔", juego, `(${consola})`, r.full_name);
+    }
+  }
+} catch (e) { console.error("Descubrimiento de recomps falló:", e.message); }
+
+// Historial de estrellas (para saber qué está en tendencia)
+const HIST = (J.recomps.historial ||= {});
 const avances = [];
 for (const p of J.recomps?.proyectos || []) {
   if (p.consola !== "Herramienta" && !(p.imagen && fs.existsSync("content" + p.imagen))) {
@@ -118,7 +214,24 @@ for (const p of J.recomps?.proyectos || []) {
     console.log("Recomp ✔", p.juego, last ? last.tag_name : "(sin versión)");
   } catch (e) { console.error("Recomp", p.repo, e.message); }
 }
-if (avances.length) J.recomps.avances = avances.sort((a, b) => (b.fechaVersion || b.actividad).localeCompare(a.fechaVersion || a.actividad));
+// Puntuación = novedades (qué tan reciente es la última versión) + demanda (popularidad y estrellas ganadas en la semana)
+for (const a of avances) {
+  const h = (HIST[a.repo] ||= {});
+  if (a.estrellas) h[HOY] = a.estrellas;
+  for (const d of Object.keys(h)) if (d < haceDias(35)) delete h[d];
+  const ref = Object.keys(h).filter((d) => d <= haceDias(7)).sort().pop() || Object.keys(h).sort()[0];
+  a.ganadas7 = ref && ref !== HOY ? Math.max(0, a.estrellas - h[ref]) : 0;
+  const f = a.fechaVersion || a.actividad || "2000-01-01";
+  const dias = (Date.now() - new Date(f + "T12:00:00Z")) / 864e5;
+  const novedad = Math.exp(-dias / 45);
+  const popularidad = Math.min(1, Math.log10((a.estrellas || 0) + 1) / 4);
+  const tendencia = Math.min(1, a.ganadas7 / 100);
+  a.puntos = Math.round((0.5 * novedad + 0.25 * popularidad + 0.25 * tendencia) * 1000) / 10;
+  // Limpieza: sin ninguna actividad en más de un año → se oculta (sigue en la lista por si revive)
+  a.inactivo = a.consola !== "Herramienta" && (a.actividad || "2000-01-01") < haceDias(365);
+}
+for (const k of Object.keys(HIST)) if (!avances.some((a) => a.repo === k)) delete HIST[k];
+if (avances.length) J.recomps.avances = avances.sort((a, b) => b.puntos - a.puntos);
 
 // Borra imágenes que ya nadie usa
 const usadas = new Set([...["steam", "nintendo", "playstation"].flatMap((k) => (J[k]?.items || []).map((x) => x.imagen)), ...(J.recomps?.proyectos || []).map((p) => p.imagen)].filter(Boolean).map((f) => path.basename(f)));

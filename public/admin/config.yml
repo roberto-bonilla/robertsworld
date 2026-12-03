@@ -643,6 +643,7 @@ collections:
             fields:
               - { label: Título, name: titulo, widget: string }
               - { label: Texto de introducción, name: intro, widget: text, required: false }
+              - { label: Proyectos que no quieres que aparezcan (usuario/repositorio), name: ignorar, widget: list, required: false, hint: "El sitio descubre recomps nuevos solo; si agrega uno que no te interesa, ponlo aquí." }
               - label: Proyectos que se siguen
                 name: proyectos
                 widget: list
@@ -652,6 +653,7 @@ collections:
                   - { label: Juego, name: juego, widget: string }
                   - { label: Consola, name: consola, widget: string, default: N64 }
                   - { label: Proyecto en GitHub (usuario/repositorio), name: repo, widget: string }
+                  - { label: Agregado solo, name: auto, widget: boolean, required: false, default: false }
                   - { label: Nombre para buscar la portada (opcional), name: buscar, widget: string, required: false }
               - { label: Avances (automático), name: avances, widget: list, required: false, fields: [{ label: Juego, name: juego, widget: string }, { label: Consola, name: consola, widget: string, required: false }, { label: Repo, name: repo, widget: string, required: false }, { label: Versión, name: version, widget: string, required: false }, { label: Fecha de versión, name: fechaVersion, widget: string, required: false }, { label: Última actividad, name: actividad, widget: string, required: false }, { label: Estrellas, name: estrellas, widget: number, required: false }, { label: Enlace, name: enlace, widget: string, required: false }] }
   - name: tienda

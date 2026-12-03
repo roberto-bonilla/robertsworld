@@ -252,6 +252,46 @@
         "imagen": "/images/juegos/recomp-perfect-dark.webp"
       },
       {
+        "juego": "Grand Theft Auto: Vice City Stories",
+        "consola": "PS2",
+        "repo": "gothamor/gta-vcs-recomp",
+        "imagen": "/images/juegos/recomp-grand-theft-auto-vice-city-stories.webp",
+        "auto": true,
+        "agregado": "2026-12-03"
+      },
+      {
+        "juego": "Luigi's Mansion",
+        "consola": "GameCube",
+        "repo": "rob646464/luigis-mansion-recompiled",
+        "imagen": "/images/juegos/recomp-luigi-s-mansion.webp",
+        "auto": true,
+        "agregado": "2026-12-03"
+      },
+      {
+        "juego": "Peter Jackson's King Kong: The Official Game of the Movie",
+        "consola": "Xbox 360",
+        "repo": "TekRantGaming/king-kong-recompiled",
+        "imagen": "/images/juegos/recomp-peter-jackson-s-king-kong-the-official-game-of-the-movie.webp",
+        "auto": true,
+        "agregado": "2026-12-03"
+      },
+      {
+        "juego": "Need for Speed: Most Wanted",
+        "consola": "Xbox 360",
+        "repo": "madelrandel-blip/NFSMW-Recompiled",
+        "imagen": "/images/juegos/recomp-need-for-speed-most-wanted.webp",
+        "auto": true,
+        "agregado": "2026-12-03"
+      },
+      {
+        "juego": "Super Smash Bros. Brawl",
+        "consola": "Wii",
+        "repo": "josiahg2502-glitch/BrawlRecompiled",
+        "imagen": "/images/juegos/recomp-super-smash-bros-brawl.webp",
+        "auto": true,
+        "agregado": "2026-12-03"
+      },
+      {
         "juego": "N64: Recompiled (la herramienta)",
         "consola": "Herramienta",
         "repo": "N64Recomp/N64Recomp"
@@ -267,7 +307,10 @@
         "fechaVersion": "",
         "actividad": "2026-12-03",
         "estrellas": 1050,
-        "enlace": "https://github.com/LostArtefacts/TRX/releases/tag/latest"
+        "enlace": "https://github.com/LostArtefacts/TRX/releases/tag/latest",
+        "ganadas7": 0,
+        "puntos": 68.8,
+        "inactivo": false
       },
       {
         "juego": "Sonic the Hedgehog (2006)",
@@ -277,8 +320,39 @@
         "version": "v1.0.1",
         "fechaVersion": "2026-12-03",
         "actividad": "2026-12-03",
-        "estrellas": 1026,
-        "enlace": "https://github.com/sonicnext-dev/MarathonRecomp/releases/tag/v1.0.1"
+        "estrellas": 1027,
+        "enlace": "https://github.com/sonicnext-dev/MarathonRecomp/releases/tag/v1.0.1",
+        "ganadas7": 0,
+        "puntos": 68.7,
+        "inactivo": false
+      },
+      {
+        "juego": "Luigi's Mansion",
+        "consola": "GameCube",
+        "repo": "rob646464/luigis-mansion-recompiled",
+        "imagen": "/images/juegos/recomp-luigi-s-mansion.webp",
+        "version": "v1.1.7",
+        "fechaVersion": "2026-12-02",
+        "actividad": "2026-12-02",
+        "estrellas": 387,
+        "enlace": "https://github.com/rob646464/luigis-mansion-recompiled/releases/tag/v1.1.7",
+        "ganadas7": 0,
+        "puntos": 65,
+        "inactivo": false
+      },
+      {
+        "juego": "Peter Jackson's King Kong: The Official Game of the Movie",
+        "consola": "Xbox 360",
+        "repo": "TekRantGaming/king-kong-recompiled",
+        "imagen": "/images/juegos/recomp-peter-jackson-s-king-kong-the-official-game-of-the-movie.webp",
+        "version": "v2.1.4",
+        "fechaVersion": "2026-12-01",
+        "actividad": "2026-12-01",
+        "estrellas": 307,
+        "enlace": "https://github.com/TekRantGaming/king-kong-recompiled/releases/tag/v2.1.4",
+        "ganadas7": 0,
+        "puntos": 63.3,
+        "inactivo": false
       },
       {
         "juego": "Pokémon Snap",
@@ -289,7 +363,10 @@
         "fechaVersion": "2026-11-30",
         "actividad": "2026-11-30",
         "estrellas": 143,
-        "enlace": "https://github.com/JackandBeans/Snap64Recomp/releases/tag/v1.1.9"
+        "enlace": "https://github.com/JackandBeans/Snap64Recomp/releases/tag/v1.1.9",
+        "ganadas7": 0,
+        "puntos": 60.2,
+        "inactivo": false
       },
       {
         "juego": "Star Wars: Rogue Squadron",
@@ -300,18 +377,24 @@
         "fechaVersion": "2026-11-29",
         "actividad": "2026-12-03",
         "estrellas": 62,
-        "enlace": "https://github.com/MikeSemicolonD/RogueSquadron64Recomp/releases/tag/v1.0.1"
+        "enlace": "https://github.com/MikeSemicolonD/RogueSquadron64Recomp/releases/tag/v1.0.1",
+        "ganadas7": 0,
+        "puntos": 56.9,
+        "inactivo": false
       },
       {
-        "juego": "Sin and Punishment",
-        "consola": "N64",
-        "repo": "wootbeer/snprecomp",
-        "imagen": "/images/juegos/recomp-sin-and-punishment.webp",
-        "version": "0.2.12",
-        "fechaVersion": "2026-11-19",
-        "actividad": "2026-11-22",
-        "estrellas": 110,
-        "enlace": "https://github.com/wootbeer/snprecomp/releases/tag/0.2.12"
+        "juego": "Grand Theft Auto: Vice City Stories",
+        "consola": "PS2",
+        "repo": "gothamor/gta-vcs-recomp",
+        "imagen": "/images/juegos/recomp-grand-theft-auto-vice-city-stories.webp",
+        "version": "v0.3.0",
+        "fechaVersion": "2026-11-14",
+        "actividad": "2026-11-27",
+        "estrellas": 819,
+        "enlace": "https://github.com/gothamor/gta-vcs-recomp/releases/tag/v0.3.0",
+        "ganadas7": 0,
+        "puntos": 50.9,
+        "inactivo": false
       },
       {
         "juego": "N64: Recompiled (la herramienta)",
@@ -322,18 +405,24 @@
         "fechaVersion": "",
         "actividad": "2026-11-03",
         "estrellas": 8470,
-        "enlace": "https://github.com/N64Recomp/N64Recomp/releases/tag/mod-tool-release"
+        "enlace": "https://github.com/N64Recomp/N64Recomp/releases/tag/mod-tool-release",
+        "ganadas7": 0,
+        "puntos": 50.2,
+        "inactivo": false
       },
       {
-        "juego": "Jet Force Gemini",
+        "juego": "Sin and Punishment",
         "consola": "N64",
-        "repo": "VibinToast/JetForceGemini-Recompiled",
-        "imagen": "/images/juegos/recomp-jet-force-gemini.webp",
-        "version": "v1.3.2",
-        "fechaVersion": "2026-10-30",
-        "actividad": "2026-11-03",
-        "estrellas": 49,
-        "enlace": "https://github.com/VibinToast/JetForceGemini-Recompiled/releases/tag/v1.3.2"
+        "repo": "wootbeer/snprecomp",
+        "imagen": "/images/juegos/recomp-sin-and-punishment.webp",
+        "version": "0.2.12",
+        "fechaVersion": "2026-11-19",
+        "actividad": "2026-11-22",
+        "estrellas": 110,
+        "enlace": "https://github.com/wootbeer/snprecomp/releases/tag/0.2.12",
+        "ganadas7": 0,
+        "puntos": 49.3,
+        "inactivo": false
       },
       {
         "juego": "Perfect Dark",
@@ -344,18 +433,10 @@
         "fechaVersion": "",
         "actividad": "2026-10-27",
         "estrellas": 2128,
-        "enlace": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/tag/ci-dev-build"
-      },
-      {
-        "juego": "Castlevania: Legacy of Darkness",
-        "consola": "N64",
-        "repo": "fliperama86/cvlod_recomp",
-        "imagen": "/images/juegos/recomp-castlevania-legacy-of-darkness.webp",
-        "version": "v0.2.29",
-        "fechaVersion": "2026-10-23",
-        "actividad": "2026-10-23",
-        "estrellas": 152,
-        "enlace": "https://github.com/fliperama86/cvlod_recomp/releases/tag/v0.2.29"
+        "enlace": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/tag/ci-dev-build",
+        "ganadas7": 0,
+        "puntos": 42.7,
+        "inactivo": false
       },
       {
         "juego": "The Legend of Zelda: Ocarina of Time",
@@ -365,8 +446,11 @@
         "version": "9.3.1",
         "fechaVersion": "2026-10-18",
         "actividad": "2026-12-03",
-        "estrellas": 6206,
-        "enlace": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.1"
+        "estrellas": 6207,
+        "enlace": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.1",
+        "ganadas7": 0,
+        "puntos": 41.7,
+        "inactivo": false
       },
       {
         "juego": "Jak and Daxter: The Precursor Legacy",
@@ -377,7 +461,10 @@
         "fechaVersion": "2026-10-15",
         "actividad": "2026-12-01",
         "estrellas": 3680,
-        "enlace": "https://github.com/open-goal/jak-project/releases/tag/v0.3.9"
+        "enlace": "https://github.com/open-goal/jak-project/releases/tag/v0.3.9",
+        "ganadas7": 0,
+        "puntos": 39.1,
+        "inactivo": false
       },
       {
         "juego": "The Legend of Zelda: Twilight Princess",
@@ -388,7 +475,38 @@
         "fechaVersion": "2026-09-30",
         "actividad": "2026-12-01",
         "estrellas": 6613,
-        "enlace": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.3"
+        "enlace": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.3",
+        "ganadas7": 0,
+        "puntos": 35.9,
+        "inactivo": false
+      },
+      {
+        "juego": "Jet Force Gemini",
+        "consola": "N64",
+        "repo": "VibinToast/JetForceGemini-Recompiled",
+        "imagen": "/images/juegos/recomp-jet-force-gemini.webp",
+        "version": "v1.3.2",
+        "fechaVersion": "2026-10-30",
+        "actividad": "2026-11-03",
+        "estrellas": 49,
+        "enlace": "https://github.com/VibinToast/JetForceGemini-Recompiled/releases/tag/v1.3.2",
+        "ganadas7": 0,
+        "puntos": 34.1,
+        "inactivo": false
+      },
+      {
+        "juego": "Castlevania: Legacy of Darkness",
+        "consola": "N64",
+        "repo": "fliperama86/cvlod_recomp",
+        "imagen": "/images/juegos/recomp-castlevania-legacy-of-darkness.webp",
+        "version": "v0.2.29",
+        "fechaVersion": "2026-10-23",
+        "actividad": "2026-10-23",
+        "estrellas": 152,
+        "enlace": "https://github.com/fliperama86/cvlod_recomp/releases/tag/v0.2.29",
+        "ganadas7": 0,
+        "puntos": 33.7,
+        "inactivo": false
       },
       {
         "juego": "Wipeout",
@@ -399,7 +517,10 @@
         "fechaVersion": "",
         "actividad": "2026-09-27",
         "estrellas": 3017,
-        "enlace": "https://github.com/phoboslab/wipeout-rewrite"
+        "enlace": "https://github.com/phoboslab/wipeout-rewrite",
+        "ganadas7": 0,
+        "puntos": 33,
+        "inactivo": false
       },
       {
         "juego": "Harvest Moon 64",
@@ -410,73 +531,10 @@
         "fechaVersion": "2026-09-25",
         "actividad": "2026-11-09",
         "estrellas": 185,
-        "enlace": "https://github.com/HarvestMoon64Recomp/HarvestMoon64Recomp/releases/tag/v1.2.2"
-      },
-      {
-        "juego": "Conker's Bad Fur Day",
-        "consola": "N64",
-        "repo": "Conker64Recomp/conker64-recompiled",
-        "imagen": "/images/juegos/recomp-conker-s-bad-fur-day.webp",
-        "version": "v0.1.0-beta",
-        "fechaVersion": "2026-08-27",
-        "actividad": "2026-11-16",
-        "estrellas": 40,
-        "enlace": "https://github.com/Conker64Recomp/conker64-recompiled/releases/tag/v0.1.0-beta"
-      },
-      {
-        "juego": "Sonic 3 & Knuckles (Sonic 3 A.I.R.)",
-        "consola": "Genesis",
-        "repo": "Eukaryot/sonic3air",
-        "imagen": "/images/juegos/recomp-sonic-3-knuckles-sonic-3-a-i-r.webp",
-        "version": "v26.08.15.0-test",
-        "fechaVersion": "2026-08-15",
-        "actividad": "2026-12-02",
-        "estrellas": 698,
-        "enlace": "https://github.com/Eukaryot/sonic3air/releases/tag/v26.08.15.0-test"
-      },
-      {
-        "juego": "Banjo-Kazooie",
-        "consola": "N64",
-        "repo": "BanjoRecomp/BanjoRecomp",
-        "imagen": "/images/juegos/recomp-banjo-kazooie.webp",
-        "version": "v1.0.2",
-        "fechaVersion": "2026-07-31",
-        "actividad": "2026-09-25",
-        "estrellas": 2162,
-        "enlace": "https://github.com/BanjoRecomp/BanjoRecomp/releases/tag/v1.0.2"
-      },
-      {
-        "juego": "Mario Kart 64",
-        "consola": "N64",
-        "repo": "HarbourMasters/SpaghettiKart",
-        "imagen": "/images/juegos/recomp-mario-kart-64.webp",
-        "version": "1.0.0",
-        "fechaVersion": "2026-02-25",
-        "actividad": "2026-10-22",
-        "estrellas": 2520,
-        "enlace": "https://github.com/HarbourMasters/SpaghettiKart/releases/tag/1.0.0"
-      },
-      {
-        "juego": "Sonic the Hedgehog 1 y 2 (remasters)",
-        "consola": "Móvil",
-        "repo": "RSDKModding/RSDKv4-Decompilation",
-        "imagen": "/images/juegos/recomp-sonic-the-hedgehog-1-y-2-remasters.webp",
-        "version": "1.3.3",
-        "fechaVersion": "2025-11-02",
-        "actividad": "2026-11-28",
-        "estrellas": 1171,
-        "enlace": "https://github.com/RSDKModding/RSDKv4-Decompilation/releases/tag/1.3.3"
-      },
-      {
-        "juego": "Sonic Mania",
-        "consola": "PS4 / Switch",
-        "repo": "RSDKModding/RSDKv5-Decompilation",
-        "imagen": "/images/juegos/recomp-sonic-mania.webp",
-        "version": "v1.1.1",
-        "fechaVersion": "2025-11-01",
-        "actividad": "2026-11-08",
-        "estrellas": 590,
-        "enlace": "https://github.com/RSDKModding/RSDKv5-Decompilation/releases/tag/v1.1.1"
+        "enlace": "https://github.com/HarvestMoon64Recomp/HarvestMoon64Recomp/releases/tag/v1.2.2",
+        "ganadas7": 0,
+        "puntos": 25,
+        "inactivo": false
       },
       {
         "juego": "Diablo",
@@ -487,7 +545,10 @@
         "fechaVersion": "2025-10-30",
         "actividad": "2026-12-03",
         "estrellas": 10077,
-        "enlace": "https://github.com/diasurgical/DevilutionX/releases/tag/1.5.5"
+        "enlace": "https://github.com/diasurgical/DevilutionX/releases/tag/1.5.5",
+        "ganadas7": 0,
+        "puntos": 25,
+        "inactivo": false
       },
       {
         "juego": "The Legend of Zelda: Majora's Mask",
@@ -498,18 +559,24 @@
         "fechaVersion": "2025-08-27",
         "actividad": "2026-09-25",
         "estrellas": 7787,
-        "enlace": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2"
+        "enlace": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2",
+        "ganadas7": 0,
+        "puntos": 24.3,
+        "inactivo": false
       },
       {
-        "juego": "Star Fox 64",
+        "juego": "Banjo-Kazooie",
         "consola": "N64",
-        "repo": "HarbourMasters/Starship",
-        "imagen": "/images/juegos/recomp-star-fox-64.webp",
-        "version": "v2.0.0",
-        "fechaVersion": "2025-05-25",
-        "actividad": "2026-09-15",
-        "estrellas": 2164,
-        "enlace": "https://github.com/HarbourMasters/Starship/releases/tag/v2.0.0"
+        "repo": "BanjoRecomp/BanjoRecomp",
+        "imagen": "/images/juegos/recomp-banjo-kazooie.webp",
+        "version": "v1.0.2",
+        "fechaVersion": "2026-07-31",
+        "actividad": "2026-09-25",
+        "estrellas": 2162,
+        "enlace": "https://github.com/BanjoRecomp/BanjoRecomp/releases/tag/v1.0.2",
+        "ganadas7": 0,
+        "puntos": 23.9,
+        "inactivo": false
       },
       {
         "juego": "Sonic Unleashed",
@@ -520,18 +587,10 @@
         "fechaVersion": "2025-04-03",
         "actividad": "2026-11-28",
         "estrellas": 5453,
-        "enlace": "https://github.com/hedge-dev/UnleashedRecomp/releases/tag/v1.0.3"
-      },
-      {
-        "juego": "Super Metroid",
-        "consola": "SNES",
-        "repo": "snesrev/sm",
-        "imagen": "/images/juegos/recomp-super-metroid.webp",
-        "version": "",
-        "fechaVersion": "",
-        "actividad": "2023-08-21",
-        "estrellas": 563,
-        "enlace": "https://github.com/snesrev/sm"
+        "enlace": "https://github.com/hedge-dev/UnleashedRecomp/releases/tag/v1.0.3",
+        "ganadas7": 0,
+        "puntos": 23.4,
+        "inactivo": false
       },
       {
         "juego": "The Legend of Zelda: A Link to the Past",
@@ -542,8 +601,198 @@
         "fechaVersion": "2023-08-17",
         "actividad": "2026-10-02",
         "estrellas": 5045,
-        "enlace": "https://github.com/snesrev/zelda3/releases/tag/v0.3"
+        "enlace": "https://github.com/snesrev/zelda3/releases/tag/v0.3",
+        "ganadas7": 0,
+        "puntos": 23.1,
+        "inactivo": false
+      },
+      {
+        "juego": "Sonic 3 & Knuckles (Sonic 3 A.I.R.)",
+        "consola": "Genesis",
+        "repo": "Eukaryot/sonic3air",
+        "imagen": "/images/juegos/recomp-sonic-3-knuckles-sonic-3-a-i-r.webp",
+        "version": "v26.08.15.0-test",
+        "fechaVersion": "2026-08-15",
+        "actividad": "2026-12-02",
+        "estrellas": 698,
+        "enlace": "https://github.com/Eukaryot/sonic3air/releases/tag/v26.08.15.0-test",
+        "ganadas7": 0,
+        "puntos": 22.1,
+        "inactivo": false
+      },
+      {
+        "juego": "Mario Kart 64",
+        "consola": "N64",
+        "repo": "HarbourMasters/SpaghettiKart",
+        "imagen": "/images/juegos/recomp-mario-kart-64.webp",
+        "version": "1.0.0",
+        "fechaVersion": "2026-02-25",
+        "actividad": "2026-10-22",
+        "estrellas": 2520,
+        "enlace": "https://github.com/HarbourMasters/SpaghettiKart/releases/tag/1.0.0",
+        "ganadas7": 0,
+        "puntos": 21.4,
+        "inactivo": false
+      },
+      {
+        "juego": "Star Fox 64",
+        "consola": "N64",
+        "repo": "HarbourMasters/Starship",
+        "imagen": "/images/juegos/recomp-star-fox-64.webp",
+        "version": "v2.0.0",
+        "fechaVersion": "2025-05-25",
+        "actividad": "2026-09-15",
+        "estrellas": 2164,
+        "enlace": "https://github.com/HarbourMasters/Starship/releases/tag/v2.0.0",
+        "ganadas7": 0,
+        "puntos": 20.8,
+        "inactivo": false
+      },
+      {
+        "juego": "Sonic the Hedgehog 1 y 2 (remasters)",
+        "consola": "Móvil",
+        "repo": "RSDKModding/RSDKv4-Decompilation",
+        "imagen": "/images/juegos/recomp-sonic-the-hedgehog-1-y-2-remasters.webp",
+        "version": "1.3.3",
+        "fechaVersion": "2025-11-02",
+        "actividad": "2026-11-28",
+        "estrellas": 1171,
+        "enlace": "https://github.com/RSDKModding/RSDKv4-Decompilation/releases/tag/1.3.3",
+        "ganadas7": 0,
+        "puntos": 19.2,
+        "inactivo": false
+      },
+      {
+        "juego": "Sonic Mania",
+        "consola": "PS4 / Switch",
+        "repo": "RSDKModding/RSDKv5-Decompilation",
+        "imagen": "/images/juegos/recomp-sonic-mania.webp",
+        "version": "v1.1.1",
+        "fechaVersion": "2025-11-01",
+        "actividad": "2026-11-08",
+        "estrellas": 590,
+        "enlace": "https://github.com/RSDKModding/RSDKv5-Decompilation/releases/tag/v1.1.1",
+        "ganadas7": 0,
+        "puntos": 17.3,
+        "inactivo": false
+      },
+      {
+        "juego": "Super Metroid",
+        "consola": "SNES",
+        "repo": "snesrev/sm",
+        "imagen": "/images/juegos/recomp-super-metroid.webp",
+        "version": "",
+        "fechaVersion": "",
+        "actividad": "2023-08-21",
+        "estrellas": 563,
+        "enlace": "https://github.com/snesrev/sm",
+        "ganadas7": 0,
+        "puntos": 17.2,
+        "inactivo": true
+      },
+      {
+        "juego": "Conker's Bad Fur Day",
+        "consola": "N64",
+        "repo": "Conker64Recomp/conker64-recompiled",
+        "imagen": "/images/juegos/recomp-conker-s-bad-fur-day.webp",
+        "version": "v0.1.0-beta",
+        "fechaVersion": "2026-08-27",
+        "actividad": "2026-11-16",
+        "estrellas": 40,
+        "enlace": "https://github.com/Conker64Recomp/conker64-recompiled/releases/tag/v0.1.0-beta",
+        "ganadas7": 0,
+        "puntos": 15.7,
+        "inactivo": false
       }
-    ]
+    ],
+    "historial": {
+      "Zelda64Recomp/Zelda64Recomp": {
+        "2026-12-03": 7787
+      },
+      "BanjoRecomp/BanjoRecomp": {
+        "2026-12-03": 2162
+      },
+      "JackandBeans/Snap64Recomp": {
+        "2026-12-03": 143
+      },
+      "HarvestMoon64Recomp/HarvestMoon64Recomp": {
+        "2026-12-03": 185
+      },
+      "Conker64Recomp/conker64-recompiled": {
+        "2026-12-03": 40
+      },
+      "VibinToast/JetForceGemini-Recompiled": {
+        "2026-12-03": 49
+      },
+      "MikeSemicolonD/RogueSquadron64Recomp": {
+        "2026-12-03": 62
+      },
+      "wootbeer/snprecomp": {
+        "2026-12-03": 110
+      },
+      "fliperama86/cvlod_recomp": {
+        "2026-12-03": 152
+      },
+      "hedge-dev/UnleashedRecomp": {
+        "2026-12-03": 5453
+      },
+      "TwilitRealm/dusklight": {
+        "2026-12-03": 6613
+      },
+      "open-goal/jak-project": {
+        "2026-12-03": 3680
+      },
+      "snesrev/zelda3": {
+        "2026-12-03": 5045
+      },
+      "snesrev/sm": {
+        "2026-12-03": 563
+      },
+      "LostArtefacts/TRX": {
+        "2026-12-03": 1050
+      },
+      "phoboslab/wipeout-rewrite": {
+        "2026-12-03": 3017
+      },
+      "Eukaryot/sonic3air": {
+        "2026-12-03": 698
+      },
+      "RSDKModding/RSDKv5-Decompilation": {
+        "2026-12-03": 590
+      },
+      "RSDKModding/RSDKv4-Decompilation": {
+        "2026-12-03": 1171
+      },
+      "sonicnext-dev/MarathonRecomp": {
+        "2026-12-03": 1027
+      },
+      "diasurgical/devilutionX": {
+        "2026-12-03": 10077
+      },
+      "HarbourMasters/Starship": {
+        "2026-12-03": 2164
+      },
+      "HarbourMasters/SpaghettiKart": {
+        "2026-12-03": 2520
+      },
+      "HarbourMasters/Shipwright": {
+        "2026-12-03": 6207
+      },
+      "perfect-dark-pc-port/perfect_dark": {
+        "2026-12-03": 2128
+      },
+      "gothamor/gta-vcs-recomp": {
+        "2026-12-03": 819
+      },
+      "rob646464/luigis-mansion-recompiled": {
+        "2026-12-03": 387
+      },
+      "TekRantGaming/king-kong-recompiled": {
+        "2026-12-03": 307
+      },
+      "N64Recomp/N64Recomp": {
+        "2026-12-03": 8470
+      }
+    }
   }
 }

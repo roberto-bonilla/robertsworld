@@ -818,14 +818,17 @@ ${prods.length ? `<section class="sh-grid">${prods.map(card).join("")}</section>
   // Variedad: se alternan las consolas (el avance más reciente de cada una primero) en vez de amontonar las de N64
   const avances = (() => {
     const grupos = new Map();
-    for (const a of (R.avances || []).filter((a) => a && a.juego && a.consola !== "Herramienta")) {
+    for (const a of (R.avances || []).filter((a) => a && a.juego && a.consola !== "Herramienta" && !a.inactivo)) {
       const k = a.consola || "Otra"; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(a);
     }
+    // Puntos = novedades + demanda (los calcula scripts/juegos.mjs); si no hay, se usa la fecha
     const fecha = (a) => a.fechaVersion || a.actividad || "";
-    const gs = [...grupos.values()].map((g) => g.sort((a, b) => fecha(b).localeCompare(fecha(a))));
+    const pts = (a) => a.puntos ?? 0;
+    const cmp = (a, b) => (pts(b) - pts(a)) || fecha(b).localeCompare(fecha(a));
+    const gs = [...grupos.values()].map((g) => g.sort(cmp));
     const out = [];
     while (out.length < 16 && gs.some((g) => g.length)) {
-      gs.sort((a, b) => fecha(b[0] || {}).localeCompare(fecha(a[0] || {})));
+      gs.sort((a, b) => (a[0] && b[0] ? cmp(a[0], b[0]) : a[0] ? -1 : 1));
       for (const g of gs) if (g.length && out.length < 16) out.push(g.shift());
     }
     return out;
@@ -835,12 +838,12 @@ ${prods.length ? `<section class="sh-grid">${prods.map(card).join("")}</section>
   ${R.intro ? `<p class="gm-intro">${esc(R.intro)}</p>` : ""}
   <div class="gm-rgrid">${avances.map((a) => { const f = a.fechaVersion || a.actividad; const nuevo = f && dias(f) <= 14; return `<a class="gm-rc${a.imagen ? " has-img" : ""}" href="${esc(a.enlace)}" target="_blank" rel="noopener">
     ${a.imagen ? `<span class="gm-rc-img"><img src="${esc(a.imagen)}" alt="${esc(a.juego)}" loading="lazy" decoding="async" width="460" height="690"></span>` : ""}<span class="gm-rc-txt">
-    <span class="gm-rc-top"><span class="gm-con">${esc(a.consola || "")}</span>${nuevo ? `<span class="gm-new">Nuevo</span>` : ""}</span>
+    <span class="gm-rc-top"><span class="gm-con">${esc(a.consola || "")}</span>${(a.ganadas7 || 0) >= 25 ? `<span class="gm-new hot" title="+${a.ganadas7} estrellas esta semana">🔥 En tendencia</span>` : nuevo ? `<span class="gm-new">Nuevo</span>` : ""}</span>
     <strong>${esc(a.juego)}</strong>
     <span class="gm-rc-meta">${a.version ? `Versión <b>${esc(a.version)}</b> · ${esc(fechaLarga(a.fechaVersion))}` : `Último avance: ${esc(fechaLarga(a.actividad))}`}</span>
     <span class="gm-rc-foot"><span>★ ${a.estrellas || 0}</span><span>Ver en GitHub ↗</span></span>
   </span></a>`; }).join("")}</div>
-  <p class="gm-note">Se actualiza solo cada día con los avances que publican los proyectos.</p>
+  <p class="gm-note">Se actualiza solo cada día: descubre proyectos nuevos, los ordena por novedades y popularidad, y oculta los que llevan más de un año sin actividad.</p>
 </section>` : "";
   const notas = posts.filter((p) => p.tags.some((t) => /videojuego|recomp|gaming|nintendo|playstation|steam/i.test(t))).slice(0, 6);
   write("videojuegos/index.html", layout({

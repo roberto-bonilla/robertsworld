@@ -770,3 +770,4 @@ html.sx-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .sx-panel, .sx-backdrop { transition: none; } }
 .sx-m { display: none; }
 @media (max-width: 600px) { .sx-d { display: none; } .sx-m { display: inline; } .sx-esc { font-size: .8rem; padding: .45rem .7rem; } }
+.gm-new.hot { background: linear-gradient(90deg, #ff7a3d, #f5b83d); color: #2a1000; }
