@@ -1,0 +1,8 @@
+---
+title: "Chica de cabello rojizo junto a la ventana en una noche de luna"
+category: Varias
+image: /wallpapers/varias/robertsworld_varias07.webp
+credito: ""
+creditoEnlace: ""
+draft: false
+---

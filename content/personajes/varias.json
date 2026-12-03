@@ -1,0 +1,26 @@
+{
+  "nombre": "Varias",
+  "slug": "varias",
+  "japones": "",
+  "franquicia": "Arte original · Creadores con IA",
+  "categoria": "Varias",
+  "portada": "/wallpapers/varias/robertsworld_varias07.webp",
+  "frase": "Arte original de creadores de contenido, en su mayoría hecho con inteligencia artificial.",
+  "descripcion": "Esta galería reúne **arte original** de distintos creadores de contenido. En la mayoría de los casos son imágenes hechas con **inteligencia artificial generativa**: el creador escribe una descripción detallada (el *prompt*), elige el estilo y el modelo, genera muchas versiones y se queda con las mejores, que muchas veces retoca a mano.\n\nAlgunas son personajes inventados por sus autores y otras están **inspiradas** en personajes de anime y videojuegos. Cuando la imagen trae la firma o la marca de su creador, la conservamos y la indicamos como crédito debajo de cada wallpaper. Los derechos pertenecen a sus autores.\n\nEn Robert's World solo mejoramos la calidad para que luzcan como fondo de pantalla: más resolución, nitidez y color, **sin alterar los rostros ni el diseño original**.",
+  "datos": [
+    { "dato": "Tipo", "valor": "Arte original de creadores de contenido" },
+    { "dato": "Técnica", "valor": "Mayormente IA generativa (modelos de difusión), con retoque de sus autores" },
+    { "dato": "Personajes", "valor": "Originales e inspirados en anime y videojuegos" },
+    { "dato": "Créditos visibles", "valor": "HAIGraphics, Chikonoke, vision3d y Cassstash" },
+    { "dato": "Derechos", "valor": "Pertenecen a cada creador" },
+    { "dato": "Mejoras de Robert's World", "valor": "Escalado con Real-ESRGAN, nitidez y color, sin modificar rostros" }
+  ],
+  "tituloLista": "Creadores en esta galería",
+  "apariciones": [
+    "@HAIGraphics",
+    "Chikonoke",
+    "vision3d",
+    "Cassstash",
+    "Autores sin firma visible"
+  ]
+}

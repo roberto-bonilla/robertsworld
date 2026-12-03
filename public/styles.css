@@ -817,3 +817,4 @@ html.sx-open { overflow: hidden; }
 .dl-walls-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 @media (max-width: 900px) { .dl-walls-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .wall-cred { display: block; margin-top: .15rem; font-size: .76rem; color: var(--muted); } .wall-cred a { color: var(--accent); }
+.pj-nota { margin: 2rem 0 0; padding: .9rem 1.1rem; border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 10px 10px 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }

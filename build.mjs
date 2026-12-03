@@ -885,7 +885,7 @@ for (const p of PERSONAJES) {
     </div>
   </div>
   ${p.descripcion ? `<div class="pj-body prose">${md(p.descripcion)}</div>` : ""}
-  ${(p.apariciones || []).length ? `<h2 class="rule-title">Apariciones</h2><ul class="pj-apps">${p.apariciones.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+  ${(p.apariciones || []).length ? `<h2 class="rule-title">${esc(p.tituloLista || "Apariciones")}</h2><ul class="pj-apps">${p.apariciones.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
   <h2 class="rule-title">Galería · ${plural(walls.length, "wallpaper", "wallpapers")}</h2>
   <section class="wall-grid pj-walls">${walls.map((w) => `
   <figure class="wall">
@@ -895,6 +895,7 @@ for (const p of PERSONAJES) {
       <a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a>
     </figcaption>
   </figure>`).join("")}</section>
+  <p class="pj-nota">Las imágenes son arte original de creadores de contenido, en su mayoría hecho con inteligencia artificial. Cuando traen la firma de su autor, la conservamos y la indicamos como crédito. Los derechos pertenecen a sus creadores; aquí solo mejoramos la resolución, la nitidez y el color.</p>
 </article>`,
   }));
 }
@@ -905,7 +906,7 @@ write("wallpapers/index.html", layout({
   title: "Wallpapers", urlPath: "/wallpapers/",
   description: "Fondos de pantalla para descargar gratis.",
   body: `<nav class="crumbs"><a href="/descargas/">← Volver a Descargas</a></nav>
-${pageHead("Descargas", "Wallpapers", "Fondos de pantalla para tu compu y tu celular. Haz clic para verlos en grande o descárgalos directo.")}
+${pageHead("Descargas", "Wallpapers", "Fondos de pantalla para tu compu y tu celular, en alta calidad. Casi todos son arte original de creadores de contenido hecho con IA; cuando el autor firma, lo indicamos como crédito.")}
 ${PERSONAJES.length ? `<section class="pj-strip"><h2 class="rule-title">Galerías de personajes</h2><div class="pj-grid">${PERSONAJES.map((p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(p.portada)}')"><img src="${esc(p.portada)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ficha →</em></span></a>`).join("")}</div></section>` : ""}
 ${wallCats.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filtrar por categoría"><button type="button" class="chip" aria-pressed="true" data-filter="*">Todos</button>${wallCats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
 <section class="wall-grid">${wallpapers.map((w) => `
