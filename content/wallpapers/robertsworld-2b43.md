@@ -6,6 +6,6 @@ credito: "Rachta Lin"
 creditoEnlace: "https://www.patreon.com/rachtalin"
 orden: 18
 estilo: pintado
-fecha: 2026-12-03
+fecha: 2026-12-03T20:45
 draft: false
 ---

@@ -6,6 +6,6 @@ credito: "Secret Room#12"
 creditoEnlace: ""
 orden: 2
 estilo: anime
-fecha: 2026-12-03
+fecha: 2026-12-03T21:00
 draft: false
 ---

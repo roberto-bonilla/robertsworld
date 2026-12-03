@@ -6,6 +6,6 @@ credito: "@HAIGraphics"
 creditoEnlace: "https://x.com/HAIGraphics"
 orden: 9
 estilo: realista
-fecha: 2026-12-03
+fecha: 2026-12-03T18:55
 draft: false
 ---

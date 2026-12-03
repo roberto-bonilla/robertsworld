@@ -6,6 +6,6 @@ credito: ""
 creditoEnlace: ""
 orden: 9
 estilo: pintado
-fecha: 2026-12-03
+fecha: 2026-12-03T21:40
 draft: false
 ---

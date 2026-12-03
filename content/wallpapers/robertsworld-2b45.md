@@ -6,6 +6,6 @@ credito: "Kasnox"
 creditoEnlace: ""
 orden: 33
 estilo: anime
-fecha: 2026-12-03
+fecha: 2026-12-03T20:55
 draft: false
 ---

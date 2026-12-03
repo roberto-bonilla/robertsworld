@@ -436,7 +436,7 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
       title: info.title || titleFromFile(e.name),
       credito: info.credito || "", creditoEnlace: info.creditoEnlace || "",
       orden: Number(info.orden) || 9999,
-      estilo: String(info.estilo || "").trim(), fecha: String(info.fecha || "").slice(0, 10),
+      estilo: String(info.estilo || "").trim(), fecha: String(info.fecha || "").replace(" ", "T").slice(0, 16),
       thumb: fs.existsSync(path.join(path.dirname(full), "thumbs", e.name.replace(/\.[^.]+$/, ".webp")))
         ? `/wallpapers/${path.relative(wallDir, path.join(path.dirname(full), "thumbs", e.name.replace(/\.[^.]+$/, ".webp"))).split(path.sep).map(encodeURIComponent).join("/")}` : "",
       cat: info.category || (cat ? titleFromFile(cat) : "General"),
@@ -450,7 +450,7 @@ for (const w of wallpapers) { w.thumb ||= w.url; w.formato = w.dim && w.dim.w > 
 wallpapers.sort((a, b) => b.mtime - a.mtime);
 // Tarjeta de wallpaper (galerías): miniatura liviana, visor, favoritos, etiqueta «Nuevo»
 const HOY_ISO = new Date().toISOString().slice(0, 10);
-const esNuevo = (w) => w.fecha && (Date.parse(HOY_ISO) - Date.parse(w.fecha)) / 864e5 <= 7;
+const esNuevo = (w) => w.fecha && (Date.parse(HOY_ISO) - Date.parse(w.fecha.slice(0, 10))) / 864e5 <= 7;
 const ESTILOS = { realista: "Realista", pintado: "Pintado", anime: "Anime / Cómic" };
 const wallFig = (w) => `
   <figure class="wall" data-cat="${esc(w.cat)}" data-estilo="${esc(w.estilo)}" data-formato="${w.formato}" data-full="${w.url}" data-title="${esc(w.title)}" data-meta="${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}" data-cred="${esc(w.credito)}" data-credurl="${esc(w.creditoEnlace)}">
@@ -979,9 +979,13 @@ for (const p of PERSONAJES) {
     head: GATE_HEAD + GALERIA_JS, bodyClass: "gated",
     body: `${gateBox(true)}<nav class="crumbs"><a href="/descargas/">← Volver a Descargas</a></nav>
 ${pageHead("Descargas", "Wallpapers", `${wallpapers.length} fondos de pantalla en alta calidad para tu celular y tu PC. Casi todos son arte original de creadores de contenido hecho con IA; cuando el autor firma, lo indicamos como crédito.`)}
-${PERSONAJES.length ? `<section class="pj-strip"><h2 class="rule-title">Galerías de personajes</h2><div class="pj-grid big">${PERSONAJES.map(pjCard).join("")}</div></section>` : ""}
-<section id="favoritos" class="wall-sec" hidden><h2 class="rule-title">❤ Mis favoritos</h2><div class="wall-grid fav-grid"></div></section>
-${recientes.length ? `<section class="wall-sec"><h2 class="rule-title">Recién agregados</h2><div class="wall-grid">${recientes.map(wallFig).join("")}</div></section>` : ""}
+<div class="wl-layout">
+  <div class="wl-main">
+    ${PERSONAJES.length ? `<section class="pj-strip"><h2 class="rule-title">Galerías de personajes</h2><div class="pj-grid big">${PERSONAJES.map(pjCard).join("")}</div></section>` : ""}
+    <section id="favoritos" class="wall-sec" hidden><h2 class="rule-title">❤ Mis favoritos</h2><div class="wall-grid fav-grid"></div></section>
+  </div>
+  ${recientes.length ? `<aside class="wl-side"><h2 class="rule-title">Recién agregados</h2>${recientes.map((w) => { const p = PERSONAJES.find((x) => x.categoria === w.cat); return `<a class="wl-mini" href="/wallpapers/${esc(p ? p.slug : "")}/"><span class="wl-mini-img" style="--bg:url('${w.thumb}')"><img src="${w.thumb}" alt="${esc(w.title)}" loading="lazy" decoding="async"></span><span><small>${esc(p ? p.nombre : w.cat)}${esNuevo(w) ? ` · <b>Nuevo</b>` : ""}</small><strong>${esc(w.title)}</strong></span></a>`; }).join("")}</aside>` : ""}
+</div>
 <script type="application/json" id="wall-data">${favData}</script>`,
   }));
 }

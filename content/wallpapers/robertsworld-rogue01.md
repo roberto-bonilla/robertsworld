@@ -6,6 +6,6 @@ credito: ""
 creditoEnlace: ""
 orden: 7
 estilo: anime
-fecha: 2026-12-03
+fecha: 2026-12-03T22:30
 draft: false
 ---

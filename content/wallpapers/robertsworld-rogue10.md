@@ -6,6 +6,6 @@ credito: "MaxArtison"
 creditoEnlace: ""
 orden: 1
 estilo: realista
-fecha: 2026-12-03
+fecha: 2026-12-03T23:10
 draft: false
 ---

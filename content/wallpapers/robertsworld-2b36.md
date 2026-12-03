@@ -6,6 +6,6 @@ credito: "Sakimichan"
 creditoEnlace: "https://www.patreon.com/sakimichan"
 orden: 12
 estilo: pintado
-fecha: 2026-12-03
+fecha: 2026-12-03T20:00
 draft: false
 ---

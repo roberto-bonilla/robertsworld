@@ -6,6 +6,6 @@ credito: "@Tomaranai6"
 creditoEnlace: ""
 orden: 32
 estilo: anime
-fecha: 2026-12-03
+fecha: 2026-12-03T20:40
 draft: false
 ---

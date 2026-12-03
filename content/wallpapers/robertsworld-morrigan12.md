@@ -6,6 +6,6 @@ credito: "blitzcrank_ai"
 creditoEnlace: ""
 orden: 7
 estilo: realista
-fecha: 2026-12-03
+fecha: 2026-12-03T19:00
 draft: false
 ---

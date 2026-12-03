@@ -6,6 +6,6 @@ credito: "Nefrubi"
 creditoEnlace: "https://www.patreon.com/nefrubi"
 orden: 14
 estilo: pintado
-fecha: 2026-12-03
+fecha: 2026-12-03T20:30
 draft: false
 ---

@@ -6,6 +6,6 @@ credito: "Hlulani"
 creditoEnlace: "https://www.patreon.com/hlulani"
 orden: 13
 estilo: pintado
-fecha: 2026-12-03
+fecha: 2026-12-03T19:55
 draft: false
 ---

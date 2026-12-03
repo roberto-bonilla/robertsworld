@@ -6,6 +6,6 @@ credito: "Cassstash"
 creditoEnlace: ""
 orden: 13
 estilo: realista
-fecha: 2026-12-03
+fecha: 2026-12-03T22:25
 draft: false
 ---

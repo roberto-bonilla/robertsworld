@@ -6,6 +6,6 @@ credito: "vision3d"
 creditoEnlace: ""
 orden: 11
 estilo: realista
-fecha: 2026-12-03
+fecha: 2026-12-03T21:50
 draft: false
 ---

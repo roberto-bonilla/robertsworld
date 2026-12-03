@@ -6,6 +6,6 @@ credito: "Logan Cure"
 creditoEnlace: "https://www.patreon.com/logancure"
 orden: 15
 estilo: pintado
-fecha: 2026-12-03
+fecha: 2026-12-03T20:50
 draft: false
 ---

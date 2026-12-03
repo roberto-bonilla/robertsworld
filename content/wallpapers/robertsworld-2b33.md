@@ -4,6 +4,6 @@ category: 2B
 image: /wallpapers/2b/robertsworld_2b33.webp
 orden: 28
 estilo: realista
-fecha: 2026-12-03
+fecha: 2026-12-03T18:00
 draft: false
 ---
