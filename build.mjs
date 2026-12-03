@@ -863,20 +863,42 @@ ${notas.length ? `<section id="noticias" class="archive"><div class="archive-hea
 const GATE_HEAD = `<script>try{if(localStorage.getItem("rw-edad")!=="ok")document.documentElement.classList.add("gate")}catch(e){document.documentElement.classList.add("gate")}</script>`;
 const gateBox = (completo) => `<div class="age-gate${completo ? " full" : ""}" role="dialog" aria-modal="${completo}" aria-labelledby="ag-t">
   <div class="ag-card">
-    <span class="ag-ico" aria-hidden="true">18+</span>
-    <h2 id="ag-t">Aviso de contenido sensible</h2>
-    <p>Esta galería contiene <strong>ilustraciones y arte digital con alto contenido sensual</strong>: personajes con ropa reveladora, lencería, trajes ajustados y poses provocativas. Algunas imágenes pueden incluir <strong>desnudez parcial</strong>.</p>
-    <ul>
-      <li>Es arte de ficción, en su mayoría creado con inteligencia artificial por creadores de contenido.</li>
-      <li>Todos los personajes representados son adultos.</li>
-      <li>No es apto para menores de edad ni recomendable para verlo en el trabajo o en lugares públicos.</li>
-    </ul>
-    <p class="ag-q">Al continuar, confirmas que tienes <strong>18 años o más</strong> y que deseas ver este contenido.</p>
-    <div class="ag-btns"><button type="button" class="button ag-ok">Tengo 18 años o más, ver galería</button><a class="ag-no" href="/">Salir</a></div>
-    <small>Recordaremos tu elección en este navegador.</small>
+    <div class="ag-top"><span class="ag-ico" aria-hidden="true">18+</span>
+      <div class="ag-lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
+    <div class="ag-txt" lang="es">
+      <h2 id="ag-t">Aviso de contenido sensible</h2>
+      <p>Esta galería contiene <strong>ilustraciones y arte digital con alto contenido sensual</strong>: personajes con ropa reveladora, lencería, trajes ajustados y poses provocativas. Algunas imágenes pueden incluir <strong>desnudez parcial</strong>.</p>
+      <ul>
+        <li>Es arte de ficción, en su mayoría creado con inteligencia artificial por creadores de contenido.</li>
+        <li>Todos los personajes representados son adultos.</li>
+        <li>No es apto para menores de edad ni recomendable para verlo en el trabajo o en lugares públicos.</li>
+      </ul>
+      <p class="ag-q">Al continuar, confirmas que tienes <strong>18 años o más</strong> y que deseas ver este contenido.</p>
+      <div class="ag-btns"><button type="button" class="button ag-ok">Tengo 18 años o más, ver galería</button><a class="ag-no" href="/">Salir</a></div>
+      <small>Recordaremos tu elección en este navegador.</small>
+    </div>
+    <div class="ag-txt" lang="en" hidden>
+      <h2>Sensitive content warning</h2>
+      <p>This gallery contains <strong>illustrations and digital art with highly sensual content</strong>: characters in revealing outfits, lingerie, tight suits and provocative poses. Some images may include <strong>partial nudity</strong>.</p>
+      <ul>
+        <li>This is fictional art, mostly created with artificial intelligence by content creators.</li>
+        <li>All characters depicted are adults.</li>
+        <li>Not suitable for minors, and not recommended for viewing at work or in public places.</li>
+      </ul>
+      <p class="ag-q">By continuing, you confirm that you are <strong>18 years of age or older</strong> and wish to view this content.</p>
+      <div class="ag-btns"><button type="button" class="button ag-ok">I'm 18 or older, view gallery</button><a class="ag-no" href="/">Leave</a></div>
+      <small>We'll remember your choice in this browser.</small>
+    </div>
   </div>
 </div>
-<script>document.querySelectorAll(".ag-ok").forEach(function(b){b.addEventListener("click",function(){try{localStorage.setItem("rw-edad","ok")}catch(e){}document.documentElement.classList.remove("gate")})})</script>`;
+<script>(function(){
+  var gates=document.querySelectorAll(".age-gate");
+  function lang(l){gates.forEach(function(g){g.querySelectorAll(".ag-txt").forEach(function(t){t.hidden=t.lang!==l});g.querySelectorAll(".ag-lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)})});try{localStorage.setItem("rw-edad-lang",l)}catch(e){}}
+  var pref;try{pref=localStorage.getItem("rw-edad-lang")}catch(e){}
+  lang(pref||(/^es/i.test(navigator.language||"es")?"es":"en"));
+  document.querySelectorAll(".ag-lang button").forEach(function(b){b.addEventListener("click",function(){lang(b.dataset.l)})});
+  document.querySelectorAll(".ag-ok").forEach(function(b){b.addEventListener("click",function(){try{localStorage.setItem("rw-edad","ok")}catch(e){}document.documentElement.classList.remove("gate")})});
+})()</script>`;
 
 // Personajes: galería + ficha en /wallpapers/<slug>/ (content/personajes/*.json)
 const PERSONAJES = (() => {
