@@ -1,0 +1,31 @@
+{
+  "nombre": "Rogue",
+  "slug": "rogue",
+  "japones": "Anna Marie",
+  "franquicia": "X-Men · Marvel Comics",
+  "categoria": "Rogue",
+  "portada": "/wallpapers/rogue/robertsworld_rogue02.webp",
+  "frase": "La mutante sureña que no puede tocar a nadie sin quedarse con su alma.",
+  "descripcion": "**Rogue** es una mutante de Mississippi cuyo poder es también su maldición: al tocar la piel de otra persona **absorbe sus recuerdos, habilidades y poderes**, y puede dejarla inconsciente. Por eso vive cubierta de pies a cabeza y sin poder tocar a quienes quiere.\n\nEmpezó como villana en la **Hermandad de Mutantes** de Mystique, su madre adoptiva. Después de absorber para siempre los poderes de **Carol Danvers** (Ms. Marvel) buscó ayuda con el profesor Xavier y se volvió una de las **X-Men** más queridas. Su mechón blanco, su chaqueta de cuero y su traje verde y amarillo de los 90 la hicieron inolvidable.",
+  "datos": [
+    { "dato": "Nombre real", "valor": "Anna Marie" },
+    { "dato": "Primera aparición", "valor": "Avengers Annual #10 (1981)" },
+    { "dato": "Creadores", "valor": "Chris Claremont y Michael Golden" },
+    { "dato": "Editorial", "valor": "Marvel Comics" },
+    { "dato": "Origen", "valor": "Caldecott County, Mississippi" },
+    { "dato": "Poder mutante", "valor": "Absorber recuerdos, habilidades y poderes al tocar la piel de alguien" },
+    { "dato": "Poderes extra", "valor": "Fuerza sobrehumana, vuelo e invulnerabilidad, absorbidos de Carol Danvers" },
+    { "dato": "Equipos", "valor": "X-Men; antes, la Hermandad de Mutantes" },
+    { "dato": "Familia", "valor": "Mystique (madre adoptiva) y Destiny" },
+    { "dato": "Pareja", "valor": "Gambit" }
+  ],
+  "apariciones": [
+    "Avengers Annual #10 (1981)",
+    "X-Men: La serie animada (1992)",
+    "X-Men vs. Street Fighter (1996)",
+    "Marvel vs. Capcom 2 (2000)",
+    "X-Men, película con Anna Paquin (2000)",
+    "X-Men: Evolution (2000)",
+    "X-Men '97 (2024)"
+  ]
+}

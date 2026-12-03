@@ -1,0 +1,8 @@
+---
+title: "Rogue caminando por un puente al atardecer junto a un mural"
+category: Rogue
+image: /wallpapers/rogue/robertsworld_rogue01.webp
+credito: ""
+creditoEnlace: ""
+draft: false
+---
