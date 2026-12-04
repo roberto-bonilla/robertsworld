@@ -73,6 +73,19 @@
       "enlace": "https://anilist.co/anime/169579"
     },
     {
+      "titulo": "THE ONE PIECE",
+      "estreno": "2027-02-04",
+      "estudio": "WIT STUDIO",
+      "generos": [
+        "Adventure"
+      ],
+      "secuela": false,
+      "formato": "ONA",
+      "poster": "/images/temporada/the-one-piece.webp",
+      "trailer": "https://www.youtube.com/watch?v=hafbo5FetlY",
+      "enlace": "https://anilist.co/anime/171630"
+    },
+    {
       "titulo": "Sekiro: No Defeat",
       "estreno": "2027-01",
       "estudio": "Qzil.la",
@@ -155,20 +168,6 @@
       "poster": "/images/temporada/jirai-nan-desu-ka-chihara-san.webp",
       "trailer": "https://www.youtube.com/watch?v=9MXzPz2cOYk",
       "enlace": "https://anilist.co/anime/204579"
-    },
-    {
-      "titulo": "Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta 2nd Season",
-      "estreno": "2027-01",
-      "estudio": "Millepensee",
-      "generos": [
-        "Action",
-        "Adventure"
-      ],
-      "secuela": true,
-      "formato": "Serie",
-      "poster": "/images/temporada/isekai-de-cheat-skill-wo-te-ni-shita-ore-wa-genjitsu-sekai-w.webp",
-      "trailer": "https://www.youtube.com/watch?v=twGVFfRI-7s",
-      "enlace": "https://anilist.co/anime/209980"
     }
   ]
 }
