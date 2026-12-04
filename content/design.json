@@ -72,7 +72,7 @@
         "tipo": "catalogo",
         "cantidad": 12,
         "ocultar": false,
-        "titulo": "Catálogo de descargas",
+        "titulo": "Recién subidos",
         "orden": "recientes"
       }
     ]

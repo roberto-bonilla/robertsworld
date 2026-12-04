@@ -59,6 +59,8 @@
   }));
   sels.forEach((s) => s.addEventListener("change", apply));
   sort.addEventListener("change", order);
+  // «Ver por fecha en el catálogo»: ordena por recién agregadas y baja al catálogo.
+  document.querySelectorAll("[data-sort-new]").forEach((a) => a.addEventListener("click", () => { sort.value = "new"; order(); }));
   search.addEventListener("input", apply);
   search.addEventListener("keydown", (e) => { if (e.key === "Escape") { search.value = ""; apply(); } });
   root.querySelector(".ct-clear").addEventListener("click", () => {

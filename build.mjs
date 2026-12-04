@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "./lib/marked.esm.js";
-import { loadSeries, catalogSection, catalogStrip, renderSeries } from "./lib/catalogo.mjs";
+import { loadSeries, catalogSection, catalogStrip, recentRow, renderSeries } from "./lib/catalogo.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "dist");
@@ -1004,6 +1004,7 @@ write("descargas/index.html", layout({
   body: `${pageHead("Recursos", "Descargas", "Acá tienes todas aquellas series que nunca nos cansaremos de volver a ver, y fondos de pantalla en alta calidad. ¡Que los disfrutes!")}
 <nav class="px-tabs dl-tabs" role="tablist" aria-label="Secciones"><a href="#anime" role="tab" aria-selected="true">📼 Anime</a><a href="#wallpapers" role="tab" aria-selected="false">🖼️ Wallpapers</a></nav>
 <section id="anime" class="px-sec">
+${recentRow(SERIES, { esc })}
 ${catalogSection(SERIES, { esc })}
 </section>
 ${wallpapers.length ? `<section id="wallpapers" class="px-sec dl-walls">${gateBox(false)}
