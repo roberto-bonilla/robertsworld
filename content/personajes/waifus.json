@@ -1,0 +1,17 @@
+{
+  "nombre": "Waifus",
+  "slug": "waifus",
+  "japones": "ワイフ (waifu)",
+  "franquicia": "Anime · Manga · Videojuegos",
+  "categoria": "Waifus",
+  "portada": "/wallpapers/waifus/robertsworld_waifus01.webp",
+  "frase": "Las chicas favoritas del mundo otaku, en una sola galería.",
+  "descripcion": "**Waifu** viene de la palabra inglesa *wife* (esposa) dicha con pronunciación japonesa: *waifu*. En la cultura otaku es la forma cariñosa de llamar a **tu personaje femenino favorito** de un anime, manga o videojuego: esa chica que consideras \"la mejor\" de la serie. Su versión masculina es *husbando*.\n\nEl término se volvió famoso en internet gracias a una escena de **Azumanga Daioh** (2002), en la que el profesor Kimura muestra la foto de su esposa y dice en inglés \"mai waifu\". De ahí saltó a foros como 4chan y se hizo parte del vocabulario fan en todo el mundo.\n\nHoy ser \"waifu\" es casi un título honorífico: hay rankings, encuestas anuales, figuras, cosplay y muchísimo fan art. Esta galería reúne waifus de distintas series que no tienen su propia ficha en Robert's World.",
+  "datos": [
+    { "dato": "Significado", "valor": "Personaje femenino favorito de un fan (de wife, \"esposa\")" },
+    { "dato": "Origen del término", "valor": "Azumanga Daioh (2002), el \"mai waifu\" del profesor Kimura" },
+    { "dato": "Versión masculina", "valor": "Husbando" },
+    { "dato": "Dónde se usa", "valor": "Anime, manga, videojuegos y comunidades otaku" },
+    { "dato": "En esta galería", "valor": "Yor Forger (Spy × Family), Hinata Hyuga (Naruto) y más" }
+  ]
+}

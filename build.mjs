@@ -1009,7 +1009,7 @@ ${catalogSection(SERIES, { esc })}
 ${wallpapers.length ? `<section id="wallpapers" class="px-sec dl-walls">${gateBox(false)}
   <div class="archive-head"><h2 class="rule-title">Wallpapers</h2><a class="more" href="/wallpapers/">Ver todos (${wallpapers.length}) →</a></div>
   ${PERSONAJES.length ? `<div class="pj-grid">${PERSONAJES.map(pjCard).join("")}</div>` : ""}
-  <div class="dl-walls-grid">${wallpapers.slice(0, 8).map((w) => `<a class="wall-img" href="/wallpapers/" style="--bg:url('${w.thumb}')" title="${esc(w.title)}"><img src="${w.thumb}" alt="${esc(w.title)}" loading="lazy" decoding="async"></a>`).join("")}</div>
+  
 </section>` : ""}
 <script>
 (() => {
