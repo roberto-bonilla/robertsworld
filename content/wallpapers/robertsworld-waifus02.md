@@ -4,7 +4,7 @@ category: Waifus
 image: /wallpapers/waifus/robertsworld_waifus02.webp
 credito: ""
 creditoEnlace: ""
-orden: 4
+orden: 2
 estilo: realista
 fecha: 2026-12-04T09:02
 draft: false

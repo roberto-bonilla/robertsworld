@@ -1,0 +1,20 @@
+{
+  "nombre": "D.Va",
+  "slug": "dva",
+  "japones": "송하나 (Hana Song)",
+  "franquicia": "Overwatch",
+  "categoria": "D.Va",
+  "portada": "/wallpapers/dva/robertsworld_dva03.webp",
+  "frase": "La campeona de esports que pilota un mecha para defender Corea.",
+  "descripcion": "**D.Va** es Hana Song, una de las jugadoras profesionales de videojuegos más famosas del mundo. Cuando un gigantesco omnic amenaza Corea del Sur, el ejército recluta a los mejores gamers del país para pilotar **mechas MEKA**, porque sus reflejos son justo lo que hace falta en combate.\n\nHana lleva su fama de streamer y campeona al campo de batalla: transmite sus peleas, se burla de sus rivales con su famoso **«nerf this!»** y, si su mecha cae, sigue peleando a pie con su pistola. Su conejito rosa y su traje azul y blanco la convirtieron en uno de los personajes más icónicos de **Overwatch**.",
+  "datos": [
+    { "dato": "Nombre real", "valor": "Hana Song (송하나)" },
+    { "dato": "Primera aparición", "valor": "Overwatch (2016)" },
+    { "dato": "Desarrolladora", "valor": "Blizzard Entertainment" },
+    { "dato": "Nacionalidad", "valor": "Surcoreana, de Busan" },
+    { "dato": "Ocupación", "valor": "Jugadora profesional de esports y piloto de MEKA" },
+    { "dato": "Rol", "valor": "Tanque" },
+    { "dato": "Habilidad definitiva", "valor": "Autodestrucción del mecha («Nerf this!»)" },
+    { "dato": "Voz en inglés", "valor": "Charlet Chung" }
+  ]
+}
