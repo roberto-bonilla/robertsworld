@@ -13,8 +13,8 @@ backend:
     uploadMedia: "Subido: {{path}}"
     deleteMedia: "Borrado: {{path}}"
 
-site_url: https://robertsworld.pages.dev
-display_url: https://robertsworld.pages.dev
+site_url: https://robertsworldcr.com
+display_url: https://robertsworldcr.com
 logo_url: /favicon.svg
 
 # Imágenes que subas dentro de los artículos

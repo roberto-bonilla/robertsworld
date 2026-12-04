@@ -24,7 +24,7 @@ build.mjs          ← el generador (no hace falta tocarlo)
 
 ## Panel de administración (como Wix)
 
-Entra a **https://robertsworld.pages.dev/admin/** para crear, editar y borrar artículos,
+Entra a **https://robertsworldcr.com/admin/** para crear, editar y borrar artículos,
 wallpapers y descargas, cambiar la página "Sobre mí" y los ajustes del sitio, sin tocar archivos.
 Al guardar, el sitio se vuelve a publicar solo en un minuto.
 
