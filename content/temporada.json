@@ -59,6 +59,19 @@
       "enlace": "https://anilist.co/anime/204363"
     },
     {
+      "titulo": "THE ONE PIECE",
+      "estreno": "2027-02-04",
+      "estudio": "WIT STUDIO",
+      "generos": [
+        "Adventure"
+      ],
+      "secuela": false,
+      "formato": "ONA",
+      "poster": "/images/temporada/the-one-piece.webp",
+      "trailer": "https://www.youtube.com/watch?v=hafbo5FetlY",
+      "enlace": "https://anilist.co/anime/171630"
+    },
+    {
       "titulo": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru 2nd Season",
       "estreno": "2027-01-06",
       "estudio": "SILVER LINK.",
@@ -71,19 +84,6 @@
       "poster": "/images/temporada/sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tensei-suru-2nd-.webp",
       "trailer": "https://www.youtube.com/watch?v=DAXn92SSHIo",
       "enlace": "https://anilist.co/anime/169579"
-    },
-    {
-      "titulo": "THE ONE PIECE",
-      "estreno": "2027-02-04",
-      "estudio": "WIT STUDIO",
-      "generos": [
-        "Adventure"
-      ],
-      "secuela": false,
-      "formato": "ONA",
-      "poster": "/images/temporada/the-one-piece.webp",
-      "trailer": "https://www.youtube.com/watch?v=hafbo5FetlY",
-      "enlace": "https://anilist.co/anime/171630"
     },
     {
       "titulo": "Sekiro: No Defeat",
