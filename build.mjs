@@ -230,7 +230,13 @@ function layout({ title, description = site.description, body, urlPath = "/", ty
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:site_name" content="${esc(site.title)}">
-${image ? `<meta property="og:image" content="${esc(image.startsWith("http") ? image : baseUrl + image)}">` : ""}
+${image ? `<meta property="og:image" content="${esc(image.startsWith("http") ? image : baseUrl + image)}">
+<meta name="twitter:image" content="${esc(image.startsWith("http") ? image : baseUrl + image)}">
+<meta property="og:image:alt" content="${esc(fullTitle)}">` : ""}
+${/^\/og-[a-z-]+\.jpg$/.test(image) ? `<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">` : ""}
+<meta property="og:locale" content="es_CR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${hex(DC.fondo) || "#ffffff"}">
 ${head}
@@ -797,7 +803,7 @@ for (const s of SECTIONS) {
   <span class="sh-info"><small>${esc(x.estado || "")}</small><strong>${esc(x.titulo)}</strong>${x.subtitulo ? `<em>${esc(x.subtitulo)}</em>` : ""}<b class="sh-price">${precio(x)}</b></span>
 </a>`;
   write("tienda/index.html", layout({
-    title: "Tienda", urlPath: "/tienda/",
+    title: "Tienda", urlPath: "/tienda/", image: "/og-tienda.jpg",
     description: TI.subtitulo || "La tienda de Robert's World.",
     body: `${pageHead("Tienda", TI.titulo || "Tienda", TI.subtitulo || "")}
 ${prods.length ? `<section class="sh-grid">${prods.map(card).join("")}</section>` : `<div class="shop-soon"><span class="shop-ico" aria-hidden="true">🛒</span><h2>Estamos preparando algo especial</h2><p>Muy pronto vas a encontrar aquí figuras y coleccionables.</p></div>`}`,
