@@ -3,6 +3,13 @@ title: "Bajo la superficie: reseña de la serie de Netflix que promete más de l
 date: 2026-12-05
 description: Josh Hartnett contra un monstruo marino en Terranova. Buena premisa y buen paisaje, pero un guion muy débil y actuaciones que no pasan de correctas. Nuestra reseña sin spoilers de Bajo la superficie (Below).
 tags: [series, reseñas, netflix]
+cover: /images/bajo-la-superficie-muelle-iceberg.webp
+cover_focus: centro
+cover_zoom: '100'
+cover_effect: ninguno
+cover_size: completa
+cover_completa: false
+cover_alt: Muelle de madera de Snook's Arm frente a un iceberg gigante entre la niebla en Bajo la superficie
 fijado: false
 draft: false
 ---
@@ -10,6 +17,8 @@ draft: false
 Cuando Netflix sacó el tráiler de **Bajo la superficie** (*Below* en inglés), me compré la idea completa: un pueblo pesquero aislado, el mar helado del Atlántico Norte, una criatura que nadie ve bien y **Josh Hartnett** de pescador barbudo. Sonaba a cuento de Stephen King con olor a sal. Después de ver los seis episodios, la sensación es otra: **es una serie regular**, que se deja ver, pero que se hunde por un guion muy débil y unas actuaciones que nunca terminan de despegar.
 
 ## ¿De qué trata?
+
+<figure class="rw-img" data-size="50"><span class="rw-frame"><img src="/images/bajo-la-superficie-poster.webp" alt="Póster de Bajo la superficie con Josh Hartnett como Calvin en la proa de un bote en mar agitado"></span><figcaption>El póster oficial: Calvin Penney contra el mar. Imagen: © Netflix.</figcaption></figure>
 
 La historia pasa en **Snook's Arm**, un pueblito de pescadores en **Terranova, Canadá**, que empieza a vivir cosas extrañas cuando algo comienza a atacar desde el agua. **Calvin Penney** (Josh Hartnett), pescador y padre de familia, se une a **Fonda Howander** (Mackenzie Davis), una bióloga marina que llega de visita, para averiguar qué hay allá abajo. Mientras tanto, su hijo **Wade** (Charlie Heaton, el Jonathan de *Stranger Things*) empieza a tener síntomas y sueños inquietantes.
 
@@ -20,6 +29,8 @@ La historia pasa en **Snook's Arm**, un pueblito de pescadores en **Terranova, C
 - **Reparto:** Josh Hartnett, Mackenzie Davis, Charlie Heaton, Rohan Campbell, Ruby Stokes, Willow Kean y Natasha Henstridge
 
 ## Lo que sí funciona
+
+<figure class="rw-img" data-size="100"><span class="rw-frame"><img src="/images/bajo-la-superficie-casa-hundida.webp" alt="Casa de madera medio hundida en el mar vista desde un bote con varios pobladores de Snook's Arm"></span><figcaption>Algunas imágenes de la serie son de verdad inquietantes. Imagen: © Netflix.</figcaption></figure>
 
 - **El lugar.** Se filmó en Terranova de verdad, y se nota. Los acantilados, el mar gris y el pueblo medio abandonado le dan una atmósfera que ningún efecto especial podría reemplazar.
 - **La premisa.** Monstruo marino, pueblo aislado, secretos enterrados. Es una idea clásica que tiene todo para enganchar, y el primer episodio lo logra.
@@ -34,6 +45,8 @@ Aquí está el gran problema. La serie plantea muchas preguntas en los primeros 
 Lo más frustrante es que **el monstruo termina siendo lo menos interesante**. En lugar de usar el miedo a lo desconocido, la serie se pierde entre dramas familiares que no están bien construidos y que no logran que te importen los personajes.
 
 ### Actuaciones regulares
+
+<figure class="rw-img" data-size="100"><span class="rw-frame"><img src="/images/bajo-la-superficie-familia-penney.webp" alt="Willow Kean, Rohan Campbell, Charlie Heaton y Ruby Stokes mirando asustados hacia el mar en Bajo la superficie"></span><figcaption>Ruth, Jay, Wade y Mary: mucha cara de susto, poco material con qué trabajar. Imagen: © Netflix.</figcaption></figure>
 
 Josh Hartnett hace lo que puede con lo que le dieron: tiene presencia y le pone rudeza al pescador, pero el personaje está escrito de forma tan plana que nunca pasa de "el papá serio que mira al mar". **Mackenzie Davis**, que suele ser muy buena, aquí se queda en la bióloga que explica cosas. Y **Charlie Heaton** tiene el papel con más potencial, pero su actuación se siente apagada, sin la intensidad que pedía su historia.
 
