@@ -3,13 +3,13 @@ title: "Bajo la superficie: reseña de la serie de Netflix que promete más de l
 date: 2026-12-05
 description: Josh Hartnett contra un monstruo marino en Terranova. Buena premisa y buen paisaje, pero un guion muy débil y actuaciones que no pasan de correctas. Nuestra reseña sin spoilers de Bajo la superficie (Below).
 tags: [series, reseñas, netflix]
-cover: /images/bajo-la-superficie-muelle-iceberg.webp
+cover: /images/bajo-la-superficie-portada.webp
 cover_focus: centro
 cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
-cover_alt: Muelle de madera de Snook's Arm frente a un iceberg gigante entre la niebla en Bajo la superficie
+cover_alt: Título de Bajo la superficie sobre el muelle de Snook's Arm y un iceberg gigante en la niebla
 fijado: false
 draft: false
 ---
