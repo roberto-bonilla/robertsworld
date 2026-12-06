@@ -3,13 +3,13 @@ title: "Las series de misterio y ciencia ficción que vienen al streaming (dicie
 date: 2026-12-06T20:00:00Z
 description: 3 Body Problem, Ahsoka, Neuromancer, The Twin, Sonnental (de los creadores de Dark), Silo y más. Estas son las próximas series de misterio y ciencia ficción en Netflix, Disney+, Apple TV y Prime Video, con sus fechas de estreno.
 tags: [series, noticias, netflix]
-cover: /images/series-misterio-scifi-portada.webp
+cover: /images/series-misterio-scifi-portada-v2.webp
 cover_focus: centro
 cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
-cover_alt: Portada dividida con un planeta y una cuadrícula futurista a la izquierda y una luna, una lupa y casas en la niebla a la derecha
+cover_alt: Tres soles en órbita, lluvia de código cyberpunk, dos perfiles gemelos y un bosque oscuro con los nombres de 3 Body Problem, Ahsoka, Neuromancer, The Twin, Sonnental y Silo
 fijado: false
 draft: false
 ---
