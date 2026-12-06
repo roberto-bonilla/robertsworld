@@ -9,7 +9,7 @@ cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
-cover_alt: Tres soles en órbita, lluvia de código cyberpunk, dos perfiles gemelos y un bosque oscuro con los nombres de 3 Body Problem, Ahsoka, Neuromancer, The Twin, Sonnental y Silo
+cover_alt: Tres soles en órbita, perfiles gemelos y bosque oscuro con los títulos de las series
 fijado: false
 draft: false
 ---
