@@ -1,7 +1,7 @@
 ---
 title: "Las series de misterio y ciencia ficción que vienen al streaming (diciembre 2026 y 2027)"
 date: 2026-12-06T20:00:00Z
-description: 3 Body Problem, Ahsoka, Neuromancer, The Twin, Silo y más. Estas son las próximas series de misterio y ciencia ficción en Netflix, Disney+, Apple TV y Prime Video, con sus fechas de estreno.
+description: 3 Body Problem, Ahsoka, Neuromancer, The Twin, Sonnental (de los creadores de Dark), Silo y más. Estas son las próximas series de misterio y ciencia ficción en Netflix, Disney+, Apple TV y Prime Video, con sus fechas de estreno.
 tags: [series, noticias, netflix]
 cover: /images/series-misterio-scifi-portada.webp
 cover_focus: centro
@@ -61,6 +61,10 @@ Para empezar el año con nervios. **Jamie Dornan** interpreta a dos gemelos idé
 ### Presumed Innocent, temporada 2 (Apple TV) · 19 de febrero
 
 Thriller legal con caso nuevo: una abogada defensora (**Rachel Brosnahan**) se enfrenta a su propio esposo, el fiscal del distrito (**Matthew Rhys**), en un juicio por asesinato que puede destruir sus carreras y su matrimonio.
+
+### Sonnental (HBO Max) · marzo
+
+La que más emociona a los fans de *Dark*. **Jantje Friese y Baran bo Odar**, los creadores de *Dark* y *1899*, vuelven como productores ejecutivos, y esta vez no en Netflix sino en HBO Max. La serie la creó **Matija Dragojević**, que la coescribió con Bob Konrad (*4 Blocks*), y la dirige Lennart Ruff. La protagoniza **Lisa Vicari**, la Martha de *Dark*, como Anja Vogler, una perfiladora criminal que vuelve a su pueblo natal para investigar un asesinato brutal. Pronto aparecen más cuerpos, cada uno acomodado como una escena del *Struwwelpeter*, aquel libro infantil alemán tan macabro. Y en el pueblo no solo vive un asesino en serie: también está el hijo que ella dejó atrás. Son **6 episodios**, que llegan todos juntos. Bosques alemanes, un pueblo con secretos y Lisa Vicari: ya sabemos por dónde va esto.
 
 ### Si no puedes esperar: The Devil's Hour, temporada final (Prime Video)
 
