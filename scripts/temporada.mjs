@@ -1,6 +1,7 @@
 // Actualiza «Lo que viene»: los animes más esperados de la próxima temporada, según AniList.
 // Uso: node scripts/temporada.mjs [cantidad]   (por defecto 12)
-// Se ejecuta solo todos los días con GitHub Actions (.github/workflows/temporada.yml).
+// Se ejecuta solo cada 4 horas con GitHub Actions (.github/workflows/temporada.yml).
+// Las reseñas en español están en content/resenas-anime.json (por número de AniList) y no las toca este script.
 // Escribe content/temporada.json y guarda los pósters en content/images/temporada/.
 import fs from "node:fs";
 import path from "node:path";
@@ -17,7 +18,8 @@ const year = now.getFullYear() + (nextIdx === 0 ? 1 : 0);
 
 const query = `{Page(perPage:${N + 8}){media(season:${season},seasonYear:${year},type:ANIME,isAdult:false,sort:POPULARITY_DESC,format_in:[TV,ONA,MOVIE]){
   id title{romaji english} format startDate{year month day} studios(isMain:true){nodes{name}} genres
-  relations{edges{relationType}} coverImage{extraLarge} trailer{id site} siteUrl}}}`;
+  relations{edges{relationType}} coverImage{extraLarge} trailer{id site} siteUrl
+  source episodes tags{name rank isMediaSpoiler} staff(perPage:12,sort:RELEVANCE){edges{role node{name{full}}}}}}}`;
 const res = await fetch("https://graphql.anilist.co", {
   method: "POST",
   headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 RobertsWorld" },
@@ -47,7 +49,13 @@ w=min(460,im.width); im=im.resize((w,round(w*im.height/im.width)),Image.LANCZOS)
     titulo: title,
     estreno: d.year && d.month ? `${d.year}-${String(d.month).padStart(2, "0")}${d.day ? "-" + String(d.day).padStart(2, "0") : ""}` : "",
     estudio: m.studios.nodes[0]?.name || "",
-    generos: m.genres.slice(0, 2),
+    id: m.id,
+    generos: m.genres.slice(0, 4),
+    temas: (m.tags || []).filter((t) => !t.isMediaSpoiler && t.rank >= 60).slice(0, 5).map((t) => t.name),
+    fuente: m.source || "",
+    episodios: m.episodes || null,
+    director: (m.staff?.edges || []).find((e) => /^(Chief )?Director\s*$/i.test(e.role.trim()))?.node.name.full.replace(/\s+/g, " ") || "",
+    autor: (m.staff?.edges || []).find((e) => /^Original (Creator|Story)/i.test(e.role))?.node.name.full.replace(/\s+/g, " ") || "",
     secuela: m.relations.edges.some((e) => e.relationType === "PREQUEL"),
     formato: m.format === "MOVIE" ? "Película" : m.format === "ONA" ? "ONA" : "Serie",
     poster: "/" + file.replace(/^content\//, ""),

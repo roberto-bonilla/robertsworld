@@ -570,7 +570,7 @@ collections:
   # ---------------- Páginas y ajustes ----------------
   - name: proximamente
     label: Próximamente
-    description: Los estrenos de películas y series de televisión que salen en la página Próximamente. Los que ya pasaron se ocultan solos. El anime se actualiza automáticamente.
+    description: Los estrenos de películas y series de televisión que salen en la página Próximamente. Los que ya pasaron se ocultan solos. El anime se actualiza automáticamente (sus reseñas están en content/resenas-anime.json).
     files:
       - name: peliculas
         label: Películas que vienen
@@ -590,6 +590,7 @@ collections:
               - { label: Póster, name: poster, widget: image, required: false, media_folder: /content/images/proximamente, public_folder: /images/proximamente, hint: "Vertical (2:3). Si no hay, se muestra una tarjeta con el título." }
               - { label: Dónde se estrena, name: plataforma, widget: string, default: Cines, hint: "Por ejemplo: Cines, Prime Video, Netflix, Disney+." }
               - { label: Descripción corta, name: descripcion, widget: text, required: false }
+              - { label: Reseña, name: resena, widget: text, required: false, hint: "Se abre al tocar la tarjeta. Separa los párrafos con una línea en blanco." }
               - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false, hint: "Opcional. Un enlace a tu nota (/posts/...) o al tráiler en YouTube." }
           - label: Series de televisión
             name: series
@@ -603,6 +604,7 @@ collections:
               - { label: Póster, name: poster, widget: image, required: false, media_folder: /content/images/proximamente-series, public_folder: /images/proximamente-series, hint: "Vertical (2:3). Si lo dejas vacío, se busca solo en IMDb." }
               - { label: Dónde se estrena, name: plataforma, widget: string, default: Netflix, hint: "Por ejemplo: Netflix, Disney+, HBO Max, Apple TV, Prime Video." }
               - { label: Descripción corta, name: descripcion, widget: text, required: false }
+              - { label: Reseña, name: resena, widget: text, required: false, hint: "Se abre al tocar la tarjeta. Separa los párrafos con una línea en blanco." }
               - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false, hint: "Opcional. Un enlace a tu nota (/posts/...) o al tráiler en YouTube." }
           - label: Caricaturas (animación que no es anime)
             name: caricaturas
@@ -618,6 +620,7 @@ collections:
               - { label: Póster, name: poster, widget: image, required: false, media_folder: /content/images/proximamente-caricaturas, public_folder: /images/proximamente-caricaturas, hint: "Vertical (2:3). Si lo dejas vacío, se busca solo en IMDb." }
               - { label: Dónde se estrena, name: plataforma, widget: string, default: Cines, hint: "Por ejemplo: Cines, Netflix, Disney+, Cartoon Network." }
               - { label: Descripción corta, name: descripcion, widget: text, required: false }
+              - { label: Reseña, name: resena, widget: text, required: false, hint: "Se abre al tocar la tarjeta. Separa los párrafos con una línea en blanco." }
               - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false }
               - { label: Agregada automáticamente, name: auto, widget: boolean, required: false, default: false, hint: "Lo marca el sitio en las películas que agrega solo. Déjalo como está." }
   - name: juegos

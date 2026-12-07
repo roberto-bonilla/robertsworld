@@ -110,14 +110,16 @@ im.resize((460,690),Image.LANCZOS).save(r"${file}",quality=86)`]);
   } catch { return ""; }
 }
 
-// 4) Descripción corta en español (primera oración del artículo en Wikipedia en español, si existe)
-async function descripcion(page) {
+// 4) Descripción corta en español (primera oración del artículo en Wikipedia en español, si existe).
+//    Con «frases» mayor se usa como reseña inicial de las películas nuevas, hasta que alguien escriba una mejor.
+async function descripcion(page, frases = 1) {
   try {
     const ll = await wiki({ action: "query", prop: "langlinks", lllang: "es", titles: page, redirects: "1" });
     const es = ll.query.pages?.[0]?.langlinks?.[0]?.title;
     if (!es) return "";
-    const ex = await wiki({ action: "query", prop: "extracts", exintro: "1", explaintext: "1", exsentences: "1", titles: es }, "es");
+    const ex = await wiki({ action: "query", prop: "extracts", exintro: "1", explaintext: "1", exsentences: String(frases), titles: es }, "es");
     const t = (ex.query.pages?.[0]?.extract || "").replace(/\s*\([^)]*\)/g, "").replace(/\s+([.,;:])/g, "$1").trim();
+    if (frases > 1) return t;
     return t.length > 220 ? t.slice(0, 217).replace(/\s+\S*$/, "") + "…" : t;
   } catch { return ""; }
 }
@@ -155,6 +157,7 @@ for (const c of geek) {
     titulo: c.titulo, fecha: c.fecha, plataforma: prev?.plataforma || "Cines",
     poster: prev?.poster && fs.existsSync("content" + prev.poster) ? prev.poster : await poster(c.titulo, Number(c.fecha.slice(0, 4)), file),
     descripcion: prev?.descripcion ?? await descripcion(c.page),
+    resena: prev?.resena ?? await descripcion(c.page, 5),
     enlace: prev?.enlace || "", auto: true,
   };
   auto.push(item);
@@ -194,6 +197,7 @@ for (const c of animadas) {
     titulo: c.titulo, fecha: c.fecha, plataforma: prev?.plataforma || "Cines", tipo: "Película",
     poster: prev?.poster && fs.existsSync("content" + prev.poster) ? prev.poster : await poster(c.titulo, Number(c.fecha.slice(0, 4)), `${DIR_C}/${slug(c.titulo)}.webp`),
     descripcion: prev?.descripcion ?? await descripcion(c.page),
+    resena: prev?.resena ?? await descripcion(c.page, 5),
     enlace: prev?.enlace || "", auto: true,
   });
   console.log("✔ caricatura", c.fecha, c.titulo);
