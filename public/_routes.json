@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/images/*", "/files/*", "/styles.css", "/catalogo.css", "/catalogo.js", "/buscar.js", "/galeria.js", "/theme.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/og-default.jpg", "/og-tienda.jpg", "/site.webmanifest", "/search.json", "/buscar.json"]
+}
