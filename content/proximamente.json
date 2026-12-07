@@ -223,6 +223,60 @@
   ],
   "caricaturas": [
     {
+      "titulo": "Garfield",
+      "tipo": "Serie",
+      "fecha": "2026-12-11",
+      "plataforma": "Paramount+",
+      "poster": "/images/proximamente-caricaturas/garfield.webp",
+      "descripcion": "El gato más perezoso y glotón vuelve en una serie nueva de Nickelodeon, la primera en 2D desde Garfield y sus amigos. Lamorne Morris le da la voz: lasaña, siestas y cero ganas de trabajar, como debe ser.",
+      "enlace": ""
+    },
+    {
+      "titulo": "Ted: The Animated Series",
+      "tipo": "Serie",
+      "fecha": "2026-12-17",
+      "plataforma": "Peacock",
+      "poster": "/images/proximamente-caricaturas/ted-the-animated-series.webp",
+      "descripcion": "Seth MacFarlane convierte a su oso malhablado en caricatura, doce años después de Ted 2. Humor adulto sin filtro, al estilo de Padre de familia; ocho episodios de entrada y más en 2027.",
+      "enlace": ""
+    },
+    {
+      "titulo": "Your Friendly Neighborhood Spider-Man, temporada 2",
+      "tipo": "Serie",
+      "fecha": "2027-01",
+      "plataforma": "Disney+",
+      "poster": "/images/proximamente-caricaturas/your-friendly-neighborhood-spider-man-temporada-2.webp",
+      "descripcion": "Peter Parker vuelve a sus inicios como Spider-Man en la serie animada de Marvel, con un estilo inspirado en los cómics clásicos de los sesenta.",
+      "enlace": ""
+    },
+    {
+      "titulo": "Blue Eye Samurai, temporada 2",
+      "tipo": "Serie",
+      "fecha": "2027-01-19",
+      "plataforma": "Netflix",
+      "poster": "/images/proximamente-caricaturas/blue-eye-samurai-temporada-2.webp",
+      "descripcion": "Vuelve una de las mejores series animadas de los últimos años: la venganza de Mizu en el Japón del período Edo, con una animación que parece pintura en movimiento. Si no viste la primera, tienes un mes para ponerte al día.",
+      "enlace": ""
+    },
+    {
+      "titulo": "Kiff, temporada 3",
+      "tipo": "Serie",
+      "fecha": "2027-01-20",
+      "plataforma": "Disney Channel",
+      "poster": "/images/proximamente-caricaturas/kiff-temporada-3.webp",
+      "descripcion": "La ardilla Kiff y el conejo Barry regresan con más canciones y desastres en Table Town. Una de las caricaturas más alegres y musicales de Disney.",
+      "enlace": ""
+    },
+    {
+      "titulo": "Common Side Effects, temporada 2",
+      "tipo": "Serie",
+      "fecha": "2027-01-24",
+      "plataforma": "Adult Swim / HBO Max",
+      "poster": "/images/proximamente-caricaturas/common-side-effects-temporada-2.webp",
+      "descripcion": "Comedia de conspiraciones de parte del equipo de King of the Hill: un hongo milagroso que cura todo y una industria farmacéutica dispuesta a enterrarlo. Ingeniosa y muy distinta a lo demás.",
+      "enlace": ""
+    },
+    {
       "titulo": "Ice Age: Boiling Point",
       "fecha": "2027-02-05",
       "plataforma": "Cines",
@@ -231,6 +285,15 @@
       "descripcion": "Ice Age: Boiling Point es una próxima película de comedia de aventuras animada estadounidense producida por 20th Century Animation y distribuida por 20th Century Studios.",
       "enlace": "",
       "auto": true
+    },
+    {
+      "titulo": "Invincible, temporada 5",
+      "tipo": "Serie",
+      "fecha": "2027-02-17",
+      "plataforma": "Prime Video",
+      "poster": "/images/proximamente-caricaturas/invincible-temporada-5.webp",
+      "descripcion": "Mark Grayson sigue cargando el peso de ser hijo de Omni-Man. La serie de superhéroes más brutal y adictiva de la animación para adultos vuelve con su quinta temporada.",
+      "enlace": ""
     },
     {
       "titulo": "CoComelon: The Movie",
@@ -261,6 +324,24 @@
       "descripcion": "Comedia romántica animada de ciencia ficción.",
       "enlace": "",
       "auto": true
+    },
+    {
+      "titulo": "Motel Transylvania",
+      "tipo": "Serie",
+      "fecha": "2027-04-20",
+      "plataforma": "Netflix",
+      "poster": "/images/proximamente-caricaturas/motel-transylvania.webp",
+      "descripcion": "Drácula y Mavis cambian el castillo por un motel retro con letreros de neón en un pueblo del desierto, con viejos rivales y líos familiares. La nueva serie de Hotel Transylvania, de Sony Pictures Animation.",
+      "enlace": ""
+    },
+    {
+      "titulo": "Avatar: Seven Havens, temporada 2",
+      "tipo": "Serie",
+      "fecha": "2027-05-21",
+      "plataforma": "Paramount+",
+      "poster": "/images/proximamente-caricaturas/avatar-seven-havens-temporada-2.webp",
+      "descripcion": "La secuela de Avatar: La leyenda de Aang y La leyenda de Korra sigue a las gemelas Avatar Pavi y Nisha, que protegen las siete últimas ciudades del mundo. De los creadores originales, DiMartino y Konietzko.",
+      "enlace": ""
     },
     {
       "titulo": "Bad Fairies",
