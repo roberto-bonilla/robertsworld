@@ -1,6 +1,6 @@
 {
   "titulo": "Próximamente",
-  "subtitulo": "Los estrenos geek que vienen en los próximos meses: películas y anime. Fechas de estreno en Estados Unidos; pueden cambiar.",
+  "subtitulo": "Los estrenos geek que vienen en los próximos meses: películas, series y anime. Fechas de estreno en Estados Unidos; pueden cambiar.",
   "peliculas": [
     {
       "titulo": "Avengers: Doomsday",
@@ -37,6 +37,24 @@
       "auto": true
     },
     {
+      "titulo": "Imaginal Disk",
+      "fecha": "2027-01-27",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/imaginal-disk.webp",
+      "descripcion": "",
+      "enlace": "",
+      "auto": true
+    },
+    {
+      "titulo": "Wishful Thinking",
+      "fecha": "2027-02-12",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/wishful-thinking.webp",
+      "descripcion": "",
+      "enlace": "",
+      "auto": true
+    },
+    {
       "titulo": "Sonic the Hedgehog 4",
       "fecha": "2027-03-19",
       "plataforma": "Cines",
@@ -67,6 +85,15 @@
       "poster": "/images/proximamente/legend-of-zelda.webp",
       "descripcion": "La primera película en imagen real de Zelda, coproducida por Nintendo y Sony Pictures.",
       "enlace": ""
+    },
+    {
+      "titulo": "One Second After",
+      "fecha": "2027-04-30",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/one-second-after.webp",
+      "descripcion": "",
+      "enlace": "",
+      "auto": true
     },
     {
       "titulo": "Voltron",
@@ -116,6 +143,152 @@
       "plataforma": "Cines",
       "poster": "",
       "descripcion": "A Quiet Place Part III es una próxima película estadounidense de terror postapocalíptico escrito y dirigido por John Krasinski.",
+      "enlace": "",
+      "auto": true
+    }
+  ],
+  "series": [
+    {
+      "titulo": "The Murder of JonBenét Ramsey",
+      "fecha": "2026-12-10",
+      "plataforma": "Netflix",
+      "poster": "/images/proximamente-series/the-murder-of-jonbenet-ramsey.webp",
+      "descripcion": "Miniserie de ficción sobre uno de los crímenes sin resolver más famosos de EE. UU., con Melissa McCarthy y Clive Owen.",
+      "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/"
+    },
+    {
+      "titulo": "The Twin",
+      "fecha": "2027-01-01",
+      "plataforma": "Netflix",
+      "poster": "/images/proximamente-series/the-twin.webp",
+      "descripcion": "Jamie Dornan interpreta a dos gemelos idénticos en un thriller de mentiras en las Tierras Altas de Escocia.",
+      "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/"
+    },
+    {
+      "titulo": "3 Body Problem, temporada 2",
+      "fecha": "2027-01-14",
+      "plataforma": "Netflix",
+      "poster": "/images/proximamente-series/3-body-problem-temporada-2.webp",
+      "descripcion": "Vuelve la adaptación de Liu Cixin con El bosque oscuro: los San-Ti siguen en camino y lo ven todo.",
+      "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/"
+    },
+    {
+      "titulo": "Bookish, temporada 2",
+      "fecha": "2027-01-17",
+      "plataforma": "PBS / Prime Video",
+      "poster": "/images/proximamente-series/bookish-temporada-2.webp",
+      "descripcion": "Mark Gatiss regresa como el librero detective del Londres de 1946.",
+      "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/"
+    },
+    {
+      "titulo": "Ahsoka, temporada 2",
+      "fecha": "2027-01-20",
+      "plataforma": "Disney+",
+      "poster": "/images/proximamente-series/ahsoka-temporada-2.webp",
+      "descripcion": "Rosario Dawson vuelve como Ahsoka, varada en Peridea, y Hayden Christensen regresa como Anakin.",
+      "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/"
+    },
+    {
+      "titulo": "Neuromancer",
+      "fecha": "2027-01-22",
+      "plataforma": "Apple TV",
+      "poster": "/images/proximamente-series/neuromancer.webp",
+      "descripcion": "La novela que inventó el cyberpunk llega a la tele, con Callum Turner y Mark Strong. Diez episodios.",
+      "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/"
+    },
+    {
+      "titulo": "Presumed Innocent, temporada 2",
+      "fecha": "2027-02-19",
+      "plataforma": "Apple TV",
+      "poster": "/images/proximamente-series/presumed-innocent-temporada-2.webp",
+      "descripcion": "Caso nuevo: Rachel Brosnahan como abogada defensora contra su propio esposo, el fiscal (Matthew Rhys).",
+      "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/"
+    },
+    {
+      "titulo": "Sonnental",
+      "fecha": "2027-03",
+      "plataforma": "HBO Max",
+      "poster": "",
+      "descripcion": "De los creadores de Dark: una perfiladora vuelve a su pueblo alemán para investigar asesinatos macabros. Con Lisa Vicari.",
+      "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/"
+    },
+    {
+      "titulo": "Silo, temporada 4",
+      "fecha": "2027-07-09",
+      "plataforma": "Apple TV",
+      "poster": "/images/proximamente-series/silo-temporada-4.webp",
+      "descripcion": "Rebecca Ferguson vuelve al búnker subterráneo en la cuarta temporada.",
+      "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/"
+    }
+  ],
+  "caricaturas": [
+    {
+      "titulo": "Ice Age: Boiling Point",
+      "fecha": "2027-02-05",
+      "plataforma": "Cines",
+      "tipo": "Película",
+      "poster": "/images/proximamente-caricaturas/ice-age-boiling-point.webp",
+      "descripcion": "Ice Age: Boiling Point es una próxima película de comedia de aventuras animada estadounidense producida por 20th Century Animation y distribuida por 20th Century Studios.",
+      "enlace": "",
+      "auto": true
+    },
+    {
+      "titulo": "CoComelon: The Movie",
+      "fecha": "2027-02-19",
+      "plataforma": "Cines",
+      "tipo": "Película",
+      "poster": "/images/proximamente-caricaturas/cocomelon-the-movie.webp",
+      "descripcion": "La primera película de CoComelon, la serie infantil más vista de YouTube, con DreamWorks Animation.",
+      "enlace": "",
+      "auto": true
+    },
+    {
+      "titulo": "Gatto",
+      "fecha": "2027-03-05",
+      "plataforma": "Cines",
+      "tipo": "Película",
+      "poster": "/images/proximamente-caricaturas/gatto.webp",
+      "descripcion": "Gatto es una próxima película de animación por computadora estadounidense de comedia producida por Pixar Animation Studios para Walt Disney Pictures.",
+      "enlace": "",
+      "auto": true
+    },
+    {
+      "titulo": "Not Alone",
+      "fecha": "2027-04-16",
+      "plataforma": "Cines",
+      "tipo": "Película",
+      "poster": "/images/proximamente-caricaturas/not-alone.webp",
+      "descripcion": "Comedia romántica animada de ciencia ficción.",
+      "enlace": "",
+      "auto": true
+    },
+    {
+      "titulo": "Bad Fairies",
+      "fecha": "2027-05-21",
+      "plataforma": "Cines",
+      "tipo": "Película",
+      "poster": "/images/proximamente-caricaturas/bad-fairies.webp",
+      "descripcion": "Bad Fairies es una próxima película de animación musical de comedia fantástica producida por Locksmith Animation y Warner Bros.",
+      "enlace": "",
+      "auto": true
+    },
+    {
+      "titulo": "Spider-Man: Beyond the Spider-Verse",
+      "fecha": "2027-06-18",
+      "plataforma": "Cines",
+      "tipo": "Película",
+      "poster": "/images/proximamente-caricaturas/spider-man-beyond-the-spider-verse.webp",
+      "descripcion": "Spider-Man: Beyond the Spider-Verse es una próxima película animada estadounidense de superhéroes basada en Marvel Comics, protagonizada por Miles Morales / Spider-Man.",
+      "enlace": "",
+      "auto": true
+    },
+    {
+      "titulo": "Shrek 5",
+      "fecha": "2027-06-30",
+      "plataforma": "Cines",
+      "tipo": "Película",
+      "poster": "/images/proximamente-caricaturas/shrek-5.webp",
+      "descripcion": "El ogro más famoso del cine vuelve en su quinta película, de DreamWorks Animation.",
       "enlace": "",
       "auto": true
     }

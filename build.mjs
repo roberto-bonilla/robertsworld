@@ -760,6 +760,12 @@ for (const s of SECTIONS) {
   const hoy = new Date().toISOString().slice(0, 10);
   const MES_LARGO = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const pelis = (P.peliculas || []).filter((x) => x && x.titulo && (!x.fecha || x.fecha >= hoy)).sort((a, b) => String(a.fecha || "9999").localeCompare(String(b.fecha || "9999")));
+  // Series de televisión: se ocultan solas cuando ya se estrenaron (una fecha solo con mes vale hasta fin de ese mes)
+  const vigenteP = (x) => x && x.titulo && (!x.fecha || (String(x.fecha).length === 7 ? x.fecha >= hoy.slice(0, 7) : x.fecha >= hoy));
+  const porFechaP = (a, b) => String(a.fecha || "9999").localeCompare(String(b.fecha || "9999"));
+  const series = (P.series || []).filter(vigenteP).sort(porFechaP);
+  // Caricaturas: películas y series animadas que no son anime
+  const caric = (P.caricaturas || []).filter(vigenteP).sort(porFechaP);
   const porMes = {};
   for (const x of pelis) { const k = x.fecha ? x.fecha.slice(0, 7) : "pendiente"; (porMes[k] ||= []).push(x); }
   const mesTitulo = (k) => k === "pendiente" ? "Fecha por confirmar" : `${MES_LARGO[Number(k.slice(5, 7)) - 1]} ${k.slice(0, 4)}`;
@@ -767,7 +773,7 @@ for (const s of SECTIONS) {
     const ext = x.enlace && /^https?:/.test(x.enlace);
     const stream = /prime|netflix|disney|max|apple|streaming/i.test(x.plataforma || "");
     const [y] = String(x.fecha || "").split("-");
-    const inner = `<span class="ct-poster">${x.poster ? `<img src="${esc(x.poster)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" width="360" height="540">` : `<span class="px-ph"><b>${esc(x.titulo)}</b></span>`}<span class="ct-badge">${esc(fechaCorta(x.fecha))}${y ? " " + y : ""}</span><span class="tp-tag px-plat${stream ? " stream" : ""}">${esc(x.plataforma || "Cines")}</span></span>
+    const inner = `<span class="ct-poster">${x.poster ? `<img src="${esc(x.poster)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" width="360" height="540">` : `<span class="px-ph"><b>${esc(x.titulo)}</b></span>`}<span class="ct-badge">${esc(fechaCorta(x.fecha))}${y && String(x.fecha).length === 10 ? " " + y : ""}</span><span class="tp-tag px-plat${stream ? " stream" : ""}">${esc(x.plataforma || "Cines")}</span></span>
   <strong>${esc(x.titulo)}</strong>${x.descripcion ? `<span class="px-desc">${esc(x.descripcion)}</span>` : ""}${x.enlace ? `<span class="px-more">${ext ? "Ver tráiler ↗" : "Leer nota →"}</span>` : ""}`;
     return x.enlace ? `<a class="ct-card px-movie" href="${esc(x.enlace)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>` : `<div class="ct-card px-movie">${inner}</div>`;
   };
@@ -779,13 +785,21 @@ for (const s of SECTIONS) {
 </a>`;
   write("proximamente/index.html", layout({
     title: "Próximamente", urlPath: "/proximamente/",
-    description: "Estrenos que vienen: películas y anime de la próxima temporada.",
+    description: "Estrenos que vienen: películas, series de televisión, caricaturas y anime de la próxima temporada.",
     head: `<link rel="stylesheet" href="/catalogo.css">`,
     body: `${pageHead("Agenda", P.titulo || "Próximamente", P.subtitulo || "")}
-<nav class="px-tabs" aria-label="Secciones"><a href="#peliculas">🎬 Películas</a><a href="#anime">✨ Anime</a></nav>
+<nav class="px-tabs" aria-label="Secciones"><a href="#peliculas">🎬 Películas</a><a href="#series">📺 Series</a><a href="#caricaturas">🎨 Caricaturas</a><a href="#anime">✨ Anime</a></nav>
 <section id="peliculas" class="px-sec">
   ${pelis.length ? `<div class="ct ct-strip tp px-anime"><div class="ct-top"><div><h2 class="ct-title">Películas</h2><p class="tp-sub">Los estrenos de cine y streaming de los próximos meses.</p></div></div>
   <div class="ct-grid">${pelis.map(peliCard).join("")}</div></div>` : `<p class="empty">Pronto agregaremos los próximos estrenos.</p>`}
+</section>
+<section id="series" class="px-sec">
+  ${series.length ? `<div class="ct ct-strip tp px-anime"><div class="ct-top"><div><h2 class="ct-title">Series de televisión</h2><p class="tp-sub">Las series y temporadas nuevas que llegan al streaming y la tele.</p></div></div>
+  <div class="ct-grid">${series.map(peliCard).join("")}</div></div>` : `<p class="empty">Pronto agregaremos los próximos estrenos de series.</p>`}
+</section>
+<section id="caricaturas" class="px-sec">
+  ${caric.length ? `<div class="ct ct-strip tp px-anime"><div class="ct-top"><div><h2 class="ct-title">Caricaturas</h2><p class="tp-sub">Películas y series animadas que no son anime. Los estrenos de cine se actualizan solos.</p></div></div>
+  <div class="ct-grid">${caric.map(peliCard).join("")}</div></div>` : `<p class="empty">Pronto agregaremos los próximos estrenos de caricaturas.</p>`}
 </section>
 <section id="anime" class="px-sec">
   ${anime.length ? `<div class="ct ct-strip tp px-anime"><div class="ct-top"><div><h2 class="ct-title">${esc(T.titulo || "Anime de la próxima temporada")}</h2><p class="tp-sub">${esc(T.subtitulo || "")} · Se actualiza solo cada día con datos de AniList.</p></div><span class="tp-note">Toca un póster para ver su tráiler</span></div>
@@ -1073,6 +1087,8 @@ write("search.json", JSON.stringify(posts.map((p) => ({ t: p.title, d: p.descrip
     ...posts.map((p) => ({ k: "Artículo", t: p.title, s: p.description, u: p.url, i: p.cover || "", x: p.tags.join(" "), d: fmtDate(p.date) })),
     ...SERIES.map((s) => ({ k: "Descarga", t: s.title, s: [s.tipo, s.anioTexto || s.anio, s.estudio].filter(Boolean).join(" · "), u: `/descargas/${s.slug}/`, i: s.thumb || "", x: [s.original, ...s.generos, s.descripcion].join(" "), p: 1 })),
     ...(TI.productos || []).filter((x) => x && x.titulo && x.slug).map((x) => ({ k: "Tienda", t: x.titulo, s: [x.subtitulo, x.vendido ? "Vendido" : x.estado].filter(Boolean).join(" · "), u: `/tienda/${x.slug}/`, i: x.imagenes?.[0] || "", x: [x.descripcion, x.marca, x.categoria].filter(Boolean).join(" ") })),
+    ...(PX.caricaturas || []).filter((x) => x && x.titulo).map((x) => ({ k: "Caricatura", t: x.titulo, s: [x.plataforma, x.fecha && fechaCorta(x.fecha)].filter(Boolean).join(" · "), u: "/proximamente/#caricaturas", i: x.poster || "", x: x.descripcion || "", p: 1 })),
+    ...(PX.series || []).filter((x) => x && x.titulo).map((x) => ({ k: "Serie", t: x.titulo, s: [x.plataforma, x.fecha && fechaCorta(x.fecha)].filter(Boolean).join(" · "), u: "/proximamente/#series", i: x.poster || "", x: x.descripcion || "", p: 1 })),
     ...(PX.peliculas || []).filter((x) => x && x.titulo).map((x) => ({ k: "Estreno", t: x.titulo, s: [x.plataforma, x.fecha && fechaCorta(x.fecha)].filter(Boolean).join(" · "), u: "/proximamente/#peliculas", i: x.poster || "", x: x.descripcion || "", p: 1 })),
   ];
   const temas = [...new Set(posts.flatMap((p) => p.tags))].slice(0, 10).map((t) => ({ t, u: `/tags/${slugify(t)}/` }));

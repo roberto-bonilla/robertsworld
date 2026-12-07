@@ -1,11 +1,11 @@
-# Actualiza todos los días «Lo que se viene» (anime, AniList) y las películas de «Próximamente» (Wikipedia + IMDb).
+# Actualiza cada 4 horas «Lo que se viene» (anime, AniList) y «Próximamente»: películas, series y caricaturas (Wikipedia + IMDb).
 # (Videojuegos tiene su propia tarea cada 4 horas: videojuegos.yml)
 # Si algo cambió (orden, fechas, títulos nuevos), guarda el cambio y Cloudflare publica el sitio solo.
 name: Actualizar estrenos
 
 on:
   schedule:
-    - cron: "0 11 * * *"   # todos los días, 5:00 a. m. hora de Centroamérica
+    - cron: "0 */4 * * *"   # cada 4 horas (12:00, 4:00, 8:00… UTC)
   workflow_dispatch:        # botón «Run workflow» para actualizar a mano
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/temporada.json content/images/temporada content/proximamente.json content/images/proximamente
+          git add -A content/temporada.json content/images/temporada content/proximamente.json content/images/proximamente content/images/proximamente-series content/images/proximamente-caricaturas
           if git diff --cached --quiet; then
             echo "Sin cambios."
           else

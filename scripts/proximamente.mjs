@@ -4,7 +4,7 @@
 //   videojuegos, monstruos…) de los próximos MESES meses, según las listas de estrenos de Wikipedia.
 // - Busca el póster oficial en IMDb.
 // Las películas que agregues a mano desde el panel se respetan siempre.
-// Uso: node scripts/proximamente.mjs   (se ejecuta solo cada día con GitHub Actions)
+// Uso: node scripts/proximamente.mjs   (se ejecuta solo cada 4 horas con GitHub Actions)
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -64,31 +64,46 @@ async function categorias(pages) {
   const res = {};
   for (let i = 0; i < pages.length; i += 40) {
     const chunk = pages.slice(i, i + 40);
-    const d = await wiki({ action: "query", prop: "categories", cllimit: "max", titles: chunk.join("|"), redirects: "1" });
-    const back = {}; for (const r of d.query.redirects || []) back[r.to] = r.from;
-    for (const n of d.query.normalized || []) back[n.to] = back[n.to] || n.from;
-    for (const p of d.query.pages || []) res[back[p.title] || p.title] = (p.categories || []).map((c) => c.title).join(" | ");
-    await sleep(400);
+    // Wikipedia entrega como máximo 500 categorías por consulta: se piden las siguientes con «clcontinue»
+    let cont = {};
+    do {
+      const d = await wiki({ action: "query", prop: "categories", cllimit: "max", titles: chunk.join("|"), redirects: "1", ...cont });
+      const back = {}; for (const r of d.query.redirects || []) back[r.to] = r.from;
+      for (const n of d.query.normalized || []) back[n.to] = back[n.to] || n.from;
+      for (const p of d.query.pages || []) {
+        const k = back[p.title] || p.title;
+        const cs = (p.categories || []).map((c) => c.title).join(" | ");
+        if (cs) res[k] = res[k] ? `${res[k]} | ${cs}` : cs; else res[k] ||= "";
+      }
+      cont = d.continue?.clcontinue ? { clcontinue: d.continue.clcontinue, continue: d.continue.continue } : null;
+      await sleep(400);
+    } while (cont);
   }
   return res;
 }
 
 // 3) Póster oficial (IMDb) — se guarda en 460×690
-async function poster(titulo, year, file) {
+// qids: tipos de IMDb aceptados (películas por defecto; para series: tvSeries / tvMiniSeries).
+// Para series no se exige el año, porque una temporada nueva conserva el año de la serie original.
+async function poster(titulo, year, file, qids = ["movie", "tvMovie"]) {
   try {
     const r = await fetch(`https://v3.sg.media-imdb.com/suggestion/x/${encodeURIComponent(titulo.toLowerCase())}.json`, { headers: { "User-Agent": "Mozilla/5.0" } });
     const list = (await r.json()).d || [];
-    const hit = list.find((x) => ["movie", "tvMovie"].includes(x.qid) && x.i?.imageUrl && Math.abs((x.y || 0) - year) <= 1 && norm(x.l) === norm(titulo))
-      || list.find((x) => ["movie", "tvMovie"].includes(x.qid) && x.i?.imageUrl && Math.abs((x.y || 0) - year) <= 1);
+    const esSerie = qids.some((q) => q.startsWith("tv") && q !== "tvMovie");
+    const okAnio = (x) => esSerie || Math.abs((x.y || 0) - year) <= 1;
+    const hit = list.find((x) => qids.includes(x.qid) && x.i?.imageUrl && okAnio(x) && norm(x.l) === norm(titulo))
+      || (esSerie ? null : list.find((x) => qids.includes(x.qid) && x.i?.imageUrl && okAnio(x)));
     if (!hit) return "";
     const tmp = path.join(DIR, "_tmp.jpg");
     fs.writeFileSync(tmp, Buffer.from(await (await fetch(hit.i.imageUrl, { headers: { "User-Agent": "Mozilla/5.0" } })).arrayBuffer()));
-    execFileSync("python", ["-c", `from PIL import Image
+    // Nunca se recorta: si no es 2:3, la imagen completa va centrada sobre una versión difuminada de sí misma
+    execFileSync("python", ["-c", `from PIL import Image, ImageFilter, ImageEnhance
 im=Image.open(r"${tmp}").convert("RGB"); w,h=im.size
-if w/h>0.72:
-    bg=Image.new("RGB",(920,1380),im.getpixel((2,2))); im.thumbnail((900,900),Image.LANCZOS); bg.paste(im,((920-im.width)//2,(1380-im.height)//2)); im=bg
-elif w/h<0.62:
-    nh=int(w*1.5); y=(h-nh)//2; im=im.crop((0,y,w,y+nh))
+if abs(w/h-2/3)>0.04:
+    bg=ImageEnhance.Brightness(im.resize((920,1380)).filter(ImageFilter.GaussianBlur(40))).enhance(0.55)
+    t=im.copy(); t.thumbnail((920,1380),Image.LANCZOS)
+    if t.width<920 and t.height<1380: t=im.resize((920,round(h*920/w)),Image.LANCZOS) if w/h>2/3 else im.resize((round(w*1380/h),1380),Image.LANCZOS)
+    bg.paste(t,((920-t.width)//2,(1380-t.height)//2)); im=bg
 im.resize((460,690),Image.LANCZOS).save(r"${file}",quality=86)`]);
     fs.rmSync(tmp);
     return "/" + file.replace(/^content\//, "");
@@ -122,7 +137,9 @@ if (!cand.length) { console.error("No pude leer las listas de estrenos; no cambi
 const cats = await categorias([...new Set(cand.filter((c) => !c.sectionLink).map((c) => c.page))]);
 const geek = cand.filter((c) => {
   const k = cats[c.page] || "";
-  if (ANIMADO.test(c.studio) || /animated films/i.test(k)) return false;
+  // Las animadas van a «Caricaturas»; las de actores reales hechas por estudios de animación sí se quedan aquí
+  if (/animated films/i.test(k) && !/live action and animation|live-action/i.test(k)) return false;
+  if (!k && ANIMADO.test(c.studio)) return false;
   return GEEK.test(k) || GEEK_STUDIO.test(c.studio);
 });
 
@@ -151,5 +168,54 @@ P.peliculas = [...manuales, ...auto].sort((a, b) => String(a.fecha || "9999").lo
 const usados = new Set(P.peliculas.map((x) => x.poster && path.basename(x.poster)).filter(Boolean));
 for (const f of fs.readdirSync(DIR)) if (!usados.has(f)) fs.rmSync(path.join(DIR, f));
 
+// ---- Caricaturas: películas animadas que vienen (automático) + series animadas (a mano) ----
+// ---- Series de televisión: a mano; aquí solo se quitan las ya estrenadas y se busca el póster que falte ----
+const vigente = (x) => x && x.titulo && (!x.fecha || (String(x.fecha).length === 7 ? x.fecha >= iso(hoy).slice(0, 7) : x.fecha >= iso(hoy)));
+const porFecha = (a, b) => String(a.fecha || "9999").localeCompare(String(b.fecha || "9999"));
+const MAX_CARIC = 12;
+const DIR_C = "content/images/proximamente-caricaturas", DIR_S = "content/images/proximamente-series";
+fs.mkdirSync(DIR_C, { recursive: true }); fs.mkdirSync(DIR_S, { recursive: true });
+
+const caricVig = (P.caricaturas || []).filter(vigente);
+const caricMan = caricVig.filter((x) => !x.auto);
+// Lo que ya está en «Películas» (por su página de Wikipedia o por título) no se repite en «Caricaturas»
+const enPeliculas = new Set([...geek.map((c) => c.page), ...P.peliculas.map((x) => x.titulo)].map(norm));
+const yaC = new Set([...caricMan.map((x) => norm(x.titulo)), ...P.peliculas.map((x) => norm(x.titulo))]);
+const prevC = Object.fromEntries(caricVig.filter((x) => x.auto).map((x) => [norm(x.titulo), x]));
+// Solo animación de verdad: Wikipedia la clasifica como «animated films» y no como mezcla con actores reales
+// (así no entran remakes live action de estudios de animación, como Cómo entrenar a tu dragón, ni Sonic).
+const animadas = cand.filter((c) => { const k = cats[c.page] || ""; return /animated films/i.test(k) && !/live action and animation|live-action/i.test(k); });
+const caricAuto = [];
+for (const c of animadas) {
+  if (yaC.has(norm(c.titulo)) || enPeliculas.has(norm(c.page)) || caricAuto.length >= MAX_CARIC) continue;
+  yaC.add(norm(c.titulo));
+  const prev = prevC[norm(c.titulo)];
+  caricAuto.push({
+    titulo: c.titulo, fecha: c.fecha, plataforma: prev?.plataforma || "Cines", tipo: "Película",
+    poster: prev?.poster && fs.existsSync("content" + prev.poster) ? prev.poster : await poster(c.titulo, Number(c.fecha.slice(0, 4)), `${DIR_C}/${slug(c.titulo)}.webp`),
+    descripcion: prev?.descripcion ?? await descripcion(c.page),
+    enlace: prev?.enlace || "", auto: true,
+  });
+  console.log("✔ caricatura", c.fecha, c.titulo);
+  await sleep(300);
+}
+P.caricaturas = [...caricMan, ...caricAuto].sort(porFecha);
+
+P.series = (P.series || []).filter(vigente).sort(porFecha);
+// Series (y caricaturas a mano) sin póster: se busca en IMDb por el nombre de la serie, sin «, temporada N»
+for (const [lista, dir] of [[P.series, DIR_S], [caricMan, DIR_C]]) {
+  for (const x of lista) {
+    if (x.poster && fs.existsSync("content" + x.poster)) continue;
+    const base = x.titulo.replace(/,?\s*(temporada|season|parte|part)\s*\d+.*$/i, "").trim();
+    const p = await poster(base, Number(String(x.fecha || "").slice(0, 4)) || hoy.getFullYear(), `${dir}/${slug(x.titulo)}.webp`, x.tipo === "Película" ? ["movie", "tvMovie"] : ["tvSeries", "tvMiniSeries"]);
+    if (p) { x.poster = p; console.log("✔ póster", x.titulo); }
+    await sleep(300);
+  }
+}
+for (const [lista, dir] of [[P.series, DIR_S], [P.caricaturas, DIR_C]]) {
+  const usa = new Set(lista.map((x) => x.poster && path.basename(x.poster)).filter(Boolean));
+  for (const f of fs.readdirSync(dir)) if (!usa.has(f)) fs.rmSync(path.join(dir, f));
+}
+
 fs.writeFileSync(FILE, JSON.stringify(P, null, 2) + "\n");
-console.log(`Listo: ${manuales.length} a mano + ${auto.length} automáticas.`);
+console.log(`Listo: películas ${manuales.length} a mano + ${auto.length} automáticas · caricaturas ${caricMan.length} a mano + ${caricAuto.length} automáticas · series ${P.series.length}.`);

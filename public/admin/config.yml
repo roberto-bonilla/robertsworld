@@ -570,7 +570,7 @@ collections:
   # ---------------- Páginas y ajustes ----------------
   - name: proximamente
     label: Próximamente
-    description: Los estrenos de películas que salen en la página Próximamente. Las que ya pasaron se ocultan solas. El anime se actualiza automáticamente cada día.
+    description: Los estrenos de películas y series de televisión que salen en la página Próximamente. Los que ya pasaron se ocultan solos. El anime se actualiza automáticamente.
     files:
       - name: peliculas
         label: Películas que vienen
@@ -591,6 +591,35 @@ collections:
               - { label: Dónde se estrena, name: plataforma, widget: string, default: Cines, hint: "Por ejemplo: Cines, Prime Video, Netflix, Disney+." }
               - { label: Descripción corta, name: descripcion, widget: text, required: false }
               - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false, hint: "Opcional. Un enlace a tu nota (/posts/...) o al tráiler en YouTube." }
+          - label: Series de televisión
+            name: series
+            widget: list
+            required: false
+            label_singular: serie
+            summary: "{{fecha}} · {{titulo}}"
+            fields:
+              - { label: Título (con la temporada si aplica), name: titulo, widget: string, hint: "Ejemplo: Ahsoka, temporada 2" }
+              - { label: Fecha de estreno, name: fecha, widget: string, hint: "AAAA-MM-DD (ej. 2027-01-20). Si solo se sabe el mes: AAAA-MM (ej. 2027-03). Se oculta sola cuando pasa." }
+              - { label: Póster, name: poster, widget: image, required: false, media_folder: /content/images/proximamente-series, public_folder: /images/proximamente-series, hint: "Vertical (2:3). Si lo dejas vacío, se busca solo en IMDb." }
+              - { label: Dónde se estrena, name: plataforma, widget: string, default: Netflix, hint: "Por ejemplo: Netflix, Disney+, HBO Max, Apple TV, Prime Video." }
+              - { label: Descripción corta, name: descripcion, widget: text, required: false }
+              - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false, hint: "Opcional. Un enlace a tu nota (/posts/...) o al tráiler en YouTube." }
+          - label: Caricaturas (animación que no es anime)
+            name: caricaturas
+            widget: list
+            required: false
+            label_singular: caricatura
+            summary: "{{fecha}} · {{titulo}}"
+            hint: "Las películas animadas de cine se agregan solas. Aquí puedes sumar series animadas (Netflix, Disney+, Cartoon Network…)."
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Tipo, name: tipo, widget: select, options: [Serie, Película], default: Serie }
+              - { label: Fecha de estreno, name: fecha, widget: string, hint: "AAAA-MM-DD, o AAAA-MM si solo se sabe el mes. Se oculta sola cuando pasa." }
+              - { label: Póster, name: poster, widget: image, required: false, media_folder: /content/images/proximamente-caricaturas, public_folder: /images/proximamente-caricaturas, hint: "Vertical (2:3). Si lo dejas vacío, se busca solo en IMDb." }
+              - { label: Dónde se estrena, name: plataforma, widget: string, default: Cines, hint: "Por ejemplo: Cines, Netflix, Disney+, Cartoon Network." }
+              - { label: Descripción corta, name: descripcion, widget: text, required: false }
+              - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false }
+              - { label: Agregada automáticamente, name: auto, widget: boolean, required: false, default: false, hint: "Lo marca el sitio en las películas que agrega solo. Déjalo como está." }
   - name: juegos
     label: Videojuegos
     description: Los top 5 de Nintendo y PlayStation (el de Steam y los recomps se actualizan solos cada día).
