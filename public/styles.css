@@ -913,3 +913,22 @@ html.sx-open { overflow: hidden; }
 .wl-mini small b { color: var(--accent2, #2dd4bf); }
 .wl-mini strong { display: block; font-size: .86rem; line-height: 1.3; font-weight: 600; }
 @media (max-width: 960px) { .wl-layout { grid-template-columns: 1fr; } .wl-side { position: static; } }
+
+/* ---------- Relleno de la portada: ocupa el hueco bajo las tarjetas cuando la columna lateral es más larga ---------- */
+.front-main { display: flex; flex-direction: column; }
+/* flex-basis 0 + min-height 0: no agranda la columna, solo ocupa el espacio que sobra.
+   Las filas que no caben completas pasan a una segunda columna oculta (wrap + overflow). */
+.front-fill { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; }
+.ff-row { width: 100%; display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 1rem; align-items: center; padding: .8rem 0; border-top: 1px solid rgba(127,127,127,.25); color: var(--ink); }
+.ff-row:first-child { margin-top: 1.4rem; }
+.ff-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--soft); container-type: inline-size; }
+.ff-thumb img, .ff-thumb .ph { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale .35s ease; }
+.ff-row:hover .ff-thumb img { scale: 1.05; }
+.ff-row small { display: block; color: var(--accent); font-weight: 600; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+.ff-row strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .98rem; font-weight: 700; line-height: 1.3; margin-top: .15rem; }
+.ff-row em { display: block; font-style: normal; color: var(--muted); font-size: .78rem; margin-top: .2rem; }
+.ff-row:hover strong { color: var(--accent); }
+:root[data-theme="dark"] .ff-row small { color: #2dd4bf; }
+:root[data-theme="dark"] .ff-row:hover strong { color: #f5b83d; }
+/* En una sola columna no hay hueco que llenar */
+@media (max-width: 960px) { .front-fill { display: none; } }

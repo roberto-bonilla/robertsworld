@@ -604,6 +604,14 @@ const renderBlock = {
     <div class="meta">${byline(top)}</div>
   </article>
   ${below.length ? `<div class="front-below" style="--n:${Math.min(below.length, 3)}">${below.map((p) => `<article class="fb-card"><a class="fb-cover" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p)}</a>${kicker(p)}<h2><a href="${p.url}">${esc(p.title)}</a></h2><div class="meta">${timeTag(p)}<span>${p.minutes} min</span></div></article>`).join("")}</div>` : ""}
+  ${(() => {
+    // Relleno: si la columna lateral es más alta, se muestran más artículos aquí
+    // hasta ocupar el espacio libre (los que no caben completos quedan ocultos por CSS).
+    if (!aside) return "";
+    const shownAside = on(b.loUltimo) ? (num(b.cantidad, 1, 10) || 4) : 0;
+    const extra = rest.slice(shownAside, shownAside + 6);
+    return extra.length ? `<div class="front-fill">${extra.map((p) => `<a class="ff-row" href="${p.url}"><span class="ff-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong><em>${timeTag(p)} · ${p.minutes} min</em></span></a>`).join("")}</div>` : "";
+  })()}
   </div>
   ${aside ? `<aside class="latest">
     ${aside}
