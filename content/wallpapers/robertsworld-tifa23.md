@@ -4,7 +4,7 @@ category: Tifa Lockhart
 image: /wallpapers/tifa-lockhart/robertsworld_tifa23.webp
 credito: ""
 creditoEnlace: ""
-orden: 22
+orden: 17
 estilo: pintado
 fecha: 2026-12-07T13:30
 draft: false

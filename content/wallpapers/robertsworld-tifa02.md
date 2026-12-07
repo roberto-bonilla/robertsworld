@@ -4,7 +4,7 @@ category: Tifa Lockhart
 image: /wallpapers/tifa-lockhart/robertsworld_tifa02.webp
 credito: "Ai.na"
 creditoEnlace: ""
-orden: 2
+orden: 22
 estilo: realista
 fecha: 2026-12-03
 draft: false
