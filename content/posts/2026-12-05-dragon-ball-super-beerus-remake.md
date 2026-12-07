@@ -3,13 +3,13 @@ title: "Dragon Ball Super: Beerus, el remake que le debíamos a Goku (con compar
 date: 2026-12-05
 description: Toei rehízo el inicio de Dragon Ball Super con animación redibujada, mejor ritmo y escenas del manga. Comparamos el original de 2015 con el remake de 2026, cuadro por cuadro.
 tags: [anime, reseñas]
-cover: /images/dbs-remake-portada.webp
+cover: /images/dbs-remake-portada-posters.webp
 cover_focus: centro
 cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
-cover_alt: Póster de Dragon Ball Super de 2015 frente al póster de Dragon Ball Super Beerus de 2026
+cover_alt: Pósters oficiales de Dragon Ball Super de 2015 frente a los key visuals del remake Dragon Ball Super Beerus de 2026
 fijado: false
 draft: false
 ---
