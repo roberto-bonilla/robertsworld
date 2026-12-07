@@ -4,7 +4,7 @@ category: Cammy
 image: /wallpapers/cammy/robertsworld_cammy06.webp
 credito: ""
 creditoEnlace: ""
-orden: 13
+orden: 8
 estilo: anime
 fecha: 2026-12-04T14:20
 draft: false
