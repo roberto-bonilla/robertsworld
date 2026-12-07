@@ -1,8 +1,9 @@
 // Actualiza la sección Videojuegos (content/juegos.json):
 // - Top 5 de Steam: los más vendidos de la tienda, automático.
-// - Top 5 de Nintendo y PlayStation: se editan desde el panel; si un juego no tiene imagen, la busca sola.
+// - Top 5 de Nintendo Switch 2 (semanal, Nintendo Everything) y PlayStation (mensual, PlayStation Blog): automático;
+//   si una fuente falla se conserva el anterior. Si un juego no tiene imagen, la busca sola.
 // - Recomps: últimos avances (versiones nuevas o actividad) de los proyectos de recompilación más conocidos.
-// Uso: node scripts/juegos.mjs   (se ejecuta solo cada día con GitHub Actions)
+// Uso: node scripts/juegos.mjs   (se ejecuta solo cada 4 horas con GitHub Actions: .github/workflows/videojuegos.yml)
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -79,6 +80,50 @@ try {
   }
   if (top.length >= 3) J.steam = { ...(J.steam || {}), titulo: "Top 5 de Steam", fuente: "Más vendidos de Steam, se actualiza cada día", items: top };
 } catch (e) { console.error("Steam falló:", e.message); }
+
+// 1b) Top 5 de Nintendo (semanal, Nintendo Everything) y PlayStation (mensual, PlayStation Blog).
+//     Si una fuente falla o cambia de formato, se conserva el top 5 que ya está publicado.
+const MESES_ES = { january: "enero", february: "febrero", march: "marzo", april: "abril", may: "mayo", june: "junio", july: "julio", august: "agosto", september: "septiembre", october: "octubre", november: "noviembre", december: "diciembre" };
+const ent = (s) => String(s).replace(/&#8211;|&#8212;/g, "–").replace(/&#8217;|&#8216;/g, "’").replace(/&#038;|&amp;/g, "&").replace(/&#8220;|&#8221;|&quot;/g, '"').replace(/&#\d+;/g, "").trim();
+// Junta la lista nueva con la publicada: si el juego ya estaba, conserva su nombre bonito y su portada
+function fusionar(k, titulos) {
+  const prev = J[k]?.items || [];
+  return titulos.map((t) => {
+    const p = prev.find((x) => norm(x.titulo).replace(/^the /, "") === norm(t).replace(/^the /, "") || norm(x.titulo).startsWith(norm(t)) || norm(t).startsWith(norm(x.titulo)));
+    return p ? { ...p } : { titulo: t, imagen: "", enlace: "" };
+  });
+}
+try {
+  const posts = await (await fetch("https://nintendoeverything.com/wp-json/wp/v2/posts?search=Switch%202%20eShop%20charts&per_page=10&_fields=slug,content", { headers: UA })).json();
+  const post = posts.find((p) => /^nintendo-switch-2-eshop-charts-/.test(p.slug));
+  const [, mes, dia, anio] = (post?.slug.match(/charts-([a-z]+)-(\d+)-(\d{4})$/) || []);
+  const texto = ent((post?.content?.rendered || "").replace(/<br\s*\/?>/g, "\n").replace(/<\/(p|li)>/g, "\n").replace(/<[^>]+>/g, ""));
+  const lista = [];
+  for (const m of texto.split(/All Games/i)[1]?.matchAll(/^\s*\d+\.\s+(.+?)\s*$/gm) || []) {
+    let t = m[1].replace(/^Zelda:/, "The Legend of Zelda:")
+      .replace(/\s+(Upgrade Pack|Deluxe Edition|Digital Deluxe Edition|Digital Edition|Digital|Nintendo Switch 2 Edition|–.*)$/i, "").replace(/\s+(Upgrade Pack|Deluxe Edition)$/i, "").trim();
+    if (t && !lista.some((x) => norm(x) === norm(t))) lista.push(t);
+    if (lista.length === 5) break;
+  }
+  if (lista.length === 5 && MESES_ES[mes]) {
+    J.nintendo = { ...J.nintendo, titulo: "Top 5 de Nintendo Switch 2", fuente: `eShop de Switch 2, semana del ${dia} de ${MESES_ES[mes]} de ${anio}`, items: fusionar("nintendo", lista) };
+    console.log("Nintendo ✔", J.nintendo.fuente, lista.join(" · "));
+  } else console.error("Nintendo: no se pudo leer el ranking, se conserva el anterior");
+} catch (e) { console.error("Nintendo falló (se conserva el anterior):", e.message); }
+try {
+  const tag = await (await fetch("https://blog.playstation.com/tag/top-downloads/", { headers: UA })).text();
+  const url = [...new Set(tag.match(/https:\/\/blog\.playstation\.com\/20\d\d\/\d\d\/\d\d\/playstation-store-[a-z]+-20\d\ds?-top-downloads\//g) || [])].sort().pop();
+  const [, mes, anio] = (url?.match(/playstation-store-([a-z]+)-(20\d\d)s?-top-downloads/) || []);
+  const html = url ? await (await fetch(url, { headers: UA })).text() : "";
+  const celdas = ent(html).replace(/<[^>]+>/g, "|").split("|").map((s) => ent(s)).filter(Boolean);
+  const i = celdas.findIndex((c, j) => c === "PS5 Games" && celdas[j + 1] === "US/Canada");
+  const lista = [];
+  if (i >= 0) for (let j = i + 3; j < celdas.length && lista.length < 5 && !/^\*|^PS4 Games$/.test(celdas[j]); j += 2) lista.push(celdas[j]);
+  if (lista.length === 5 && MESES_ES[mes]) {
+    J.playstation = { ...J.playstation, titulo: "Top 5 de PlayStation 5", fuente: `Más descargados de PlayStation Store en EE. UU. y Canadá, ${MESES_ES[mes]} de ${anio}`, items: fusionar("playstation", lista) };
+    console.log("PlayStation ✔", J.playstation.fuente, lista.join(" · "));
+  } else console.error("PlayStation: no se pudo leer el ranking, se conserva el anterior");
+} catch (e) { console.error("PlayStation falló (se conserva el anterior):", e.message); }
 
 // 2) Nintendo y PlayStation: completar imágenes que falten
 for (const k of ["nintendo", "playstation"]) {
