@@ -1,0 +1,18 @@
+# Cabeceras de seguridad (Cloudflare las aplica a todas las páginas).
+# - HSTS: el navegador siempre usa HTTPS, aunque alguien escriba http://.
+# - frame-ancestors / X-Frame-Options: nadie puede meter el sitio dentro de otra página (clickjacking).
+# - object-src / base-uri: bloquean plugins viejos y el secuestro de rutas relativas.
+# - Permissions-Policy: el sitio no pide cámara, micrófono, ubicación ni pagos.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+# El panel no debe aparecer en buscadores ni guardarse en caché.
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

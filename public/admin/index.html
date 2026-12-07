@@ -10,7 +10,9 @@
 <body>
   <!-- Panel de administración: Sveltia CMS (https://sveltiacms.app).
        La configuración está en config.yml, en esta misma carpeta. -->
-  <script src="https://unpkg.com/@sveltia/cms@0.266.0/dist/sveltia-cms.js"></script>
+  <!-- integrity: si alguien altera el archivo en unpkg, el navegador se niega a cargarlo.
+       Al actualizar la versión, recalcula el hash (sha384) del archivo nuevo. -->
+  <script src="https://unpkg.com/@sveltia/cms@0.266.0/dist/sveltia-cms.js" integrity="sha384-MvIc9V6dpnf1+8gMj6610BmYWClYbpAyg810CA5ad7jCJmLlpGsOZTJOpOewp0wn" crossorigin="anonymous"></script>
   <script>
     // La vista previa usa los mismos estilos que el sitio.
     CMS.registerPreviewStyle("/styles.css");
