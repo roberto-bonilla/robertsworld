@@ -252,7 +252,8 @@ collections:
     fields:
       - { label: Nombre, name: title, widget: string }
       - { label: Nombre original, name: original, widget: string, required: false }
-      - { label: Tipo, name: tipo, widget: select, options: [TV Anime, Película, OVA, ONA, Especial], default: TV Anime }
+      - { label: Categoría, name: categoria, widget: select, options: [{ label: Anime, value: anime }, { label: Caricaturas (no anime), value: caricaturas }], default: anime, required: false, hint: "Caricaturas = series animadas que no son anime (estadounidenses, europeas, etc.). Salen en su propia pestaña de Descargas." }
+      - { label: Tipo, name: tipo, widget: select, options: [TV Anime, Serie animada, Película, OVA, ONA, Especial], default: TV Anime }
       - { label: Año, name: anio, widget: number, value_type: int, required: false }
       - { label: Años a mostrar (opcional), name: anioTexto, widget: string, required: false, hint: "Ejemplo: 1982–1983. Si lo dejas vacío, se muestra el año de arriba." }
       - { label: Orden dentro de la saga (opcional), name: orden, widget: number, value_type: float, required: false, hint: "Para ordenar la saga distinto al año. Ejemplo: 1, 2, 3." }

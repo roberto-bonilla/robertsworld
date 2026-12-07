@@ -7,8 +7,10 @@
     setTimeout(() => (b.textContent = "Copiar enlace"), 2500);
   }));
 
-  const root = document.querySelector(".ct:not(.ct-strip)");
-  if (!root || !root.querySelector(".ct-filters")) return;
+  // Puede haber varios catálogos en la página (Anime y Caricaturas): cada uno funciona por separado.
+  document.querySelectorAll(".ct:not(.ct-strip)").forEach(iniciar);
+  function iniciar(root) {
+  if (!root.querySelector(".ct-filters")) return;
   const grid = root.querySelector(".ct-grid");
   const cards = [...grid.querySelectorAll(".ct-card")];
   const letters = [...root.querySelectorAll(".ct-letters button")];
@@ -60,7 +62,7 @@
   sels.forEach((s) => s.addEventListener("change", apply));
   sort.addEventListener("change", order);
   // «Ver por fecha en el catálogo»: ordena por recién agregadas y baja al catálogo.
-  document.querySelectorAll("[data-sort-new]").forEach((a) => a.addEventListener("click", () => { sort.value = "new"; order(); }));
+  document.querySelectorAll("[data-sort-new]").forEach((a) => { if (root.querySelector(a.getAttribute("href"))) a.addEventListener("click", () => { sort.value = "new"; order(); }); });
   search.addEventListener("input", apply);
   search.addEventListener("keydown", (e) => { if (e.key === "Escape") { search.value = ""; apply(); } });
   root.querySelector(".ct-clear").addEventListener("click", () => {
@@ -68,4 +70,5 @@
     letters.forEach((x) => x.setAttribute("aria-pressed", "false"));
     apply();
   });
+  }
 })();

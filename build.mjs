@@ -510,6 +510,9 @@ copyDir(path.join(ROOT, "content", "files"), path.join(OUT, "files"));
 
 // Catálogo de series (se usa en la portada y en Descargas)
 const SERIES = loadSeries({ ROOT, slugify });
+// Descargas se divide en dos pestañas: anime y caricaturas (series animadas que no son anime).
+const ANIME = SERIES.filter((s) => s.categoria !== "caricaturas");
+const CARICATURAS = SERIES.filter((s) => s.categoria === "caricaturas");
 // «Lo que viene»: estrenos de la próxima temporada (se actualiza con node scripts/temporada.mjs).
 const TEMPORADA = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/temporada.json"), "utf8")); } catch { return null; } })();
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -1005,14 +1008,18 @@ const dlItem = (d) => `
 </article>`;
 write("descargas/index.html", layout({
   title: "Descargas", urlPath: "/descargas/",
-  description: "Catálogo de descargas: anime clásico y recursos gratis para descargar: wallpapers, guías y plantillas.",
+  description: "Catálogo de descargas: anime clásico, caricaturas y recursos gratis para descargar: wallpapers, guías y plantillas.",
   head: GATE_HEAD + '<link rel="stylesheet" href="/catalogo.css">',
   body: `${pageHead("Recursos", "Descargas", "Acá tienes todas aquellas series que nunca nos cansaremos de volver a ver, y fondos de pantalla en alta calidad. ¡Que los disfrutes!")}
-<nav class="px-tabs dl-tabs" role="tablist" aria-label="Secciones"><a href="#anime" role="tab" aria-selected="true">📼 Anime</a><a href="#wallpapers" role="tab" aria-selected="false">🖼️ Wallpapers</a></nav>
+<nav class="px-tabs dl-tabs" role="tablist" aria-label="Secciones"><a href="#anime" role="tab" aria-selected="true">📼 Anime</a>${CARICATURAS.length ? `<a href="#caricaturas" role="tab" aria-selected="false">📺 Caricaturas</a>` : ""}<a href="#wallpapers" role="tab" aria-selected="false">🖼️ Wallpapers</a></nav>
 <section id="anime" class="px-sec">
-${recentRow(SERIES, { esc })}
-${catalogSection(SERIES, { esc })}
+${recentRow(ANIME, { esc })}
+${catalogSection(ANIME, { esc, titulo: "Catálogo de anime" })}
 </section>
+${CARICATURAS.length ? `<section id="caricaturas" class="px-sec">
+${recentRow(CARICATURAS, { esc, id: "cc" })}
+${catalogSection(CARICATURAS, { esc, id: "cc", titulo: "Catálogo de caricaturas" })}
+</section>` : ""}
 ${wallpapers.length ? `<section id="wallpapers" class="px-sec dl-walls">${gateBox(false)}
   <div class="archive-head"><h2 class="rule-title">Wallpapers</h2><a class="more" href="/wallpapers/">Ver todos (${wallpapers.length}) →</a></div>
   ${PERSONAJES.length ? `<div class="pj-grid">${PERSONAJES.map(pjCard).join("")}</div>` : ""}
