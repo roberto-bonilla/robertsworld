@@ -1,4 +1,5 @@
-# Actualiza cada 4 horas «Lo que se viene» (anime, AniList) y «Próximamente»: películas, series y caricaturas (Wikipedia + IMDb).
+# Actualiza cada 4 horas «Lo que se viene» (anime, AniList) y «Próximamente»: películas, series y caricaturas (Wikipedia + IMDb),
+# y escribe o refresca sus reseñas con Claude (scripts/resenas.mjs).
 # (Videojuegos tiene su propia tarea cada 4 horas: videojuegos.yml)
 # Si algo cambió (orden, fechas, títulos nuevos), guarda el cambio y Cloudflare publica el sitio solo.
 name: Actualizar estrenos
@@ -30,15 +31,21 @@ jobs:
       - run: node scripts/temporada.mjs 12
       - run: node scripts/proximamente.mjs
         continue-on-error: true
+      # Reseñas escritas con Claude (necesita el secreto ANTHROPIC_API_KEY; sin él, este paso no hace nada)
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/resenas.mjs
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A content/temporada.json content/images/temporada content/proximamente.json content/images/proximamente content/images/proximamente-series content/images/proximamente-caricaturas
+          git add -A content/temporada.json content/images/temporada content/resenas-anime.json content/proximamente.json content/images/proximamente content/images/proximamente-series content/images/proximamente-caricaturas
           if git diff --cached --quiet; then
             echo "Sin cambios."
           else
-            git commit -m "Estrenos: actualización automática (anime y películas)"
+            git commit -m "Estrenos: actualización automática (listas y reseñas)"
             git pull --rebase
             git push
           fi

@@ -157,7 +157,7 @@ for (const c of geek) {
     titulo: c.titulo, fecha: c.fecha, plataforma: prev?.plataforma || "Cines",
     poster: prev?.poster && fs.existsSync("content" + prev.poster) ? prev.poster : await poster(c.titulo, Number(c.fecha.slice(0, 4)), file),
     descripcion: prev?.descripcion ?? await descripcion(c.page),
-    resena: prev?.resena ?? await descripcion(c.page, 5),
+    ...(prev?.resena ? { resena: prev.resena, resenaFecha: prev.resenaFecha, resenaOrigen: prev.resenaOrigen, fija: prev.fija } : { resena: await descripcion(c.page, 5), resenaOrigen: "wikipedia" }),
     enlace: prev?.enlace || "", auto: true,
   };
   auto.push(item);
@@ -197,7 +197,7 @@ for (const c of animadas) {
     titulo: c.titulo, fecha: c.fecha, plataforma: prev?.plataforma || "Cines", tipo: "Película",
     poster: prev?.poster && fs.existsSync("content" + prev.poster) ? prev.poster : await poster(c.titulo, Number(c.fecha.slice(0, 4)), `${DIR_C}/${slug(c.titulo)}.webp`),
     descripcion: prev?.descripcion ?? await descripcion(c.page),
-    resena: prev?.resena ?? await descripcion(c.page, 5),
+    ...(prev?.resena ? { resena: prev.resena, resenaFecha: prev.resenaFecha, resenaOrigen: prev.resenaOrigen, fija: prev.fija } : { resena: await descripcion(c.page, 5), resenaOrigen: "wikipedia" }),
     enlace: prev?.enlace || "", auto: true,
   });
   console.log("✔ caricatura", c.fecha, c.titulo);
