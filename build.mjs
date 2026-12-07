@@ -4,6 +4,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { marked } from "./lib/marked.esm.js";
 import { loadSeries, catalogSection, catalogStrip, recentRow, renderSeries } from "./lib/catalogo.mjs";
@@ -50,10 +51,18 @@ const md = (body) => {
 const fmtDate = (d) =>
   new Intl.DateTimeFormat("es", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d);
 
+// Versión de cada CSS/JS (según su contenido): las páginas piden /estilos.css?v=abc123, así el navegador
+// nunca mezcla una página nueva con un archivo viejo guardado en caché.
+const VERSION_ASSET = {};
+for (const f of fs.readdirSync(path.join(ROOT, "public"))) {
+  if (/\.(css|js)$/.test(f)) VERSION_ASSET[f] = createHash("sha1").update(fs.readFileSync(path.join(ROOT, "public", f))).digest("hex").slice(0, 8);
+}
+const conVersion = (html) => html.replace(/(href|src)="\/([\w.-]+\.(?:css|js))"/g, (m, attr, f) => VERSION_ASSET[f] ? `${attr}="/${f}?v=${VERSION_ASSET[f]}"` : m);
+
 function write(rel, content) {
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, content);
+  fs.writeFileSync(file, /\.html$/.test(rel) ? conVersion(content) : content);
 }
 
 function copyDir(src, dest, skip = () => false) {
