@@ -476,8 +476,10 @@ const wallFig = (w) => `
     </figcaption>
   </figure>`;
 const wallFilters = (ws, nombres = {}, ambientes = {}) => {
-  const amb = Object.keys(ambientes).filter((k) => ws.some((w) => w.ambiente === k));
-  const est = [...new Set([...Object.keys(nombres), ...Object.keys(ESTILOS)])].filter((k) => ESTILOS[k] && ws.some((w) => w.estilo === k));
+  // Chips en orden alfabético por su nombre visible; «otros» siempre al final
+  const alfa = (dic) => (a, b) => (a === "otros") - (b === "otros") || String(dic[a]).localeCompare(String(dic[b]), "es", { sensitivity: "base" });
+  const amb = Object.keys(ambientes).filter((k) => ws.some((w) => w.ambiente === k)).sort(alfa(ambientes));
+  const est = [...new Set([...Object.keys(nombres), ...Object.keys(ESTILOS)])].filter((k) => ESTILOS[k] && ws.some((w) => w.estilo === k)).sort(alfa(Object.fromEntries(Object.keys(ESTILOS).map((k) => [k, nombres[k] || ESTILOS[k]]))));
   // Galerías con nombres propios de estilo (p. ej. Hechas por mí): sin «Todos», abre en la primera categoría
   const sinTodos = Object.keys(nombres).length > 0 && est.length > 1;
   const fmts = ["celular", "pc"].filter((k) => ws.some((w) => w.formato === k));
@@ -1061,7 +1063,7 @@ for (const p of PERSONAJES) {
   ${p.tituloLista && (p.apariciones || []).length ? `<h2 class="rule-title">${esc(p.tituloLista || "Apariciones")}</h2><ul class="pj-apps">${p.apariciones.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
   <h2 class="rule-title">Galería · ${plural(walls.length, "wallpaper", "wallpapers")}</h2>
   ${wallFilters(walls, p.estilos || {}, p.ambientes || {})}
-  <section class="wall-grid pj-walls">${walls.map(wallFig).join("")}</section>
+  <section class="wall-grid pj-walls${p.sinTitulos ? " sin-titulos" : ""}">${walls.map(wallFig).join("")}</section>
   <p class="pj-nota">${p.nota ? esc(p.nota) : "Las imágenes son arte original de creadores de contenido, en su mayoría hecho con inteligencia artificial. Cuando traen la firma de su autor, la conservamos y la indicamos como crédito. Los derechos pertenecen a sus creadores; aquí solo mejoramos la resolución, la nitidez y el color."}</p>
 </article>`,
   }));
