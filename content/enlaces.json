@@ -5,13 +5,7 @@
   "lema": "Tu espacio geek-otaku",
   "ubicacion": "Costa Rica",
   "bio": "Robert's World es mi rincón para hablar de lo que me apasiona: **anime, mechas, videojuegos, cine y coleccionismo**.\n\nAquí comparto reseñas, noticias, lo que se viene en estrenos y mi catálogo de descargas.\n\nSi algo de la Tienda te interesa o simplemente quieres conversar de anime, escríbeme.",
-  "intereses": [
-    "Anime clásico",
-    "Mecha",
-    "Videojuegos",
-    "Cine",
-    "Figuras y coleccionables"
-  ],
+  "intereses": [],
   "enlaces": [
     {
       "icono": "📰",
@@ -55,5 +49,6 @@
       "enlace": "https://wa.me/50683106820",
       "destacado": true
     }
-  ]
+  ],
+  "estadisticas": false
 }

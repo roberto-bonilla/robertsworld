@@ -779,6 +779,7 @@ collections:
           - { label: Ubicación, name: ubicacion, widget: string, required: false }
           - { label: Presentación, name: bio, widget: markdown, required: false }
           - { label: Intereses, name: intereses, widget: list, required: false }
+          - { label: Mostrar números (artículos, catálogo, en venta), name: estadisticas, widget: boolean, default: false, required: false }
           - label: Botones
             name: enlaces
             widget: list

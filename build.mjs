@@ -1205,7 +1205,7 @@ ${rssItems}
     [posts.length, posts.length === 1 ? "artículo" : "artículos", "/articulos/"],
     [SERIES.filter((s) => !s.ocultar).length, "títulos en el catálogo", "/descargas/"],
     [enVenta, enVenta === 1 ? "artículo en venta" : "artículos en venta", "/tienda/"],
-  ].filter(([n]) => n > 0);
+  ].filter(([n]) => n > 0 && E.estadisticas !== false);
   const socials = Object.entries(site.social || {}).filter(([, h]) => h);
   // Mi colección (content/coleccion.json): fotos originales en content/images/coleccion/, sin recomprimir.
   const C = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/coleccion.json"), "utf8")); } catch { return {}; } })();
