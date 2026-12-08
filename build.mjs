@@ -1207,6 +1207,37 @@ ${rssItems}
     [enVenta, enVenta === 1 ? "artículo en venta" : "artículos en venta", "/tienda/"],
   ].filter(([n]) => n > 0);
   const socials = Object.entries(site.social || {}).filter(([, h]) => h);
+  // Mi colección (content/coleccion.json): fotos originales en content/images/coleccion/, sin recomprimir.
+  const C = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/coleccion.json"), "utf8")); } catch { return {}; } })();
+  const piezas = (C.piezas || []).filter((x) => x && x.categoria && (x.fotos || []).some((f) => f && f.src));
+  for (const x of piezas) for (const f of x.fotos) if (f.src && !String(f.alt || "").trim()) throw new Error(`coleccion.json: la foto ${f.src} de «${x.titulo || "sin título"}» no tiene descripción (alt)`);
+  const cats = [...(C.categorias || []).map((c) => c.nombre), ...piezas.map((x) => x.categoria)].filter((c, i, a) => c && a.indexOf(c) === i && piezas.some((x) => x.categoria === c));
+  const catInfo = Object.fromEntries((C.categorias || []).map((c) => [c.nombre, c]));
+  const fotoDim = (src) => localImg(src);
+  const coleccion = !piezas.length ? "" : `<section class="col" id="coleccion" aria-labelledby="col-t">
+  <div class="col-head">
+    <p class="kicker">Coleccionismo</p>
+    <h2 id="col-t">${esc(C.titulo || "Mi colección")}</h2>
+    ${C.intro ? `<div class="col-intro">${md(C.intro)}</div>` : ""}
+  </div>
+  <div class="col-filters" role="toolbar" aria-label="Filtrar colección por línea">
+    <button type="button" class="chip" data-v="*" aria-pressed="true">Todas <small>${piezas.length}</small></button>
+    ${cats.map((c) => `<button type="button" class="chip" data-v="${esc(c)}" aria-pressed="false">${catInfo[c]?.icono ? `${esc(catInfo[c].icono)} ` : ""}${esc(c)} <small>${piezas.filter((x) => x.categoria === c).length}</small></button>`).join("")}
+  </div>
+  ${cats.map((c) => `<div class="col-cat" data-cat="${esc(c)}">
+    <h3>${catInfo[c]?.icono ? `<span aria-hidden="true">${esc(catInfo[c].icono)}</span> ` : ""}${esc(c)}</h3>
+    ${catInfo[c]?.descripcion ? `<p class="col-desc">${esc(catInfo[c].descripcion)}</p>` : ""}
+    <div class="col-grid">${piezas.filter((x) => x.categoria === c).map((x) => { const fs0 = x.fotos.filter((f) => f && f.src); const d = fotoDim(fs0[0].src); return `
+      <figure class="col-item" data-fotos="${esc(JSON.stringify(fs0.map((f) => ({ s: f.src, a: f.alt }))))}" data-title="${esc(x.titulo || "")}"${x.instagram ? ` data-ig="${esc(x.instagram)}"` : ""}>
+        <a href="${esc(fs0[0].src)}" target="_blank" rel="noopener"><img src="${esc(fs0[0].src)}" alt="${esc(fs0[0].alt)}" loading="lazy" decoding="async"${d ? ` width="${d.w}" height="${d.h}"` : ""}>${fs0.length > 1 ? `<span class="col-n" title="${fs0.length} fotos">⧉ ${fs0.length}</span>` : ""}</a>
+        ${x.titulo ? `<figcaption>${esc(x.titulo)}</figcaption>` : ""}
+      </figure>`; }).join("")}
+    </div>
+  </div>`).join("\n  ")}
+  ${C.instagram ? `<p class="col-ig"><a class="button" href="${esc(C.instagram)}" target="_blank" rel="noopener">Ver más en Instagram ↗</a></p>` : ""}
+</section>
+<script src="/coleccion.js" defer></script>`;
+  if (piezas.length && !links.some((l) => l.enlace === "#coleccion")) links.unshift({ icono: "🧸", texto: C.titulo || "Mi colección", descripcion: `${piezas.length} piezas · ${cats.join(", ")}`, enlace: "#coleccion" });
   write("enlaces/index.html", layout({
     title: E.titulo || "Sobre mí", urlPath: "/enlaces/", image: E.foto || undefined,
     description: `${nombre}: ${String(E.bio || site.description).replace(/[*_#\[\]()]/g, "").split("\n")[0]}`,
@@ -1228,7 +1259,8 @@ ${rssItems}
     </a>`).join("\n    ")}
     ${socials.length ? `<div class="me-socials">${socials.map(([k, h]) => `<a href="${esc(h)}" aria-label="${k}" rel="me noopener" target="_blank">${svg(k)}</a>`).join("")}</div>` : ""}
   </nav>
-</section>`,
+</section>
+${coleccion}`,
   }));
 }
 

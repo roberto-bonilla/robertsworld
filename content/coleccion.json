@@ -1,0 +1,314 @@
+{
+  "titulo": "Mi colección",
+  "intro": "Cada pieza cuenta una historia. Estas son las mías: figuras, super robots y autos a escala que fotografío y comparto en Instagram.",
+  "instagram": "https://www.instagram.com/rbonillafcr/",
+  "categorias": [
+    {
+      "nombre": "Super Robots",
+      "icono": "🤖",
+      "descripcion": "Voltron, Power Rangers, Evangelion y otros robots gigantes: Soul of Chogokin, Blitzway, Threezero y Flame Toys."
+    },
+    {
+      "nombre": "S.H.Figuarts",
+      "icono": "🥋",
+      "descripcion": "Figuras articuladas de Bandai Tamashii Nations."
+    },
+    {
+      "nombre": "Final Fantasy",
+      "icono": "⚔️",
+      "descripcion": "Personajes de la saga de Square Enix: Play Arts y Bring Arts."
+    },
+    {
+      "nombre": "Transformers",
+      "icono": "🚛",
+      "descripcion": "Autobots y Decepticons de Takara Tomy."
+    },
+    {
+      "nombre": "Clásicos de los 80",
+      "icono": "📼",
+      "descripcion": "Visionaries y los vehículos de Jayce and the Wheeled Warriors."
+    },
+    {
+      "nombre": "Estatuas",
+      "icono": "🗿",
+      "descripcion": "Estatuas de resina de edición limitada."
+    },
+    {
+      "nombre": "Autos 1/64",
+      "icono": "🏎️",
+      "descripcion": "Hot Wheels, Mini GT, Kaido House y Greenlight a escala 1:64."
+    }
+  ],
+  "piezas": [
+    {
+      "titulo": "Broly · S.H.Figuarts",
+      "categoria": "S.H.Figuarts",
+      "fotos": [
+        {
+          "src": "/images/coleccion/shfiguarts/broly-shfiguarts.jpg",
+          "alt": "Broly de Dragon Ball S.H.Figuarts en un paisaje rocoso bajo la luna"
+        }
+      ]
+    },
+    {
+      "titulo": "Saber Rider and the Star Sheriffs",
+      "categoria": "Super Robots",
+      "fotos": [
+        {
+          "src": "/images/coleccion/super-robots/saber-rider-star-sheriffs-bismarck.jpg",
+          "alt": "Robot Ramrod de Saber Rider and the Star Sheriffs con sus pilotos y vehículo"
+        }
+      ]
+    },
+    {
+      "titulo": "Final Fantasy Tactics: Ramza, Delita y Agrias",
+      "categoria": "Final Fantasy",
+      "fotos": [
+        {
+          "src": "/images/coleccion/final-fantasy/final-fantasy-tactics-ramza-delita-agrias.jpg",
+          "alt": "Figuras de Ramza, Delita y Agrias de Final Fantasy Tactics con sus espadas"
+        }
+      ]
+    },
+    {
+      "titulo": "Visionaries: Darkstorm y Leoric · Super7",
+      "categoria": "Clásicos de los 80",
+      "fotos": [
+        {
+          "src": "/images/coleccion/clasicos-80/visionaries-darkstorm-leoric-super7.jpg",
+          "alt": "Figuras Super7 ReAction de Visionaries Darkstorm y Leoric en su blíster"
+        }
+      ]
+    },
+    {
+      "titulo": "Hot Wheels Top Gun: F-14 Tomcat y MiG-28",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-top-gun-f14-mig28.jpg",
+          "alt": "Caja especial Hot Wheels Top Gun con los aviones F-14 Tomcat y MiG-28"
+        }
+      ]
+    },
+    {
+      "titulo": "Hot Wheels Silver Series Pontiac",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-silver-series-pontiac.jpg",
+          "alt": "Hot Wheels Silver Series Pontiac GTO Judge 1970, GTO 1966 y Bonneville 1965"
+        }
+      ]
+    },
+    {
+      "titulo": "Hot Wheels Pontiac: Firebird y GTO",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-pontiac-firebird-gto.jpg",
+          "alt": "Hot Wheels Pontiac Firebird 1973, 1977 y 1984 junto al Pontiac GTO 2006"
+        }
+      ]
+    },
+    {
+      "titulo": "Hot Wheels Star Wars y Thomas & Friends",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-star-wars-thomas.jpg",
+          "alt": "Hot Wheels Landspeeder X-34 de Star Wars y Thomas & Friends en blíster"
+        }
+      ]
+    },
+    {
+      "titulo": "Kaido House × Mini GT",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/kaido-house-mini-gt-nissan.jpg",
+          "alt": "Nissan Fairlady Z de policía y Nissan Silvia de Kaido House Mini GT"
+        }
+      ]
+    },
+    {
+      "titulo": "Ranma ½ · Tsume",
+      "categoria": "Estatuas",
+      "fotos": [
+        {
+          "src": "/images/coleccion/estatuas/ranma-genma-tsume.jpg",
+          "alt": "Estatua Tsume de Ranma ½ con Ranma y Genma convertido en panda"
+        }
+      ]
+    },
+    {
+      "titulo": "Mini GT Toyota GR Supra Evangelion",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/mini-gt-toyota-supra-evangelion.jpg",
+          "alt": "Mini GT Toyota GR Supra Evangelion Racing del D1 Grand Prix en blíster"
+        }
+      ]
+    },
+    {
+      "titulo": "Mini GT y Greenlight John Wick",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/mini-gt-greenlight-john-wick-mustang.jpg",
+          "alt": "Auto Mini GT rojo y Greenlight John Wick Ford Mustang Boss 429 de 1969"
+        }
+      ]
+    },
+    {
+      "titulo": "Hot Wheels: Jaws, Old School y Forza Horizon",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-pop-culture-jaws-forza.jpg",
+          "alt": "Hot Wheels Chevy Blazer de Jaws, Pontiac Firebird 1977 y Toyota Land Cruiser de Forza Horizon"
+        }
+      ]
+    },
+    {
+      "titulo": "Jayce and the Wheeled Warriors: Monster Mind",
+      "categoria": "Clásicos de los 80",
+      "fotos": [
+        {
+          "src": "/images/coleccion/clasicos-80/jayce-monster-mind.jpg",
+          "alt": "Vehículo Monster Mind de Jayce and the Wheeled Warriors hecho en resina"
+        }
+      ]
+    },
+    {
+      "titulo": "Jayce and the Wheeled Warriors: Lightning League",
+      "categoria": "Clásicos de los 80",
+      "fotos": [
+        {
+          "src": "/images/coleccion/clasicos-80/jayce-lightning-league-garra.jpg",
+          "alt": "Vehículo con garra de la Lightning League de Jayce and the Wheeled Warriors en resina"
+        }
+      ]
+    },
+    {
+      "titulo": "Jayce and the Wheeled Warriors: Saw Boss",
+      "categoria": "Clásicos de los 80",
+      "fotos": [
+        {
+          "src": "/images/coleccion/clasicos-80/jayce-saw-boss.jpg",
+          "alt": "Saw Boss de los Monster Minds de Jayce and the Wheeled Warriors en resina"
+        }
+      ]
+    },
+    {
+      "titulo": "EVA-01 · Threezero (edición metálica)",
+      "categoria": "Super Robots",
+      "fotos": [
+        {
+          "src": "/images/coleccion/super-robots/eva-01-threezero-metalico.jpg",
+          "alt": "Evangelion Unidad 01 de Threezero en edición de color metálico limitada"
+        }
+      ]
+    },
+    {
+      "titulo": "Dragonzord · Soul of Chogokin",
+      "categoria": "Super Robots",
+      "fotos": [
+        {
+          "src": "/images/coleccion/super-robots/dragonzord-soul-of-chogokin.jpg",
+          "alt": "Dragonzord de Power Rangers Bandai Soul of Chogokin con su taladro"
+        }
+      ]
+    },
+    {
+      "titulo": "Voltron Legendary Defender · Blitzway Carbotix",
+      "categoria": "Super Robots",
+      "fotos": [
+        {
+          "src": "/images/coleccion/super-robots/voltron-legendary-defender-blitzway.jpg",
+          "alt": "Voltron Legendary Defender de Blitzway Carbotix de 37 cm con su espada"
+        }
+      ]
+    },
+    {
+      "titulo": "Voltron Leones · Soul of Chogokin",
+      "categoria": "Super Robots",
+      "fotos": [
+        {
+          "src": "/images/coleccion/super-robots/voltron-leones-soul-of-chogokin.jpg",
+          "alt": "Voltron de los leones Bandai Soul of Chogokin con espada y escudo"
+        }
+      ]
+    },
+    {
+      "titulo": "Voltron Vehículos (Dairugger) · Soul of Chogokin",
+      "categoria": "Super Robots",
+      "fotos": [
+        {
+          "src": "/images/coleccion/super-robots/voltron-vehiculos-dairugger-soul-of-chogokin.jpg",
+          "alt": "Voltron de vehículos Dairugger XV Bandai Soul of Chogokin en un hangar"
+        }
+      ]
+    },
+    {
+      "titulo": "Mini GT Nissan Skyline y Ford Mustang",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/mini-gt-nissan-skyline-ford-mustang.jpg",
+          "alt": "Mini GT Nissan Skyline GT-R azul y Ford Mustang naranja en blíster"
+        }
+      ]
+    },
+    {
+      "titulo": "Hot Wheels: Snoopy, Mystery Machine y Pontiac",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-snoopy-mystery-machine-pontiac.jpg",
+          "alt": "Hot Wheels de Snoopy, la Mystery Machine de Scooby-Doo y tres Pontiac"
+        }
+      ]
+    },
+    {
+      "titulo": "Hot Wheels: Jurassic Park y Tortugas Ninja",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-jurassic-park-tortugas-ninja.jpg",
+          "alt": "Hot Wheels Jeep Wrangler de Jurassic Park y Party Wagon de las Tortugas Ninja"
+        }
+      ]
+    },
+    {
+      "titulo": "Cloud Strife · Play Arts Shin",
+      "categoria": "Final Fantasy",
+      "fotos": [
+        {
+          "src": "/images/coleccion/final-fantasy/cloud-strife-play-arts-shin.jpg",
+          "alt": "Cloud Strife de Final Fantasy VII Rebirth Play Arts Shin con la Buster Sword"
+        }
+      ]
+    },
+    {
+      "titulo": "Super God Ginrai · Takara Tomy",
+      "categoria": "Transformers",
+      "fotos": [
+        {
+          "src": "/images/coleccion/transformers/super-god-ginrai-takara-tomy.jpg",
+          "alt": "Transformers Super God Ginrai de Takara Tomy con su armadura plateada"
+        }
+      ]
+    },
+    {
+      "titulo": "Megazord · Flame Toys",
+      "categoria": "Super Robots",
+      "fotos": [
+        {
+          "src": "/images/coleccion/super-robots/megazord-flame-toys.jpg",
+          "alt": "Megazord de Power Rangers de Flame Toys con detalles dorados"
+        }
+      ]
+    }
+  ]
+}

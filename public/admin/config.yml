@@ -790,6 +790,41 @@ collections:
               - { label: Descripción corta, name: descripcion, widget: string, required: false }
               - { label: Enlace, name: enlace, widget: string, hint: "Ejemplo: /tienda/ o https://instagram.com/tuusuario" }
               - { label: Destacado, name: destacado, widget: boolean, default: false, required: false }
+      - name: coleccion
+        label: Mi colección
+        file: content/coleccion.json
+        format: json
+        fields:
+          - { label: Título, name: titulo, widget: string, default: Mi colección }
+          - { label: Presentación, name: intro, widget: markdown, required: false }
+          - { label: Enlace de Instagram, name: instagram, widget: string, required: false }
+          - label: Líneas de figuras (categorías)
+            name: categorias
+            widget: list
+            label_singular: línea
+            summary: "{{icono}} {{nombre}}"
+            hint: El orden de esta lista es el orden en la página.
+            fields:
+              - { label: Nombre, name: nombre, widget: string }
+              - { label: Ícono (emoji), name: icono, widget: string, required: false }
+              - { label: Descripción corta, name: descripcion, widget: string, required: false }
+          - label: Piezas
+            name: piezas
+            widget: list
+            label_singular: pieza
+            summary: "{{categoria}} · {{titulo}}"
+            fields:
+              - { label: Nombre de la pieza, name: titulo, widget: string }
+              - { label: Línea (igual que en la lista de arriba), name: categoria, widget: string }
+              - { label: Publicación de Instagram, name: instagram, widget: string, required: false }
+              - label: Fotos
+                name: fotos
+                widget: list
+                label_singular: foto
+                summary: "{{alt}}"
+                fields:
+                  - { label: Foto (se publica tal cual, sin recomprimir), name: src, widget: image, media_folder: /content/images/coleccion, public_folder: /images/coleccion }
+                  - { label: Descripción (qué se ve, para Google), name: alt, widget: string, hint: "Ejemplo: Cloud Strife S.H.Figuarts con la Buster Sword en Midgar" }
   - name: paginas
     label: Páginas y ajustes
     files:

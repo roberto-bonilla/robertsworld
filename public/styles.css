@@ -932,3 +932,26 @@ html.sx-open { overflow: hidden; }
 :root[data-theme="dark"] .ff-row:hover strong { color: #f5b83d; }
 /* En una sola columna no hay hueco que llenar */
 @media (max-width: 960px) { .front-fill { display: none; } }
+
+/* Mi colección (/enlaces/#coleccion) */
+.col { max-width: 1100px; margin: 0 auto 3.5rem; scroll-margin-top: 5rem; }
+.col-head { text-align: center; margin-bottom: 1.4rem; }
+.col-head h2 { margin: .1rem 0 .4rem; font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.col-intro { color: var(--muted); max-width: 40rem; margin: 0 auto; }
+.col-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1.8rem; position: sticky; top: 4.2rem; z-index: 5; padding: .6rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.col-filters .chip small { opacity: .65; margin-left: .2rem; }
+.col-filters .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1205; }
+.col-cat { margin-bottom: 2.4rem; }
+.col-cat[hidden] { display: none; }
+.col-cat h3 { margin: 0 0 .3rem; font-size: 1.25rem; }
+.col-desc { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+.col-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1rem; }
+.col-item { margin: 0; }
+.col-item a { display: block; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.col-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .35s ease; }
+.col-item a:hover img, .col-item a:focus-visible img { transform: scale(1.04); }
+.col-n { position: absolute; top: .5rem; right: .5rem; padding: .15rem .5rem; border-radius: 999px; background: rgb(0 0 0 / .65); color: #fff; font-size: .78rem; font-weight: 700; }
+.col-item figcaption { margin-top: .45rem; font-size: .9rem; font-weight: 600; line-height: 1.3; }
+.col-ig { text-align: center; margin-top: 1rem; }
+.col-lb .lb-ig { margin: 0; }
+.col-lb .lb-ig[hidden] { display: none; }
