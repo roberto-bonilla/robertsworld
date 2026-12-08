@@ -55,6 +55,8 @@
     bar.addEventListener("click", function (e) {
       var c = e.target.closest(".chip"); if (!c) return;
       sel[c.dataset.f] = c.dataset.v;
+      // Al cambiar de estilo, las subcategorías (ambientes) vuelven a «Todos»
+      if (c.dataset.f === "estilo") { sel.ambiente = "*"; bar.querySelectorAll('.chip[data-f="ambiente"]').forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === "*"); }); }
       bar.querySelectorAll('.chip[data-f="' + c.dataset.f + '"]').forEach(function (x) { x.setAttribute("aria-pressed", x === c); });
       aplicar();
     });

@@ -865,6 +865,10 @@ html.sx-open { overflow: hidden; }
 .wf-group { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .wf-group > span { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: .2rem; }
 .wall-filters .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1205; }
+/* Subcategorías (ambientes) dentro del estilo elegido: fila propia, más chica y con sangría */
+.wf-sub { flex-basis: 100%; margin: -.2rem 0 0 .35rem; padding-left: .8rem; border-left: 2px solid var(--line); }
+.wf-sub .chip { font-size: .8rem; padding: .25rem .75rem; }
+.wall-filters .wf-sub .chip[aria-pressed="true"] { background: transparent; border-color: var(--accent); color: var(--accent); }
 .wf-count { margin-left: auto; color: var(--muted); font-size: .85rem; }
 .wall-sec { margin-bottom: 2.6rem; }
 .pj-grid.big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1.1rem; }

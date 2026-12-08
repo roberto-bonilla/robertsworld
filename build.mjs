@@ -484,7 +484,7 @@ const wallFilters = (ws, nombres = {}, ambientes = {}) => {
   if (est.length < 2 && fmts.length < 2 && amb.length < 2) return "";
   return `<div class="wall-filters" role="toolbar" aria-label="Filtrar wallpapers">
     ${est.length > 1 ? `<div class="wf-group"><span>Estilo</span>${sinTodos ? "" : `<button type="button" class="chip" data-f="estilo" data-v="*" aria-pressed="true">Todos</button>`}${est.map((k, i) => `<button type="button" class="chip" data-f="estilo" data-v="${k}" aria-pressed="${sinTodos && i === 0}">${esc(nombres[k] || ESTILOS[k])}</button>`).join("")}</div>` : ""}
-    ${amb.length > 1 ? `<div class="wf-group"><span>Ambiente</span><button type="button" class="chip" data-f="ambiente" data-v="*" aria-pressed="true">Todos</button>${amb.map((k) => `<button type="button" class="chip" data-f="ambiente" data-v="${k}" aria-pressed="false">${esc(ambientes[k])}</button>`).join("")}</div>` : ""}
+    ${amb.length > 1 ? `<div class="wf-group wf-sub" role="group" aria-label="Ambiente"><button type="button" class="chip" data-f="ambiente" data-v="*" aria-pressed="true">Todos</button>${amb.map((k) => `<button type="button" class="chip" data-f="ambiente" data-v="${k}" aria-pressed="false">${esc(ambientes[k])}</button>`).join("")}</div>` : ""}
     ${fmts.length > 1 ? `<div class="wf-group"><span>Formato</span><button type="button" class="chip" data-f="formato" data-v="*" aria-pressed="true">Todos</button><button type="button" class="chip" data-f="formato" data-v="celular" aria-pressed="false">📱 Celular</button><button type="button" class="chip" data-f="formato" data-v="pc" aria-pressed="false">🖥️ PC</button></div>` : ""}
     <span class="wf-count" aria-live="polite"></span>
   </div>`;
