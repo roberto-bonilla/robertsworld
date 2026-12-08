@@ -6,7 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 6
 estilo: anime
-ambiente: gotico
+ambiente: fantasia
 fecha: 2026-12-08T21:21
 draft: false
 ---

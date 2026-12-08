@@ -6,7 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 16
 estilo: anime
-ambiente: selva
+ambiente: fantasia
 fecha: 2026-12-08T21:08
 draft: false
 ---
