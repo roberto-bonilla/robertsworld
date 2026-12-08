@@ -6,6 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 59
 estilo: semirrealista
+ambiente: ciudad
 fecha: 2026-12-07T23:51
 draft: false
 ---

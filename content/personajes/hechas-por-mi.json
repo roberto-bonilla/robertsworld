@@ -21,12 +21,22 @@
     },
     {
       "dato": "Estilos",
-      "valor": "Anime y semi-realistas"
+      "valor": "Anime, semi-realistas e ilustración"
     }
   ],
   "estilos": {
     "anime": "Anime",
-    "semirrealista": "Semi-realistas"
+    "semirrealista": "Semi-realistas",
+    "pintado": "Ilustración"
+  },
+  "ambientes": {
+    "playa": "Playa y piscina",
+    "ciudad": "Ciudad de noche",
+    "gotico": "Gótico",
+    "selva": "Selva y ruinas",
+    "neon": "Neón y tecnología",
+    "autos": "Autos",
+    "otros": "Otros escenarios"
   },
   "nota": "Todas las imágenes de esta galería son creaciones propias de RBonillaF, hechas con inteligencia artificial. Puedes usarlas como fondo de pantalla; si las compartes, menciona de dónde salieron.",
   "aviso": {

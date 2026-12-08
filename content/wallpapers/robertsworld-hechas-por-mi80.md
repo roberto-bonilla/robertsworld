@@ -4,8 +4,9 @@ category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi80.webp
 credito: "RBonillaF"
 creditoEnlace: ""
-orden: 21
-estilo: anime
+orden: 83
+estilo: pintado
+ambiente: playa
 fecha: 2026-12-07T23:56
 draft: false
 ---

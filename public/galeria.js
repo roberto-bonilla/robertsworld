@@ -1,4 +1,4 @@
-// Galerías de Wallpapers: visor a pantalla completa, filtros (estilo / formato) y favoritos.
+// Galerías de Wallpapers: visor a pantalla completa, filtros (estilo / ambiente / formato) y favoritos.
 (function () {
   var FAV_KEY = "rw-favoritos";
   function favs() { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { return []; } }
@@ -32,14 +32,24 @@
 
   // ---------- Filtros ----------
   document.querySelectorAll(".wall-filters").forEach(function (bar) {
-    var grid = bar.nextElementSibling, sel = { estilo: "*", formato: "*" }, count = bar.querySelector(".wf-count");
+    var grid = bar.nextElementSibling, sel = { estilo: "*", ambiente: "*", formato: "*" }, count = bar.querySelector(".wf-count");
     bar.querySelectorAll('.chip[aria-pressed="true"]').forEach(function (c) { sel[c.dataset.f] = c.dataset.v; });
     function aplicar() {
       var n = 0;
       grid.querySelectorAll(".wall").forEach(function (fig) {
-        var ok = (sel.estilo === "*" || fig.dataset.estilo === sel.estilo) && (sel.formato === "*" || fig.dataset.formato === sel.formato);
+        var ok = (sel.estilo === "*" || fig.dataset.estilo === sel.estilo) && (sel.ambiente === "*" || fig.dataset.ambiente === sel.ambiente) && (sel.formato === "*" || fig.dataset.formato === sel.formato);
         fig.hidden = !ok; if (ok) n++;
       });
+      // Ambientes sin imágenes en el estilo/formato elegido: se ocultan (y si estaba elegido, vuelve a «Todos»)
+      var amb = bar.querySelectorAll('.chip[data-f="ambiente"]'), vacio = false;
+      amb.forEach(function (c) {
+        if (c.dataset.v === "*") return;
+        var hay = Array.prototype.some.call(grid.querySelectorAll(".wall"), function (fig) {
+          return fig.dataset.ambiente === c.dataset.v && (sel.estilo === "*" || fig.dataset.estilo === sel.estilo) && (sel.formato === "*" || fig.dataset.formato === sel.formato);
+        });
+        c.hidden = !hay; if (!hay && sel.ambiente === c.dataset.v) vacio = true;
+      });
+      if (vacio) { var t = bar.querySelector('.chip[data-f="ambiente"][data-v="*"]'); if (t) return t.click(); }
       count.textContent = n + (n === 1 ? " wallpaper" : " wallpapers");
     }
     bar.addEventListener("click", function (e) {

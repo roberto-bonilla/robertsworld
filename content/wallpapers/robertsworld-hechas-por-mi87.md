@@ -4,8 +4,9 @@ category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi87.webp
 credito: "RBonillaF"
 creditoEnlace: ""
-orden: 72
+orden: 39
 estilo: semirrealista
+ambiente: otros
 fecha: 2026-12-08T10:01
 draft: false
 ---

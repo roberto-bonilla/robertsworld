@@ -4,8 +4,9 @@ category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi02.webp
 credito: "RBonillaF"
 creditoEnlace: ""
-orden: 3
+orden: 2
 estilo: anime
+ambiente: gotico
 fecha: 2026-12-07T22:02
 draft: false
 ---

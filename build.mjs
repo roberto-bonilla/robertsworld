@@ -451,7 +451,7 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
       title: info.title || titleFromFile(e.name),
       credito: info.credito || "", creditoEnlace: info.creditoEnlace || "",
       orden: Number(info.orden) || 9999,
-      estilo: String(info.estilo || "").trim(), fecha: String(info.fecha || "").replace(" ", "T").slice(0, 16),
+      estilo: String(info.estilo || "").trim(), ambiente: String(info.ambiente || "").trim(), fecha: String(info.fecha || "").replace(" ", "T").slice(0, 16),
       thumb: fs.existsSync(path.join(path.dirname(full), "thumbs", e.name.replace(/\.[^.]+$/, ".webp")))
         ? `/wallpapers/${path.relative(wallDir, path.join(path.dirname(full), "thumbs", e.name.replace(/\.[^.]+$/, ".webp"))).split(path.sep).map(encodeURIComponent).join("/")}` : "",
       cat: info.category || (cat ? titleFromFile(cat) : "General"),
@@ -468,21 +468,23 @@ const HOY_ISO = new Date().toISOString().slice(0, 10);
 const esNuevo = (w) => w.fecha && (Date.parse(HOY_ISO) - Date.parse(w.fecha.slice(0, 10))) / 864e5 <= 7;
 const ESTILOS = { realista: "Realista", semirrealista: "Semi-realista", pintado: "Pintado", anime: "Anime / Cómic" };
 const wallFig = (w) => `
-  <figure class="wall" data-cat="${esc(w.cat)}" data-estilo="${esc(w.estilo)}" data-formato="${w.formato}" data-full="${w.url}" data-title="${esc(w.title)}" data-meta="${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}" data-cred="${esc(w.credito)}" data-credurl="${esc(w.creditoEnlace)}">
+  <figure class="wall" data-cat="${esc(w.cat)}" data-estilo="${esc(w.estilo)}" data-ambiente="${esc(w.ambiente)}" data-formato="${w.formato}" data-full="${w.url}" data-title="${esc(w.title)}" data-meta="${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}" data-cred="${esc(w.credito)}" data-credurl="${esc(w.creditoEnlace)}">
     <a class="wall-img" href="${w.url}" target="_blank" rel="noopener" style="--bg:url('${w.thumb}')"><img src="${w.thumb}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}>${esNuevo(w) ? `<span class="wall-new">Nuevo</span>` : ""}<span class="wall-fmt" title="${w.formato === "pc" ? "Para PC" : "Para celular"}">${w.formato === "pc" ? "🖥️" : "📱"}</span></a>
     <figcaption>
       <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small>${w.credito ? `<small class="wall-cred">Arte: ${w.creditoEnlace ? `<a href="${esc(w.creditoEnlace)}" target="_blank" rel="noopener">${esc(w.credito)}</a>` : esc(w.credito)}</small>` : ""}</div>
       <span class="wall-acts"><button type="button" class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos" title="Favorito">♥</button><a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a></span>
     </figcaption>
   </figure>`;
-const wallFilters = (ws, nombres = {}) => {
+const wallFilters = (ws, nombres = {}, ambientes = {}) => {
+  const amb = Object.keys(ambientes).filter((k) => ws.some((w) => w.ambiente === k));
   const est = [...new Set([...Object.keys(nombres), ...Object.keys(ESTILOS)])].filter((k) => ESTILOS[k] && ws.some((w) => w.estilo === k));
   // Galerías con nombres propios de estilo (p. ej. Hechas por mí): sin «Todos», abre en la primera categoría
   const sinTodos = Object.keys(nombres).length > 0 && est.length > 1;
   const fmts = ["celular", "pc"].filter((k) => ws.some((w) => w.formato === k));
-  if (est.length < 2 && fmts.length < 2) return "";
+  if (est.length < 2 && fmts.length < 2 && amb.length < 2) return "";
   return `<div class="wall-filters" role="toolbar" aria-label="Filtrar wallpapers">
     ${est.length > 1 ? `<div class="wf-group"><span>Estilo</span>${sinTodos ? "" : `<button type="button" class="chip" data-f="estilo" data-v="*" aria-pressed="true">Todos</button>`}${est.map((k, i) => `<button type="button" class="chip" data-f="estilo" data-v="${k}" aria-pressed="${sinTodos && i === 0}">${esc(nombres[k] || ESTILOS[k])}</button>`).join("")}</div>` : ""}
+    ${amb.length > 1 ? `<div class="wf-group"><span>Ambiente</span><button type="button" class="chip" data-f="ambiente" data-v="*" aria-pressed="true">Todos</button>${amb.map((k) => `<button type="button" class="chip" data-f="ambiente" data-v="${k}" aria-pressed="false">${esc(ambientes[k])}</button>`).join("")}</div>` : ""}
     ${fmts.length > 1 ? `<div class="wf-group"><span>Formato</span><button type="button" class="chip" data-f="formato" data-v="*" aria-pressed="true">Todos</button><button type="button" class="chip" data-f="formato" data-v="celular" aria-pressed="false">📱 Celular</button><button type="button" class="chip" data-f="formato" data-v="pc" aria-pressed="false">🖥️ PC</button></div>` : ""}
     <span class="wf-count" aria-live="polite"></span>
   </div>`;
@@ -1058,7 +1060,7 @@ for (const p of PERSONAJES) {
   ${p.descripcion ? `<div class="pj-body prose">${md(p.descripcion)}</div>` : ""}
   ${p.tituloLista && (p.apariciones || []).length ? `<h2 class="rule-title">${esc(p.tituloLista || "Apariciones")}</h2><ul class="pj-apps">${p.apariciones.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
   <h2 class="rule-title">Galería · ${plural(walls.length, "wallpaper", "wallpapers")}</h2>
-  ${wallFilters(walls, p.estilos || {})}
+  ${wallFilters(walls, p.estilos || {}, p.ambientes || {})}
   <section class="wall-grid pj-walls">${walls.map(wallFig).join("")}</section>
   <p class="pj-nota">${p.nota ? esc(p.nota) : "Las imágenes son arte original de creadores de contenido, en su mayoría hecho con inteligencia artificial. Cuando traen la firma de su autor, la conservamos y la indicamos como crédito. Los derechos pertenecen a sus creadores; aquí solo mejoramos la resolución, la nitidez y el color."}</p>
 </article>`,
