@@ -33,6 +33,7 @@
   // ---------- Filtros ----------
   document.querySelectorAll(".wall-filters").forEach(function (bar) {
     var grid = bar.nextElementSibling, sel = { estilo: "*", formato: "*" }, count = bar.querySelector(".wf-count");
+    bar.querySelectorAll('.chip[aria-pressed="true"]').forEach(function (c) { sel[c.dataset.f] = c.dataset.v; });
     function aplicar() {
       var n = 0;
       grid.querySelectorAll(".wall").forEach(function (fig) {

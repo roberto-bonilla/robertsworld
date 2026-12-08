@@ -477,10 +477,12 @@ const wallFig = (w) => `
   </figure>`;
 const wallFilters = (ws, nombres = {}) => {
   const est = [...new Set([...Object.keys(nombres), ...Object.keys(ESTILOS)])].filter((k) => ESTILOS[k] && ws.some((w) => w.estilo === k));
+  // Galerías con nombres propios de estilo (p. ej. Hechas por mí): sin «Todos», abre en la primera categoría
+  const sinTodos = Object.keys(nombres).length > 0 && est.length > 1;
   const fmts = ["celular", "pc"].filter((k) => ws.some((w) => w.formato === k));
   if (est.length < 2 && fmts.length < 2) return "";
   return `<div class="wall-filters" role="toolbar" aria-label="Filtrar wallpapers">
-    ${est.length > 1 ? `<div class="wf-group"><span>Estilo</span><button type="button" class="chip" data-f="estilo" data-v="*" aria-pressed="true">Todos</button>${est.map((k) => `<button type="button" class="chip" data-f="estilo" data-v="${k}" aria-pressed="false">${esc(nombres[k] || ESTILOS[k])}</button>`).join("")}</div>` : ""}
+    ${est.length > 1 ? `<div class="wf-group"><span>Estilo</span>${sinTodos ? "" : `<button type="button" class="chip" data-f="estilo" data-v="*" aria-pressed="true">Todos</button>`}${est.map((k, i) => `<button type="button" class="chip" data-f="estilo" data-v="${k}" aria-pressed="${sinTodos && i === 0}">${esc(nombres[k] || ESTILOS[k])}</button>`).join("")}</div>` : ""}
     ${fmts.length > 1 ? `<div class="wf-group"><span>Formato</span><button type="button" class="chip" data-f="formato" data-v="*" aria-pressed="true">Todos</button><button type="button" class="chip" data-f="formato" data-v="celular" aria-pressed="false">📱 Celular</button><button type="button" class="chip" data-f="formato" data-v="pc" aria-pressed="false">🖥️ PC</button></div>` : ""}
     <span class="wf-count" aria-live="polite"></span>
   </div>`;
