@@ -5,7 +5,7 @@ image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi80.webp
 credito: "RBonillaF"
 creditoEnlace: ""
 orden: 223
-estilo: pintado
+estilo: anime
 ambiente: playa
 fecha: 2026-12-07T23:56
 draft: false

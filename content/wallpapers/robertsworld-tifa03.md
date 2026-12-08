@@ -3,7 +3,7 @@ title: "Tifa Lockhart en guardia, póster estilo japonés en rojo y negro"
 category: Tifa Lockhart
 image: /wallpapers/tifa-lockhart/robertsworld_tifa03.webp
 orden: 4
-estilo: pintado
+estilo: anime
 fecha: 2026-12-03
 draft: false
 ---
