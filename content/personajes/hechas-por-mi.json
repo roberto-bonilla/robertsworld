@@ -28,5 +28,36 @@
     "anime": "Anime",
     "semirrealista": "Semi-realistas"
   },
-  "nota": "Todas las imágenes de esta galería son creaciones propias de RBonillaF, hechas con inteligencia artificial. Puedes usarlas como fondo de pantalla; si las compartes, menciona de dónde salieron."
+  "nota": "Todas las imágenes de esta galería son creaciones propias de RBonillaF, hechas con inteligencia artificial. Puedes usarlas como fondo de pantalla; si las compartes, menciona de dónde salieron.",
+  "aviso": {
+    "clave": "rw-aviso-hechas-por-mi",
+    "es": {
+      "titulo": "Aviso: galería con alto contenido sexual",
+      "parrafos": [
+        "Todas las imágenes de **Hechas por mí** las creé yo, **RBonillaF**, con **inteligencia artificial** usando diferentes modelos de Civitai.",
+        "Esta galería tiene un **contenido sexual más alto** que el resto del sitio: ropa mínima, cuerpos muy voluptuosos y poses abiertamente provocativas."
+      ],
+      "puntos": [
+        "Son personajes ficticios generados por IA; no representan a personas reales.",
+        "Todos los personajes representados son adultos.",
+        "No es apto para menores de edad ni para verlo en el trabajo o en lugares públicos."
+      ],
+      "pregunta": "Al continuar, confirmas que tienes **18 años o más** y que deseas ver este contenido.",
+      "boton": "Entiendo, ver la galería"
+    },
+    "en": {
+      "titulo": "Warning: gallery with strong sexual content",
+      "parrafos": [
+        "Every image in **Hechas por mí** (Made by me) was created by me, **RBonillaF**, with **artificial intelligence** using different Civitai models.",
+        "This gallery has **stronger sexual content** than the rest of the site: minimal clothing, very voluptuous bodies and openly provocative poses."
+      ],
+      "puntos": [
+        "These are fictional AI-generated characters; they do not depict real people.",
+        "All characters depicted are adults.",
+        "Not suitable for minors, or for viewing at work or in public places."
+      ],
+      "pregunta": "By continuing, you confirm that you are **18 years of age or older** and wish to view this content.",
+      "boton": "I understand, view gallery"
+    }
+  }
 }

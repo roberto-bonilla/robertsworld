@@ -974,12 +974,22 @@ ${notas.length ? `<section id="noticias" class="archive"><div class="archive-hea
 
 // Aviso de contenido sensible (Wallpapers): verificación de edad antes de mostrar las imágenes.
 // La elección se recuerda en el navegador (localStorage «rw-edad»).
-const GATE_HEAD = `<script>try{if(localStorage.getItem("rw-edad")!=="ok")document.documentElement.classList.add("gate")}catch(e){document.documentElement.classList.add("gate")}</script>`;
-const gateBox = (completo) => `<div class="age-gate${completo ? " full" : ""}" role="dialog" aria-modal="${completo}" aria-labelledby="ag-t">
+const gateHead = (clave = "rw-edad") => `<script>try{if(localStorage.getItem("rw-edad")!=="ok"||localStorage.getItem(${JSON.stringify(clave)})!=="ok")document.documentElement.classList.add("gate")}catch(e){document.documentElement.classList.add("gate")}</script>`;
+const GATE_HEAD = gateHead();
+// Aviso propio de una galería (campo «aviso» del .json): mismo formato que el general, con su propia clave
+const avisoTxt = (a, l) => `<div class="ag-txt" lang="${l}"${l === "en" ? " hidden" : ""}>
+      <h2${l === "es" ? ' id="ag-t"' : ""}>${esc(a.titulo)}</h2>
+      ${(a.parrafos || []).map((t) => `<p>${md(t).replace(/^<p>|<\/p>\s*$/g, "")}</p>`).join("")}
+      ${(a.puntos || []).length ? `<ul>${a.puntos.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      <p class="ag-q">${md(a.pregunta).replace(/^<p>|<\/p>\s*$/g, "")}</p>
+      <div class="ag-btns"><button type="button" class="button ag-ok">${esc(a.boton)}</button><a class="ag-no" href="/">${l === "es" ? "Salir" : "Leave"}</a></div>
+      <small>${l === "es" ? "Recordaremos tu elección en este navegador." : "We'll remember your choice in this browser."}</small>
+    </div>`;
+const gateBox = (completo, aviso) => `<div class="age-gate${completo ? " full" : ""}" role="dialog" aria-modal="${completo}" aria-labelledby="ag-t" data-clave="${aviso ? esc(aviso.clave) : "rw-edad"}">
   <div class="ag-card">
     <div class="ag-top"><span class="ag-ico" aria-hidden="true">18+</span>
       <div class="ag-lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
-    <div class="ag-txt" lang="es">
+    ${aviso ? avisoTxt(aviso.es, "es") + avisoTxt(aviso.en, "en") : `    <div class="ag-txt" lang="es">
       <h2 id="ag-t">Aviso de contenido sensible</h2>
       <p>Esta galería contiene <strong>ilustraciones y arte digital con alto contenido sensual</strong>: personajes con ropa reveladora, lencería, trajes ajustados y poses provocativas. Algunas imágenes pueden incluir <strong>desnudez parcial</strong>.</p>
       <ul>
@@ -1002,7 +1012,7 @@ const gateBox = (completo) => `<div class="age-gate${completo ? " full" : ""}" r
       <p class="ag-q">By continuing, you confirm that you are <strong>18 years of age or older</strong> and wish to view this content.</p>
       <div class="ag-btns"><button type="button" class="button ag-ok">I'm 18 or older, view gallery</button><a class="ag-no" href="/">Leave</a></div>
       <small>We'll remember your choice in this browser.</small>
-    </div>
+    </div>`}
   </div>
 </div>
 <script>(function(){
@@ -1011,7 +1021,7 @@ const gateBox = (completo) => `<div class="age-gate${completo ? " full" : ""}" r
   var pref;try{pref=localStorage.getItem("rw-edad-lang")}catch(e){}
   lang(pref||(/^es/i.test(navigator.language||"es")?"es":"en"));
   document.querySelectorAll(".ag-lang button").forEach(function(b){b.addEventListener("click",function(){lang(b.dataset.l)})});
-  document.querySelectorAll(".ag-ok").forEach(function(b){b.addEventListener("click",function(){try{localStorage.setItem("rw-edad","ok")}catch(e){}document.documentElement.classList.remove("gate")})});
+  document.querySelectorAll(".ag-ok").forEach(function(b){b.addEventListener("click",function(){try{localStorage.setItem("rw-edad","ok");localStorage.setItem(b.closest(".age-gate").dataset.clave,"ok")}catch(e){}document.documentElement.classList.remove("gate")})});
 })()</script>`;
 
 // Personajes: galería + ficha en /wallpapers/<slug>/ (content/personajes/*.json)
@@ -1030,8 +1040,8 @@ for (const p of PERSONAJES) {
   write(`wallpapers/${p.slug}/index.html`, layout({
     title: `${p.nombre}: wallpapers y ficha`, urlPath: `/wallpapers/${p.slug}/`, image: p.portada,
     description: `${p.nombre} (${p.franquicia || ""}): ficha del personaje y ${walls.length} wallpapers en alta calidad para descargar.`,
-    head: GATE_HEAD + GALERIA_JS, bodyClass: "gated",
-    body: `${gateBox(true)}<nav class="crumbs"><a href="/descargas/">Descargas</a> / <a href="/wallpapers/">Wallpapers</a></nav>
+    head: gateHead(p.aviso ? p.aviso.clave : undefined) + GALERIA_JS, bodyClass: "gated",
+    body: `${gateBox(true, p.aviso)}<nav class="crumbs"><a href="/descargas/">Descargas</a> / <a href="/wallpapers/">Wallpapers</a></nav>
 <article class="pj">
   <div class="pj-hero">
     <a class="pj-hero-img" href="${esc(p.portada)}" target="_blank" rel="noopener" style="--bg:url('${esc(thumbDe(p.portada))}')"><img src="${esc(thumbDe(p.portada))}" alt="${esc(p.nombre)}, ${esc(p.franquicia || "")}" fetchpriority="high" decoding="async"></a>
