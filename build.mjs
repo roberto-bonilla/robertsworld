@@ -1237,7 +1237,7 @@ ${rssItems}
   ${C.instagram ? `<p class="col-ig"><a class="button" href="${esc(C.instagram)}" target="_blank" rel="noopener">Ver más en Instagram ↗</a></p>` : ""}
 </section>
 <script src="/coleccion.js" defer></script>`;
-  if (piezas.length && !links.some((l) => l.enlace === "#coleccion")) links.unshift({ icono: "🧸", texto: C.titulo || "Mi colección", descripcion: `${piezas.length} piezas · ${cats.join(", ")}`, enlace: "#coleccion" });
+  if (piezas.length && !links.some((l) => l.enlace === "#coleccion")) links.unshift({ icono: C.icono || "🤖", texto: C.titulo || "Mi colección", descripcion: `${piezas.length} piezas · ${cats.join(", ")}`, enlace: "#coleccion" });
   write("enlaces/index.html", layout({
     title: E.titulo || "Sobre mí", urlPath: "/enlaces/", image: E.foto || undefined,
     description: `${nombre}: ${String(E.bio || site.description).replace(/[*_#\[\]()]/g, "").split("\n")[0]}`,

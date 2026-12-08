@@ -798,6 +798,7 @@ collections:
         format: json
         fields:
           - { label: Título, name: titulo, widget: string, default: Mi colección }
+          - { label: Ícono del botón (emoji), name: icono, widget: string, default: "🤖", required: false }
           - { label: Presentación, name: intro, widget: markdown, required: false }
           - { label: Enlace de Instagram, name: instagram, widget: string, required: false }
           - label: Líneas de figuras (categorías)
