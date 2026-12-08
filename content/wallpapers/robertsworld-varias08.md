@@ -5,7 +5,7 @@ image: /wallpapers/varias/robertsworld_varias08.webp
 credito: "vision3d"
 creditoEnlace: ""
 orden: 11
-estilo: semirrealista
+estilo: realista
 fecha: 2026-12-03T21:50
 draft: false
 ---

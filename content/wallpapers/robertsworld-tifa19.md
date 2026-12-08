@@ -5,7 +5,7 @@ image: /wallpapers/tifa-lockhart/robertsworld_tifa19.webp
 credito: ""
 creditoEnlace: ""
 orden: 11
-estilo: semirrealista
+estilo: realista
 fecha: 2026-12-05T07:52
 draft: false
 ---

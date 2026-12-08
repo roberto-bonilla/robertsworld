@@ -5,7 +5,7 @@ image: /wallpapers/dva/robertsworld_dva05.webp
 credito: ""
 creditoEnlace: ""
 orden: 5
-estilo: pintado
+estilo: realista
 fecha: 2026-12-07T12:00
 draft: false
 ---

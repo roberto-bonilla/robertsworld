@@ -5,7 +5,7 @@ image: /wallpapers/2b/robertsworld_2b46.webp
 credito: "Ai.na"
 creditoEnlace: ""
 orden: 1
-estilo: semirrealista
+estilo: realista
 fecha: 2026-12-03T23:25
 draft: false
 ---
