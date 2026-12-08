@@ -6,7 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 43
 estilo: semirrealista
-ambiente: otros
+ambiente: gimnasio
 fecha: 2026-12-07T23:30
 draft: false
 ---
