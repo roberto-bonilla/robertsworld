@@ -5,7 +5,7 @@ image: /wallpapers/cammy/robertsworld_cammy15.webp
 credito: ""
 creditoEnlace: ""
 orden: 2
-estilo: anime
+estilo: pintado
 fecha: 2026-12-07T20:10
 draft: false
 ---

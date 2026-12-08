@@ -5,7 +5,7 @@ image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi127.webp
 credito: "RBonillaF"
 creditoEnlace: ""
 orden: 187
-estilo: semirrealista
+estilo: pintado
 ambiente: selva
 fecha: 2026-12-08T20:00
 draft: false

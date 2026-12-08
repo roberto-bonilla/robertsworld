@@ -5,7 +5,7 @@ image: /wallpapers/varias/robertsworld_varias02.webp
 credito: ""
 creditoEnlace: ""
 orden: 1
-estilo: realista
+estilo: semirrealista
 fecha: 2026-12-03T21:20
 draft: false
 ---

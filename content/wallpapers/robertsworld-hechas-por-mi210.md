@@ -5,7 +5,7 @@ image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi210.webp
 credito: "RBonillaF"
 creditoEnlace: ""
 orden: 207
-estilo: semirrealista
+estilo: anime
 ambiente: banadores
 fecha: 2026-12-09T00:05:00
 draft: false

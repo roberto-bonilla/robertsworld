@@ -5,7 +5,7 @@ image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi186.webp
 credito: "RBonillaF"
 creditoEnlace: ""
 orden: 206
-estilo: semirrealista
+estilo: pintado
 ambiente: fantasia
 fecha: 2026-12-08T23:10:00
 draft: false

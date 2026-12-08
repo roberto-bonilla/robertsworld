@@ -5,7 +5,7 @@ image: /wallpapers/morrigan/robertsworld_morrigan10.webp
 credito: "@HAIGraphics"
 creditoEnlace: "https://x.com/HAIGraphics"
 orden: 12
-estilo: realista
+estilo: semirrealista
 fecha: 2026-12-03T18:50
 draft: false
 ---

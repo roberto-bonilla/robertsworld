@@ -5,7 +5,7 @@ image: /wallpapers/cammy/robertsworld_cammy07.webp
 credito: ""
 creditoEnlace: ""
 orden: 5
-estilo: realista
+estilo: semirrealista
 fecha: 2026-12-04T14:20
 draft: false
 ---
