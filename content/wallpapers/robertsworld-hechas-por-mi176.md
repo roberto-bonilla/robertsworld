@@ -4,7 +4,7 @@ category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi176.webp
 credito: "RBonillaF"
 creditoEnlace: ""
-orden: 154
+orden: 142
 estilo: semirrealista
 ambiente: gotico
 fecha: 2026-12-08T23:00:00

@@ -74,5 +74,6 @@
       "pregunta": "By continuing, you confirm that you are **18 years of age or older** and wish to view this content.",
       "boton": "I understand, view gallery"
     }
-  }
+  },
+  "sinTitulos": true
 }

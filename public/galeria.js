@@ -81,7 +81,7 @@
     img.src = f.querySelector("img").src; // miniatura primero, luego la completa
     var full = new Image(); full.onload = function () { if (lista[idx] === f) img.src = d.full; }; full.src = d.full;
     img.alt = d.title || "";
-    lb.querySelector(".lb-t").textContent = d.title || "";
+    lb.querySelector(".lb-t").textContent = f.closest(".sin-titulos") ? "" : (d.title || ""); // el alt se mantiene
     lb.querySelector(".lb-m").textContent = d.meta || "";
     var c = lb.querySelector(".lb-c");
     c.innerHTML = d.cred ? "Arte: " + (d.credurl ? '<a href="' + d.credurl + '" target="_blank" rel="noopener"></a>' : "<span></span>") : "";
