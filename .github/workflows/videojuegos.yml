@@ -41,6 +41,9 @@ jobs:
             echo "Sin cambios."
           else
             git commit -m "Videojuegos: actualización automática"
-            git pull --rebase
-            git push
+            for i in 1 2 3 4 5; do
+              git pull --rebase --autostash && git push && exit 0
+              echo "Reintento $i…"; sleep $((i * 10))
+            done
+            exit 1
           fi
