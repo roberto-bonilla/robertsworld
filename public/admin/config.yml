@@ -775,6 +775,7 @@ collections:
           - { label: Título, name: titulo, widget: string, default: Sobre mí }
           - { label: Nombre, name: nombre, widget: string }
           - { label: Foto (cuadrada), name: foto, widget: image, required: false, media_folder: /content/images, public_folder: /images, hint: "Si la dejas vacía sale un círculo con tus iniciales." }
+          - { label: Descripción de la foto (para Google), name: fotoAlt, widget: string, required: false }
           - { label: Frase, name: lema, widget: string, required: false }
           - { label: Ubicación, name: ubicacion, widget: string, required: false }
           - { label: Presentación, name: bio, widget: markdown, required: false }

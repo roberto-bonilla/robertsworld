@@ -1243,7 +1243,7 @@ ${rssItems}
     description: `${nombre}: ${String(E.bio || site.description).replace(/[*_#\[\]()]/g, "").split("\n")[0]}`,
     body: `<section class="me">
   <div class="me-card">
-    <div class="me-avatar">${E.foto ? `<img src="${esc(E.foto)}" alt="${esc(nombre)}" width="240" height="240">` : `<span aria-hidden="true">${esc(ini)}</span>`}</div>
+    <div class="me-avatar">${E.foto ? `<img src="${esc(E.foto)}" alt="${esc(E.fotoAlt || nombre)}" width="240" height="240">` : `<span aria-hidden="true">${esc(ini)}</span>`}</div>
     <p class="kicker">${esc(E.titulo || "Sobre mí")}</p>
     <h1>${esc(nombre)}</h1>
     ${E.lema || E.ubicacion ? `<p class="me-sub">${[E.lema, E.ubicacion ? `📍 ${E.ubicacion}` : ""].filter(Boolean).map(esc).join(" · ")}</p>` : ""}
