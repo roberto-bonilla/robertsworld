@@ -6,7 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 172
 estilo: semirrealista
-ambiente: neon
+ambiente: interiores
 fecha: 2026-12-07T21:41
 draft: false
 ---

@@ -6,7 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 194
 estilo: semirrealista
-ambiente: otros
+ambiente: interiores
 fecha: 2026-12-08T04:32
 draft: false
 ---

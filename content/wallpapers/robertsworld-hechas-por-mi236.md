@@ -6,7 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 131
 estilo: anime
-ambiente: ciudad
+ambiente: interiores
 fecha: 2026-12-08T11:42
 draft: false
 ---

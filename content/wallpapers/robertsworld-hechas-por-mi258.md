@@ -6,7 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 213
 estilo: pintado
-ambiente: ciudad
+ambiente: interiores
 fecha: 2026-12-08T20:08
 draft: false
 ---

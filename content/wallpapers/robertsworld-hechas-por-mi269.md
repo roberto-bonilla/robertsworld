@@ -6,7 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 159
 estilo: semirrealista
-ambiente: ciudad
+ambiente: interiores
 fecha: 2026-12-09T11:58
 draft: false
 ---
