@@ -4,7 +4,7 @@ category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi189.webp
 credito: "RBonillaF"
 creditoEnlace: ""
-orden: 61
+orden: 42
 estilo: anime
 ambiente: steampunk
 fecha: 2026-12-08T23:22:00

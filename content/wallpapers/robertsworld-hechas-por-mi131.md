@@ -5,7 +5,7 @@ image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi131.webp
 estilo: anime
 ambiente: neon
 fecha: 2026-12-08T20:00
-orden: 60
+orden: 35
 credito: RBonillaF
 creditoEnlace: ''
 draft: false
