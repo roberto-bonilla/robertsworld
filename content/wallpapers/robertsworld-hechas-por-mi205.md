@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 7
 estilo: anime
 ambiente: banadores
-fecha: 2026-12-09T00:00:00
+fecha: 2026-12-08T11:33
 draft: false
 ---

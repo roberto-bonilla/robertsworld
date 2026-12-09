@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 55
 estilo: anime
 ambiente: exteriores
-fecha: 2026-12-08T18:14
+fecha: 2026-12-08T08:45
 draft: false
 ---

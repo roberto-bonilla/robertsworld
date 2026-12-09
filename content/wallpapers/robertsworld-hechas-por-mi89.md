@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 153
 estilo: semirrealista
 ambiente: autos
-fecha: 2026-12-08T12:02
+fecha: 2026-12-08T07:17
 draft: false
 ---

@@ -462,17 +462,21 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
   }
 })(wallDir, "");
 for (const w of wallpapers) { w.thumb ||= w.url; w.formato = w.dim && w.dim.w > w.dim.h ? "pc" : "celular"; }
-wallpapers.sort((a, b) => b.mtime - a.mtime);
+// Enlace propio para compartir cada wallpaper: /w/<id>/
+for (const w of wallpapers) w.id = slugify(decodeURIComponent(w.url.split("/").pop()).replace(/\.[^.]+$/, "").replace(/^robertsworld[_-]/, ""));
+// De lo más nuevo a lo más viejo según «fecha» (sin fecha, al final). Si se publicaron juntas, decide «orden».
+const masNuevo = (a, b) => b.fecha.localeCompare(a.fecha) || (a.orden - b.orden) || a.url.localeCompare(b.url);
+wallpapers.sort(masNuevo);
 // Tarjeta de wallpaper (galerías): miniatura liviana, visor, favoritos, etiqueta «Nuevo»
 const HOY_ISO = new Date().toISOString().slice(0, 10);
 const esNuevo = (w) => w.fecha && (Date.parse(HOY_ISO) - Date.parse(w.fecha.slice(0, 10))) / 864e5 <= 7;
 const ESTILOS = { realista: "Realista", semirrealista: "Semi-realista", pintado: "Pintado", anime: "Anime / Cómic" };
 const wallFig = (w) => `
-  <figure class="wall" data-cat="${esc(w.cat)}" data-estilo="${esc(w.estilo)}" data-ambiente="${esc(w.ambiente)}" data-formato="${w.formato}" data-full="${w.url}" data-title="${esc(w.title)}" data-meta="${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}" data-cred="${esc(w.credito)}" data-credurl="${esc(w.creditoEnlace)}">
+  <figure class="wall" data-cat="${esc(w.cat)}" data-estilo="${esc(w.estilo)}" data-ambiente="${esc(w.ambiente)}" data-formato="${w.formato}" data-id="${esc(w.id)}" data-full="${w.url}" data-title="${esc(w.title)}" data-meta="${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}" data-cred="${esc(w.credito)}" data-credurl="${esc(w.creditoEnlace)}">
     <a class="wall-img" href="${w.url}" target="_blank" rel="noopener" style="--bg:url('${w.thumb}')"><img src="${w.thumb}" alt="${esc(w.title)}" loading="lazy" decoding="async"${w.dim ? ` width="${w.dim.w}" height="${w.dim.h}"` : ""}>${esNuevo(w) ? `<span class="wall-new">Nuevo</span>` : ""}<span class="wall-fmt" title="${w.formato === "pc" ? "Para PC" : "Para celular"}">${w.formato === "pc" ? "🖥️" : "📱"}</span></a>
     <figcaption>
       <div><strong>${esc(w.title)}</strong><small>${w.dim ? `${w.dim.w}×${w.dim.h} · ` : ""}${w.ext} · ${w.size}</small>${w.credito ? `<small class="wall-cred">Arte: ${w.creditoEnlace ? `<a href="${esc(w.creditoEnlace)}" target="_blank" rel="noopener">${esc(w.credito)}</a>` : esc(w.credito)}</small>` : ""}</div>
-      <span class="wall-acts"><button type="button" class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos" title="Favorito">♥</button><a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a></span>
+      <span class="wall-acts"><button type="button" class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos" title="Favorito">♥</button><button type="button" class="share-btn" aria-label="Compartir ${esc(w.title)}" title="Compartir">${tileSvg("compartir")}</button><a class="dl-btn" href="${w.url}" download aria-label="Descargar ${esc(w.title)}">${tileSvg("descargas")}</a></span>
     </figcaption>
   </figure>`;
 const wallFilters = (ws, nombres = {}, ambientes = {}) => {
@@ -539,6 +543,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const tileIcons = {
   anime: '<path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/>',
   wallpapers: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  compartir: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
   descargas: '<path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
 };
 const tileSvg = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tileIcons[k] || tileIcons.anime}</svg>`;
@@ -1037,12 +1042,14 @@ const PERSONAJES = (() => {
   return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { return null; } })
     .filter((p) => p && p.nombre && p.slug && p.ocultar !== true)
     .map((p) => ({ ...p, categoria: p.categoria || p.nombre, portada: p.portada || (wallpapers.find((w) => w.cat === (p.categoria || p.nombre)) || {}).url || "" }))
-    .sort((a, b) => ((a.slug === "varias") - (b.slug === "varias")) || a.nombre.localeCompare(b.nombre, "es"));
+    // Primero la galería con el wallpaper publicado más recientemente
+    .map((p) => ({ ...p, reciente: (wallpapers.find((w) => w.cat === p.categoria) || {}).fecha || "" }))
+    .sort((a, b) => b.reciente.localeCompare(a.reciente) || a.nombre.localeCompare(b.nombre, "es"));
 })();
 const thumbDe = (u) => (wallpapers.find((w) => w.url === u) || {}).thumb || u;
 const pjCard = (p) => `<a class="pj-card" href="/wallpapers/${esc(p.slug)}/"><span class="pj-img" style="--bg:url('${esc(thumbDe(p.portada))}')"><img src="${esc(thumbDe(p.portada))}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"></span><span class="pj-txt"><small>${esc(p.franquicia || "")}</small><strong>${esc(p.nombre)}</strong><em>${plural(wallpapers.filter((w) => w.cat === p.categoria).length, "wallpaper", "wallpapers")} · Ver galería →</em></span></a>`;
 for (const p of PERSONAJES) {
-  const walls = wallpapers.filter((w) => w.cat === p.categoria).sort((a, b) => (a.orden - b.orden) || a.url.localeCompare(b.url));
+  const walls = wallpapers.filter((w) => w.cat === p.categoria); // ya vienen de lo más nuevo a lo más viejo
   write(`wallpapers/${p.slug}/index.html`, layout({
     title: `${p.nombre}: wallpapers y ficha`, urlPath: `/wallpapers/${p.slug}/`, image: p.portada,
     description: `${p.nombre} (${p.franquicia || ""}): ficha del personaje y ${walls.length} wallpapers en alta calidad para descargar.`,
@@ -1069,12 +1076,38 @@ for (const p of PERSONAJES) {
   }));
 }
 
+// Compartir: /w/<id>/ le da a WhatsApp, Facebook, etc. la vista previa de ese wallpaper y lleva a la persona
+// a su galería con el visor abierto (después del aviso de edad, si todavía no lo aceptó).
+{
+  const vistos = new Set();
+  for (const p of PERSONAJES) for (const w of wallpapers.filter((x) => x.cat === p.categoria)) {
+    if (vistos.has(w.id)) throw new Error(`Dos wallpapers con el mismo enlace para compartir: ${w.id}`);
+    vistos.add(w.id);
+    const url = `${baseUrl}/w/${w.id}/`, destino = `/wallpapers/${p.slug}/#w=${w.id}`, desc = `Wallpaper de la galería ${p.nombre} en ${site.title}. Descárgalo gratis en alta calidad.`;
+    write(`w/${w.id}/index.html`, `<!DOCTYPE html>
+<html lang="${site.language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(w.title)} · ${esc(site.title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(site.title)}"><meta property="og:locale" content="es_CR">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(w.title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${baseUrl}${esc(w.thumb)}">
+<meta property="og:image:alt" content="${esc(w.title)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${baseUrl}${esc(w.thumb)}">
+<script>location.replace(${JSON.stringify(destino)})</script>
+</head><body><p><a href="${esc(destino)}">Ver el wallpaper en la galería ${esc(p.nombre)}</a></p></body></html>`);
+  }
+}
+
 // Wallpapers (índice): personajes, recién agregados, favoritos y otros fondos
 {
   const catsPj = new Set(PERSONAJES.map((p) => p.categoria));
   const recientes = [...wallpapers].filter((w) => catsPj.has(w.cat)).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "") || b.mtime - a.mtime).slice(0, 12);
   const otros = wallpapers.filter((w) => !catsPj.has(w.cat));
-  const favData = JSON.stringify(wallpapers.map((w) => ({ u: w.url, t: w.thumb, n: w.title, c: w.cat }))).replace(/</g, "\\u003c");
+  const favData = JSON.stringify(wallpapers.map((w) => ({ i: w.id, u: w.url, t: w.thumb, n: w.title, c: w.cat }))).replace(/</g, "\\u003c");
   write("wallpapers/index.html", layout({
     title: "Wallpapers", urlPath: "/wallpapers/",
     description: "Fondos de pantalla en alta calidad para celular y PC: galerías de personajes de anime y videojuegos.",

@@ -6,6 +6,6 @@ credito: "Juandissa"
 creditoEnlace: "https://www.patreon.com/juandissa"
 orden: 21
 estilo: pintado
-fecha: 2026-12-03T20:05
+fecha: 2026-12-03T10:59
 draft: false
 ---

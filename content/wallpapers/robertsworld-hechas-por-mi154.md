@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 140
 estilo: anime
 ambiente: fantasia
-fecha: 2026-12-08T21:16
+fecha: 2026-12-08T09:20
 draft: false
 ---

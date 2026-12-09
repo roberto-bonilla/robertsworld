@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 219
 estilo: pintado
 ambiente: gotico
-fecha: 2026-12-08T23:02:00
+fecha: 2026-12-08T10:41
 draft: false
 ---

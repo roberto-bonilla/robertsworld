@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 247
 estilo: pintado
 ambiente: gotico
-fecha: 2026-12-08T23:00:00
+fecha: 2026-12-08T10:41
 draft: false
 ---

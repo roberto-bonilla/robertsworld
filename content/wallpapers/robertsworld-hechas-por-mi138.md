@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 110
 estilo: anime
 ambiente: otros
-fecha: 2026-12-08T21:00
+fecha: 2026-12-08T09:20
 draft: false
 ---

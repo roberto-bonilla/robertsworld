@@ -904,6 +904,17 @@ html.sx-open { overflow: hidden; }
   .wf-count { margin-left: 0; width: 100%; }
 }
 .lb-x, .lb-nav { z-index: 2; } .lb-x { background: rgb(20 24 40 / .85); }
+/* Compartir wallpapers */
+.share-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; transition: color .15s, border-color .15s; }
+.share-btn svg { width: 18px; height: 18px; }
+.share-btn:hover, .share-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+.lb-share { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .9rem; border-radius: 10px; border: 1px solid #3a4560; background: transparent; color: #e8eefc; font-weight: 700; cursor: pointer; }
+.lb-share:hover, .lb-share[aria-expanded="true"] { border-color: var(--accent); }
+.share-menu { position: fixed; z-index: 320; display: grid; min-width: 170px; padding: .35rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 18px 40px -12px rgb(0 0 0 / .6); }
+.share-menu[hidden] { display: none; }
+.share-menu a, .share-menu button { display: block; width: 100%; padding: .6rem .8rem; border: 0; border-radius: 8px; background: none; color: var(--ink, inherit); font: 600 .92rem/1.2 var(--font); text-align: left; text-decoration: none; cursor: pointer; }
+.share-menu a:hover, .share-menu button:hover, .share-menu a:focus-visible, .share-menu button:focus-visible { background: var(--soft); }
+@media (max-width: 700px) { .lb-share span { display: none; } .lb-share { padding: .55rem .7rem; } }
 /* Wallpapers: personajes a la izquierda, recién agregados a la derecha */
 .wl-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 2.2rem; align-items: start; }
 .wl-layout .pj-grid.big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }

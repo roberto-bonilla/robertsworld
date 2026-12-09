@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 145
 estilo: semirrealista
 ambiente: playa
-fecha: 2026-12-07T23:56
+fecha: 2026-12-07T22:02
 draft: false
 ---

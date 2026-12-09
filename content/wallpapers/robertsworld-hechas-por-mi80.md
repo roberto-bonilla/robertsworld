@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 249
 estilo: pintado
 ambiente: playa
-fecha: 2026-12-07T23:56
+fecha: 2026-12-08T04:32
 draft: false
 ---

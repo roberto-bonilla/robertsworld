@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 115
 estilo: anime
 ambiente: ciudad
-fecha: 2026-12-07T22:11
+fecha: 2026-12-07T21:12
 draft: false
 ---

@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 147
 estilo: semirrealista
 ambiente: selva
-fecha: 2026-12-07T23:54
+fecha: 2026-12-07T21:48
 draft: false
 ---

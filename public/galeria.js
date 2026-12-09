@@ -1,6 +1,7 @@
-// Galerías de Wallpapers: visor a pantalla completa, filtros (estilo / ambiente / formato) y favoritos.
+// Galerías de Wallpapers: visor a pantalla completa, filtros (estilo / ambiente / formato), favoritos y compartir.
 (function () {
   var FAV_KEY = "rw-favoritos";
+  var ICONO_COMPARTIR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
   function favs() { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { return []; } }
   function setFavs(a) { try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch (e) {} }
 
@@ -18,7 +19,7 @@
       var lista = todos.filter(function (w) { return f.indexOf(w.u) > -1; });
       sec.hidden = !lista.length;
       grid.innerHTML = lista.map(function (w) {
-        return '<figure class="wall fav-mini" data-full="' + w.u + '" data-title="' + w.n.replace(/"/g, "&quot;") + '" data-meta="' + w.c + '"><a class="wall-img" href="' + w.u + '" style="--bg:url(\'' + w.t + '\')"><img src="' + w.t + '" alt="' + w.n.replace(/"/g, "&quot;") + '" loading="lazy"></a><figcaption><div><strong>' + w.n + '</strong><small>' + w.c + '</small></div><span class="wall-acts"><button type="button" class="fav-btn" aria-pressed="true" aria-label="Quitar de favoritos">♥</button></span></figcaption></figure>';
+        return '<figure class="wall fav-mini" data-id="' + w.i + '" data-full="' + w.u + '" data-title="' + w.n.replace(/"/g, "&quot;") + '" data-meta="' + w.c + '"><a class="wall-img" href="' + w.u + '" style="--bg:url(\'' + w.t + '\')"><img src="' + w.t + '" alt="' + w.n.replace(/"/g, "&quot;") + '" loading="lazy"></a><figcaption><div><strong>' + w.n + '</strong><small>' + w.c + '</small></div><span class="wall-acts"><button type="button" class="fav-btn" aria-pressed="true" aria-label="Quitar de favoritos">♥</button><button type="button" class="share-btn" aria-label="Compartir" title="Compartir">' + ICONO_COMPARTIR + '</button></span></figcaption></figure>';
       }).join("");
     }
   }
@@ -29,6 +30,50 @@
     if (i > -1) f.splice(i, 1); else f.unshift(u);
     setFavs(f); pintarFavs();
   });
+
+  // ---------- Compartir ----------
+  // En el celular abre el menú del teléfono; en la computadora, un menú con WhatsApp, Facebook, X y copiar enlace.
+  var menu = document.createElement("div"), menuBtn = null;
+  menu.className = "share-menu"; menu.hidden = true; menu.setAttribute("role", "group"); menu.setAttribute("aria-label", "Compartir wallpaper");
+  menu.innerHTML = '<a data-r="wa" target="_blank" rel="noopener">WhatsApp</a><a data-r="fb" target="_blank" rel="noopener">Facebook</a><a data-r="x" target="_blank" rel="noopener">X</a><button type="button">Copiar enlace</button>';
+  document.body.appendChild(menu);
+  var copiar = menu.querySelector("button");
+  function cerrarMenu(foco) { if (menu.hidden) return; menu.hidden = true; if (menuBtn) { menuBtn.setAttribute("aria-expanded", "false"); if (foco) menuBtn.focus(); } }
+  function abrirMenu(btn, url, titulo) {
+    if (!menu.hidden && menuBtn === btn) return cerrarMenu();
+    cerrarMenu(); menuBtn = btn; btn.setAttribute("aria-expanded", "true");
+    var u = encodeURIComponent(url), t = encodeURIComponent(titulo);
+    menu.querySelector('[data-r="wa"]').href = "https://wa.me/?text=" + t + "%20" + u;
+    menu.querySelector('[data-r="fb"]').href = "https://www.facebook.com/sharer/sharer.php?u=" + u;
+    menu.querySelector('[data-r="x"]').href = "https://x.com/intent/post?url=" + u + "&text=" + t;
+    copiar.textContent = "Copiar enlace"; copiar.dataset.url = url;
+    menu.hidden = false;
+    var r = btn.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + "px";
+    menu.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + "px";
+    menu.querySelector("a").focus({ preventScroll: true });
+  }
+  function compartir(fig, btn) {
+    var url = location.origin + "/w/" + fig.dataset.id + "/", titulo = fig.dataset.title || "Wallpaper";
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      navigator.share({ title: titulo, text: titulo, url: url }).catch(function (e) { if (e.name !== "AbortError") abrirMenu(btn, url, titulo); });
+    } else abrirMenu(btn, url, titulo);
+  }
+  copiar.onclick = function () {
+    var url = copiar.dataset.url;
+    function listo() { copiar.textContent = "¡Enlace copiado!"; setTimeout(function () { if (copiar.dataset.url === url) cerrarMenu(true); }, 1200); }
+    function manual() { window.prompt("Copia el enlace:", url); }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(listo, manual); else manual();
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".share-btn");
+    if (b) { e.preventDefault(); compartir(b.closest(".wall"), b); }
+    else if (e.target.closest(".share-menu a")) cerrarMenu();
+    else if (!e.target.closest(".share-menu, .lb-share")) cerrarMenu();
+  });
+  window.addEventListener("scroll", function () { cerrarMenu(); }, { passive: true });
+  // En captura: con el menú abierto, Esc cierra solo el menú y no el visor
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { e.stopPropagation(); cerrarMenu(true); } }, true);
 
   // ---------- Filtros ----------
   document.querySelectorAll(".wall-filters").forEach(function (bar) {
@@ -69,13 +114,14 @@
   lb.innerHTML = '<button type="button" class="lb-x" aria-label="Cerrar (Esc)">✕</button>' +
     '<button type="button" class="lb-nav lb-prev" aria-label="Anterior">‹</button>' +
     '<figure class="lb-fig"><img alt=""><figcaption><div><strong class="lb-t"></strong><small class="lb-m"></small><small class="lb-c"></small></div>' +
-    '<span class="lb-acts"><span class="lb-n"></span><button type="button" class="lb-fav" aria-pressed="false">♥ Favorito</button><a class="button lb-dl" download>Descargar</a></span></figcaption></figure>' +
+    '<span class="lb-acts"><span class="lb-n"></span><button type="button" class="lb-fav" aria-pressed="false">♥ Favorito</button><button type="button" class="lb-share" aria-label="Compartir">' + ICONO_COMPARTIR + '<span>Compartir</span></button><a class="button lb-dl" download>Descargar</a></span></figcaption></figure>' +
     '<button type="button" class="lb-nav lb-next" aria-label="Siguiente">›</button>';
   document.body.appendChild(lb);
   var img = lb.querySelector("img"), lista = [], idx = 0, prevFocus = null;
 
   function visibles(grid) { return Array.prototype.filter.call(grid.querySelectorAll(".wall"), function (f) { return !f.hidden; }); }
   function mostrar(i) {
+    cerrarMenu();
     idx = (i + lista.length) % lista.length;
     var f = lista[idx], d = f.dataset;
     img.src = f.querySelector("img").src; // miniatura primero, luego la completa
@@ -97,7 +143,7 @@
     mostrar(lista.indexOf(fig)); lb.hidden = false; document.documentElement.classList.add("lb-open");
     lb.querySelector(".lb-x").focus();
   }
-  function cerrar() { lb.hidden = true; img.removeAttribute("src"); document.documentElement.classList.remove("lb-open"); if (prevFocus) prevFocus.focus(); }
+  function cerrar() { cerrarMenu(); lb.hidden = true; img.removeAttribute("src"); document.documentElement.classList.remove("lb-open"); if (prevFocus) prevFocus.focus(); }
 
   document.addEventListener("click", function (e) {
     var a = e.target.closest(".wall-grid .wall-img"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -111,6 +157,7 @@
     if (i > -1) f.splice(i, 1); else f.unshift(u);
     setFavs(f); pintarFavs(); this.setAttribute("aria-pressed", i < 0);
   };
+  lb.querySelector(".lb-share").onclick = function () { compartir(lista[idx], this); };
   lb.addEventListener("click", function (e) { if (e.target === lb) cerrar(); });
   document.addEventListener("keydown", function (e) {
     if (lb.hidden) return;
@@ -127,4 +174,19 @@
   });
 
   pintarFavs();
+
+  // ---------- Enlace compartido (#w=id): abre ese wallpaper ----------
+  function abrirCompartido() {
+    var m = /^#w=([a-z0-9-]+)$/.exec(location.hash); if (!m) return;
+    var fig = document.querySelector('.wall-grid .wall[data-id="' + m[1] + '"]');
+    history.replaceState(null, "", location.pathname + location.search);
+    if (!fig) return;
+    if (fig.hidden) { var c = document.querySelector('.wall-filters .chip[data-f="estilo"][data-v="' + fig.dataset.estilo + '"]'); if (c) c.click(); }
+    if (fig.hidden) return;
+    fig.scrollIntoView({ block: "center" }); abrir(fig);
+  }
+  // Nunca antes de aceptar el aviso de edad
+  var raiz = document.documentElement;
+  if (!raiz.classList.contains("gate")) abrirCompartido();
+  else new MutationObserver(function (_, o) { if (!raiz.classList.contains("gate")) { o.disconnect(); abrirCompartido(); } }).observe(raiz, { attributes: true, attributeFilter: ["class"] });
 })();

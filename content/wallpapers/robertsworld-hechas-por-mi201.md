@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 25
 estilo: anime
 ambiente: steampunk
-fecha: 2026-12-08T23:34:00
+fecha: 2026-12-08T10:52
 draft: false
 ---

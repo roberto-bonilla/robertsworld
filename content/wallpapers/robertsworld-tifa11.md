@@ -6,6 +6,6 @@ credito: ""
 creditoEnlace: ""
 orden: 10
 estilo: realista
-fecha: 2026-12-03T23:20
+fecha: 2026-12-03T12:02
 draft: false
 ---

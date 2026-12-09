@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 54
 estilo: anime
 ambiente: gotico
-fecha: 2026-12-08T15:01
+fecha: 2026-12-08T08:14
 draft: false
 ---

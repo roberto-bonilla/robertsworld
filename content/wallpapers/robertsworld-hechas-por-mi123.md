@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 121
 estilo: anime
 ambiente: neon
-fecha: 2026-12-08T18:23
+fecha: 2026-12-08T08:45
 draft: false
 ---

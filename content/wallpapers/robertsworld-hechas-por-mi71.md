@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 16
 estilo: anime
 ambiente: selva
-fecha: 2026-12-07T23:61
+fecha: 2026-12-07T22:04
 draft: false
 ---

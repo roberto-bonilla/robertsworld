@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 142
 estilo: semirrealista
 ambiente: gimnasio
-fecha: 2026-12-07T23:31
+fecha: 2026-12-07T21:30
 draft: false
 ---

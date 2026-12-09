@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 185
 estilo: semirrealista
 ambiente: gotico
-fecha: 2026-12-08T14:00
+fecha: 2026-12-08T08:14
 draft: false
 ---

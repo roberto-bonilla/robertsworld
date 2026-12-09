@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 177
 estilo: semirrealista
 ambiente: neon
-fecha: 2026-12-07T23:53
+fecha: 2026-12-07T21:48
 draft: false
 ---

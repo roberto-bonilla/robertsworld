@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 179
 estilo: semirrealista
 ambiente: ciudad
-fecha: 2026-12-08T16:09
+fecha: 2026-12-08T08:14
 draft: false
 ---

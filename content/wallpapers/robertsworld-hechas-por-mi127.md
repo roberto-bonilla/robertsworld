@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 246
 estilo: pintado
 ambiente: selva
-fecha: 2026-12-08T20:00
+fecha: 2026-12-08T09:01
 draft: false
 ---

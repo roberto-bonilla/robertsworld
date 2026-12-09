@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 144
 estilo: semirrealista
 ambiente: otros
-fecha: 2026-12-08T10:01
+fecha: 2026-12-08T04:32
 draft: false
 ---

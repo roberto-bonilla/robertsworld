@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 77
 estilo: anime
 ambiente: exteriores
-fecha: 2026-12-08T18:16
+fecha: 2026-12-08T08:45
 draft: false
 ---

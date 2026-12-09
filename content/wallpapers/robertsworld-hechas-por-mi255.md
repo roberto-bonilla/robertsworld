@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 238
 estilo: pintado
 ambiente: ciudad
-fecha: 2026-12-09T02:02:00
+fecha: 2026-12-08T20:08
 draft: false
 ---

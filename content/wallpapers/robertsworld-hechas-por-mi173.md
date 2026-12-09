@@ -7,6 +7,6 @@ creditoEnlace: ""
 orden: 170
 estilo: semirrealista
 ambiente: gimnasio
-fecha: 2026-12-08T22:07:00
+fecha: 2026-12-08T09:36
 draft: false
 ---
