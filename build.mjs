@@ -735,6 +735,19 @@ ${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\
     </nav>` : ""}
   </footer>
 </article>
+${on(DP.comentarios) ? `<section class="comentarios" id="comentarios" data-post="${esc(p.slug)}" hidden>
+  <h2 class="rule-title">Comentarios<span class="cm-n"></span></h2>
+  <p class="cm-vacio">Todavía no hay comentarios. ¡Escribe el primero!</p>
+  <ol class="cm-lista"></ol>
+  <form class="cm-form">
+    <label>Nombre<input name="nombre" required minlength="2" maxlength="40" autocomplete="nickname"></label>
+    <label>Comentario<textarea name="texto" required minlength="2" maxlength="2000" rows="4"></textarea></label>
+    <label class="cm-trampa" aria-hidden="true">No llenes este campo<input name="sitio" tabindex="-1" autocomplete="off"></label>
+    <div class="cm-pie"><button class="button" type="submit">Enviar comentario</button><small>Tu nombre y tu comentario serán públicos cuando se aprueben.</small></div>
+    <p class="cm-aviso" role="status"></p>
+  </form>
+</section>
+<script src="/comentarios.js" defer></script>` : ""}
 ${(() => {
   if (!on(DP.relacionados)) return "";
   const more = rel.length ? rel : posts.filter((o) => o !== p).slice(0, num(DP.cantidadRelacionados, 1, 9) || 3);
@@ -742,6 +755,9 @@ ${(() => {
 })()}`;
   write(p.url + "index.html", layout({ title: p.title, description: p.description, body: (DP.progreso === false ? "" : `<div class="read-progress" aria-hidden="true"><span></span></div>`) + body, urlPath: p.url, type: "article", image: p.cover, head }));
 });
+
+// Artículos que aceptan comentarios (lo consulta functions/api/comentarios.js)
+write("comentarios.json", JSON.stringify(on(DP.comentarios) ? Object.fromEntries(posts.map((p) => [p.slug, p.title])) : {}));
 
 // Todos los artículos (archivo con buscador)
 write("articulos/index.html", layout({

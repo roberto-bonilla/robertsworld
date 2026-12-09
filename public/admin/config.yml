@@ -536,6 +536,7 @@ collections:
               - { label: Mostrar los temas (etiquetas), name: temas, widget: boolean, default: true }
               - { label: Mostrar los botones para compartir, name: compartir, widget: boolean, default: true }
               - { label: Mostrar «Anterior / Siguiente», name: navegacion, widget: boolean, default: true }
+              - { label: Permitir comentarios, name: comentarios, widget: boolean, default: true, hint: "Cada comentario espera tu aprobación; el aviso te llega por correo." }
               - { label: Mostrar artículos relacionados, name: relacionados, widget: boolean, default: true }
               - { label: Título de los relacionados, name: tituloRelacionados, widget: string, required: false, hint: "Vacío = «También te puede interesar»." }
               - { label: Cuántos relacionados, name: cantidadRelacionados, widget: number, value_type: int, min: 1, max: 9, default: 3, required: false }

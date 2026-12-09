@@ -118,6 +118,15 @@ Abre `site.config.json` y cambia `"url"` por la dirección real de tu blog (sirv
 ### 4. Publicar artículos nuevos
 Cada vez que subas o edites un archivo en GitHub (puedes hacerlo directo desde la web con **Add file → Create new file** dentro de `content/posts/`), Cloudflare vuelve a publicar el blog automáticamente.
 
+### Comentarios en los artículos
+Los comentarios se guardan en una base de datos D1 de Cloudflare y cada uno espera tu aprobación. El aviso llega por correo con Resend (gratis).
+La sección aparece sola cuando el proyecto de Pages tiene estas tres cosas en **Settings** (Production):
+- **Bindings → D1 database**: nombre de variable `DB`, conectada a una base nueva (por ejemplo `robertsworld-comentarios`). La tabla se crea sola.
+- **Variables and Secrets → Secret** `RESEND_API_KEY`: la clave de <https://resend.com> (nunca la pongas en el repositorio).
+- **Variables and Secrets → Secret** `AVISO_CORREO`: el correo donde quieres los avisos. Debe ser el mismo con el que creaste la cuenta de Resend.
+
+Después de agregarlas hay que volver a publicar (**Deployments → Retry deployment**). Para apagar los comentarios: panel → Diseño → artículos → «Permitir comentarios».
+
 ### Dominio propio (opcional)
 Compra un dominio (por ejemplo `robertsworld.com`, unos $10–12 al año) y conéctalo en Cloudflare en **Custom domains**. El certificado HTTPS es gratis.
 
