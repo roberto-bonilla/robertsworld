@@ -5,6 +5,12 @@
   function favs() { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { return []; } }
   function setFavs(a) { try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch (e) {} }
 
+  // ---------- Fondo difuminado ----------
+  // Se pone cuando la miniatura ya cargó: si va en el HTML, el navegador descarga todas las miniaturas de golpe.
+  function fondo(im) { var a = im.closest && im.closest(".wall-img"); if (a && im.naturalWidth) a.style.setProperty("--bg", 'url("' + im.src + '")'); }
+  document.addEventListener("load", function (e) { if (e.target.tagName === "IMG") fondo(e.target); }, true);
+  document.querySelectorAll(".wall-img img").forEach(function (im) { if (im.complete) fondo(im); });
+
   // ---------- Favoritos ----------
   function pintarFavs() {
     var f = favs();
@@ -19,7 +25,7 @@
       var lista = todos.filter(function (w) { return f.indexOf(w.u) > -1; });
       sec.hidden = !lista.length;
       grid.innerHTML = lista.map(function (w) {
-        return '<figure class="wall fav-mini" data-id="' + w.i + '" data-full="' + w.u + '" data-title="' + w.n.replace(/"/g, "&quot;") + '" data-meta="' + w.c + '"><a class="wall-img" href="' + w.u + '" style="--bg:url(\'' + w.t + '\')"><img src="' + w.t + '" alt="' + w.n.replace(/"/g, "&quot;") + '" loading="lazy"></a><figcaption><div><strong>' + w.n + '</strong><small>' + w.c + '</small></div><span class="wall-acts"><button type="button" class="fav-btn" aria-pressed="true" aria-label="Quitar de favoritos">♥</button><button type="button" class="share-btn" aria-label="Compartir" title="Compartir">' + ICONO_COMPARTIR + '</button></span></figcaption></figure>';
+        return '<figure class="wall fav-mini" data-id="' + w.i + '" data-full="' + w.u + '" data-title="' + w.n.replace(/"/g, "&quot;") + '" data-meta="' + w.c + '"><a class="wall-img" href="' + w.u + '"><img src="' + w.t + '" alt="' + w.n.replace(/"/g, "&quot;") + '" loading="lazy"></a><figcaption><div><strong>' + w.n + '</strong><small>' + w.c + '</small></div><span class="wall-acts"><button type="button" class="fav-btn" aria-pressed="true" aria-label="Quitar de favoritos">♥</button><button type="button" class="share-btn" aria-label="Compartir" title="Compartir">' + ICONO_COMPARTIR + '</button></span></figcaption></figure>';
       }).join("");
     }
   }
@@ -76,9 +82,24 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { e.stopPropagation(); cerrarMenu(true); } }, true);
 
   // ---------- Filtros ----------
+  // La selección queda en la dirección (para compartirla) y guardada en el navegador (para la próxima visita).
+  var FILTROS = ["estilo", "ambiente", "formato"], FIL_KEY = "rw-filtros:" + location.pathname;
+  function filtrosIniciales() {
+    var q = new URLSearchParams(location.search), o = {}, hay = false;
+    FILTROS.forEach(function (k) { if (q.get(k)) { o[k] = q.get(k); hay = true; } });
+    if (hay) return o;
+    try { return JSON.parse(localStorage.getItem(FIL_KEY)) || {}; } catch (e) { return {}; }
+  }
   document.querySelectorAll(".wall-filters").forEach(function (bar) {
     var grid = bar.nextElementSibling, sel = { estilo: "*", ambiente: "*", formato: "*" }, count = bar.querySelector(".wf-count");
     bar.querySelectorAll('.chip[aria-pressed="true"]').forEach(function (c) { sel[c.dataset.f] = c.dataset.v; });
+    function pintar() { bar.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", sel[c.dataset.f] === c.dataset.v); }); }
+    function enDireccion() {
+      var q = new URLSearchParams(location.search);
+      FILTROS.forEach(function (k) { if (sel[k] === "*") q.delete(k); else q.set(k, sel[k]); });
+      q = q.toString();
+      history.replaceState(history.state, "", location.pathname + (q ? "?" + q : "") + location.hash);
+    }
     function aplicar() {
       var n = 0;
       grid.querySelectorAll(".wall").forEach(function (fig) {
@@ -101,11 +122,19 @@
       var c = e.target.closest(".chip"); if (!c) return;
       sel[c.dataset.f] = c.dataset.v;
       // Al cambiar de estilo, las subcategorías (ambientes) vuelven a «Todos»
-      if (c.dataset.f === "estilo") { sel.ambiente = "*"; bar.querySelectorAll('.chip[data-f="ambiente"]').forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.v === "*"); }); }
-      bar.querySelectorAll('.chip[data-f="' + c.dataset.f + '"]').forEach(function (x) { x.setAttribute("aria-pressed", x === c); });
-      aplicar();
+      if (c.dataset.f === "estilo") sel.ambiente = "*";
+      pintar(); aplicar(); enDireccion();
+      try { localStorage.setItem(FIL_KEY, JSON.stringify(sel)); } catch (err) {}
     });
-    aplicar();
+    // Enlace compartido: ajusta los filtros para que se vea esa imagen, sin cambiar los guardados
+    bar.addEventListener("rw-ver", function (e) {
+      if (sel.estilo !== "*") sel.estilo = e.detail.dataset.estilo;
+      sel.ambiente = sel.formato = "*";
+      pintar(); aplicar(); enDireccion();
+    });
+    var ini = filtrosIniciales(), cambio = false;
+    bar.querySelectorAll(".chip").forEach(function (c) { if (ini[c.dataset.f] === c.dataset.v && sel[c.dataset.f] !== c.dataset.v) { sel[c.dataset.f] = c.dataset.v; cambio = true; } });
+    pintar(); aplicar(); if (cambio) enDireccion();
   });
 
   // ---------- Visor ----------
@@ -120,12 +149,18 @@
   var img = lb.querySelector("img"), lista = [], idx = 0, prevFocus = null;
 
   function visibles(grid) { return Array.prototype.filter.call(grid.querySelectorAll(".wall"), function (f) { return !f.hidden; }); }
+  // Deja lista la imagen que sigue (según hacia dónde se va), salvo con el ahorro de datos activado
+  function precargar(paso) {
+    if (lista.length < 2 || (navigator.connection && navigator.connection.saveData)) return;
+    new Image().src = lista[(idx + paso + lista.length) % lista.length].dataset.full;
+  }
   function mostrar(i) {
     cerrarMenu();
+    var paso = i < idx && !lb.hidden ? -1 : 1;
     idx = (i + lista.length) % lista.length;
     var f = lista[idx], d = f.dataset;
     img.src = f.querySelector("img").src; // miniatura primero, luego la completa
-    var full = new Image(); full.onload = function () { if (lista[idx] === f) img.src = d.full; }; full.src = d.full;
+    var full = new Image(); full.onload = function () { if (lista[idx] === f && !lb.hidden) { img.src = d.full; precargar(paso); } }; full.src = d.full;
     img.alt = d.title || "";
     lb.querySelector(".lb-t").textContent = f.closest(".sin-titulos") ? "" : (d.title || ""); // el alt se mantiene
     lb.querySelector(".lb-m").textContent = d.meta || "";
@@ -137,13 +172,24 @@
     var on = favs().indexOf(d.full) > -1;
     lb.querySelector(".lb-fav").setAttribute("aria-pressed", on);
     lb.querySelectorAll(".lb-nav").forEach(function (b) { b.hidden = lista.length < 2; });
+    if (history.state && history.state.rwVisor) history.replaceState({ rwVisor: d.id }, "");
   }
+  // El visor ocupa un paso del historial: el botón Atrás del celular lo cierra en vez de salir de la galería
   function abrir(fig) {
+    if (!(history.state && history.state.rwVisor)) history.pushState({ rwVisor: fig.dataset.id }, "");
     lista = visibles(fig.closest(".wall-grid")); prevFocus = document.activeElement;
-    mostrar(lista.indexOf(fig)); lb.hidden = false; document.documentElement.classList.add("lb-open");
+    lb.hidden = false; idx = 0; mostrar(lista.indexOf(fig)); document.documentElement.classList.add("lb-open");
     lb.querySelector(".lb-x").focus();
   }
-  function cerrar() { cerrarMenu(); lb.hidden = true; img.removeAttribute("src"); document.documentElement.classList.remove("lb-open"); if (prevFocus) prevFocus.focus(); }
+  function cerrar() { if (history.state && history.state.rwVisor) history.back(); else ocultar(); }
+  function ocultar() { if (lb.hidden) return; cerrarMenu(); lb.hidden = true; img.removeAttribute("src"); document.documentElement.classList.remove("lb-open"); if (prevFocus) prevFocus.focus({ preventScroll: true }); }
+  // Al recargar o ir Adelante con el visor en el historial, se vuelve a abrir esa imagen
+  function segunHistorial() {
+    var id = history.state && history.state.rwVisor;
+    if (!id) return ocultar();
+    var fig = Array.prototype.find.call(document.querySelectorAll(".wall-grid .wall"), function (f) { return f.dataset.id === id && !f.hidden; });
+    if (fig) abrir(fig); else { history.replaceState(null, ""); ocultar(); }
+  }
 
   document.addEventListener("click", function (e) {
     var a = e.target.closest(".wall-grid .wall-img"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -181,12 +227,13 @@
     var fig = document.querySelector('.wall-grid .wall[data-id="' + m[1] + '"]');
     history.replaceState(null, "", location.pathname + location.search);
     if (!fig) return;
-    if (fig.hidden) { var c = document.querySelector('.wall-filters .chip[data-f="estilo"][data-v="' + fig.dataset.estilo + '"]'); if (c) c.click(); }
+    if (fig.hidden) { var bar = document.querySelector(".wall-filters"); if (bar) bar.dispatchEvent(new CustomEvent("rw-ver", { detail: fig })); }
     if (fig.hidden) return;
     fig.scrollIntoView({ block: "center" }); abrir(fig);
   }
   // Nunca antes de aceptar el aviso de edad
   var raiz = document.documentElement;
-  if (!raiz.classList.contains("gate")) abrirCompartido();
-  else new MutationObserver(function (_, o) { if (!raiz.classList.contains("gate")) { o.disconnect(); abrirCompartido(); } }).observe(raiz, { attributes: true, attributeFilter: ["class"] });
+  function iniciar() { if (history.state && history.state.rwVisor && !location.hash) segunHistorial(); else abrirCompartido(); window.addEventListener("popstate", segunHistorial); }
+  if (!raiz.classList.contains("gate")) iniciar();
+  else new MutationObserver(function (_, o) { if (!raiz.classList.contains("gate")) { o.disconnect(); iniciar(); } }).observe(raiz, { attributes: true, attributeFilter: ["class"] });
 })();
