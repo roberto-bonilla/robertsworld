@@ -49,11 +49,11 @@
       "fecha": "2027-01-22",
       "plataforma": "Cines",
       "poster": "/images/proximamente/imposters.webp",
-      "descripcion": "",
-      "resena": "",
-      "resenaOrigen": "wikipedia",
+      "descripcion": "Una madre recupera a su bebé secuestrado, pero su esposo sospecha que el niño que volvió no es su hijo.",
+      "resena": "El bebé de Marie y Paul desaparece, y ella encuentra una forma de traerlo de vuelta. El problema empieza después: Paul está cada vez más convencido de que el niño que regresó a casa no es su hijo.\n\nCon esa idea, tan simple como inquietante, debuta como director Caleb Phillips, que también escribió el guion. La protagonizan Jessica Rothe, a quien muchos recordarán por Feliz día de tu muerte, Charlie Barnett y Yul Vazquez. Mezcla ciencia ficción y terror, y se presentó en el festival SXSW en marzo de 2026.\n\nEs una producción pequeña, de 103 minutos, de esas que dependen más de la duda que de los efectos. Si te gustan las historias donde no sabes a quién creerle, vale la pena tenerla en el radar.",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "resenaFecha": "2026-12-09"
     },
     {
       "titulo": "Imaginal Disk",
@@ -76,6 +76,16 @@
       "resenaFecha": "2026-12-07",
       "enlace": "",
       "auto": true
+    },
+    {
+      "titulo": "Narnia: The Magician's Nephew",
+      "fecha": "2027-02-12",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/narnia-the-magicians-nephew.webp",
+      "descripcion": "Greta Gerwig cuenta el origen de Narnia, con Meryl Streep como la voz de Aslan. Llega a Netflix el 2 de abril.",
+      "enlace": "",
+      "resena": "Antes del ropero y de los hermanos Pevensie hubo otra historia: la de cómo nació Narnia. Greta Gerwig, la directora de Barbie, adapta El sobrino del mago, el sexto libro que publicó C. S. Lewis, aunque es el primero en el orden de la historia.\n\nDigory y Polly, dos niños interpretados por David McKenna y Beatrice Campbell, terminan viajando entre mundos por culpa del tío Andrew (Daniel Craig). En el camino se cruzan con Jadis, la futura Bruja Blanca, a quien da vida Emma Mackey. Carey Mulligan es la madre de Digory y Meryl Streep interpreta a Aslan.\n\nTambién es una apuesta especial para Netflix: será su primer estreno amplio en cines de todo el mundo, y pasará por la gran pantalla antes de llegar a la plataforma el 2 de abril. Si creciste con estos libros, es una de las citas del año.",
+      "resenaFecha": "2026-12-09"
     },
     {
       "titulo": "Sonic the Hedgehog 4",
@@ -163,7 +173,7 @@
       "titulo": "Man of Tomorrow",
       "fecha": "2027-07-09",
       "plataforma": "Cines",
-      "poster": "",
+      "poster": "/images/proximamente/man-of-tomorrow.webp",
       "descripcion": "La continuación del Superman de James Gunn, dentro del nuevo universo de DC.",
       "enlace": "",
       "resena": "La continuación del Superman de James Gunn, que volvió a escribir y dirigir. David Corenswet regresa como el Hombre de Acero y Nicholas Hoult como Lex Luthor, en una historia en la que, según se anunció, los dos enemigos tendrán que unir fuerzas contra una amenaza mayor: Brainiac.\n\nEs la pieza clave del nuevo universo de DC que Gunn construye junto a Peter Safran. Superman (2025) recuperó el tono optimista y colorido del personaje, y esta secuela tiene que demostrar que ese universo puede crecer.\n\nSuperman y Lex Luthor obligados a trabajar juntos es una de las ideas más interesantes de los cómics, y Hoult fue de lo mejor de la primera película. Hay buenas razones para tenerle fe.",
@@ -204,6 +214,16 @@
       "resenaFecha": "2026-12-07"
     },
     {
+      "titulo": "Quiztopia",
+      "fecha": "2026-12-17",
+      "plataforma": "Netflix",
+      "poster": "/images/proximamente-series/quiztopia.webp",
+      "descripcion": "Un concurso de televisión gobierna Japón: si ganas, te cumplen cualquier deseo; si pierdes, pagas muy caro.",
+      "enlace": "",
+      "resena": "En este Japón alternativo, el programa más visto del país es un concurso de preguntas respaldado por el gobierno. Quien gana puede pedir el deseo que quiera. Quien pierde termina en trabajos forzados, o algo peor.\n\nAdapta en imagen real el manga Kokumin Quiz, de 1993, que nunca había tenido versión en anime ni con actores. Takayuki Yamada interpreta a KK, el presentador estrella, y Riko Ishida a Marii, una joven misteriosa que quiere matarlo. Son ocho episodios dirigidos por Teruyuki Yoshida.\n\nUna sátira de la televisión y del poder escrita hace más de treinta años, que hoy suena muy actual. Si te gustaron Alice in Borderland o El juego del calamar, apúntala.",
+      "resenaFecha": "2026-12-09"
+    },
+    {
       "titulo": "The Twin",
       "fecha": "2027-01-01",
       "plataforma": "Netflix",
@@ -212,6 +232,16 @@
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "Jamie Dornan interpreta a dos gemelos idénticos en un thriller de identidades cruzadas en las Tierras Altas de Escocia. Uno de los hermanos desaparece, el otro ocupa su lugar y, a partir de ahí, cada mentira lleva a otra peor.\n\nLos thrillers británicos de Netflix suelen ser de los que se ven en un fin de semana, y este tiene todo para engancharte: paisajes fríos y aislados, secretos familiares y un actor que ya demostró en The Fall que sabe ser inquietante.\n\nLlega el primer día de 2027, ideal para empezar el año con una maratón de misterio.",
       "resenaFecha": "2026-12-07"
+    },
+    {
+      "titulo": "Criminal",
+      "fecha": "2027-01-13",
+      "plataforma": "Prime Video",
+      "poster": "/images/proximamente-series/criminal.webp",
+      "descripcion": "El cómic negro de Ed Brubaker y Sean Phillips llega a la tele, con Charlie Hunnam y Emilia Clarke.",
+      "enlace": "",
+      "resena": "Criminal es uno de los grandes cómics policiales de este siglo, y por fin tiene serie. La creó el propio Ed Brubaker, guionista del cómic, así que la historia está en buenas manos.\n\nSigue a varias generaciones de familias de delincuentes y los asesinatos que conectan su pasado. Charlie Hunnam es Leo Patterson, un genio de los robos que se niega a usar armas o violencia. Lo acompañan Emilia Clarke, Adria Arjona, Luke Evans y Richard Jenkins.\n\nLlega en dos partes de cuatro episodios: Coward, el 13 de enero, y Lawless, el 27. Perfecta para quien disfruta del cine negro, los golpes bien planeados y los personajes con mala suerte.",
+      "resenaFecha": "2026-12-09"
     },
     {
       "titulo": "3 Body Problem, temporada 2",
@@ -244,6 +274,16 @@
       "resenaFecha": "2026-12-07"
     },
     {
+      "titulo": "Bloodaxe",
+      "fecha": "2027-01-20",
+      "plataforma": "Prime Video",
+      "poster": "/images/proximamente-series/bloodaxe.webp",
+      "descripcion": "El creador de Vikings vuelve al mundo nórdico con la historia de Erik Hacha Sangrienta.",
+      "enlace": "",
+      "resena": "Michael Hirst, el creador de Vikings, regresa a su terreno favorito, esta vez junto a su hijo Horatio. La serie cuenta cómo el guerrero Erik Hacha Sangrienta lucha por el trono de Noruega en el siglo X.\n\nXavier Molyneux interpreta a Erik y Jessica Madsen a Gunnhild, su esposa, conocida como la Madre de Reyes. Alrededor hay hermanos que también quieren la corona, un poeta que busca vengar a su familia y una guerrera con visiones del futuro.\n\nLos ocho episodios llegan el mismo día, y Prime Video la renovó para una segunda temporada antes del estreno. Si extrañas Vikings, esta es la heredera más directa.",
+      "resenaFecha": "2026-12-09"
+    },
+    {
       "titulo": "Neuromancer",
       "fecha": "2027-01-22",
       "plataforma": "Apple TV",
@@ -252,6 +292,16 @@
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "La novela de William Gibson de 1984 inventó el cyberpunk: hackers que se conectan a la red con el cerebro, inteligencias artificiales que conspiran, megacorporaciones y ciudades llenas de neón. Sin ella no existirían Matrix, Ghost in the Shell ni Cyberpunk 2077. Cuarenta años después, por fin llega a la pantalla.\n\nApple TV la adapta en diez episodios, con Callum Turner como Case, el hacker caído en desgracia al que contratan para un último trabajo imposible, y Mark Strong en el elenco. Es una historia de golpes, traiciones e inteligencias artificiales que, vista hoy, parece más actual que nunca.\n\nAdaptar Neuromancer fue durante décadas un proyecto maldito que nadie pudo concretar. Si Apple lo logra, puede ser la serie de ciencia ficción del año.",
       "resenaFecha": "2026-12-07"
+    },
+    {
+      "titulo": "Oswald",
+      "fecha": "2027-02-17",
+      "plataforma": "Disney+",
+      "poster": "/images/proximamente-series/oswald.webp",
+      "descripcion": "El conejo que Walt Disney creó antes que a Mickey vuelve en una miniserie de Jon Favreau.",
+      "enlace": "",
+      "resena": "Antes de Mickey Mouse existió Oswald, el conejo afortunado, que debutó en 1927. Jon Favreau, el creador de The Mandalorian, lo trae de vuelta justo para su centenario.\n\nLa idea tiene mucho encanto: tras años encerrado, un terremoto lo libera y el personaje tiene que adaptarse al mundo moderno con la ayuda de un grupo de chicos. Mezcla actores reales con animación 2D hecha a mano, y en el elenco están Ravi Cabot-Conyers, Kathryn Hahn y Steve Martin.\n\nSon solo tres episodios, así que se ve como una película larga. Un plan ideal para la familia y para quienes aman la historia de la animación.",
+      "resenaFecha": "2026-12-09"
     },
     {
       "titulo": "Presumed Innocent, temporada 2",
@@ -264,6 +314,16 @@
       "resenaFecha": "2026-12-07"
     },
     {
+      "titulo": "The Walking Dead: Daryl Dixon, temporada 4",
+      "fecha": "2027-02-21",
+      "plataforma": "AMC / AMC+",
+      "poster": "/images/proximamente-series/the-walking-dead-daryl-dixon-temporada-4.webp",
+      "descripcion": "La última temporada de Daryl y Carol, todavía en España y buscando cómo volver a casa.",
+      "enlace": "",
+      "resena": "Llega el final del viaje europeo de Daryl Dixon. La cuarta temporada es la última, y encuentra a Daryl (Norman Reedus) y Carol (Melissa McBride) en España, con un futuro cada vez más incierto.\n\nLa novedad del elenco es Jimmy Smits, que interpreta al capitán Alejandro Perkins, un antiguo oficial militar estadounidense. AMC todavía no ha contado qué lo une con los protagonistas.\n\nDaryl y Carol son el corazón de The Walking Dead desde 2010, y esta despedida promete ser emotiva para quienes los han seguido todos estos años.",
+      "resenaFecha": "2026-12-09"
+    },
+    {
       "titulo": "Sonnental",
       "fecha": "2027-03",
       "plataforma": "HBO Max",
@@ -272,6 +332,26 @@
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "Los creadores de Dark, Baran bo Odar y Jantje Friese, vuelven con una serie alemana de misterio, ahora para HBO Max. Una perfiladora criminal regresa a su pueblo natal, un lugar tranquilo en los Alpes, para investigar una serie de asesinatos macabros, y descubre que el pasado de ese pueblo, y el suyo, esconde más de lo que parece.\n\nLa protagoniza Lisa Vicari, a quien los fans de Dark recordarán como Martha. Con este equipo, se puede esperar una atmósfera densa, un misterio con muchas capas y un pueblo donde todos tienen algo que ocultar.\n\nDark fue una de las mejores series de ciencia ficción de su época. Si Sonnental tiene la mitad de su ambición, merece toda la atención.",
       "resenaFecha": "2026-12-07"
+    },
+    {
+      "titulo": "Star Trek: Starfleet Academy, temporada 2",
+      "fecha": "2027-03",
+      "plataforma": "Paramount+",
+      "poster": "/images/proximamente-series/star-trek-starfleet-academy-temporada-2.webp",
+      "descripcion": "Los cadetes de la Flota Estelar vuelven para su segunda y última temporada, con Holly Hunter.",
+      "enlace": "",
+      "resena": "En el siglo XXXII, la Academia de la Flota Estelar recibe a su primera generación de cadetes en más de cien años. La segunda temporada, de diez episodios, será también la última.\n\nHolly Hunter encabeza el elenco, acompañada por Sandro Rosta, Kerrice Brooks y Robert Picardo, que retoma al Doctor de Star Trek: Voyager. Como invitados estarán Bill Nighy y Rosemarie DeWitt.\n\nSe espera para marzo, aunque falta confirmar el día. Es una buena puerta de entrada a Star Trek para quienes nunca han visto la saga, y una despedida para quienes ya se encariñaron con estos cadetes.",
+      "resenaFecha": "2026-12-09"
+    },
+    {
+      "titulo": "Vought Rising",
+      "fecha": "2027-03-03",
+      "plataforma": "Prime Video",
+      "poster": "/images/proximamente-series/vought-rising.webp",
+      "descripcion": "La precuela de The Boys: el origen de Vought en los años cincuenta, con Soldier Boy y Stormfront.",
+      "enlace": "",
+      "resena": "The Boys terminó, pero su mundo sigue. Esta precuela viaja a los años cincuenta para contar el origen de Vought, la empresa que convirtió a los superhéroes en un negocio, con un retorcido misterio de asesinatos como hilo conductor.\n\nJensen Ackles vuelve como Soldier Boy y Aya Cash como Clara Vought, a quien conocimos como Stormfront. También regresa Mason Dye como Bombsight, y se suman Will Hochman, KiKi Layne y Elizabeth Posey. El responsable de la serie es Paul Grellong.\n\nEl tráiler y la fecha se presentaron el 5 de diciembre en la CCXP de Brasil. Si te gusta la sátira sangrienta de la serie original, aquí hay más, ahora con estética de época. Es solo para adultos.",
+      "resenaFecha": "2026-12-09"
     },
     {
       "titulo": "Silo, temporada 4",
@@ -297,6 +377,17 @@
       "resenaFecha": "2026-12-07"
     },
     {
+      "titulo": "Batman: Knightfall, parte 2: Knightquest",
+      "tipo": "Película",
+      "fecha": "2026-12-15",
+      "plataforma": "Digital y Blu-ray",
+      "poster": "/images/proximamente-caricaturas/batman-knightfall-parte-2-knightquest.webp",
+      "descripcion": "Bane dejó a Batman fuera de combate y Gotham necesita otro murciélago. Segunda parte de la trilogía animada.",
+      "enlace": "",
+      "resena": "La trilogía animada que adapta uno de los cómics más famosos de Batman llega a su parte central. Bane dejó a Bruce Wayne sin poder caminar, y alguien tiene que ponerse la capa para defender Gotham.\n\nAhí entra Jean-Paul Valley, conocido como Azrael, con la voz de Pablo Schreiber. Anson Mount vuelve como Bruce Wayne y Michael Mando como Bane, otra vez bajo la dirección de Jeff Wamester.\n\nConviene ver antes la primera parte, que salió en agosto. La tercera, que cierra la historia, está prevista para 2027. Es animación para adultos, pensada para quienes crecieron con los cómics de los noventa.",
+      "resenaFecha": "2026-12-09"
+    },
+    {
       "titulo": "Ted: The Animated Series",
       "tipo": "Serie",
       "fecha": "2026-12-17",
@@ -310,7 +401,7 @@
     {
       "titulo": "Your Friendly Neighborhood Spider-Man, temporada 2",
       "tipo": "Serie",
-      "fecha": "2027-01",
+      "fecha": "2027-01-13",
       "plataforma": "Disney+",
       "poster": "/images/proximamente-caricaturas/your-friendly-neighborhood-spider-man-temporada-2.webp",
       "descripcion": "Peter Parker vuelve a sus inicios como Spider-Man en la serie animada de Marvel, con un estilo inspirado en los cómics clásicos de los sesenta.",
@@ -399,6 +490,17 @@
       "auto": true
     },
     {
+      "titulo": "The Mighty Nein, temporada 2",
+      "tipo": "Serie",
+      "fecha": "2027-03-24",
+      "plataforma": "Prime Video",
+      "poster": "/images/proximamente-caricaturas/the-mighty-nein-temporada-2.webp",
+      "descripcion": "El grupo de inadaptados de Critical Role se hace a la mar en una aventura de piratas.",
+      "enlace": "",
+      "resena": "La serie nació de una partida de Dungeons & Dragons: es la segunda campaña de Critical Role convertida en animación para adultos. Ocurre veinte años después de La leyenda de Vox Machina, pero se puede ver por separado.\n\nLos protagonistas son un grupo de inadaptados atrapados entre dos potencias al borde de la guerra. En esta temporada la aventura se va a alta mar, con un viaje de piratas. La produce Titmouse, el mismo estudio de Vox Machina.\n\nLos ocho episodios llegan el mismo día, perfectos para un maratón. Si te gusta la fantasía con humor negro y personajes con pasado, es de lo mejor que tiene Prime Video.",
+      "resenaFecha": "2026-12-09"
+    },
+    {
       "titulo": "Not Alone",
       "fecha": "2027-04-16",
       "plataforma": "Cines",
@@ -467,6 +569,17 @@
       "resenaFecha": "2026-12-07",
       "enlace": "",
       "auto": true
+    },
+    {
+      "titulo": "The Bluey Movie",
+      "tipo": "Película",
+      "fecha": "2027-08-06",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente-caricaturas/the-bluey-movie.webp",
+      "descripcion": "La familia Heeler salta al cine, escrita y dirigida por Joe Brumm, el creador de la serie.",
+      "enlace": "",
+      "resena": "Bluey, la perrita australiana que conquistó a niños y padres por igual, llega a la pantalla grande. La escribe y dirige Joe Brumm, el creador de la serie, lo que es muy buena señal.\n\nLa historia sigue a la familia Heeler en un día lleno de acción que trae una gran sorpresa. Melanie Zanetti y David McCormack vuelven como Chilli y Bandit, los papás. El cambio más visible es la animación, que pasa del 2D de la tele al 3D.\n\nLa idea de hacer una película surgió después de The Sign, el episodio especial más largo de la serie. Lleva pañuelos: Bluey tiene fama de hacer llorar a los adultos.",
+      "resenaFecha": "2026-12-09"
     }
   ]
 }
