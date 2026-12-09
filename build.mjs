@@ -1076,7 +1076,7 @@ for (const p of PERSONAJES) {
   }));
 }
 
-// Compartir: /w/<id>/ le da a WhatsApp, Facebook, etc. la vista previa de ese wallpaper y lleva a la persona
+// Compartir: /w/<id>/ muestra en WhatsApp, Facebook, etc. el logo del sitio (no la imagen, por el aviso de edad) y lleva a la persona
 // a su galería con el visor abierto (después del aviso de edad, si todavía no lo aceptó).
 {
   const vistos = new Set();
@@ -1094,9 +1094,9 @@ for (const p of PERSONAJES) {
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(w.title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${baseUrl}${esc(w.thumb)}">
-<meta property="og:image:alt" content="${esc(w.title)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${baseUrl}${esc(w.thumb)}">
+<meta property="og:image" content="${baseUrl}/og-default.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de ${esc(site.title)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${baseUrl}/og-default.jpg">
 <script>location.replace(${JSON.stringify(destino)})</script>
 </head><body><p><a href="${esc(destino)}">Ver el wallpaper en la galería ${esc(p.nombre)}</a></p></body></html>`);
   }
