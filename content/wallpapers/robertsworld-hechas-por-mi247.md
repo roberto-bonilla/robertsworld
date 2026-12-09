@@ -1,5 +1,5 @@
 ---
-title: "Pelirroja de coleta sentada en la cama en body de encaje negro con la mano en la pared"
+title: "Pelirroja de coleta en body de encaje negro sobre la cama con una cámara y una lámpara en el mueble"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi247.webp
 credito: "RBonillaF"

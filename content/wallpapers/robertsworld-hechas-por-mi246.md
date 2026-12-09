@@ -1,5 +1,5 @@
 ---
-title: "Pelirroja en body de encaje negro de rodillas frente a dos lámparas encendidas"
+title: "Pelirroja en body negro sentada en la cama con la mano en la pared junto a un cuadro de atardecer"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi246.webp
 credito: "RBonillaF"

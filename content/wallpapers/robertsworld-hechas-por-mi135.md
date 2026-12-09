@@ -6,7 +6,7 @@ credito: "RBonillaF"
 creditoEnlace: ""
 orden: 43
 estilo: anime
-ambiente: ciudad
+ambiente: neon
 fecha: 2026-12-08T09:01
 draft: false
 ---

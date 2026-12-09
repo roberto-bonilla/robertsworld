@@ -1,5 +1,5 @@
 ---
-title: "Pelirroja de coleta en body negro de espaldas sobre la cama con la ciudad iluminada detrás"
+title: "Pelirroja en body negro liso de rodillas en la cama con la mano en el marco de la ventana"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi252.webp
 credito: "RBonillaF"

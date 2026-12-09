@@ -1,5 +1,5 @@
 ---
-title: "Pelirroja sentada en la cama en sujetador y tanga de encaje negro con rascacielos de noche"
+title: "Pelirroja sentada en la cama con corsé de encaje negro cubriéndose con el brazo frente a la ciudad"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi242.webp
 credito: "RBonillaF"

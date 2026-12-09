@@ -1,5 +1,5 @@
 ---
-title: "Pelirroja con gargantilla en body negro levantando el brazo de rodillas sobre la cama"
+title: "Pelirroja en body negro transparente de rodillas con ambas manos en la pared junto a un cuadro"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi249.webp
 credito: "RBonillaF"
