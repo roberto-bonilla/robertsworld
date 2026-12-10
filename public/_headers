@@ -16,3 +16,7 @@
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+# Galería para adultos: SafeSearch la separa del resto del sitio (página e imágenes).
+/wallpapers/hechas-por-mi/*
+  Rating: adult

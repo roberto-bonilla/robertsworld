@@ -218,9 +218,16 @@ const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace
     ["/enlaces/", "Sobre mí"],
   ];
 
+// Nombre del sitio para Google (solo en la portada)
+const SITIO_LD = `<script type="application/ld+json">${JSON.stringify({
+  "@context": "https://schema.org", "@type": "WebSite", name: site.title, alternateName: ["Robert's World CR", "robertsworldcr.com"],
+  url: `${baseUrl}/`, description: site.description, inLanguage: site.language,
+}).replace(/</g, "\\u003c")}</script>`;
+
 function layout({ title, description = site.description, body, urlPath = "/", type = "website", image, head = "", bodyClass = "" }) {
   image = image || "/og-default.jpg";
-  const fullTitle = title ? `${title} · ${site.title}` : site.title;
+  const esPortada = urlPath === "/";
+  const fullTitle = title ? `${title} · ${site.title}` : (esPortada && site.homeTitle) || site.title;
   const canonical = baseUrl + urlPath;
   const socials = Object.entries(site.social || {})
     .filter(([, href]) => href)
@@ -248,6 +255,7 @@ ${/^\/og-[a-z-]+\.jpg$/.test(image) ? `<meta property="og:image:type" content="i
 <meta property="og:locale" content="es_CR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${hex(DC.fondo) || "#ffffff"}">
+${esPortada ? SITIO_LD : ""}
 ${head}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1069,7 +1077,8 @@ for (const p of PERSONAJES) {
   write(`wallpapers/${p.slug}/index.html`, layout({
     title: `${p.nombre}: wallpapers y ficha`, urlPath: `/wallpapers/${p.slug}/`, image: p.portada,
     description: `${p.nombre} (${p.franquicia || ""}): ficha del personaje y ${walls.length} wallpapers en alta calidad para descargar.`,
-    head: gateHead(p.aviso ? p.aviso.clave : undefined) + GALERIA_JS, bodyClass: "gated",
+    // adulto: avisa a Google (SafeSearch) que esta galería es para adultos, para que no filtre el resto del sitio
+    head: (p.adulto ? '<meta name="rating" content="adult">\n' : "") + gateHead(p.aviso ? p.aviso.clave : undefined) + GALERIA_JS, bodyClass: "gated",
     body: `${gateBox(true, p.aviso)}<nav class="crumbs"><a href="/descargas/">Descargas</a> / <a href="/wallpapers/">Wallpapers</a></nav>
 <article class="pj">
   <div class="pj-hero">
@@ -1320,11 +1329,13 @@ ${coleccion}`,
 // Sitemap y robots
 const day = (d) => d.toISOString().slice(0, 10);
 const latest = posts[0] ? day(posts[0].date) : "";
+const tiendaUrls = (() => { try { return (JSON.parse(fs.readFileSync(path.join(ROOT, "content/tienda.json"), "utf8")).productos || []).filter((x) => x && x.titulo && x.slug).map((x) => [`/tienda/${x.slug}/`, ""]); } catch { return []; } })();
 const urls = [
   ["/", latest], ["/articulos/", latest], ["/wallpapers/", ""], ...PERSONAJES.map((p) => [`/wallpapers/${p.slug}/`, ""]), ["/descargas/", ""], ...seriesOut.urls.map((u) => [u, ""]),
   ...SECTIONS.map((s) => [`/${s.slug}/`, ""]),
   ["/proximamente/", ""],
   ["/videojuegos/", ""],
+  ["/tienda/", ""], ...tiendaUrls,
   ["/enlaces/", ""],
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),

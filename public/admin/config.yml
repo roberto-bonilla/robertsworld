@@ -721,6 +721,7 @@ collections:
       - { label: Nombre en japonés, name: japones, widget: string, required: false }
       - { label: Franquicia, name: franquicia, widget: string, required: false }
       - { label: Categoría de sus wallpapers, name: categoria, widget: string, hint: "Debe ser igual a la categoría de los wallpapers (ejemplo: Tifa Lockhart)." }
+      - { label: Contenido para adultos, name: adulto, widget: boolean, required: false, default: false, hint: "Le avisa a Google que esta galería es para adultos, para que SafeSearch no filtre el resto del sitio." }
       - { label: Imagen principal, name: portada, widget: string, required: false, hint: "Ruta de uno de sus wallpapers, por ejemplo /wallpapers/tifa-lockhart/robertsworld_tifa03.webp. Si la dejas vacía, se usa el primero." }
       - { label: Frase corta, name: frase, widget: string, required: false }
       - { label: Descripción, name: descripcion, widget: markdown, required: false }
@@ -839,6 +840,7 @@ collections:
         format: json
         fields:
           - { label: Nombre del sitio, name: title, widget: string }
+          - { label: Título de la portada en Google, name: homeTitle, widget: string, required: false, hint: "Lo que se lee en los resultados de Google y en la pestaña. No cambia el diseño." }
           - { label: Descripción, name: description, widget: text }
           - { label: Autor, name: author, widget: string }
           - label: Dirección del sitio
