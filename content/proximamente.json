@@ -51,9 +51,9 @@
       "poster": "/images/proximamente/imposters.webp",
       "descripcion": "Una madre recupera a su bebé secuestrado, pero su esposo sospecha que el niño que volvió no es su hijo.",
       "resena": "El bebé de Marie y Paul desaparece, y ella encuentra una forma de traerlo de vuelta. El problema empieza después: Paul está cada vez más convencido de que el niño que regresó a casa no es su hijo.\n\nCon esa idea, tan simple como inquietante, debuta como director Caleb Phillips, que también escribió el guion. La protagonizan Jessica Rothe, a quien muchos recordarán por Feliz día de tu muerte, Charlie Barnett y Yul Vazquez. Mezcla ciencia ficción y terror, y se presentó en el festival SXSW en marzo de 2026.\n\nEs una producción pequeña, de 103 minutos, de esas que dependen más de la duda que de los efectos. Si te gustan las historias donde no sabes a quién creerle, vale la pena tenerla en el radar.",
+      "resenaFecha": "2026-12-09",
       "enlace": "",
-      "auto": true,
-      "resenaFecha": "2026-12-09"
+      "auto": true
     },
     {
       "titulo": "Imaginal Disk",
@@ -67,6 +67,16 @@
       "auto": true
     },
     {
+      "titulo": "Narnia: The Magician's Nephew",
+      "fecha": "2027-02-12",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/narnia-the-magicians-nephew.webp",
+      "descripcion": "Greta Gerwig cuenta el origen de Narnia, con Meryl Streep como la voz de Aslan. Llega a Netflix el 2 de abril.",
+      "enlace": "",
+      "resena": "Antes del ropero y de los hermanos Pevensie hubo otra historia: la de cómo nació Narnia. Greta Gerwig, la directora de Barbie, adapta El sobrino del mago, el sexto libro que publicó C. S. Lewis, aunque es el primero en el orden de la historia.\n\nDigory y Polly, dos niños interpretados por David McKenna y Beatrice Campbell, terminan viajando entre mundos por culpa del tío Andrew (Daniel Craig). En el camino se cruzan con Jadis, la futura Bruja Blanca, a quien da vida Emma Mackey. Carey Mulligan es la madre de Digory y Meryl Streep interpreta a Aslan.\n\nTambién es una apuesta especial para Netflix: será su primer estreno amplio en cines de todo el mundo, y pasará por la gran pantalla antes de llegar a la plataforma el 2 de abril. Si creciste con estos libros, es una de las citas del año.",
+      "resenaFecha": "2026-12-09"
+    },
+    {
       "titulo": "Wishful Thinking",
       "fecha": "2027-02-12",
       "plataforma": "Cines",
@@ -76,16 +86,6 @@
       "resenaFecha": "2026-12-07",
       "enlace": "",
       "auto": true
-    },
-    {
-      "titulo": "Narnia: The Magician's Nephew",
-      "fecha": "2027-02-12",
-      "plataforma": "Cines",
-      "poster": "/images/proximamente/narnia-the-magicians-nephew.webp",
-      "descripcion": "Greta Gerwig cuenta el origen de Narnia, con Meryl Streep como la voz de Aslan. Llega a Netflix el 2 de abril.",
-      "enlace": "",
-      "resena": "Antes del ropero y de los hermanos Pevensie hubo otra historia: la de cómo nació Narnia. Greta Gerwig, la directora de Barbie, adapta El sobrino del mago, el sexto libro que publicó C. S. Lewis, aunque es el primero en el orden de la historia.\n\nDigory y Polly, dos niños interpretados por David McKenna y Beatrice Campbell, terminan viajando entre mundos por culpa del tío Andrew (Daniel Craig). En el camino se cruzan con Jadis, la futura Bruja Blanca, a quien da vida Emma Mackey. Carey Mulligan es la madre de Digory y Meryl Streep interpreta a Aslan.\n\nTambién es una apuesta especial para Netflix: será su primer estreno amplio en cines de todo el mundo, y pasará por la gran pantalla antes de llegar a la plataforma el 2 de abril. Si creciste con estos libros, es una de las citas del año.",
-      "resenaFecha": "2026-12-09"
     },
     {
       "titulo": "Sonic the Hedgehog 4",
