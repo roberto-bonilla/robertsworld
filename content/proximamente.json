@@ -200,6 +200,17 @@
       "resenaFecha": "2026-12-07",
       "enlace": "",
       "auto": true
+    },
+    {
+      "titulo": "Shiver",
+      "fecha": "2027-08-13",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/shiver.webp",
+      "descripcion": "Shiver es una próxima película de ciencia ficción y supervivencia de 2027 dirigida por Tim Miller y escrita por Ian Shorr.",
+      "resena": "Shiver es una próxima película de ciencia ficción y supervivencia de 2027 dirigida por Tim Miller y escrita por Ian Shorr. Está protagonizada por Keanu Reeves, Callie Cooke, Steven Waddington, Stefan Kapičić y Abraham Popoola.",
+      "resenaOrigen": "wikipedia",
+      "enlace": "",
+      "auto": true
     }
   ],
   "series": [
