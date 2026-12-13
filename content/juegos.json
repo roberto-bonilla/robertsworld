@@ -83,14 +83,14 @@
         "enlace": "https://store.steampowered.com/app/230410/"
       },
       {
-        "titulo": "Counter-Strike 2",
-        "imagen": "/images/juegos/steam-730.webp",
-        "enlace": "https://store.steampowered.com/app/730/"
-      },
-      {
         "titulo": "Warhammer 40,000: Dawn of War IV",
         "imagen": "/images/juegos/steam-2272360.webp",
         "enlace": "https://store.steampowered.com/app/2272360/"
+      },
+      {
+        "titulo": "Counter-Strike 2",
+        "imagen": "/images/juegos/steam-730.webp",
+        "enlace": "https://store.steampowered.com/app/730/"
       }
     ]
   },
@@ -377,11 +377,11 @@
         "imagen": "/images/juegos/recomp-the-legend-of-zelda-ocarina-of-time.webp",
         "version": "9.3.2",
         "fechaVersion": "2026-12-07",
-        "actividad": "2026-12-11",
-        "estrellas": 6246,
+        "actividad": "2026-12-13",
+        "estrellas": 6250,
         "enlace": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.2",
         "ganadas7": 30,
-        "puntos": 76.2,
+        "puntos": 75.5,
         "inactivo": false
       },
       {
@@ -391,25 +391,11 @@
         "imagen": "/images/juegos/recomp-star-wars-rogue-squadron.webp",
         "version": "v1.0.3",
         "fechaVersion": "2026-12-11",
-        "actividad": "2026-12-11",
-        "estrellas": 116,
+        "actividad": "2026-12-12",
+        "estrellas": 119,
         "enlace": "https://github.com/MikeSemicolonD/RogueSquadron64Recomp/releases/tag/v1.0.3",
-        "ganadas7": 53,
-        "puntos": 75.4,
-        "inactivo": false
-      },
-      {
-        "juego": "inFamous 2",
-        "consola": "PS3",
-        "repo": "SamiEnazi/infamous2-port",
-        "imagen": "/images/juegos/recomp-infamous-2.webp",
-        "version": "v0.6.4",
-        "fechaVersion": "2026-12-02",
-        "actividad": "2026-12-09",
-        "estrellas": 394,
-        "enlace": "https://github.com/SamiEnazi/infamous2-port/releases/tag/v0.6.4",
-        "ganadas7": 52,
-        "puntos": 69.5,
+        "ganadas7": 55,
+        "puntos": 75.1,
         "inactivo": false
       },
       {
@@ -419,11 +405,25 @@
         "imagen": "/images/juegos/recomp-tomb-raider-i-ii-y-iii.webp",
         "version": "",
         "fechaVersion": "",
-        "actividad": "2026-12-10",
+        "actividad": "2026-12-13",
         "estrellas": 1056,
         "enlace": "https://github.com/LostArtefacts/TRX/releases/tag/latest",
-        "ganadas7": 4,
-        "puntos": 68,
+        "ganadas7": 3,
+        "puntos": 70.2,
+        "inactivo": false
+      },
+      {
+        "juego": "inFamous 2",
+        "consola": "PS3",
+        "repo": "SamiEnazi/infamous2-port",
+        "imagen": "/images/juegos/recomp-infamous-2.webp",
+        "version": "v0.6.4",
+        "fechaVersion": "2026-12-02",
+        "actividad": "2026-12-12",
+        "estrellas": 395,
+        "enlace": "https://github.com/SamiEnazi/infamous2-port/releases/tag/v0.6.4",
+        "ganadas7": 47,
+        "puntos": 67.6,
         "inactivo": false
       },
       {
@@ -434,10 +434,10 @@
         "version": "v1.6.0",
         "fechaVersion": "2026-12-12",
         "actividad": "2026-12-12",
-        "estrellas": 114,
+        "estrellas": 121,
         "enlace": "https://github.com/MysteriousAeon/rayman3-hd-recompiled/releases/tag/v1.6.0",
-        "ganadas7": 11,
-        "puntos": 65.9,
+        "ganadas7": 16,
+        "puntos": 66.5,
         "inactivo": false
       },
       {
@@ -448,10 +448,10 @@
         "version": "v1.0.1",
         "fechaVersion": "2026-12-03",
         "actividad": "2026-12-12",
-        "estrellas": 1053,
+        "estrellas": 1054,
         "enlace": "https://github.com/sonicnext-dev/MarathonRecomp/releases/tag/v1.0.1",
-        "ganadas7": 21,
-        "puntos": 65.3,
+        "ganadas7": 17,
+        "puntos": 63.6,
         "inactivo": false
       },
       {
@@ -464,8 +464,22 @@
         "actividad": "2026-12-11",
         "estrellas": 115,
         "enlace": "https://github.com/wootbeer/snprecomp/releases/tag/0.2.13",
+        "ganadas7": 2,
+        "puntos": 61.8,
+        "inactivo": false
+      },
+      {
+        "juego": "Dragon Quest VIII: Journey of the Cursed King",
+        "consola": "PS2",
+        "repo": "Sinan-Karakaya/DQ8-Recompiled",
+        "imagen": "/images/juegos/recomp-dragon-quest-viii-journey-of-the-cursed-king.webp",
+        "version": "9042b5c",
+        "fechaVersion": "2026-12-07",
+        "actividad": "2026-12-07",
+        "estrellas": 155,
+        "enlace": "https://github.com/Sinan-Karakaya/DQ8-Recompiled/releases/tag/9042b5c",
         "ganadas7": 3,
-        "puntos": 62.8,
+        "puntos": 58.7,
         "inactivo": false
       },
       {
@@ -478,22 +492,8 @@
         "actividad": "2026-12-03",
         "estrellas": 400,
         "enlace": "https://github.com/rob646464/luigis-mansion-recompiled/releases/tag/v1.1.7",
-        "ganadas7": 11,
-        "puntos": 59.3,
-        "inactivo": false
-      },
-      {
-        "juego": "Dragon Quest VIII: Journey of the Cursed King",
-        "consola": "PS2",
-        "repo": "Sinan-Karakaya/DQ8-Recompiled",
-        "imagen": "/images/juegos/recomp-dragon-quest-viii-journey-of-the-cursed-king.webp",
-        "version": "9042b5c",
-        "fechaVersion": "2026-12-07",
-        "actividad": "2026-12-07",
-        "estrellas": 154,
-        "enlace": "https://github.com/Sinan-Karakaya/DQ8-Recompiled/releases/tag/9042b5c",
-        "ganadas7": 2,
-        "puntos": 59.2,
+        "ganadas7": 10,
+        "puntos": 58.4,
         "inactivo": false
       },
       {
@@ -507,7 +507,7 @@
         "estrellas": 320,
         "enlace": "https://github.com/TekRantGaming/king-kong-recompiled/releases/tag/v2.1.4",
         "ganadas7": 9,
-        "puntos": 57.3,
+        "puntos": 56.6,
         "inactivo": false
       },
       {
@@ -518,10 +518,10 @@
         "version": "v1.5.1",
         "fechaVersion": "2026-12-05",
         "actividad": "2026-12-05",
-        "estrellas": 112,
+        "estrellas": 113,
         "enlace": "https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.1",
         "ganadas7": 4,
-        "puntos": 56.9,
+        "puntos": 56.2,
         "inactivo": false
       },
       {
@@ -534,8 +534,8 @@
         "actividad": "2026-11-30",
         "estrellas": 149,
         "enlace": "https://github.com/JackandBeans/Snap64Recomp/releases/tag/v1.1.9",
-        "ganadas7": 4,
-        "puntos": 53.1,
+        "ganadas7": 3,
+        "puntos": 52.2,
         "inactivo": false
       },
       {
@@ -546,10 +546,10 @@
         "version": "v0.3.0",
         "fechaVersion": "2026-11-14",
         "actividad": "2026-11-27",
-        "estrellas": 856,
+        "estrellas": 857,
         "enlace": "https://github.com/gothamor/gta-vcs-recomp/releases/tag/v0.3.0",
-        "ganadas7": 27,
-        "puntos": 52.1,
+        "ganadas7": 26,
+        "puntos": 51.4,
         "inactivo": false
       },
       {
@@ -560,10 +560,10 @@
         "version": "v1.0.1",
         "fechaVersion": "2026-11-23",
         "actividad": "2026-12-11",
-        "estrellas": 483,
+        "estrellas": 484,
         "enlace": "https://github.com/FoxWorkshop/ShadowRecomp/releases/tag/v1.0.1",
-        "ganadas7": 8,
-        "puntos": 51.7,
+        "ganadas7": 7,
+        "puntos": 50.9,
         "inactivo": false
       },
       {
@@ -577,7 +577,7 @@
         "estrellas": 115,
         "enlace": "https://github.com/HossEz/fifa-world-cup-2014-recompiled/releases/tag/v0.3.2",
         "ganadas7": 0,
-        "puntos": 47.4,
+        "puntos": 46.8,
         "inactivo": false
       },
       {
@@ -590,8 +590,8 @@
         "actividad": "2026-11-03",
         "estrellas": 8477,
         "enlace": "https://github.com/N64Recomp/N64Recomp/releases/tag/mod-tool-release",
-        "ganadas7": 6,
-        "puntos": 47.2,
+        "ganadas7": 4,
+        "puntos": 46.3,
         "inactivo": false
       },
       {
@@ -604,8 +604,8 @@
         "actividad": "2026-11-15",
         "estrellas": 250,
         "enlace": "https://github.com/Gabrick75/fh2-recompiled/releases/tag/v0.4.5.1",
-        "ganadas7": 11,
-        "puntos": 45.3,
+        "ganadas7": 10,
+        "puntos": 44.6,
         "inactivo": false
       },
       {
@@ -616,10 +616,10 @@
         "version": "v2.0.3",
         "fechaVersion": "2026-09-30",
         "actividad": "2026-12-10",
-        "estrellas": 6660,
+        "estrellas": 6664,
         "enlace": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.3",
-        "ganadas7": 31,
-        "puntos": 41.6,
+        "ganadas7": 25,
+        "puntos": 39.9,
         "inactivo": false
       },
       {
@@ -632,8 +632,8 @@
         "actividad": "2026-10-27",
         "estrellas": 2132,
         "enlace": "https://github.com/perfect-dark-pc-port/perfect_dark/releases/tag/ci-dev-build",
-        "ganadas7": 3,
-        "puntos": 39.6,
+        "ganadas7": 2,
+        "puntos": 39.1,
         "inactivo": false
       },
       {
@@ -644,10 +644,10 @@
         "version": "v0.3.9",
         "fechaVersion": "2026-10-15",
         "actividad": "2026-12-11",
-        "estrellas": 3694,
+        "estrellas": 3695,
         "enlace": "https://github.com/open-goal/jak-project/releases/tag/v0.3.9",
-        "ganadas7": 13,
-        "puntos": 39.4,
+        "ganadas7": 9,
+        "puntos": 38.2,
         "inactivo": false
       },
       {
@@ -660,8 +660,22 @@
         "actividad": "2026-10-30",
         "estrellas": 548,
         "enlace": "https://github.com/goliathret/EdgeOfTimeRecomp/releases/tag/v1.1",
+        "ganadas7": 6,
+        "puntos": 37.6,
+        "inactivo": false
+      },
+      {
+        "juego": "Need for Speed: Most Wanted",
+        "consola": "Xbox 360",
+        "repo": "madelrandel-blip/NFSMW-Recompiled",
+        "imagen": "/images/juegos/recomp-need-for-speed-most-wanted.webp",
+        "version": "v1.0.2",
+        "fechaVersion": "2026-10-28",
+        "actividad": "2026-11-24",
+        "estrellas": 269,
+        "enlace": "https://github.com/madelrandel-blip/NFSMW-Recompiled/releases/tag/v1.0.2",
         "ganadas7": 9,
-        "puntos": 38.7,
+        "puntos": 35.6,
         "inactivo": false
       },
       {
@@ -675,35 +689,21 @@
         "estrellas": 256,
         "enlace": "https://github.com/josiahg2502-glitch/BrawlRecompiled/releases/tag/v0.5.3",
         "ganadas7": 4,
-        "puntos": 35.8,
+        "puntos": 35.5,
         "inactivo": false
       },
       {
-        "juego": "Need for Speed: Most Wanted",
-        "consola": "Xbox 360",
-        "repo": "madelrandel-blip/NFSMW-Recompiled",
-        "imagen": "/images/juegos/recomp-need-for-speed-most-wanted.webp",
-        "version": "v1.0.2",
-        "fechaVersion": "2026-10-28",
-        "actividad": "2026-11-24",
-        "estrellas": 268,
-        "enlace": "https://github.com/madelrandel-blip/NFSMW-Recompiled/releases/tag/v1.0.2",
-        "ganadas7": 8,
-        "puntos": 35.7,
-        "inactivo": false
-      },
-      {
-        "juego": "Jet Force Gemini",
-        "consola": "N64",
-        "repo": "VibinToast/JetForceGemini-Recompiled",
-        "imagen": "/images/juegos/recomp-jet-force-gemini.webp",
-        "version": "v1.3.2",
-        "fechaVersion": "2026-10-30",
-        "actividad": "2026-12-12",
-        "estrellas": 53,
-        "enlace": "https://github.com/VibinToast/JetForceGemini-Recompiled/releases/tag/v1.3.2",
-        "ganadas7": 4,
-        "puntos": 31.2,
+        "juego": "Diablo",
+        "consola": "PC / PS1",
+        "repo": "diasurgical/devilutionX",
+        "imagen": "/images/juegos/recomp-diablo.webp",
+        "version": "1.5.5",
+        "fechaVersion": "2025-10-30",
+        "actividad": "2026-12-11",
+        "estrellas": 10108,
+        "enlace": "https://github.com/diasurgical/DevilutionX/releases/tag/1.5.5",
+        "ganadas7": 25,
+        "puntos": 31.3,
         "inactivo": false
       },
       {
@@ -717,7 +717,21 @@
         "estrellas": 3017,
         "enlace": "https://github.com/phoboslab/wipeout-rewrite",
         "ganadas7": 0,
-        "puntos": 31,
+        "puntos": 30.9,
+        "inactivo": false
+      },
+      {
+        "juego": "Jet Force Gemini",
+        "consola": "N64",
+        "repo": "VibinToast/JetForceGemini-Recompiled",
+        "imagen": "/images/juegos/recomp-jet-force-gemini.webp",
+        "version": "v1.3.2",
+        "fechaVersion": "2026-10-30",
+        "actividad": "2026-12-12",
+        "estrellas": 53,
+        "enlace": "https://github.com/VibinToast/JetForceGemini-Recompiled/releases/tag/v1.3.2",
+        "ganadas7": 4,
+        "puntos": 30.8,
         "inactivo": false
       },
       {
@@ -731,7 +745,7 @@
         "estrellas": 153,
         "enlace": "https://github.com/fliperama86/cvlod_recomp/releases/tag/v0.2.29",
         "ganadas7": 0,
-        "puntos": 30.2,
+        "puntos": 29.9,
         "inactivo": false
       },
       {
@@ -742,24 +756,10 @@
         "version": "v1.2.2",
         "fechaVersion": "2025-08-27",
         "actividad": "2026-09-25",
-        "estrellas": 7817,
+        "estrellas": 7818,
         "enlace": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2",
-        "ganadas7": 22,
-        "puntos": 29.8,
-        "inactivo": false
-      },
-      {
-        "juego": "Diablo",
-        "consola": "PC / PS1",
-        "repo": "diasurgical/devilutionX",
-        "imagen": "/images/juegos/recomp-diablo.webp",
-        "version": "1.5.5",
-        "fechaVersion": "2025-10-30",
-        "actividad": "2026-12-11",
-        "estrellas": 10100,
-        "enlace": "https://github.com/diasurgical/DevilutionX/releases/tag/1.5.5",
         "ganadas7": 19,
-        "puntos": 29.8,
+        "puntos": 29.1,
         "inactivo": false
       },
       {
@@ -770,10 +770,10 @@
         "version": "v1.0.3",
         "fechaVersion": "2025-04-03",
         "actividad": "2026-11-28",
-        "estrellas": 5473,
+        "estrellas": 5477,
         "enlace": "https://github.com/hedge-dev/UnleashedRecomp/releases/tag/v1.0.3",
-        "ganadas7": 15,
-        "puntos": 27.1,
+        "ganadas7": 18,
+        "puntos": 27.9,
         "inactivo": false
       },
       {
@@ -784,10 +784,10 @@
         "version": "v0.3",
         "fechaVersion": "2023-08-17",
         "actividad": "2026-10-02",
-        "estrellas": 5056,
+        "estrellas": 5057,
         "enlace": "https://github.com/snesrev/zelda3/releases/tag/v0.3",
-        "ganadas7": 7,
-        "puntos": 24.9,
+        "ganadas7": 8,
+        "puntos": 25.1,
         "inactivo": false
       },
       {
@@ -800,8 +800,8 @@
         "actividad": "2026-09-25",
         "estrellas": 2165,
         "enlace": "https://github.com/BanjoRecomp/BanjoRecomp/releases/tag/v1.0.2",
-        "ganadas7": 1,
-        "puntos": 23.7,
+        "ganadas7": 0,
+        "puntos": 23.4,
         "inactivo": false
       },
       {
@@ -814,8 +814,8 @@
         "actividad": "2026-11-09",
         "estrellas": 186,
         "enlace": "https://github.com/HarvestMoon64Recomp/HarvestMoon64Recomp/releases/tag/v1.2.2",
-        "ganadas7": 2,
-        "puntos": 23.6,
+        "ganadas7": 1,
+        "puntos": 23.2,
         "inactivo": false
       },
       {
@@ -826,10 +826,10 @@
         "version": "v26.08.15.0-test",
         "fechaVersion": "2026-08-15",
         "actividad": "2026-12-05",
-        "estrellas": 704,
+        "estrellas": 705,
         "enlace": "https://github.com/Eukaryot/sonic3air/releases/tag/v26.08.15.0-test",
-        "ganadas7": 5,
-        "puntos": 22.6,
+        "ganadas7": 4,
+        "puntos": 22.3,
         "inactivo": false
       },
       {
@@ -840,10 +840,10 @@
         "version": "1.0.0",
         "fechaVersion": "2026-02-25",
         "actividad": "2026-10-22",
-        "estrellas": 2526,
+        "estrellas": 2525,
         "enlace": "https://github.com/HarbourMasters/SpaghettiKart/releases/tag/1.0.0",
-        "ganadas7": 3,
-        "puntos": 22.1,
+        "ganadas7": 1,
+        "puntos": 21.6,
         "inactivo": false
       },
       {
@@ -856,8 +856,8 @@
         "actividad": "2026-09-15",
         "estrellas": 2167,
         "enlace": "https://github.com/HarbourMasters/Starship/releases/tag/v2.0.0",
-        "ganadas7": 3,
-        "puntos": 21.6,
+        "ganadas7": 1,
+        "puntos": 21.1,
         "inactivo": false
       },
       {
@@ -868,10 +868,10 @@
         "version": "1.3.3",
         "fechaVersion": "2025-11-02",
         "actividad": "2026-11-28",
-        "estrellas": 1173,
+        "estrellas": 1175,
         "enlace": "https://github.com/RSDKModding/RSDKv4-Decompilation/releases/tag/1.3.3",
-        "ganadas7": 2,
-        "puntos": 19.7,
+        "ganadas7": 4,
+        "puntos": 20.2,
         "inactivo": false
       },
       {
@@ -882,10 +882,10 @@
         "version": "v1.1.1",
         "fechaVersion": "2025-11-01",
         "actividad": "2026-11-08",
-        "estrellas": 591,
+        "estrellas": 592,
         "enlace": "https://github.com/RSDKModding/RSDKv5-Decompilation/releases/tag/v1.1.1",
-        "ganadas7": 1,
-        "puntos": 17.6,
+        "ganadas7": 2,
+        "puntos": 17.8,
         "inactivo": false
       },
       {
@@ -912,8 +912,8 @@
         "actividad": "2026-11-22",
         "estrellas": 349,
         "enlace": "https://github.com/klorfmorf/Goemon64Recomp/releases/tag/v0.2.0-dev",
-        "ganadas7": 3,
-        "puntos": 16.7,
+        "ganadas7": 2,
+        "puntos": 16.4,
         "inactivo": false
       },
       {
@@ -926,8 +926,8 @@
         "actividad": "2026-11-16",
         "estrellas": 42,
         "enlace": "https://github.com/Conker64Recomp/conker64-recompiled/releases/tag/v0.1.0-beta",
-        "ganadas7": 1,
-        "puntos": 15.1,
+        "ganadas7": 0,
+        "puntos": 14.8,
         "inactivo": false
       }
     ],
@@ -942,7 +942,8 @@
         "2026-12-09": 7808,
         "2026-12-10": 7815,
         "2026-12-11": 7817,
-        "2026-12-12": 7817
+        "2026-12-12": 7817,
+        "2026-12-13": 7818
       },
       "BanjoRecomp/BanjoRecomp": {
         "2026-12-03": 2162,
@@ -954,7 +955,8 @@
         "2026-12-09": 2164,
         "2026-12-10": 2165,
         "2026-12-11": 2165,
-        "2026-12-12": 2165
+        "2026-12-12": 2165,
+        "2026-12-13": 2165
       },
       "JackandBeans/Snap64Recomp": {
         "2026-12-03": 143,
@@ -966,7 +968,8 @@
         "2026-12-09": 147,
         "2026-12-10": 148,
         "2026-12-11": 149,
-        "2026-12-12": 149
+        "2026-12-12": 149,
+        "2026-12-13": 149
       },
       "HarvestMoon64Recomp/HarvestMoon64Recomp": {
         "2026-12-03": 185,
@@ -978,7 +981,8 @@
         "2026-12-09": 186,
         "2026-12-10": 186,
         "2026-12-11": 186,
-        "2026-12-12": 186
+        "2026-12-12": 186,
+        "2026-12-13": 186
       },
       "Conker64Recomp/conker64-recompiled": {
         "2026-12-03": 40,
@@ -990,7 +994,8 @@
         "2026-12-09": 42,
         "2026-12-10": 42,
         "2026-12-11": 42,
-        "2026-12-12": 42
+        "2026-12-12": 42,
+        "2026-12-13": 42
       },
       "VibinToast/JetForceGemini-Recompiled": {
         "2026-12-03": 49,
@@ -1002,7 +1007,8 @@
         "2026-12-09": 52,
         "2026-12-10": 53,
         "2026-12-11": 53,
-        "2026-12-12": 53
+        "2026-12-12": 53,
+        "2026-12-13": 53
       },
       "MikeSemicolonD/RogueSquadron64Recomp": {
         "2026-12-03": 62,
@@ -1014,7 +1020,8 @@
         "2026-12-09": 71,
         "2026-12-10": 102,
         "2026-12-11": 108,
-        "2026-12-12": 116
+        "2026-12-12": 116,
+        "2026-12-13": 119
       },
       "wootbeer/snprecomp": {
         "2026-12-03": 110,
@@ -1026,7 +1033,8 @@
         "2026-12-09": 114,
         "2026-12-10": 114,
         "2026-12-11": 115,
-        "2026-12-12": 115
+        "2026-12-12": 115,
+        "2026-12-13": 115
       },
       "fliperama86/cvlod_recomp": {
         "2026-12-03": 152,
@@ -1038,7 +1046,8 @@
         "2026-12-09": 153,
         "2026-12-10": 153,
         "2026-12-11": 153,
-        "2026-12-12": 153
+        "2026-12-12": 153,
+        "2026-12-13": 153
       },
       "hedge-dev/UnleashedRecomp": {
         "2026-12-03": 5453,
@@ -1050,7 +1059,8 @@
         "2026-12-09": 5462,
         "2026-12-10": 5468,
         "2026-12-11": 5468,
-        "2026-12-12": 5473
+        "2026-12-12": 5473,
+        "2026-12-13": 5477
       },
       "TwilitRealm/dusklight": {
         "2026-12-03": 6613,
@@ -1062,7 +1072,8 @@
         "2026-12-09": 6654,
         "2026-12-10": 6657,
         "2026-12-11": 6658,
-        "2026-12-12": 6660
+        "2026-12-12": 6660,
+        "2026-12-13": 6664
       },
       "open-goal/jak-project": {
         "2026-12-03": 3680,
@@ -1074,7 +1085,8 @@
         "2026-12-09": 3690,
         "2026-12-10": 3691,
         "2026-12-11": 3694,
-        "2026-12-12": 3694
+        "2026-12-12": 3694,
+        "2026-12-13": 3695
       },
       "snesrev/zelda3": {
         "2026-12-03": 5045,
@@ -1086,7 +1098,8 @@
         "2026-12-09": 5053,
         "2026-12-10": 5055,
         "2026-12-11": 5055,
-        "2026-12-12": 5056
+        "2026-12-12": 5056,
+        "2026-12-13": 5057
       },
       "snesrev/sm": {
         "2026-12-03": 563,
@@ -1098,7 +1111,8 @@
         "2026-12-09": 563,
         "2026-12-10": 563,
         "2026-12-11": 564,
-        "2026-12-12": 564
+        "2026-12-12": 564,
+        "2026-12-13": 564
       },
       "LostArtefacts/TRX": {
         "2026-12-03": 1050,
@@ -1110,7 +1124,8 @@
         "2026-12-09": 1053,
         "2026-12-10": 1054,
         "2026-12-11": 1055,
-        "2026-12-12": 1056
+        "2026-12-12": 1056,
+        "2026-12-13": 1056
       },
       "phoboslab/wipeout-rewrite": {
         "2026-12-03": 3017,
@@ -1122,7 +1137,8 @@
         "2026-12-09": 3017,
         "2026-12-10": 3017,
         "2026-12-11": 3017,
-        "2026-12-12": 3017
+        "2026-12-12": 3017,
+        "2026-12-13": 3017
       },
       "Eukaryot/sonic3air": {
         "2026-12-03": 698,
@@ -1134,7 +1150,8 @@
         "2026-12-09": 703,
         "2026-12-10": 703,
         "2026-12-11": 704,
-        "2026-12-12": 704
+        "2026-12-12": 704,
+        "2026-12-13": 705
       },
       "RSDKModding/RSDKv5-Decompilation": {
         "2026-12-03": 590,
@@ -1146,7 +1163,8 @@
         "2026-12-09": 590,
         "2026-12-10": 591,
         "2026-12-11": 591,
-        "2026-12-12": 591
+        "2026-12-12": 591,
+        "2026-12-13": 592
       },
       "RSDKModding/RSDKv4-Decompilation": {
         "2026-12-03": 1171,
@@ -1158,7 +1176,8 @@
         "2026-12-09": 1171,
         "2026-12-10": 1171,
         "2026-12-11": 1171,
-        "2026-12-12": 1173
+        "2026-12-12": 1173,
+        "2026-12-13": 1175
       },
       "sonicnext-dev/MarathonRecomp": {
         "2026-12-03": 1027,
@@ -1170,7 +1189,8 @@
         "2026-12-09": 1044,
         "2026-12-10": 1048,
         "2026-12-11": 1049,
-        "2026-12-12": 1053
+        "2026-12-12": 1053,
+        "2026-12-13": 1054
       },
       "diasurgical/devilutionX": {
         "2026-12-03": 10077,
@@ -1182,7 +1202,8 @@
         "2026-12-09": 10089,
         "2026-12-10": 10098,
         "2026-12-11": 10098,
-        "2026-12-12": 10100
+        "2026-12-12": 10100,
+        "2026-12-13": 10108
       },
       "HarbourMasters/Starship": {
         "2026-12-03": 2164,
@@ -1194,7 +1215,8 @@
         "2026-12-09": 2166,
         "2026-12-10": 2165,
         "2026-12-11": 2167,
-        "2026-12-12": 2167
+        "2026-12-12": 2167,
+        "2026-12-13": 2167
       },
       "HarbourMasters/SpaghettiKart": {
         "2026-12-03": 2520,
@@ -1206,7 +1228,8 @@
         "2026-12-09": 2524,
         "2026-12-10": 2524,
         "2026-12-11": 2526,
-        "2026-12-12": 2526
+        "2026-12-12": 2526,
+        "2026-12-13": 2525
       },
       "HarbourMasters/Shipwright": {
         "2026-12-03": 6207,
@@ -1218,7 +1241,8 @@
         "2026-12-09": 6229,
         "2026-12-10": 6237,
         "2026-12-11": 6242,
-        "2026-12-12": 6246
+        "2026-12-12": 6246,
+        "2026-12-13": 6250
       },
       "perfect-dark-pc-port/perfect_dark": {
         "2026-12-03": 2128,
@@ -1230,7 +1254,8 @@
         "2026-12-09": 2130,
         "2026-12-10": 2131,
         "2026-12-11": 2131,
-        "2026-12-12": 2132
+        "2026-12-12": 2132,
+        "2026-12-13": 2132
       },
       "gothamor/gta-vcs-recomp": {
         "2026-12-03": 819,
@@ -1242,7 +1267,8 @@
         "2026-12-09": 850,
         "2026-12-10": 853,
         "2026-12-11": 853,
-        "2026-12-12": 856
+        "2026-12-12": 856,
+        "2026-12-13": 857
       },
       "rob646464/luigis-mansion-recompiled": {
         "2026-12-03": 387,
@@ -1254,7 +1280,8 @@
         "2026-12-09": 395,
         "2026-12-10": 399,
         "2026-12-11": 399,
-        "2026-12-12": 400
+        "2026-12-12": 400,
+        "2026-12-13": 400
       },
       "TekRantGaming/king-kong-recompiled": {
         "2026-12-03": 307,
@@ -1266,7 +1293,8 @@
         "2026-12-09": 315,
         "2026-12-10": 318,
         "2026-12-11": 320,
-        "2026-12-12": 320
+        "2026-12-12": 320,
+        "2026-12-13": 320
       },
       "N64Recomp/N64Recomp": {
         "2026-12-03": 8470,
@@ -1278,7 +1306,8 @@
         "2026-12-09": 8477,
         "2026-12-10": 8478,
         "2026-12-11": 8478,
-        "2026-12-12": 8477
+        "2026-12-12": 8477,
+        "2026-12-13": 8477
       },
       "madelrandel-blip/NFSMW-Recompiled": {
         "2026-12-04": 259,
@@ -1289,7 +1318,8 @@
         "2026-12-09": 262,
         "2026-12-10": 267,
         "2026-12-11": 267,
-        "2026-12-12": 268
+        "2026-12-12": 268,
+        "2026-12-13": 269
       },
       "josiahg2502-glitch/BrawlRecompiled": {
         "2026-12-04": 252,
@@ -1300,7 +1330,8 @@
         "2026-12-09": 254,
         "2026-12-10": 255,
         "2026-12-11": 256,
-        "2026-12-12": 256
+        "2026-12-12": 256,
+        "2026-12-13": 256
       },
       "Gabrick75/fh2-recompiled": {
         "2026-12-04": 238,
@@ -1311,7 +1342,8 @@
         "2026-12-09": 244,
         "2026-12-10": 249,
         "2026-12-11": 250,
-        "2026-12-12": 250
+        "2026-12-12": 250,
+        "2026-12-13": 250
       },
       "Sinan-Karakaya/DQ8-Recompiled": {
         "2026-12-04": 149,
@@ -1322,7 +1354,8 @@
         "2026-12-09": 152,
         "2026-12-10": 154,
         "2026-12-11": 154,
-        "2026-12-12": 154
+        "2026-12-12": 154,
+        "2026-12-13": 155
       },
       "HossEz/fifa-world-cup-2014-recompiled": {
         "2026-12-04": 114,
@@ -1333,7 +1366,8 @@
         "2026-12-09": 115,
         "2026-12-10": 115,
         "2026-12-11": 115,
-        "2026-12-12": 115
+        "2026-12-12": 115,
+        "2026-12-13": 115
       },
       "linkssy2/RoadRash64Recompiled": {
         "2026-12-04": 108,
@@ -1344,7 +1378,8 @@
         "2026-12-09": 111,
         "2026-12-10": 111,
         "2026-12-11": 112,
-        "2026-12-12": 112
+        "2026-12-12": 112,
+        "2026-12-13": 113
       },
       "MysteriousAeon/rayman3-hd-recompiled": {
         "2026-12-04": 102,
@@ -1355,7 +1390,8 @@
         "2026-12-09": 109,
         "2026-12-10": 112,
         "2026-12-11": 113,
-        "2026-12-12": 114
+        "2026-12-12": 114,
+        "2026-12-13": 121
       },
       "goliathret/EdgeOfTimeRecomp": {
         "2026-12-04": 538,
@@ -1366,7 +1402,8 @@
         "2026-12-09": 546,
         "2026-12-10": 548,
         "2026-12-11": 548,
-        "2026-12-12": 548
+        "2026-12-12": 548,
+        "2026-12-13": 548
       },
       "klorfmorf/Goemon64Recomp": {
         "2026-12-04": 345,
@@ -1377,7 +1414,8 @@
         "2026-12-09": 349,
         "2026-12-10": 349,
         "2026-12-11": 349,
-        "2026-12-12": 349
+        "2026-12-12": 349,
+        "2026-12-13": 349
       },
       "SamiEnazi/infamous2-port": {
         "2026-12-04": 338,
@@ -1388,7 +1426,8 @@
         "2026-12-09": 372,
         "2026-12-10": 383,
         "2026-12-11": 387,
-        "2026-12-12": 394
+        "2026-12-12": 394,
+        "2026-12-13": 395
       },
       "FoxWorkshop/ShadowRecomp": {
         "2026-12-04": 473,
@@ -1399,7 +1438,8 @@
         "2026-12-09": 479,
         "2026-12-10": 482,
         "2026-12-11": 482,
-        "2026-12-12": 483
+        "2026-12-12": 483,
+        "2026-12-13": 484
       }
     }
   }
