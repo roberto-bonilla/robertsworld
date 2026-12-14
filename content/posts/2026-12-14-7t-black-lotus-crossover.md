@@ -71,6 +71,22 @@ La imagen de la iglesia es mi favorita. Es un homenaje a la iglesia del sector 5
 
 ![7T Black Lotus sentada en una banca de la iglesia en ruinas sosteniendo un lirio amarillo](/images/7t-black-lotus-iglesia.webp)
 
+La iglesia creció hasta volverse una catedral entera tomada por las flores. Aquí 7T aparece de pie, sonriendo, con el lirio contra el pecho y la luz entrando por el rosetón.
+
+![7T Black Lotus sonriendo con un lirio amarillo bajo el rosetón de una catedral en ruinas llena de flores](/images/7t-black-lotus-catedral.webp)
+
+## Más allá de las ruinas
+
+7T no vive solo entre escombros. También quise verla en otros mundos posibles, como si PROJECT REBIRTH la hubiera llevado a ciudades que nunca vimos en ninguno de los dos juegos.
+
+Una es una metrópolis de neón bajo la lluvia, con trenes cruzando entre rascacielos morados y cerezos en flor en la terraza. Es lo más cerca que llega a una Midgar del futuro, reconstruida y viva.
+
+![7T Black Lotus de espaldas en una terraza mojada por la lluvia frente a una ciudad de neón con trenes](/images/7t-black-lotus-neon.webp)
+
+La otra es todo lo contrario: un balcón de mármol frente al mar al atardecer, con buganvilias y un pueblo blanco en la costa. Hasta una androide de combate merece un momento de paz, con el Pod siempre de guardia.
+
+![7T Black Lotus apoyada en una columna de mármol al atardecer frente al mar con su Pod volando](/images/7t-black-lotus-atardecer.webp)
+
 ## Dónde ver a 7T
 
 Todas las imágenes de **7T — Black Lotus** están en mi galería, con su propio filtro:
