@@ -75,11 +75,7 @@ La imagen de la iglesia es mi favorita. Es un homenaje a la iglesia del sector 5
 
 7T no vive solo entre escombros. También quise verla en otros mundos posibles, como si PROJECT REBIRTH la hubiera llevado a lugares que nunca vimos en ninguno de los dos juegos.
 
-El primero es una metrópolis de neón bajo la lluvia, con trenes cruzando entre rascacielos morados y cerezos en flor en la terraza. Es lo más cerca que llega a una Midgar del futuro, reconstruida y viva.
-
-![7T Black Lotus de espaldas en una terraza mojada por la lluvia frente a una ciudad de neón con trenes](/images/7t-black-lotus-neon.webp)
-
-Luego, un jardín japonés en plena lluvia: puente rojo, sombrilla de papel, glicinas moradas y peces koi en el estanque. 7T estira la mano para sentir las gotas, algo que una androide de combate nunca tuvo tiempo de hacer.
+El primero es un jardín japonés en plena lluvia: puente rojo, sombrilla de papel, glicinas moradas y peces koi en el estanque. 7T estira la mano para sentir las gotas, algo que una androide de combate nunca tuvo tiempo de hacer.
 
 ![7T Black Lotus con sombrilla de papel sobre un puente japonés rojo bajo la lluvia entre glicinas](/images/7t-black-lotus-puente.webp)
 
