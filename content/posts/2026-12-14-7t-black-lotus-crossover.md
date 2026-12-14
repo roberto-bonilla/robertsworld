@@ -61,29 +61,37 @@ La meta era que, de un vistazo, se reconocieran las dos. Esto es lo que viene de
 - El **pelo blanco** de las unidades YoRHa.
 - Un **Pod** flotando a su lado, el pequeño robot de apoyo que acompaña a cada androide.
 
-![7T Black Lotus de espaldas con shorts negros y medias ante el reactor Mako cubierto de plantas](/images/7t-black-lotus-reactor.webp)
+![7T Black Lotus caminando con la capa bordada al viento frente al reactor Mako de Shinra](/images/7t-black-lotus-caminando.webp)
 
 ## Los escenarios: Midgar, siglos después
 
 Los fondos son tan importantes como el personaje. Imaginé Midgar como la verían los androides de NieR: abandonada, con enredaderas trepando por los puentes y el **reactor Mako** todavía brillando en verde, con el logo de **Shinra** (神羅) oxidado en la pared.
 
-La imagen de la iglesia es mi favorita. Es un homenaje a la iglesia del sector 5, donde **Aerith** cuidaba sus flores, aquí convertida en ruinas cubiertas de **lirios amarillos**. 7T sostiene uno en la mano, como si recordara algo que su programación no le deja entender. Ese contraste entre la máquina y el recuerdo es muy de NieR.
-
-![7T Black Lotus sentada en una banca de la iglesia en ruinas sosteniendo un lirio amarillo](/images/7t-black-lotus-iglesia.webp)
-
-La iglesia creció hasta volverse una catedral entera tomada por las flores. Aquí 7T aparece de pie, sonriendo, con el lirio contra el pecho y la luz entrando por el rosetón.
+La imagen de la iglesia es mi favorita. Es un homenaje a la iglesia del sector 5, donde **Aerith** cuidaba sus flores, aquí convertida en una catedral en ruinas cubierta de **lirios amarillos**. 7T sostiene uno contra el pecho, sonriendo bajo la luz del rosetón, como si recordara algo que su programación no le deja entender. Ese contraste entre la máquina y el recuerdo es muy de NieR.
 
 ![7T Black Lotus sonriendo con un lirio amarillo bajo el rosetón de una catedral en ruinas llena de flores](/images/7t-black-lotus-catedral.webp)
 
 ## Más allá de las ruinas
 
-7T no vive solo entre escombros. También quise verla en otros mundos posibles, como si PROJECT REBIRTH la hubiera llevado a ciudades que nunca vimos en ninguno de los dos juegos.
+7T no vive solo entre escombros. También quise verla en otros mundos posibles, como si PROJECT REBIRTH la hubiera llevado a lugares que nunca vimos en ninguno de los dos juegos.
 
-Una es una metrópolis de neón bajo la lluvia, con trenes cruzando entre rascacielos morados y cerezos en flor en la terraza. Es lo más cerca que llega a una Midgar del futuro, reconstruida y viva.
+El primero es una metrópolis de neón bajo la lluvia, con trenes cruzando entre rascacielos morados y cerezos en flor en la terraza. Es lo más cerca que llega a una Midgar del futuro, reconstruida y viva.
 
 ![7T Black Lotus de espaldas en una terraza mojada por la lluvia frente a una ciudad de neón con trenes](/images/7t-black-lotus-neon.webp)
 
-La otra es todo lo contrario: un balcón de mármol frente al mar al atardecer, con buganvilias y un pueblo blanco en la costa. Hasta una androide de combate merece un momento de paz, con el Pod siempre de guardia.
+Luego, un jardín japonés en plena lluvia: puente rojo, sombrilla de papel, glicinas moradas y peces koi en el estanque. 7T estira la mano para sentir las gotas, algo que una androide de combate nunca tuvo tiempo de hacer.
+
+![7T Black Lotus con sombrilla de papel sobre un puente japonés rojo bajo la lluvia entre glicinas](/images/7t-black-lotus-puente.webp)
+
+También la llevé de viaje en un tren de lujo, con terciopelo rojo, lámparas doradas y montañas nevadas al otro lado de la ventana escarchada.
+
+![7T Black Lotus sentada en un vagón de tren de lujo con montañas nevadas y un pueblo iluminado en la ventana](/images/7t-black-lotus-tren.webp)
+
+Y a un teatro de ópera vacío, sentada junto a un piano de cola, con los palcos dorados y la lámpara de cristal de fondo. Un guiño a las escenas de teatro y ópera que la saga Final Fantasy convirtió en clásicos.
+
+![7T Black Lotus sentada en un banco de terciopelo junto a un piano de cola en un teatro de ópera](/images/7t-black-lotus-opera.webp)
+
+Para cerrar, un balcón de mármol frente al mar al atardecer, con buganvilias y un pueblo blanco en la costa. Hasta una androide de combate merece un momento de paz, con el Pod siempre de guardia.
 
 ![7T Black Lotus apoyada en una columna de mármol al atardecer frente al mar con su Pod volando](/images/7t-black-lotus-atardecer.webp)
 
