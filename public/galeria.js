@@ -87,8 +87,9 @@
   function filtrosIniciales() {
     var q = new URLSearchParams(location.search), o = {}, hay = false;
     FILTROS.forEach(function (k) { if (q.get(k)) { o[k] = q.get(k); hay = true; } });
-    if (hay) return o;
-    try { return JSON.parse(localStorage.getItem(FIL_KEY)) || {}; } catch (e) { return {}; }
+    if (!hay) { try { o = JSON.parse(localStorage.getItem(FIL_KEY)) || {}; } catch (e) { o = {}; } }
+    if (o.ambiente === "7t") o.ambiente = "7f"; // 7T pasó a llamarse 7F
+    return o;
   }
   document.querySelectorAll(".wall-filters").forEach(function (bar) {
     var grid = bar.nextElementSibling, sel = { estilo: "*", ambiente: "*", formato: "*" }, count = bar.querySelector(".wf-count");
