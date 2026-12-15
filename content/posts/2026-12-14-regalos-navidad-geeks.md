@@ -3,13 +3,13 @@ title: "Regalos de Navidad para geeks 2026: lo que más se vende y qué conviene
 date: 2026-12-14T23:00:00Z
 description: "GTA VI, Switch 2, iPhone 18 Pro, Pokémon y las figuras más pedidas: analizamos qué es lo que más se vende esta Navidad 2026 y te damos ideas de regalos geek para todos los presupuestos, en dólares y colones."
 tags: [coleccionismo, videojuegos]
-cover: /images/regalos-2026-portada.webp
+cover: /images/regalos-2026-portada-elegante.webp
 cover_focus: centro
 cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
-cover_alt: Collage de los regalos geek más vendidos en 2026 con GTA VI, Nintendo Switch 2, iPhone 18 Pro y LEGO Pokémon
+cover_alt: PS5, Nintendo Switch 2 y LEGO Pokémon junto a un cuadro de GTA VI en un ambiente navideño elegante
 fijado: false
 draft: false
 ---
