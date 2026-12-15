@@ -67,6 +67,17 @@
       "auto": true
     },
     {
+      "titulo": "Wishful Thinking",
+      "fecha": "2027-02-10",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/wishful-thinking.webp",
+      "descripcion": "Comedia romántica con un toque de fantasía, con Maya Hawke y Lewis Pullman. Ganó el Premio del Jurado en SXSW 2026.",
+      "resena": "Una comedia romántica con un toque de fantasía que llega con buena fama: ganó el Premio del Jurado a Mejor Película de Ficción en el festival South by Southwest de 2026. Es el debut como director de Graham Parkes, que también escribió el guion.\n\nLa protagonizan Maya Hawke (Robin en Stranger Things) y Lewis Pullman (Bob en Thunderbolts), acompañados por Randall Park. La distribuye Sony Pictures Classics, el sello de Sony para cine independiente de calidad.\n\nNo es una superproducción, pero el premio en SXSW suele ser una buena señal: es el tipo de película pequeña, ingeniosa y con corazón que se vuelve favorita de culto. Buena opción para una cita en febrero, justo antes de San Valentín.",
+      "resenaFecha": "2026-12-07",
+      "enlace": "",
+      "auto": true
+    },
+    {
       "titulo": "Narnia: The Magician's Nephew",
       "fecha": "2027-02-12",
       "plataforma": "Cines",
@@ -75,17 +86,6 @@
       "enlace": "",
       "resena": "Antes del ropero y de los hermanos Pevensie hubo otra historia: la de cómo nació Narnia. Greta Gerwig, la directora de Barbie, adapta El sobrino del mago, el sexto libro que publicó C. S. Lewis, aunque es el primero en el orden de la historia.\n\nDigory y Polly, dos niños interpretados por David McKenna y Beatrice Campbell, terminan viajando entre mundos por culpa del tío Andrew (Daniel Craig). En el camino se cruzan con Jadis, la futura Bruja Blanca, a quien da vida Emma Mackey. Carey Mulligan es la madre de Digory y Meryl Streep interpreta a Aslan.\n\nTambién es una apuesta especial para Netflix: será su primer estreno amplio en cines de todo el mundo, y pasará por la gran pantalla antes de llegar a la plataforma el 2 de abril. Si creciste con estos libros, es una de las citas del año.",
       "resenaFecha": "2026-12-09"
-    },
-    {
-      "titulo": "Wishful Thinking",
-      "fecha": "2027-02-12",
-      "plataforma": "Cines",
-      "poster": "/images/proximamente/wishful-thinking.webp",
-      "descripcion": "Comedia romántica con un toque de fantasía, con Maya Hawke y Lewis Pullman. Ganó el Premio del Jurado en SXSW 2026.",
-      "resena": "Una comedia romántica con un toque de fantasía que llega con buena fama: ganó el Premio del Jurado a Mejor Película de Ficción en el festival South by Southwest de 2026. Es el debut como director de Graham Parkes, que también escribió el guion.\n\nLa protagonizan Maya Hawke (Robin en Stranger Things) y Lewis Pullman (Bob en Thunderbolts), acompañados por Randall Park. La distribuye Sony Pictures Classics, el sello de Sony para cine independiente de calidad.\n\nNo es una superproducción, pero el premio en SXSW suele ser una buena señal: es el tipo de película pequeña, ingeniosa y con corazón que se vuelve favorita de culto. Buena opción para una cita en febrero, justo antes de San Valentín.",
-      "resenaFecha": "2026-12-07",
-      "enlace": "",
-      "auto": true
     },
     {
       "titulo": "Sonic the Hedgehog 4",
