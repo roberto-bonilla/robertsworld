@@ -1,7 +1,7 @@
 ---
 title: "7T — Black Lotus: así nació mi crossover de Final Fantasy VII y NieR: Automata"
 date: 2026-12-14T18:00:00Z
-description: "7T — Black Lotus es mi crossover de Final Fantasy VII y NieR: Automata: Tifa Lockhart convertida en androide YoRHa. Te cuento la idea, la ficha del personaje y cómo se mezclan los dos diseños."
+description: "7T — Black Lotus es mi crossover de Final Fantasy VII y NieR: Automata: Tifa Lockhart convertida en androide YoRHa. La idea, la ficha, el diseño, sus dos caras y todas sus escenas, de la Midgar de Shinra al desierto."
 tags: [videojuegos, final fantasy]
 cover: /images/7t-black-lotus-portada.webp
 cover_focus: centro
@@ -32,7 +32,7 @@ Faltaba la pregunta clave: si YoRHa fabricara una androide inspirada en una pele
 |---|---|
 | **Designación** | YoRHa No. 7 Type T |
 | **Nombre en clave** | Black Lotus |
-| **Especialidad** | Combate cuerpo a cuerpo |
+| **Especialidad** | Combate cuerpo a cuerpo y con katana |
 | **Proyecto** | PROJECT REBIRTH |
 | **Origen** | Androide YoRHa basada en Tifa Lockhart |
 | **Creador** | RBonillaF 🇨🇷 |
@@ -60,6 +60,21 @@ La meta era que, de un vistazo, se reconocieran las dos. Esto es lo que viene de
 - Las **mangas abullonadas** y la **falda con bordados** góticos.
 - El **pelo blanco** de las unidades YoRHa.
 - Un **Pod** flotando a su lado, el pequeño robot de apoyo que acompaña a cada androide.
+- La **katana**, el arma de las unidades YoRHa, que convive con sus puños de peleadora.
+
+## Las dos caras de 7T
+
+Con el tiempo, 7T terminó teniendo dos caras, y las dos son ella.
+
+**Con la venda**, es la androide de combate: pelo blanco, la mirada oculta como 2B y la katana siempre a mano. Es la versión de las noches de luna llena, las ruinas y las cascadas.
+
+![7T Black Lotus en posición de combate con katana y capa roja bajo la luna llena entre ruinas y cascadas](/images/7t-black-lotus-luna.webp)
+
+**Sin la venda**, aparece Tifa: los ojos color vino, el pelo negro con mechones blancos de YoRHa y esa media sonrisa de quien ya peleó demasiado. Es la versión que descansa, que mira el paisaje y que recuerda.
+
+![7T Black Lotus sin venda, con el pelo negro y mechones blancos, sentada en una roca junto a una cascada bajo la luna](/images/7t-black-lotus-cascada.webp)
+
+Me gusta pensar que la venda es su modo de combate y que quitársela es lo más cerca que está de volver a ser humana.
 
 ![7T Black Lotus caminando con la capa bordada al viento frente al reactor Mako de Shinra](/images/7t-black-lotus-caminando.webp)
 
@@ -91,9 +106,29 @@ Para cerrar, un balcón de mármol frente al mar al atardecer, con buganvilias y
 
 ![7T Black Lotus apoyada en una columna de mármol al atardecer frente al mar con su Pod volando](/images/7t-black-lotus-atardecer.webp)
 
+## Nuevas escenas: del desierto a la torre de Shinra
+
+PROJECT REBIRTH siguió llevándola a lugares nuevos.
+
+En el **desierto**, 7T aparece arrodillada con la espada clavada en la arena, frente a ciudades enterradas y una de esas esferas de máquina que cualquier fan de NieR reconoce de inmediato. Es uno de los escenarios más icónicos de *Automata*, ahora con Tifa en el centro.
+
+![7T Black Lotus arrodillada con la espada clavada en la arena de un desierto con ruinas y una esfera de máquina](/images/7t-black-lotus-desierto.webp)
+
+Al **atardecer**, la versión con venda descansa entre acueductos romanos y dunas, mientras un pequeño escarabajo mecánico se cruza en su camino.
+
+![7T Black Lotus en cuclillas con su katana entre dunas y acueductos en ruinas al atardecer](/images/7t-black-lotus-dunas.webp)
+
+Y de vuelta en **Midgar**, la vemos en un departamento con vista a la torre de Shinra, con una taza con el logo de la compañía todavía humeando. La guerra afuera y un café adentro.
+
+![7T Black Lotus en un sofá de cuero con una taza de Shinra y la torre de Shinra iluminada en la ventana](/images/7t-black-lotus-shinra.webp)
+
+En el **bosque de YoRHa**, entre lirios blancos y bajo el estandarte con el lema *For the Glory of Mankind*, su Pod la acompaña mientras descansa.
+
+![7T Black Lotus recostada entre lirios y pétalos frente al estandarte de YoRHa con su Pod volando](/images/7t-black-lotus-yorha.webp)
+
 ## Dónde ver a 7T
 
-Todas las imágenes de **7T — Black Lotus** están en mi galería, con su propio filtro:
+Ya son más de 25 imágenes de **7T — Black Lotus** en mi galería, todas con su propio filtro:
 
 **[Ver la galería de 7T — Black Lotus](/wallpapers/hechas-por-mi/?ambiente=7t)**
 
