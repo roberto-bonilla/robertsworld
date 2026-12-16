@@ -3,13 +3,13 @@ title: "Nuevo Nissan Skyline: V6 biturbo, tracción trasera y caja manual (y as�
 date: 2026-12-15T23:30:00Z
 description: "Nissan presentó la generación 14 del Skyline con V6 3.0 biturbo, tracción trasera, caja manual de 6 velocidades y calaveras redondas. Compáralo lado a lado con el Skyline V37."
 tags: [autos, noticias]
-cover: /images/skyline-2027-portada.webp
+cover: /images/skyline-antes-despues.webp
 cover_focus: centro
 cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
-cover_alt: Nuevo Nissan Skyline 2027 plateado saliendo de un túnel con sus luces delanteras verticales encendidas
+cover_alt: Antes y después del Nissan Skyline, el V37 frente al nuevo Skyline 2027 de frente y de atrás
 fijado: false
 draft: false
 ---
@@ -17,6 +17,8 @@ draft: false
 Nissan lo prometió y cumplió. El 14 de diciembre, en Yokohama, presentó la **generación 14 del Skyline**, y es justo lo que pedían los fanáticos: **motor V6 biturbo, tracción trasera y caja manual**. Todo con un diseño que mira de frente a los Skyline clásicos.
 
 Es una de las joyas de la "nueva Nissan" que quiere su presidente, **Iván Espinosa**: *"Queremos hacer carros que muevan a la gente. Un carro así no solo te lleva a algún lado: te hace sentir algo"*.
+
+<figure class="rw-img" data-size="100"><span class="rw-frame"><img src="/images/skyline-2027-portada.webp" alt="Nuevo Nissan Skyline 2027 plateado saliendo de un túnel con sus luces delanteras verticales encendidas"></span><figcaption>El nuevo Skyline, generación 14. Imagen: © Nissan</figcaption></figure>
 
 ## Antes y ahora: la comparación
 
