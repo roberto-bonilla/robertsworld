@@ -1,15 +1,15 @@
 ---
-title: "Nuevo Nissan Skyline: V6 biturbo, tracción trasera y caja manual (y así cambió frente al anterior)"
+title: "Nuevo Nissan Skyline: V6 biturbo, tracción trasera y caja manual (y así se ve junto al R34 de los 90)"
 date: 2026-12-15T23:30:00Z
 description: "Nissan presentó la generación 14 del Skyline con V6 3.0 biturbo, tracción trasera, caja manual de 6 velocidades y calaveras redondas. Compáralo lado a lado con el Skyline V37."
 tags: [autos, noticias]
-cover: /images/skyline-antes-despues.webp
+cover: /images/skyline-r34-vs-nuevo.webp
 cover_focus: centro
 cover_zoom: '100'
 cover_effect: ninguno
 cover_size: completa
 cover_completa: false
-cover_alt: Antes y después del Nissan Skyline, el V37 frente al nuevo Skyline 2027 de frente y de atrás
+cover_alt: Antes y después del Nissan Skyline, el GT-R R34 de 1999 frente al nuevo Skyline 2027 de frente y de atrás
 fijado: false
 draft: false
 ---
@@ -41,6 +41,16 @@ El Skyline anterior, el **V37**, salió en 2014 y duró más de una década casi
 | **Calaveras** | Alargadas | **Cuatro redondas** |
 | **Frente** | Parrilla en "V" | Cuadrado, con luces verticales |
 | **Inspiración** | Lujo deportivo (Infiniti) | Hakosuka, Kenmeri y R34 |
+
+## Del R34 de los 90 al nuevo Skyline
+
+Para muchos, el Skyline de verdad es el de los 90: el **R34 GT-R** de 1999, el de *Rápido y furioso* y *Gran Turismo*. Y es justo uno de los modelos en los que Nissan dice haberse inspirado. Puestos lado a lado, se nota de dónde salen el frente cuadrado y las calaveras redondas del nuevo.
+
+<figure class="rw-img" data-size="100"><span class="rw-frame"><img src="/images/skyline-r34-vs-nuevo.webp" alt="Antes y después del Nissan Skyline, el GT-R R34 de 1999 azul y blanco junto al nuevo Skyline 2027 plateado"></span><figcaption>El R34 GT-R de 1999 contra el nuevo Skyline. Imagen: R34 azul, Tokumeigakarinoaoshima / Wikimedia Commons (CC BY-SA 4.0); R34 blanco, Charles from Port Chester / Wikimedia Commons (CC BY 2.0); nuevo Skyline, © Nissan</figcaption></figure>
+
+- **Frente:** el R34 ya tenía ese frente cuadrado, faros rectangulares y una toma de aire grande abajo. El nuevo lo lleva a un estilo más moderno y agresivo.
+- **Atrás:** las **cuatro calaveras redondas** del R34 vuelven casi igual, ahora con aros de LED.
+- **La gran diferencia:** el R34 GT-R era un cupé con tracción integral y el famoso motor RB26 de seis cilindros en línea. El nuevo es un sedán de tracción trasera con V6 biturbo. Eso sí, los dos tienen **caja manual de 6 velocidades**.
 
 ## Un diseño que mira al pasado
 
