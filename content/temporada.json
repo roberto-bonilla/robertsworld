@@ -26,7 +26,7 @@
       "secuela": true,
       "formato": "Serie",
       "poster": "/images/temporada/mashle-magic-and-muscles-the-tri-magicathlon-divine-visionar.webp",
-      "trailer": "https://www.youtube.com/watch?v=ZivADyFlILE",
+      "trailer": "https://www.youtube.com/watch?v=R67NmkIwhco",
       "enlace": "https://anilist.co/anime/177704"
     },
     {
@@ -244,34 +244,6 @@
       "enlace": "https://anilist.co/anime/181951"
     },
     {
-      "titulo": "MARRIAGETOXIN 2nd Season",
-      "estreno": "2027-01-05",
-      "estudio": "bones film",
-      "id": 213752,
-      "generos": [
-        "Action",
-        "Comedy",
-        "Drama",
-        "Romance"
-      ],
-      "temas": [
-        "Urban Fantasy",
-        "Assassins",
-        "Marriage",
-        "Shounen",
-        "Male Protagonist"
-      ],
-      "fuente": "MANGA",
-      "episodios": null,
-      "director": "Motonobu Hori",
-      "autor": "Joumyaku",
-      "secuela": true,
-      "formato": "Serie",
-      "poster": "/images/temporada/marriagetoxin-2nd-season.webp",
-      "trailer": "https://www.youtube.com/watch?v=ZomfvjCytlY",
-      "enlace": "https://anilist.co/anime/213752"
-    },
-    {
       "titulo": "Kakunaru Ue wa",
       "estreno": "2027-01-09",
       "estudio": "ROLL2",
@@ -299,7 +271,35 @@
       "enlace": "https://anilist.co/anime/202564"
     },
     {
-      "titulo": "Jirai nan desu ka? Chihara-san",
+      "titulo": "MARRIAGETOXIN Season 2",
+      "estreno": "2027-01-05",
+      "estudio": "bones film",
+      "id": 213752,
+      "generos": [
+        "Action",
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "temas": [
+        "Urban Fantasy",
+        "Assassins",
+        "Marriage",
+        "Shounen",
+        "Male Protagonist"
+      ],
+      "fuente": "MANGA",
+      "episodios": null,
+      "director": "Motonobu Hori",
+      "autor": "Joumyaku",
+      "secuela": true,
+      "formato": "Serie",
+      "poster": "/images/temporada/marriagetoxin-season-2.webp",
+      "trailer": "https://www.youtube.com/watch?v=t5yAqJSRak8",
+      "enlace": "https://anilist.co/anime/213752"
+    },
+    {
+      "titulo": "Are You a Jirai Girl, Chihara-san?",
       "estreno": "2027-01-08",
       "estudio": "SynergySP",
       "id": 204579,
@@ -318,7 +318,7 @@
       "autor": "Ryon",
       "secuela": false,
       "formato": "Serie",
-      "poster": "/images/temporada/jirai-nan-desu-ka-chihara-san.webp",
+      "poster": "/images/temporada/are-you-a-jirai-girl-chihara-san.webp",
       "trailer": "https://www.youtube.com/watch?v=7E3wnk_UAy0",
       "enlace": "https://anilist.co/anime/204579"
     }
