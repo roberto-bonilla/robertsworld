@@ -116,7 +116,7 @@ AmiAmi también dio un premio especial a las figuras que abrieron caminos nuevos
 
 ## ¿Qué nos dice todo esto?
 
-1. **Dragon Ball es imbatible.** Ganó en escala de chicas, llenó el podio de escala general y está segunda en preventas.
+1. **Dragon Ball es imbatible.** Ganó en escala de chicas, se llevó el segundo y el tercer lugar en escala general y está segunda en preventas.
 2. **La nostalgia vende.** Chrono Trigger (1995), BLACK RX (1988), Mospeada (1983) y GaoGaiGar (1997): los coleccionistas quieren lo que vieron y jugaron de niños.
 3. **Los juegos de celular mandan en las preventas.** *Wuthering Waves* y *NIKKE* llenan los rankings de figuras nuevas.
 4. **Lo pequeño también gana.** Nendoroids y miniaturas de Re-Ment venden muchísimo por precio y por espacio.

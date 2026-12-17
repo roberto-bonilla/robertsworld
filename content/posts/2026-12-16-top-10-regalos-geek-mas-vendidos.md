@@ -79,7 +79,7 @@ Quedó segunda en Black Friday, pero no por falta de demanda: **se agotó**. Ent
 - **Precio:** US$599,99 la Digital, US$649,99 con lector de discos y US$899,99 la Pro.
 - **¿Se consigue?** Difícil. Si la ves mucho más cara, es reventa: mejor espera a enero.
 
-<figure class="rw-img" data-size="100"><span class="rw-frame"><img src="/images/top10-navidad-7-kpop-demon-hunters.webp" alt="Número 7 del top, muñeca de Mira de KPop Demon Hunters de Mattel con traje dorado y cabello morado"></span><figcaption>Imagen: © Mattel / Netflix</figcaption></figure>
+<figure class="rw-img" data-size="100"><span class="rw-frame"><img src="/images/top10-navidad-7-kpop-demon-hunters.webp" alt="Número 7 del top, muñeca de Rumi de KPop Demon Hunters de Mattel con traje dorado y cabello morado"></span><figcaption>Imagen: © Mattel / Netflix</figcaption></figure>
 
 ## 7. Muñecas de *KPop Demon Hunters*
 
