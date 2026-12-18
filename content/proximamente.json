@@ -215,16 +215,6 @@
   ],
   "series": [
     {
-      "titulo": "Quiztopia",
-      "fecha": "2026-12-17",
-      "plataforma": "Netflix",
-      "poster": "/images/proximamente-series/quiztopia.webp",
-      "descripcion": "Un concurso de televisión gobierna Japón: si ganas, te cumplen cualquier deseo; si pierdes, pagas muy caro.",
-      "enlace": "",
-      "resena": "En este Japón alternativo, el programa más visto del país es un concurso de preguntas respaldado por el gobierno. Quien gana puede pedir el deseo que quiera. Quien pierde termina en trabajos forzados, o algo peor.\n\nAdapta en imagen real el manga Kokumin Quiz, de 1993, que nunca había tenido versión en anime ni con actores. Takayuki Yamada interpreta a KK, el presentador estrella, y Riko Ishida a Marii, una joven misteriosa que quiere matarlo. Son ocho episodios dirigidos por Teruyuki Yoshida.\n\nUna sátira de la televisión y del poder escrita hace más de treinta años, que hoy suena muy actual. Si te gustaron Alice in Borderland o El juego del calamar, apúntala.",
-      "resenaFecha": "2026-12-09"
-    },
-    {
       "titulo": "The Twin",
       "fecha": "2027-01-01",
       "plataforma": "Netflix",
@@ -366,17 +356,6 @@
     }
   ],
   "caricaturas": [
-    {
-      "titulo": "Ted: The Animated Series",
-      "tipo": "Serie",
-      "fecha": "2026-12-17",
-      "plataforma": "Peacock",
-      "poster": "/images/proximamente-caricaturas/ted-the-animated-series.webp",
-      "descripcion": "Seth MacFarlane convierte a su oso malhablado en caricatura, doce años después de Ted 2. Humor adulto sin filtro, al estilo de Padre de familia; ocho episodios de entrada y más en 2027.",
-      "enlace": "",
-      "resena": "Seth MacFarlane convierte a su oso de peluche malhablado en caricatura, doce años después de Ted 2 y después de la serie en imagen real de 2024. El estilo es el de Padre de familia: humor adulto, chistes que no deberían decirse y referencias a la cultura pop de los ochenta y noventa.\n\nMacFarlane vuelve a darle voz a Ted, y la serie sigue sus aventuras con John. Llega a Peacock con ocho episodios de entrada y más en 2027.\n\nNo es para niños, aunque el protagonista sea un oso de peluche. Si te gusta el humor de MacFarlane, sabes exactamente lo que vas a encontrar.",
-      "resenaFecha": "2026-12-07"
-    },
     {
       "titulo": "Your Friendly Neighborhood Spider-Man, temporada 2",
       "tipo": "Serie",
