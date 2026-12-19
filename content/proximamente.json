@@ -3,27 +3,6 @@
   "subtitulo": "Los estrenos geek que vienen en los próximos meses: películas, series y anime. Fechas de estreno en Estados Unidos; pueden cambiar.",
   "peliculas": [
     {
-      "titulo": "Avengers: Doomsday",
-      "fecha": "2026-12-18",
-      "plataforma": "Cines",
-      "poster": "/images/proximamente/avengers-doomsday.webp",
-      "descripcion": "Los Vengadores contra el Doctor Doom, con Robert Downey Jr. de regreso a Marvel, esta vez como el villano.",
-      "enlace": "",
-      "resena": "Es la película más grande de Marvel desde Endgame, y la apuesta no podría ser más alta. Los hermanos Russo, los directores de Infinity War y Endgame, vuelven al mando, y Robert Downey Jr. regresa al estudio que ayudó a construir, pero ya no como Tony Stark: ahora es Victor von Doom, el Doctor Doom, uno de los villanos más importantes de los cómics.\n\nLa historia junta a los Vengadores, Wakanda, los Nuevos Vengadores (los Thunderbolts), los Cuatro Fantásticos y los X-Men, que llegan desde distintos universos mientras el multiverso se derrumba. Es el primer gran cruce entre los mutantes y los Vengadores en el cine, y el paso previo a Avengers: Secret Wars.\n\nMarvel viene de unos años irregulares, y Doomsday tiene la tarea de devolverle al público la sensación de evento que tenían las películas de los Vengadores. Con este elenco y estos directores, todo indica que será la película más taquillera de la temporada.",
-      "resenaFecha": "2026-12-07"
-    },
-    {
-      "titulo": "Dune: Parte Tres",
-      "fecha": "2026-12-18",
-      "plataforma": "Cines",
-      "poster": "/images/proximamente/dune-parte-tres.webp",
-      "descripcion": "Denis Villeneuve cierra su trilogía de Dune adaptando El Mesías de Dune.",
-      "enlace": "",
-      "original": "Dune: Part Three",
-      "resena": "Denis Villeneuve cierra su trilogía con la adaptación de El Mesías de Dune, la segunda novela de Frank Herbert y probablemente la más incómoda de todas. Si la Parte Dos terminó con Paul Atreides convertido en líder de los Fremen y emperador, aquí vemos el precio: años después, una guerra santa lleva su nombre por toda la galaxia y él no puede detenerla.\n\nTimothée Chalamet y Zendaya regresan como Paul y Chani, y se suma Robert Pattinson al elenco. Es una historia más íntima y política que las anteriores, menos de batallas en el desierto y más de conspiraciones, profecías y la tragedia de un héroe que sabe que se convirtió en lo que temía.\n\nLas dos primeras partes fueron de lo mejor del cine de ciencia ficción de la década, y la imagen y el sonido de Villeneuve en una pantalla IMAX valen la entrada por sí solos. Llega el mismo día que Avengers: Doomsday, así que ese fin de semana va a ser histórico para los cines.",
-      "resenaFecha": "2026-12-07"
-    },
-    {
       "titulo": "Jumanji: Open World",
       "fecha": "2026-12-25",
       "plataforma": "Cines",
