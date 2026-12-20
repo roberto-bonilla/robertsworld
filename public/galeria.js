@@ -212,12 +212,70 @@
     else if (e.key === "ArrowLeft") mostrar(idx - 1);
     else if (e.key === "ArrowRight") mostrar(idx + 1);
   });
-  // Deslizar en el celular
-  var x0 = null;
-  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  // ---------- Zoom: doble toque / doble clic, pellizcar, rueda del mouse y arrastrar ----------
+  var zs = 1, zx = 0, zy = 0, MAXZ = 4;
+  function zAplicar(anim) {
+    img.style.transition = anim ? "transform .25s ease" : "none";
+    img.style.transform = zs > 1 ? "translate(" + zx + "px," + zy + "px) scale(" + zs + ")" : "";
+    lb.classList.toggle("lb-zoom", zs > 1);
+  }
+  function zLimitar() {
+    var w = img.offsetWidth, h = img.offsetHeight, mx = w * (zs - 1) / 2, my = h * (zs - 1) / 2;
+    zx = Math.max(-mx, Math.min(mx, zx)); zy = Math.max(-my, Math.min(my, zy));
+  }
+  // Escala hacia un punto de la pantalla (cx, cy), manteniéndolo bajo el dedo o el mouse
+  function zA(nueva, cx, cy, anim) {
+    nueva = Math.max(1, Math.min(MAXZ, nueva));
+    var r = img.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+    var k = nueva / zs;
+    zx = zx + (cx - ox) * (1 - k); zy = zy + (cy - oy) * (1 - k);
+    zs = nueva; if (zs === 1) { zx = 0; zy = 0; }
+    zLimitar(); zAplicar(anim);
+  }
+  function zReset() { zs = 1; zx = 0; zy = 0; zAplicar(false); }
+  var mostrarOrig = mostrar; mostrar = function (i) { zReset(); mostrarOrig(i); };
+  var ocultarOrig = ocultar; ocultar = function () { zReset(); ocultarOrig(); };
+  var tocadoEn = 0; lb.addEventListener("touchstart", function () { tocadoEn = Date.now(); }, { passive: true, capture: true });
+  img.addEventListener("dblclick", function (e) { e.preventDefault(); if (Date.now() - tocadoEn < 800) return; zA(zs > 1 ? 1 : 2.5, e.clientX, e.clientY, true); });
+  img.addEventListener("wheel", function (e) { e.preventDefault(); zA(zs * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY, false); }, { passive: false });
+  // Arrastrar con el mouse cuando hay zoom
+  var arrastre = null;
+  img.addEventListener("mousedown", function (e) { if (zs > 1) { e.preventDefault(); arrastre = { x: e.clientX - zx, y: e.clientY - zy }; } });
+  window.addEventListener("mousemove", function (e) { if (!arrastre) return; zx = e.clientX - arrastre.x; zy = e.clientY - arrastre.y; zLimitar(); zAplicar(false); });
+  window.addEventListener("mouseup", function () { arrastre = null; });
+
+  // Celular: deslizar para cambiar de imagen, pellizcar para zoom, doble toque, arrastrar con zoom
+  var x0 = null, y0 = null, pinza = null, mover = null, ultimoToque = 0, mov = false;
+  function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+  lb.addEventListener("touchstart", function (e) {
+    mov = false;
+    if (e.touches.length === 2) { pinza = { d: dist(e.touches), s: zs }; x0 = null; mover = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    if (zs > 1) mover = { x: x0 - zx, y: y0 - zy };
+  }, { passive: true });
+  lb.addEventListener("touchmove", function (e) {
+    if (pinza && e.touches.length === 2) {
+      e.preventDefault();
+      var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2, cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      zA(pinza.s * dist(e.touches) / pinza.d, cx, cy, false); mov = true; return;
+    }
+    if (mover && e.touches.length === 1) {
+      e.preventDefault();
+      zx = e.touches[0].clientX - mover.x; zy = e.touches[0].clientY - mover.y; zLimitar(); zAplicar(false); mov = true;
+    }
+  }, { passive: false });
   lb.addEventListener("touchend", function (e) {
-    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) mostrar(idx + (dx < 0 ? 1 : -1));
+    if (pinza) { if (e.touches.length < 2) { pinza = null; if (zs < 1.05) zReset(); } return; }
+    var t = e.changedTouches[0];
+    // doble toque sobre la imagen
+    if (e.target === img && !mov) {
+      var ahora = Date.now();
+      if (ahora - ultimoToque < 300) { ultimoToque = 0; x0 = null; mover = null; zA(zs > 1 ? 1 : 2.5, t.clientX, t.clientY, true); return; }
+      ultimoToque = ahora;
+    }
+    if (zs > 1) { mover = null; x0 = null; return; } // con zoom no se cambia de imagen
+    if (x0 === null) return; var dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) mostrar(idx + (dx < 0 ? 1 : -1));
   });
 
   pintarFavs();

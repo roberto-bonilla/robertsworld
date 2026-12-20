@@ -20,3 +20,10 @@
 # Galería para adultos: SafeSearch la separa del resto del sitio (página e imágenes).
 /wallpapers/hechas-por-mi/*
   Rating: adult
+
+# La app instalable: el navegador siempre revisa si hay versión nueva.
+/sw.js
+  Cache-Control: no-cache
+
+/offline/*
+  X-Robots-Tag: noindex

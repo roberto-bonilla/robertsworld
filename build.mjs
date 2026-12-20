@@ -141,6 +141,18 @@ const icons = {
   instagram: '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2.8c2.5 0 2.8 0 3.8.1 2.5.1 3.7 1.3 3.8 3.8.1 1 .1 1.3.1 3.8v1c0 2.5 0 2.8-.1 3.8-.1 2.5-1.3 3.7-3.8 3.8-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.5-.1-3.7-1.3-3.8-3.8-.1-1-.1-1.3-.1-3.8v-1c0-2.5 0-2.8.1-3.8.1-2.5 1.3-3.7 3.8-3.8 1-.1 1.3-.1 3.8-.1ZM12 1C9.4 1 9 1 8 1.1 4.4 1.2 2.2 3.4 2.1 7 2 8 2 8.4 2 11v2c0 2.6 0 3 .1 4 .1 3.6 2.3 5.8 5.9 5.9 1 .1 1.4.1 4 .1s3 0 4-.1c3.6-.1 5.8-2.3 5.9-5.9.1-1 .1-1.4.1-4v-2c0-2.6 0-3-.1-4C21.8 3.4 19.6 1.2 16 1.1 15 1 14.6 1 12 1Z"/>',
   rss: '<path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4Zm0 6a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3Zm2 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/>',
 };
+// Iconos de la barra inferior del celular
+const NAV_ICONS = {
+  inicio: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  articulos: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+  wallpapers: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  tienda: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  buscar: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  whatsapp: '<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1-2z"/>',
+  enlace: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  compartir: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+};
+const navSvg = (k) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_ICONS[k]}</svg>`;
 const svg = (name) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">${icons[name]}</svg>`;
 
 // ---------- diseño (panel → «Diseño del sitio», archivo content/design.json) ----------
@@ -299,8 +311,13 @@ ${body}
   </div>
 </footer>
 <button class="to-top" type="button" aria-label="Volver arriba" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+<nav class="bottom-nav" aria-label="Navegación rápida">
+  ${[["/", "Inicio", "inicio"], ["/articulos/", "Artículos", "articulos"], ["/wallpapers/", "Wallpapers", "wallpapers"], ["/tienda/", "Tienda", "tienda"]].map(([href, label, k]) => `<a href="${href}"${(href === "/" ? urlPath === "/" : urlPath.startsWith(href) || (href === "/articulos/" && urlPath.startsWith("/posts/"))) ? ' aria-current="page"' : ""}>${navSvg(k)}<span>${label}</span></a>`).join("")}
+  <button type="button" class="bn-buscar" aria-label="Buscar en el sitio">${navSvg("buscar")}<span>Buscar</span></button>
+</nav>
 <script src="/theme.js" defer></script>
 <script src="/buscar.js" defer></script>
+<script src="/mejoras.js" defer></script>
 </body>
 </html>`;
 }
@@ -737,7 +754,16 @@ ${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\
   <div class="prose">${p.html}</div>
   <footer class="post-footer">
     ${on(DP.temas) && p.tags.length ? `<div class="tags"><span>Temas:</span>${tagLinks(p.tags)}</div>` : ""}
-    ${on(DP.compartir) ? `<p class="share">Compártelo: <a href="https://x.com/intent/post?url=${encodeURIComponent(baseUrl + p.url)}&text=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(baseUrl + p.url)}" target="_blank" rel="noopener">Facebook</a> · <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(p.title + " " + baseUrl + p.url)}" target="_blank" rel="noopener">WhatsApp</a></p>` : ""}
+    ${on(DP.compartir) ? (() => {
+      const u = encodeURIComponent(baseUrl + p.url), t = encodeURIComponent(p.title);
+      return `<div class="share-bar"><span class="share-lbl">Compártelo</span>
+      <a class="sh-btn sh-wa" href="https://api.whatsapp.com/send?text=${t}%20${u}" target="_blank" rel="noopener">${navSvg("whatsapp")}<span>WhatsApp</span></a>
+      <a class="sh-btn sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">${svg("facebook")}<span>Facebook</span></a>
+      <a class="sh-btn sh-x" href="https://x.com/intent/post?url=${u}&text=${t}" target="_blank" rel="noopener">${svg("x")}<span>X</span></a>
+      <button type="button" class="sh-btn sh-copy" data-url="${esc(baseUrl + p.url)}">${navSvg("enlace")}<span>Copiar enlace</span></button>
+      <button type="button" class="sh-btn sh-native" data-url="${esc(baseUrl + p.url)}" data-title="${esc(p.title)}" hidden>${navSvg("compartir")}<span>Compartir</span></button>
+    </div>`;
+    })() : ""}
     ${on(DP.navegacion) ? `<nav class="post-nav">
       ${older ? `<a href="${older.url}"><small>← Anterior</small><span>${esc(older.title)}</span></a>` : "<span></span>"}
       ${newer ? `<a class="right" href="${newer.url}"><small>Siguiente →</small><span>${esc(newer.title)}</span></a>` : "<span></span>"}
@@ -1209,6 +1235,14 @@ if (fs.existsSync(aboutFile)) {
 }
 
 // 404
+// Página sin conexión (la muestra la app instalada cuando no hay internet)
+write("offline/index.html", layout({
+  title: "Sin conexión", urlPath: "/offline/",
+  description: "No hay conexión a internet.",
+  head: '<meta name="robots" content="noindex">',
+  body: `<section class="offline"><p class="kicker">Sin conexión</p><h1>Parece que no hay internet</h1><p class="dek">Revisa tu conexión y vuelve a intentarlo. Las páginas que ya visitaste se pueden abrir sin internet.</p><p><button class="button" type="button" onclick="location.reload()">Reintentar</button></p></section>`,
+}));
+
 write("404.html", layout({
   title: "Página no encontrada", urlPath: "/404.html",
   body: `${pageHead("Error 404", "Esta página se perdió en el multiverso.", "Puede que la dirección esté mal escrita o que el artículo se haya movido.")}<p><a class="button" href="/">Volver al inicio</a></p>`,
