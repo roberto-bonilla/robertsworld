@@ -98,7 +98,7 @@ Ahora sí, si buscas algo más personal o para un presupuesto distinto, aquí va
 
 ## Regalos que no cuestan nada
 
-**Fondos de pantalla en alta resolución.** En la [galería de wallpapers](/wallpapers/) de Robert's World hay cientos de fondos para computadora y celular, listos para descargar gratis. Si quieres algo distinto, en [Hechas por mí](/wallpapers/hechas-por-mi/) están mis propias creaciones, como [7F — Black Lotus](/posts/7f-black-lotus-crossover/), mi crossover de Final Fantasy VII y NieR: Automata.
+**Fondos de pantalla en alta resolución.** En la [galería de wallpapers](/wallpapers/) de Robert's World hay cientos de fondos para computadora y celular, listos para descargar gratis. Si quieres algo distinto, en [Hechas por mí](/wallpapers/hechas-por-mi/) están mis propias creaciones, como [7F](/posts/7f-black-lotus-crossover/), mi crossover de Final Fantasy VII y NieR: Automata.
 
 **Una lista de anime para las vacaciones.** Para alguien con días libres, una buena recomendación vale oro. Mi resumen de [lo mejor del anime en 2026](/posts/lo-mejor-del-anime-2026/) tiene series para todos los gustos, con dónde verlas.
 
