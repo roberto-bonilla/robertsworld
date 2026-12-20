@@ -1262,6 +1262,8 @@ ${rssItems}
   const ini = nombre.replace(/[^A-Za-zÁÉÍÓÚÑ]/g, "").slice(0, 2).toUpperCase();
   const ext = (u) => /^https?:/.test(u || "");
   const isWa = (u) => /wa\.me\//.test(u || "");
+  // Facebook e Instagram muestran su logo real en vez del emoji.
+  const brand = (u) => /facebook\.com\//.test(u || "") ? "facebook" : /instagram\.com\//.test(u || "") ? "instagram" : "";
   const waIco = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg>`;
   const links = (E.enlaces || []).filter((l) => l && l.texto && l.enlace);
   const stats = [
@@ -1269,7 +1271,9 @@ ${rssItems}
     [SERIES.filter((s) => !s.ocultar).length, "títulos en el catálogo", "/descargas/"],
     [enVenta, enVenta === 1 ? "artículo en venta" : "artículos en venta", "/tienda/"],
   ].filter(([n]) => n > 0 && E.estadisticas !== false);
-  const socials = Object.entries(site.social || {}).filter(([, h]) => h);
+  // Redes que ya tienen su propia tarjeta no se repiten como iconito abajo.
+  const sameUrl = (a, b) => String(a || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "").toLowerCase() === String(b || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "").toLowerCase();
+  const socials = Object.entries(site.social || {}).filter(([, h]) => h && !links.some((l) => sameUrl(l.enlace, h)));
   // Mi colección (content/coleccion.json): fotos originales en content/images/coleccion/, sin recomprimir.
   const C = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/coleccion.json"), "utf8")); } catch { return {}; } })();
   const piezas = (C.piezas || []).filter((x) => x && x.categoria && (x.fotos || []).some((f) => f && f.src));
@@ -1300,7 +1304,7 @@ ${rssItems}
   ${C.instagram ? `<p class="col-ig"><a class="button" href="${esc(C.instagram)}" target="_blank" rel="noopener">Ver más en Instagram ↗</a></p>` : ""}
 </section>
 <script src="/coleccion.js" defer></script>`;
-  if (piezas.length && !links.some((l) => l.enlace === "#coleccion")) links.unshift({ icono: C.icono || "🤖", texto: C.titulo || "Mi colección", descripcion: `${piezas.length} piezas · ${cats.join(", ")}`, enlace: "#coleccion" });
+  if (piezas.length && !links.some((l) => l.enlace === "#coleccion")) links.unshift({ icono: C.icono || "🤖", texto: C.titulo || "Mi colección", descripcion: `${piezas.length} piezas · fotos de mi colección personal`, enlace: "#coleccion" });
   write("enlaces/index.html", layout({
     title: E.titulo || "Sobre mí", urlPath: "/enlaces/", image: E.foto || undefined,
     description: `${nombre}: ${String(E.bio || site.description).replace(/[*_#\[\]()]/g, "").split("\n")[0]}`,
@@ -1316,7 +1320,7 @@ ${rssItems}
   </div>
   <nav class="me-links" aria-label="Enlaces">
     ${links.map((l) => `<a class="me-link${l.destacado ? " hot" : ""}${isWa(l.enlace) ? " wa" : ""}" href="${esc(l.enlace)}"${ext(l.enlace) ? ' target="_blank" rel="noopener"' : ""}>
-      <span class="me-ico" aria-hidden="true">${isWa(l.enlace) ? waIco : esc(l.icono || "🔗")}</span>
+      <span class="me-ico${brand(l.enlace) ? ` ${brand(l.enlace)}` : ""}" aria-hidden="true">${isWa(l.enlace) ? waIco : brand(l.enlace) ? svg(brand(l.enlace)).replace(/width="18" height="18"/, 'width="22" height="22"') : esc(l.icono || "🔗")}</span>
       <span class="me-txt"><strong>${esc(l.texto)}</strong>${l.descripcion ? `<small>${esc(l.descripcion)}</small>` : ""}</span>
       <span class="me-go" aria-hidden="true">${ext(l.enlace) ? "↗" : "→"}</span>
     </a>`).join("\n    ")}

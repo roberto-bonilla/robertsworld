@@ -683,6 +683,8 @@ a.gm-card:hover strong { color: var(--gm); }
 .me-link.wa .me-ico { background: rgb(255 255 255 / .35); color: #06301a; }
 .me-link.wa small, .me-link.wa .me-go { color: #0b4a28; }
 .me-link.wa:hover { background: #1ebe5b; box-shadow: 0 12px 28px -14px rgb(37 211 102 / .9); }
+.me-ico.facebook { background: #1877f2; color: #fff; }
+.me-ico.instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); color: #fff; }
 .me-socials { display: flex; justify-content: center; gap: .8rem; margin-top: .4rem; }
 .me-socials a { color: var(--muted); }
 .me-socials a:hover { color: var(--accent); }

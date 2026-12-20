@@ -7,7 +7,7 @@
     {
       "nombre": "Super Robots",
       "icono": "🤖",
-      "descripcion": "Voltron, Power Rangers, Evangelion y otros robots gigantes: Soul of Chogokin, Blitzway, Threezero y Flame Toys."
+      "descripcion": "Voltron, Power Rangers, Evangelion, Zoids y otros robots gigantes: Soul of Chogokin, Blitzway, Threezero y Flame Toys."
     },
     {
       "nombre": "S.H.Figuarts",
@@ -41,6 +41,26 @@
     }
   ],
   "piezas": [
+    {
+      "titulo": "Blade Liger · Zoids",
+      "categoria": "Super Robots",
+      "fotos": [
+        {
+          "src": "/images/coleccion/super-robots/zoids-blade-liger.jpg",
+          "alt": "Zoids Blade Liger RZ-028 azul con sus cuchillas doradas frente a un hangar"
+        }
+      ]
+    },
+    {
+      "titulo": "Hot Wheels Premium: The Matrix y Knight Rider",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-matrix-knight-rider.jpg",
+          "alt": "Hot Wheels Premium Pop Culture Lincoln Continental de The Matrix y K.I.T.T. de Knight Rider en blíster"
+        }
+      ]
+    },
     {
       "titulo": "Broly · S.H.Figuarts",
       "categoria": "S.H.Figuarts",
