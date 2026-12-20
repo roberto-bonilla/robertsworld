@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus sentada junto a su espada en ruinas iluminadas por la luna"
+title: "7F sentada junto a su espada en ruinas iluminadas por la luna"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi459.webp
 credito: "RBonillaF"

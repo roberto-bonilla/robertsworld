@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus sentada en una escalera de mármol frente al mar bajo la luna llena"
+title: "7F sentada en una escalera de mármol frente al mar bajo la luna llena"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi445.webp
 credito: "RBonillaF"

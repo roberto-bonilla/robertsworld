@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus recostada sobre la roca entre lirios y el estandarte de YoRHa"
+title: "7F recostada sobre la roca entre lirios y el estandarte de YoRHa"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi458.webp
 credito: "RBonillaF"

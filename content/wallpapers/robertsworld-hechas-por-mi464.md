@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus descansando en la hierba con la Buster Sword frente al reactor de Shinra"
+title: "7F descansando en la hierba con la Buster Sword frente al reactor de Shinra"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi464.webp
 credito: "RBonillaF"

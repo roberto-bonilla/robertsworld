@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus arrodillada con su espada en un desierto con ruinas a pleno sol"
+title: "7F arrodillada con su espada en un desierto con ruinas a pleno sol"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi461.webp
 credito: "RBonillaF"

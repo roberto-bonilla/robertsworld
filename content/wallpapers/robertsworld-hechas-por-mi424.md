@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus, androide YoRHa con guanteletes rojos en pose de combate frente a la planta Mako"
+title: "7F, androide YoRHa con guanteletes rojos en pose de combate frente a la planta Mako"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi424.webp
 credito: "RBonillaF"

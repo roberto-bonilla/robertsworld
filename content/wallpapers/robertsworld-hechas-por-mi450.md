@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus con sombrilla en un puente japonés rojo bajo la lluvia"
+title: "7F con sombrilla en un puente japonés rojo bajo la lluvia"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi450.webp
 credito: "RBonillaF"

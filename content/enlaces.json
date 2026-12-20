@@ -9,31 +9,10 @@
   "intereses": [],
   "enlaces": [
     {
-      "icono": "📰",
-      "texto": "Artículos",
-      "descripcion": "Reseñas, noticias y opiniones",
-      "enlace": "/articulos/",
-      "destacado": false
-    },
-    {
-      "icono": "🎬",
-      "texto": "Próximamente",
-      "descripcion": "Estrenos de cine y anime de los próximos meses",
-      "enlace": "/proximamente/",
-      "destacado": false
-    },
-    {
-      "icono": "🎮",
-      "texto": "Videojuegos",
-      "descripcion": "Tops de Nintendo, PlayStation y Steam",
-      "enlace": "/videojuegos/",
-      "destacado": false
-    },
-    {
-      "icono": "📼",
-      "texto": "Catálogo de descargas",
-      "descripcion": "Anime clásico, películas y más",
-      "enlace": "/descargas/",
+      "icono": "📸",
+      "texto": "Instagram de mi colección",
+      "descripcion": "@rbonillafcr · fotos de mis figuras y piezas",
+      "enlace": "https://www.instagram.com/rbonillafcr/",
       "destacado": false
     },
     {

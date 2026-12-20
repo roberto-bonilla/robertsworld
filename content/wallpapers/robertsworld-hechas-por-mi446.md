@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus de espaldas en un observatorio con aurora boreal y su Pod"
+title: "7F de espaldas en un observatorio con aurora boreal y su Pod"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi446.webp
 credito: "RBonillaF"

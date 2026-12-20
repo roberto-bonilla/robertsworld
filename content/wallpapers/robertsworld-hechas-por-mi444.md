@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus en un vagón de tren de lujo con montañas nevadas en la ventana"
+title: "7F en un vagón de tren de lujo con montañas nevadas en la ventana"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi444.webp
 credito: "RBonillaF"

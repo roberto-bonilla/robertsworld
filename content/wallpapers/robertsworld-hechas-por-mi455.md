@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus agachada con su katana frente al reactor Mako de Shinra de noche"
+title: "7F agachada con su katana frente al reactor Mako de Shinra de noche"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi455.webp
 credito: "RBonillaF"

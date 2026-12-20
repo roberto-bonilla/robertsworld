@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus tocando un piano en un bosque nocturno con casas en los árboles"
+title: "7F tocando un piano en un bosque nocturno con casas en los árboles"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi470.webp
 credito: "RBonillaF"

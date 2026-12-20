@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus en un sofá de cuero con taza de Shinra y vista a Midgar de noche"
+title: "7F en un sofá de cuero con taza de Shinra y vista a Midgar de noche"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi456.webp
 credito: "RBonillaF"

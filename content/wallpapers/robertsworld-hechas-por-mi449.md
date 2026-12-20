@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus caminando con la capa al viento frente al reactor Mako de Shinra"
+title: "7F caminando con la capa al viento frente al reactor Mako de Shinra"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi449.webp
 credito: "RBonillaF"

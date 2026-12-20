@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus apoyada en una columna de mármol al atardecer frente al mar"
+title: "7F apoyada en una columna de mármol al atardecer frente al mar"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi442.webp
 credito: "RBonillaF"

@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus sentada en una roca junto a una cascada bajo la luna entre arces rojos"
+title: "7F sentada en una roca junto a una cascada bajo la luna entre arces rojos"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi466.webp
 credito: "RBonillaF"

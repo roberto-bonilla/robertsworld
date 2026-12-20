@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus sentada junto a un piano de cola en un teatro de ópera"
+title: "7F sentada junto a un piano de cola en un teatro de ópera"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi447.webp
 credito: "RBonillaF"

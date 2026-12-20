@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus sentada en un muro de piedra frente al reactor Mako en ruinas"
+title: "7F sentada en un muro de piedra frente al reactor Mako en ruinas"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi443.webp
 credito: "RBonillaF"

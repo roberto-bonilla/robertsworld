@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus recostada entre pétalos frente al estandarte de YoRHa y su Pod"
+title: "7F recostada entre pétalos frente al estandarte de YoRHa y su Pod"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi463.webp
 credito: "RBonillaF"

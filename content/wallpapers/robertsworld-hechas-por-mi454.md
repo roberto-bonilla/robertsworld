@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus en cuclillas con su katana en un desierto de ruinas al atardecer"
+title: "7F en cuclillas con su katana en un desierto de ruinas al atardecer"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi454.webp
 credito: "RBonillaF"

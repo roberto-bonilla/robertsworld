@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus de espaldas en la barra del Seventh Heaven mirando hacia Shinra"
+title: "7F de espaldas en la barra del Seventh Heaven mirando hacia Shinra"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi468.webp
 credito: "RBonillaF"

@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus apoyada en la piedra entre flores rojas con su Pod y su katana"
+title: "7F apoyada en la piedra entre flores rojas con su Pod y su katana"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi457.webp
 credito: "RBonillaF"

@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus reclinada con su katana entre flores rojas y ruinas con cascadas"
+title: "7F reclinada con su katana entre flores rojas y ruinas con cascadas"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi465.webp
 credito: "RBonillaF"

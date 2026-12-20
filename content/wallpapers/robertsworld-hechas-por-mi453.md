@@ -1,5 +1,5 @@
 ---
-title: "7F Black Lotus en posición de combate con katana bajo la luna llena"
+title: "7F en posición de combate con katana bajo la luna llena"
 category: Hechas por mí
 image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi453.webp
 credito: "RBonillaF"
