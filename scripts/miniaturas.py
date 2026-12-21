@@ -33,11 +33,11 @@ for raiz, carpetas, archivos in os.walk(BASE):
                 os.remove(os.path.join(th, f)); borradas += 1
 print(f"Miniaturas nuevas: {hechas} · borradas: {borradas}")
 
-# ---------- Imágenes de artículos: versiones de 480 y 960 px ----------
-# content/images/<ruta>  →  content/images/_480/<ruta>.webp y content/images/_960/<ruta>.webp
+# ---------- Imágenes de artículos: versiones de 160, 480 y 960 px ----------
+# content/images/<ruta>  →  content/images/_160/, _480/ y content/images/_960/<ruta>.webp
 # El sitio las usa con srcset: cada navegador baja solo el tamaño que necesita.
 IMGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content", "images")
-ANCHOS = (480, 960)
+ANCHOS = (160, 480, 960)
 hechas = borradas = 0
 validas = {w: set() for w in ANCHOS}
 for raiz, carpetas, archivos in os.walk(IMGS):

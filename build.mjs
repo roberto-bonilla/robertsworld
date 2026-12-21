@@ -62,7 +62,7 @@ const conVersion = (html) => html.replace(/(href|src)="\/([\w.-]+\.(?:css|js))"/
 // Imágenes livianas: scripts/miniaturas.py deja versiones de 480 y 960 px en content/images/_480 y _960.
 // Cada <img src="/images/..."> recibe srcset para que el navegador baje solo el tamaño que necesita,
 // y las que no son la portada principal se cargan al acercarse (loading="lazy").
-const ANCHOS_IMG = [480, 960], anchoCache = new Map();
+const ANCHOS_IMG = [160, 480, 960], anchoCache = new Map();
 const anchoImg = (rel) => {
   if (!anchoCache.has(rel)) { let w = 0; try { w = imageSize(fs.readFileSync(path.join(ROOT, "content", "images", rel)))?.w || 0; } catch {} anchoCache.set(rel, w); }
   return anchoCache.get(rel);
@@ -76,7 +76,7 @@ const conImagenesLivianas = (html) => html.replace(/<img\b[^>]*>/g, (tag) => {
     const vs = ANCHOS_IMG.filter((w) => fs.existsSync(path.join(ROOT, "content", "images", `_${w}`, rel.replace(/\.[^.]+$/, ".webp"))));
     const W = vs.length ? anchoImg(rel) : 0;
     if (vs.length && W) {
-      const sizes = /\ssizes=/.test(t) ? "" : ` sizes="${/^series\//.test(rel) && !/banner/.test(rel) ? "(max-width: 700px) 45vw, 300px" : /class="cv"/.test(t) ? SIZES_TARJETA : "(max-width: 800px) 100vw, 760px"}"`;
+      const sizes = /\ssizes=/.test(t) ? "" : ` sizes="${/^series\//.test(rel) && !/banner/.test(rel) ? "(max-width: 700px) 45vw, 300px" : /^temporada\//.test(rel) ? "(max-width: 700px) 45vw, 240px" : /class="cv"/.test(t) ? SIZES_TARJETA : "(max-width: 800px) 100vw, 760px"}"`;
       const srcset = vs.map((w) => `/images/_${w}/${encodeURI(rel.replace(/\.[^.]+$/, ".webp"))} ${w}w`).concat(`/images/${m[1]} ${W}w`).join(", ");
       t = t.replace(/<img\b/, `<img srcset="${srcset}"${sizes}`);
     }
@@ -363,8 +363,8 @@ const cvAttrs = (p) => Object.entries(p.coverFx || {})
   .map(([k, v]) => ` data-${k}="${esc(v)}"`).join("");
 const coverImg = (p, eager = false, alt = p.title || "", sizes = "") =>
   `<img class="cv" src="${esc(p.cover)}" alt="${esc(alt)}"${cvAttrs(p)}${sizes ? ` sizes="${sizes}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
-const coverInner = (p, eager = false) => {
-  if (p.cover) return coverImg(p, eager);
+const coverInner = (p, eager = false, sizes = "") => {
+  if (p.cover) return coverImg(p, eager, p.title || "", sizes);
   const [c1, c2] = pick(p.slug);
   const label = p.tags[0] || "Blog";
   const longest = Math.max(...label.split(/\s+/).map((w) => w.length));
@@ -389,7 +389,7 @@ const postCard = (p) => `
 // Fila compacta para el archivo de la portada y los resultados de búsqueda.
 const postRow = (p) => `
 <article class="row-item">
-  <a class="row-thumb" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p)}</a>
+  <a class="row-thumb" href="${p.url}" tabindex="-1" aria-hidden="true">${coverInner(p, false, "180px")}</a>
   <div>${kicker(p)}<h3><a href="${p.url}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p></div>
   <div class="meta">${timeTag(p)}<span>${p.minutes} min</span></div>
 </article>`;
@@ -642,13 +642,13 @@ const renderBlock = {
     const rest = others.slice(nBelow);
     const aside = [
       on(b.loUltimo) ? `<h2 class="rule-title">${esc(b.tituloLoUltimo || "Otras publicaciones")}</h2>
-    ${rest.slice(0, num(b.cantidad, 1, 10) || 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
+    ${rest.slice(0, num(b.cantidad, 1, 10) || 4).map((p) => `<a class="mini" href="${p.url}"><span class="mini-thumb">${coverInner(p, false, "96px")}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong></span></a>`).join("") || `<p class="empty">Pronto habrá más artículos.</p>`}
     <a class="more-link" href="/articulos/">Ver todos los artículos →</a>` : "",
       on(b.loQueViene) && TEMPORADA?.items?.length ? (() => {
         const [t1, t2] = String(TEMPORADA.titulo || "Lo que viene").split(/:\s*/);
         const list = TEMPORADA.items.filter((x) => x && x.titulo && x.poster).slice(0, num(b.cantidadLoQueViene, 3, 12) || 6);
         return `<div class="tp-side"><h2 class="rule-title">${esc(t1)}${t2 ? ` <span>${esc(t2)}</span>` : ""}</h2>
-    ${list.map((x) => `<a class="tp-mini" href="${esc(x.trailer || x.enlace || "#")}" target="_blank" rel="noopener"><span class="tp-mini-img"><img src="${esc(x.poster)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async"></span><span><small class="${x.secuela ? "seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"} · ${esc(fechaCorta(x.estreno))}</small><strong>${esc(x.titulo)}</strong>${x.estudio ? `<em>${esc(x.estudio)}${x.trailer ? " · ▶ Tráiler" : ""}</em>` : ""}</span></a>`).join("")}</div>`;
+    ${list.map((x) => `<a class="tp-mini" href="${esc(x.trailer || x.enlace || "#")}" target="_blank" rel="noopener"><span class="tp-mini-img"><img src="${esc(x.poster)}" sizes="64px" alt="${esc(x.titulo)}" loading="lazy" decoding="async"></span><span><small class="${x.secuela ? "seq" : ""}">${x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo"} · ${esc(fechaCorta(x.estreno))}</small><strong>${esc(x.titulo)}</strong>${x.estudio ? `<em>${esc(x.estudio)}${x.trailer ? " · ▶ Tráiler" : ""}</em>` : ""}</span></a>`).join("")}</div>`;
       })() : "",
       b.sobreMi === true ? `<p class="about-box"><b>${esc(site.title)}</b> ${esc(b.textoSobreMi || site.description)}</p>` : "",
     ].filter(Boolean).join("\n    ");
@@ -679,7 +679,7 @@ const renderBlock = {
     if (!aside) return "";
     const shownAside = on(b.loUltimo) ? (num(b.cantidad, 1, 10) || 4) : 0;
     const extra = rest.slice(shownAside, shownAside + 6);
-    return extra.length ? `<div class="front-fill">${extra.map((p) => `<a class="ff-row" href="${p.url}"><span class="ff-thumb">${coverInner(p)}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong><em>${timeTag(p)} · ${p.minutes} min</em></span></a>`).join("")}</div>` : "";
+    return extra.length ? `<div class="front-fill">${extra.map((p) => `<a class="ff-row" href="${p.url}"><span class="ff-thumb">${coverInner(p, false, "120px")}</span><span><small>${esc(p.tags[0] || "Blog")}</small><strong>${esc(p.title)}</strong><em>${timeTag(p)} · ${p.minutes} min</em></span></a>`).join("")}</div>` : "";
   })()}
   </div>
   ${aside ? `<aside class="latest">
