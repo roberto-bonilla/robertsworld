@@ -59,10 +59,37 @@ for (const f of fs.readdirSync(path.join(ROOT, "public"))) {
 }
 const conVersion = (html) => html.replace(/(href|src)="\/([\w.-]+\.(?:css|js))"/g, (m, attr, f) => VERSION_ASSET[f] ? `${attr}="/${f}?v=${VERSION_ASSET[f]}"` : m);
 
+// Imágenes livianas: scripts/miniaturas.py deja versiones de 480 y 960 px en content/images/_480 y _960.
+// Cada <img src="/images/..."> recibe srcset para que el navegador baje solo el tamaño que necesita,
+// y las que no son la portada principal se cargan al acercarse (loading="lazy").
+const ANCHOS_IMG = [480, 960], anchoCache = new Map();
+const anchoImg = (rel) => {
+  if (!anchoCache.has(rel)) { let w = 0; try { w = imageSize(fs.readFileSync(path.join(ROOT, "content", "images", rel)))?.w || 0; } catch {} anchoCache.set(rel, w); }
+  return anchoCache.get(rel);
+};
+const SIZES_TARJETA = "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 640px";
+const conImagenesLivianas = (html) => html.replace(/<img\b[^>]*>/g, (tag) => {
+  const m = tag.match(/\ssrc="\/images\/([^"?#]+\.(?:webp|jpe?g|png))"/i);
+  let t = tag;
+  if (m && !/\ssrcset=/.test(t)) {
+    const rel = decodeURIComponent(m[1]);
+    const vs = ANCHOS_IMG.filter((w) => fs.existsSync(path.join(ROOT, "content", "images", `_${w}`, rel.replace(/\.[^.]+$/, ".webp"))));
+    const W = vs.length ? anchoImg(rel) : 0;
+    if (vs.length && W) {
+      const sizes = /\ssizes=/.test(t) ? "" : ` sizes="${/^series\//.test(rel) && !/banner/.test(rel) ? "(max-width: 700px) 45vw, 300px" : /class="cv"/.test(t) ? SIZES_TARJETA : "(max-width: 800px) 100vw, 760px"}"`;
+      const srcset = vs.map((w) => `/images/_${w}/${encodeURI(rel.replace(/\.[^.]+$/, ".webp"))} ${w}w`).concat(`/images/${m[1]} ${W}w`).join(", ");
+      t = t.replace(/<img\b/, `<img srcset="${srcset}"${sizes}`);
+    }
+  }
+  if (m && !/\sloading=/.test(t) && !/\sfetchpriority=/.test(t)) t = t.replace(/<img\b/, '<img loading="lazy"');
+  if (m && !/\sdecoding=/.test(t)) t = t.replace(/<img\b/, '<img decoding="async"');
+  return t;
+});
+
 function write(rel, content) {
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, /\.html$/.test(rel) ? conVersion(content) : content);
+  fs.writeFileSync(file, /\.html$/.test(rel) ? conImagenesLivianas(conVersion(content)) : content);
 }
 
 function copyDir(src, dest, skip = () => false) {
@@ -276,7 +303,9 @@ ${head}
 <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="${fontsHref}" rel="stylesheet">
+<link rel="preload" as="style" href="${fontsHref}">
+<link href="${fontsHref}" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="${fontsHref}" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/styles.css">
 ${designCss}
 ${themeBoot}
@@ -332,8 +361,8 @@ const FX_DEFAULTS = { focus: "centro", zoom: "100", effect: "ninguno" };
 const cvAttrs = (p) => Object.entries(p.coverFx || {})
   .filter(([k, v]) => v && String(v) !== FX_DEFAULTS[k])
   .map(([k, v]) => ` data-${k}="${esc(v)}"`).join("");
-const coverImg = (p, eager = false, alt = p.title || "") =>
-  `<img class="cv" src="${esc(p.cover)}" alt="${esc(alt)}"${cvAttrs(p)}${eager ? "" : ' loading="lazy"'}>`;
+const coverImg = (p, eager = false, alt = p.title || "", sizes = "") =>
+  `<img class="cv" src="${esc(p.cover)}" alt="${esc(alt)}"${cvAttrs(p)}${sizes ? ` sizes="${sizes}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 const coverInner = (p, eager = false) => {
   if (p.cover) return coverImg(p, eager);
   const [c1, c2] = pick(p.slug);
@@ -780,7 +809,7 @@ ${ldJson(migas([["Inicio", "/"], ...(p.tags[0] ? [[p.tags[0].replace(/^\p{L}/u, 
     <p class="dek">${esc(p.description)}</p>
     ${byline(p) ? `<div class="byline">${byline(p)}</div>` : ""}
   </header>
-  ${p.coverOwn ? `<figure class="post-cover${p.coverFull ? " full" : ""}"${(p.coverSize || DP.portada) ? ` data-size="${p.coverSize || DP.portada}"` : ""}>${coverImg(p, true, p.coverAlt || p.title)}</figure>` : ""}
+  ${p.coverOwn ? `<figure class="post-cover${p.coverFull ? " full" : ""}"${(p.coverSize || DP.portada) ? ` data-size="${p.coverSize || DP.portada}"` : ""}>${coverImg(p, true, p.coverAlt || p.title, "(max-width: 1140px) 100vw, 1100px")}</figure>` : ""}
   ${(() => {
     if (DP.indice === false) return "";
     const hs = [...p.html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
