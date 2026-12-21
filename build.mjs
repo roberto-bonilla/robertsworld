@@ -395,6 +395,9 @@ const posts = fs.readdirSync(postsDir)
       coverSize: ["texto", "mediana", "pequena"].includes(data.cover_size) ? data.cover_size : "",
       coverFx: { focus: data.cover_focus, zoom: data.cover_zoom, effect: data.cover_effect },
       pinned: data.fijado === true,
+      serie: data.serie ? String(data.serie).trim() : "",
+      parte: Number(data.parte) || 0,
+      updated: data.actualizado ? new Date(String(data.actualizado) + (String(data.actualizado).length === 10 ? "T00:00:00Z" : "")) : null,
       html: md(body),
       minutes: Math.max(1, Math.round(words / 220)),
       url: `/posts/${slugify(slug)}/`,
@@ -711,6 +714,32 @@ ${pages > 1 && (i > 0 || BLOCKS.some((b) => b.tipo === "articulos")) ? `<nav cla
   write(urlPath + "index.html", layout({ body, urlPath, head: i === 0 && BLOCKS.some((b) => b.tipo === "catalogo" || b.tipo === "temporada") ? `<link rel="stylesheet" href="/catalogo.css">` : "" }));
 }
 
+// Series de artículos: front matter «serie: Nombre» (y opcional «parte: 2»); se ordenan por parte y luego por fecha
+const SERIES_ART = new Map();
+for (const p of [...posts].reverse()) if (p.serie) { const k = slugify(p.serie); if (!SERIES_ART.has(k)) SERIES_ART.set(k, { name: p.serie, posts: [] }); SERIES_ART.get(k).posts.push(p); }
+for (const s of SERIES_ART.values()) s.posts.sort((a, b) => (a.parte || 99) - (b.parte || 99) || a.date - b.date);
+const serieDe = (p) => p.serie ? SERIES_ART.get(slugify(p.serie)) : null;
+const serieBox = (p) => {
+  const s = serieDe(p); if (!s || s.posts.length < 2) return "";
+  const i = s.posts.indexOf(p);
+  return `<details class="serie-box"${i === 0 ? " open" : ""}><summary><span class="serie-kick">Serie · Parte ${i + 1} de ${s.posts.length}</span><strong>${esc(s.name)}</strong></summary><ol>${s.posts.map((o) => `<li${o === p ? ' aria-current="page"' : ""}>${o === p ? `<span>${esc(o.title)}</span>` : `<a href="${o.url}">${esc(o.title)}</a>`}</li>`).join("")}</ol></details>`;
+};
+const serieSigue = (p) => {
+  const s = serieDe(p); if (!s || s.posts.length < 2) return "";
+  const i = s.posts.indexOf(p), n = s.posts[i + 1];
+  return n ? `<a class="serie-next" href="${n.url}"><small>Sigue la serie «${esc(s.name)}» · Parte ${i + 2} de ${s.posts.length}</small><span>${esc(n.title)} →</span></a>` : "";
+};
+
+// Sígueme: al final de cada artículo
+const IG = (() => { try { return (fs.readFileSync(path.join(ROOT, "content/enlaces.json"), "utf8").match(/https:\/\/www\.instagram\.com\/[\w.]+\/?/) || [""])[0]; } catch { return ""; } })();
+const sigueme = `<aside class="sigueme" aria-label="Sigue a ${esc(site.title)}">
+  <div><strong>¿Te gustó? No te pierdas lo próximo</strong><p>Publico artículos nuevos casi todos los días: anime, videojuegos, cine y coleccionismo.</p></div>
+  <div class="sg-acts">${site.social?.facebook ? `<a class="sg-btn sg-fb" href="${esc(site.social.facebook)}" target="_blank" rel="noopener">${svg("facebook")}<span>Facebook</span></a>` : ""}${IG ? `<a class="sg-btn sg-ig" href="${esc(IG)}" target="_blank" rel="noopener">${svg("instagram")}<span>Instagram</span></a>` : ""}<a class="sg-btn sg-rss" href="/rss.xml">${svg("rss")}<span>RSS</span></a></div>
+</aside>`;
+const PUBLISHER = { "@type": "Organization", name: site.title, url: `${baseUrl}/`, logo: { "@type": "ImageObject", url: `${baseUrl}/icon-512.png`, width: 512, height: 512 } };
+const ldJson = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const migas = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: baseUrl + u })) });
+
 // Artículos
 // Relacionados: los que comparten más etiquetas (y luego los más recientes).
 const related = (p) => posts
@@ -724,18 +753,25 @@ const related = (p) => posts
 posts.forEach((p, i) => {
   const newer = posts[i - 1], older = posts[i + 1];
   const rel = related(p);
-  const iso = p.date.toISOString();
+  const iso = p.date.toISOString(), isoMod = (p.updated && !isNaN(p.updated) && p.updated > p.date ? p.updated : p.date).toISOString();
+  const imgsArt = [...new Set([p.cover, ...[...p.html.matchAll(/<img[^>]+src="(\/[^"]+)"/g)].map((m) => m[1])].filter(Boolean))].slice(0, 6).map((u) => u.startsWith("http") ? u : baseUrl + u);
+  const s = serieDe(p);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "BlogPosting",
-    headline: p.title, description: p.description,
-    datePublished: iso, dateModified: iso,
-    author: { "@type": "Person", name: site.author },
-    mainEntityOfPage: baseUrl + p.url, keywords: p.tags.join(", "),
-    ...(p.cover ? { image: p.cover.startsWith("http") ? p.cover : baseUrl + p.cover } : {}),
+    headline: p.title, description: p.description, inLanguage: "es",
+    datePublished: iso, dateModified: isoMod,
+    author: { "@type": "Person", name: site.author, url: `${baseUrl}/enlaces/` },
+    publisher: PUBLISHER,
+    mainEntityOfPage: { "@type": "WebPage", "@id": baseUrl + p.url }, keywords: p.tags.join(", "),
+    wordCount: p.minutes * 220, timeRequired: `PT${p.minutes}M`,
+    ...(p.tags[0] ? { articleSection: p.tags[0] } : {}),
+    ...(imgsArt.length ? { image: imgsArt } : {}),
+    ...(s && s.posts.length > 1 ? { isPartOf: { "@type": "CreativeWorkSeries", name: s.name } } : {}),
   };
   const head = `<meta property="article:published_time" content="${iso}">
-${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\n")}
-<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`;
+${isoMod !== iso ? `<meta property="article:modified_time" content="${isoMod}">\n` : ""}${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\n")}
+${ldJson(jsonLd)}
+${ldJson(migas([["Inicio", "/"], ...(p.tags[0] ? [[p.tags[0].replace(/^\p{L}/u, (c) => c.toUpperCase()), `/tags/${slugify(p.tags[0])}/`]] : [["Artículos", "/articulos/"]]), [p.title, p.url]]))}`;
   const body = `
 <article class="post">
   <header class="post-header">
@@ -751,7 +787,9 @@ ${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\
     const label = (h) => h.replace(/<a[\s>][\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").trim();
     return hs.length >= 3 ? `<nav class="toc" aria-label="En este artículo"><strong>En este artículo</strong><ol>${hs.map(([, id, h]) => `<li><a href="#${id}">${label(h)}</a></li>`).join("")}</ol></nav>` : "";
   })()}
+  ${serieBox(p)}
   <div class="prose">${p.html}</div>
+  ${serieSigue(p)}
   <footer class="post-footer">
     ${on(DP.temas) && p.tags.length ? `<div class="tags"><span>Temas:</span>${tagLinks(p.tags)}</div>` : ""}
     ${on(DP.compartir) ? (() => {
@@ -764,6 +802,7 @@ ${p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\
       <button type="button" class="sh-btn sh-native" data-url="${esc(baseUrl + p.url)}" data-title="${esc(p.title)}" hidden>${navSvg("compartir")}<span>Compartir</span></button>
     </div>`;
     })() : ""}
+    ${sigueme}
     ${on(DP.navegacion) ? `<nav class="post-nav">
       ${older ? `<a href="${older.url}"><small>← Anterior</small><span>${esc(older.title)}</span></a>` : "<span></span>"}
       ${newer ? `<a class="right" href="${newer.url}"><small>Siguiente →</small><span>${esc(newer.title)}</span></a>` : "<span></span>"}
@@ -815,11 +854,33 @@ for (const p of posts) for (const t of p.tags) {
   tagMap.get(k).posts.push(p);
 }
 const tagsSorted = [...tagMap.entries()].sort((a, b) => b[1].posts.length - a[1].posts.length || a[1].name.localeCompare(b[1].name));
+// Descripción de cada tema (se usa en la página del tema y en Google)
+const TEMA_INFO = {
+  anime: "Estrenos, reseñas, finales explicados y lo mejor de cada temporada de anime, clásico y moderno.",
+  videojuegos: "Noticias, guías y curiosidades de videojuegos: Nintendo, PlayStation, PC, recomps y más.",
+  coleccionismo: "Figuras, réplicas y piezas de colección: qué comprar, qué vale la pena y cómo cuidarlas.",
+  figuras: "Figuras de escala, articuladas y de colección: reseñas, lanzamientos y las más buscadas.",
+  cine: "Estrenos, tráilers y noticias de cine, con foco en lo geek y lo fantástico.",
+  series: "Series recomendadas y reseñas sin spoilers de lo mejor del streaming.",
+  "reseñas": "Reseñas honestas de anime, series y películas, sin spoilers salvo que se avise.",
+  netflix: "Lo que vale la pena ver en Netflix: estrenos, reseñas y noticias.",
+  noticias: "Las noticias más importantes del mundo geek, explicadas sin rodeos.",
+  "final fantasy": "Todo sobre la saga Final Fantasy: juegos, personajes, crossovers y fan art.",
+  recomps: "Recompilaciones nativas para PC de clásicos de N64 y otras consolas.",
+  autos: "Autos que marcaron época y los nuevos modelos que los fans esperan.",
+};
+const temaDesc = (t) => TEMA_INFO[t.name.toLowerCase()] || `Artículos sobre ${t.name} en ${site.title}.`;
 for (const [k, t] of tagsSorted) {
+  const otros = tagsSorted.filter(([k2]) => k2 !== k).slice(0, 14);
+  const [prim, ...resto] = t.posts;
   write(`tags/${k}/index.html`, layout({
-    title: `#${t.name}`, urlPath: `/tags/${k}/`,
-    body: `${pageHead(`<a href="/articulos/">Artículos</a>`, t.name, plural(t.posts.length, "artículo", "artículos"))}
-<section class="cards">${t.posts.map(postCard).join("")}</section>`,
+    title: `${t.name.replace(/^\p{L}/u, (c) => c.toUpperCase())}: artículos y novedades`, urlPath: `/tags/${k}/`, description: temaDesc(t),
+    image: prim.cover || undefined,
+    head: ldJson({ "@context": "https://schema.org", "@type": "CollectionPage", name: t.name, description: temaDesc(t), url: `${baseUrl}/tags/${k}/`, inLanguage: "es", isPartOf: { "@type": "WebSite", name: site.title, url: `${baseUrl}/` }, mainEntity: { "@type": "ItemList", itemListElement: t.posts.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: baseUrl + p.url })) } }) + ldJson(migas([["Inicio", "/"], ["Artículos", "/articulos/"], [t.name, `/tags/${k}/`]])),
+    body: `${pageHead(`<a href="/articulos/">Temas</a>`, t.name.replace(/^\p{L}/u, (c) => c.toUpperCase()), `${temaDesc(t)} ${plural(t.posts.length, "artículo", "artículos")}.`)}
+<section class="tema-dest">${postCard(prim)}</section>
+${resto.length ? `<section class="cards">${resto.map(postCard).join("")}</section>` : ""}
+${otros.length ? `<nav class="tema-otros" aria-label="Otros temas"><h2 class="rule-title">Otros temas</h2><div class="arch-tags">${otros.map(([k2, t2]) => `<a class="tag" href="/tags/${k2}/">#${esc(t2.name)} <small>${t2.posts.length}</small></a>`).join("")}</div></nav>` : ""}`,
   }));
 }
 
@@ -933,7 +994,8 @@ for (const s of SECTIONS) {
   }));
   // Tienda (content/tienda.json)
   const TI = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/tienda.json"), "utf8")); } catch { return {}; } })();
-  const prods = (TI.productos || []).filter((x) => x && x.titulo && x.slug);
+  // Lo disponible primero; lo vendido al final (en el orden del panel)
+  const prods = (TI.productos || []).filter((x) => x && x.titulo && x.slug).map((x, i) => [x, i]).sort((a, b) => (a[0].vendido === true) - (b[0].vendido === true) || a[1] - b[1]).map(([x]) => x);
   const precio = (x) => x.precio ? `${esc(x.moneda || "₡")}${String(Math.round(Number(x.precio))).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` : "Consultar";
   const contacto = TI.contacto || {};
   // En WhatsApp, el mensaje llega ya escrito con el nombre del artículo y su enlace
@@ -948,12 +1010,16 @@ for (const s of SECTIONS) {
     title: "Tienda", urlPath: "/tienda/", image: "/og-tienda.jpg",
     description: TI.subtitulo || "La tienda de Robert's World.",
     body: `${pageHead("Tienda", TI.titulo || "Tienda", TI.subtitulo || "")}
+${(() => { const v = prods.filter((x) => x.vendido).length, d = prods.length - v; return v && d ? `<div class="sh-filtros" role="toolbar" aria-label="Filtrar productos"><button type="button" class="chip" data-sh="*" aria-pressed="false">Todos <small>${prods.length}</small></button><button type="button" class="chip" data-sh="disp" aria-pressed="true">Disponibles <small>${d}</small></button><button type="button" class="chip" data-sh="sold" aria-pressed="false">Vendidos <small>${v}</small></button></div>` : ""; })()}
 ${prods.length ? `<section class="sh-grid">${prods.map(card).join("")}</section>` : `<div class="shop-soon"><span class="shop-ico" aria-hidden="true">🛒</span><h2>Estamos preparando algo especial</h2><p>Muy pronto vas a encontrar aquí figuras y coleccionables.</p></div>`}`,
   }));
   for (const x of prods) {
     const imgs = x.imagenes || [];
+    const prodLd = { "@context": "https://schema.org", "@type": "Product", name: x.titulo, description: String(x.descripcion || x.subtitulo || x.titulo).replace(/[*_#>\[\]]/g, "").slice(0, 500),
+      ...(imgs.length ? { image: imgs.map((u) => u.startsWith("http") ? u : baseUrl + u) } : {}),
+      ...(x.precio ? { offers: { "@type": "Offer", url: `${baseUrl}/tienda/${x.slug}/`, priceCurrency: (x.moneda || "₡") === "₡" ? "CRC" : "USD", price: Math.round(Number(x.precio)), availability: x.vendido ? "https://schema.org/SoldOut" : "https://schema.org/InStock", itemCondition: /nuev|sellad/i.test(x.estado || "") ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition", seller: PUBLISHER } } : {}) };
     write(`tienda/${x.slug}/index.html`, layout({
-      title: x.titulo, urlPath: `/tienda/${x.slug}/`, image: imgs[0],
+      title: x.titulo, urlPath: `/tienda/${x.slug}/`, image: imgs[0], head: ldJson(prodLd) + ldJson(migas([["Inicio", "/"], ["Tienda", "/tienda/"], [x.titulo, `/tienda/${x.slug}/`]])),
       description: `${x.titulo}. ${x.estado || ""}. ${x.vendido ? "Vendido" : precio(x)}.`,
       body: `<nav class="crumbs"><a href="/tienda/">← Volver a la Tienda</a></nav>
 <article class="sh-prod">
@@ -1126,6 +1192,53 @@ for (const p of PERSONAJES) {
   <p class="pj-nota">${p.nota ? esc(p.nota) : "Las imágenes son arte original de creadores de contenido, en su mayoría hecho con inteligencia artificial. Cuando traen la firma de su autor, la conservamos y la indicamos como crédito. Los derechos pertenecen a sus creadores; aquí solo mejoramos la resolución, la nitidez y el color."}</p>
 </article>`,
   }));
+}
+
+// 7F: página propia del crossover (Final Fantasy VII × NieR: Automata). Usa el aviso de edad de «Hechas por mí»
+// porque muestra imágenes de esa galería.
+const PAGINAS_EXTRA = [];
+{
+  const H = PERSONAJES.find((p) => p.slug === "hechas-por-mi");
+  const art = posts.find((p) => p.slug === "7f-crossover");
+  const w7 = H ? wallpapers.filter((w) => w.cat === H.categoria && w.ambiente === "7f") : [];
+  if (H && w7.length) {
+    const galeria = `/wallpapers/hechas-por-mi/?ambiente=7f`;
+    // Portada: el diseño original de 7F (el wallpaper con «orden» más bajo), vertical y sin franjas
+    const w0 = [...w7].sort((a, b) => a.orden - b.orden)[0];
+    const hero = w0.thumb || w0.url, heroAlt = w0.title, heroAr = w0.dim ? `${w0.dim.w} / ${w0.dim.h}` : "2 / 3";
+    const ficha = [["Designación", "YoRHa No. 7 Type F"], ["Especialidad", "Combate cuerpo a cuerpo y con katana"], ["Proyecto", "PROJECT REBIRTH"], ["Origen", "Androide YoRHa basada en Tifa Lockhart"], ["Creador", "RBonillaF 🇨🇷"]];
+    const caras = [
+      ["/images/7t-black-lotus-luna.webp", "Con la venda", "La androide de combate: pelo blanco, la mirada oculta como 2B y la katana siempre a mano.", "7F en posición de combate con katana y capa roja bajo la luna llena entre ruinas y cascadas"],
+      ["/images/7t-black-lotus-cascada.webp", "Sin la venda", "Aparece Tifa: ojos color vino, pelo negro con mechones blancos y la media sonrisa de quien ya peleó demasiado.", "7F sin venda, con el pelo negro y mechones blancos, sentada en una roca junto a una cascada bajo la luna"],
+    ].filter(([u]) => fs.existsSync(path.join(ROOT, "content", u)));
+    const desc = `7F es mi crossover original de Final Fantasy VII y NieR: Automata: Tifa Lockhart convertida en androide YoRHa. Su ficha, sus dos caras y ${w7.length} imágenes en alta calidad.`;
+    PAGINAS_EXTRA.push(["/7f/", w7[0].fecha ? w7[0].fecha.slice(0, 10) : ""]);
+    write("7f/index.html", layout({
+      title: "7F: Tifa Lockhart como androide YoRHa (crossover de FFVII y NieR)", urlPath: "/7f/", image: art?.cover || hero, description: desc,
+      head: (H.adulto ? '<meta name="rating" content="adult">\n' : "") + gateHead(H.aviso ? H.aviso.clave : undefined) + GALERIA_JS
+        + ldJson({ "@context": "https://schema.org", "@type": "CollectionPage", name: "7F", description: desc, url: `${baseUrl}/7f/`, inLanguage: "es", creator: { "@type": "Person", name: "RBonillaF" } }),
+      bodyClass: "gated",
+      body: `${gateBox(true, H.aviso)}<nav class="crumbs"><a href="/wallpapers/">Wallpapers</a> / <a href="/wallpapers/hechas-por-mi/">Hechas por mí</a></nav>
+<article class="f7">
+  <header class="f7-hero">
+    <figure class="f7-img" style="--bg:url('${esc(hero)}');aspect-ratio:${heroAr}"><img src="${esc(hero)}" alt="${esc(heroAlt)}" fetchpriority="high" decoding="async"></figure>
+    <div class="f7-side">
+      <p class="kicker">Crossover original · Final Fantasy VII × NieR: Automata</p>
+      <h1>7F</h1>
+      <p class="f7-sub">YoRHa No. 7 Type F</p>
+      <p class="f7-frase">¿Qué pasaría si Tifa Lockhart despertara en el mundo de NieR: Automata? Una androide que pelea con los puños de Tifa y la venda de 2B, entre las ruinas de una Midgar tragada por la naturaleza.</p>
+      <dl class="pj-ficha">${ficha.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <p class="f7-acts"><a class="button" href="${galeria}">Ver las ${w7.length} imágenes</a>${art ? `<a class="button alt" href="${art.url}">Cómo nació 7F →</a>` : ""}</p>
+    </div>
+  </header>
+  ${caras.length === 2 ? `<section class="f7-caras"><h2 class="rule-title">Las dos caras de 7F</h2><div class="f7-caras-grid">${caras.map(([u, t, d, a]) => `<figure><span class="f7-cara-img" style="--bg:url('${u}')"><img src="${u}" alt="${esc(a)}" loading="lazy" decoding="async"></span><figcaption><strong>${t}</strong><p>${esc(d)}</p></figcaption></figure>`).join("")}</div></section>` : ""}
+  <h2 class="rule-title">Lo más nuevo de 7F</h2>
+  <section class="wall-grid pj-walls">${w7.slice(0, 12).map(wallFig).join("")}</section>
+  <p class="f7-mas"><a class="button" href="${galeria}">Ver la galería completa (${w7.length}) →</a></p>
+  <p class="pj-nota">7F es un personaje propio creado por RBonillaF con inteligencia artificial. Final Fantasy VII y NieR: Automata son marcas de Square Enix; este es un concepto de fan sin fines comerciales.</p>
+</article>`,
+    }));
+  }
 }
 
 // Compartir: /w/<id>/ muestra en WhatsApp, Facebook, etc. el logo del sitio (no la imagen, por el aviso de edad) y lleva a la persona
@@ -1376,6 +1489,7 @@ const urls = [
   ["/videojuegos/", ""],
   ["/tienda/", ""], ...tiendaUrls,
   ["/enlaces/", ""],
+  ...PAGINAS_EXTRA,
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),
 ];

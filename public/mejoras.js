@@ -113,6 +113,17 @@
   var bnBuscar = document.querySelector(".bn-buscar");
   if (bnBuscar) bnBuscar.addEventListener("click", function () { var b = document.querySelector(".search-btn"); if (b) b.click(); });
 
+  // ---------- Tienda: Disponibles / Vendidos ----------
+  var shF = document.querySelector(".sh-filtros");
+  if (shF) {
+    var shAplicar = function (v) {
+      shF.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.sh === v); });
+      document.querySelectorAll(".sh-grid .sh-card").forEach(function (c) { var sold = c.classList.contains("sold"); c.hidden = v === "disp" ? sold : v === "sold" ? !sold : false; });
+    };
+    shF.addEventListener("click", function (e) { var c = e.target.closest(".chip"); if (c) shAplicar(c.dataset.sh); });
+    shAplicar("disp");
+  }
+
   // ---------- 11. App instalable: funciona sin conexión con lo ya visitado ----------
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });

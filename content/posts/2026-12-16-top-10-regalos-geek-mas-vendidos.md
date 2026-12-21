@@ -11,6 +11,8 @@ cover_size: completa
 cover_completa: false
 cover_alt: Top 10 de regalos geek más vendidos en Navidad 2026 con GTA VI, Switch 2, cartas Pokémon, Magic, LEGO Pokémon y muñeca de KPop Demon Hunters
 fijado: false
+serie: Especial Navidad geek 2026
+parte: 2
 draft: false
 ---
 

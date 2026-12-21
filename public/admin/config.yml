@@ -139,6 +139,23 @@ collections:
         default: false
         required: false
         hint: Este artículo sale como nota grande en la portada aunque haya otros más nuevos. Marca solo uno.
+      - label: Serie (opcional)
+        name: serie
+        widget: string
+        required: false
+        hint: "Para unir varios artículos en una serie, escribe el mismo nombre en todos (por ejemplo: Especial Navidad geek 2026)."
+      - label: Parte de la serie
+        name: parte
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+        hint: Orden dentro de la serie (1, 2, 3...). Si lo dejas vacío, se ordenan por fecha.
+      - label: Actualizado el (opcional)
+        name: actualizado
+        widget: datetime
+        required: false
+        hint: Si actualizaste el artículo, pon la fecha. Google la muestra como «actualizado».
       - label: Borrador (no publicar todavía)
         name: draft
         widget: boolean

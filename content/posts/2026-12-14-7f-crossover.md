@@ -129,7 +129,7 @@ En el **bosque de YoRHa**, entre lirios blancos y bajo el estandarte con el lema
 
 Ya son más de 45 imágenes de **7F** en mi galería, todas con su propio filtro:
 
-**[Ver la galería de 7F](/wallpapers/hechas-por-mi/?ambiente=7f)**
+**[Ver la galería de 7F](/wallpapers/hechas-por-mi/?ambiente=7f)** · **[Conoce la página de 7F](/7f/)**
 
 Las puedes descargar en alta resolución como fondo de pantalla. Si te gusta *NieR*, también te puede interesar la [2B de Blitzway a escala 1/6](/posts/blitzway-2b-nier-automata-figura/), y si lo tuyo es *Final Fantasy*, te recomiendo leer [por qué Final Fantasy Resonance se volvió un éxito](/posts/final-fantasy-resonance-exito/).
 

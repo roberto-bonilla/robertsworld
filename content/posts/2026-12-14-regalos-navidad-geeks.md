@@ -11,6 +11,8 @@ cover_size: completa
 cover_completa: false
 cover_alt: PS5, Nintendo Switch 2 y LEGO Pokémon junto a un cuadro de GTA VI en un ambiente navideño elegante
 fijado: false
+serie: Especial Navidad geek 2026
+parte: 1
 draft: false
 ---
 

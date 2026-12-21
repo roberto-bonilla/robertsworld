@@ -19,6 +19,14 @@
       var on = f.indexOf(fig.dataset.full) > -1;
       b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Quitar de favoritos" : "Agregar a favoritos");
     });
+    // En las galerías: acceso rápido a «Mis favoritos» (están en la página de Wallpapers)
+    if (!document.getElementById("favoritos")) {
+      var grid0 = document.querySelector(".pj-walls"), pill = document.querySelector(".fav-pill");
+      if (grid0 && f.length) {
+        if (!pill) { pill = document.createElement("a"); pill.className = "fav-pill"; pill.href = "/wallpapers/#favoritos"; var ant = grid0.previousElementSibling; (ant && ant.classList.contains("wall-filters") ? ant : grid0).insertAdjacentElement("beforebegin", pill); }
+        pill.textContent = "♥ Mis favoritos (" + f.length + ")";
+      } else if (pill) pill.remove();
+    }
     var sec = document.getElementById("favoritos"), data = document.getElementById("wall-data");
     if (sec && data) {
       var todos = JSON.parse(data.textContent), grid = sec.querySelector(".fav-grid");
@@ -144,8 +152,8 @@
   lb.innerHTML = '<button type="button" class="lb-x" aria-label="Cerrar (Esc)">✕</button>' +
     '<button type="button" class="lb-nav lb-prev" aria-label="Anterior">‹</button>' +
     '<figure class="lb-fig"><img alt=""><figcaption><div><strong class="lb-t"></strong><small class="lb-m"></small><small class="lb-c"></small></div>' +
-    '<span class="lb-acts"><span class="lb-n"></span><button type="button" class="lb-fav" aria-pressed="false">♥ Favorito</button><button type="button" class="lb-share" aria-label="Compartir">' + ICONO_COMPARTIR + '<span>Compartir</span></button><a class="button lb-dl" download>Descargar</a></span></figcaption></figure>' +
-    '<button type="button" class="lb-nav lb-next" aria-label="Siguiente">›</button>';
+    '<span class="lb-acts"><span class="lb-n"></span><button type="button" class="lb-play" aria-pressed="false" aria-label="Presentación automática (barra espaciadora)" title="Presentación (espacio)"><span class="lb-play-i" aria-hidden="true">▶</span><span>Presentación</span></button><button type="button" class="lb-fav" aria-pressed="false">♥ Favorito</button><button type="button" class="lb-share" aria-label="Compartir">' + ICONO_COMPARTIR + '<span>Compartir</span></button><a class="button lb-dl" download>Descargar</a></span></figcaption></figure>' +
+    '<button type="button" class="lb-nav lb-next" aria-label="Siguiente">›</button><span class="lb-prog" aria-hidden="true"></span>';
   document.body.appendChild(lb);
   var img = lb.querySelector("img"), lista = [], idx = 0, prevFocus = null;
 
@@ -278,7 +286,36 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) mostrar(idx + (dx < 0 ? 1 : -1));
   });
 
+  // ---------- Presentación: pasa sola cada 5 s, a pantalla completa; se pausa con zoom y se detiene al cerrar ----------
+  var PRES_MS = 5000, pres = null, presOn = false, wake = null, playBtn = lb.querySelector(".lb-play"), prog = lb.querySelector(".lb-prog");
+  function presTick() {
+    clearTimeout(pres); if (!presOn) return;
+    prog.classList.remove("corre"); void prog.offsetWidth; prog.classList.add("corre");
+    pres = setTimeout(function () { if (zs > 1) return presTick(); mostrar(idx + 1); }, PRES_MS);
+  }
+  function presIniciar() {
+    if (presOn || lista.length < 2) return;
+    presOn = true; playBtn.setAttribute("aria-pressed", "true"); playBtn.querySelector(".lb-play-i").textContent = "❚❚"; lb.classList.add("lb-pres");
+    try { if (lb.requestFullscreen && !document.fullscreenElement) lb.requestFullscreen().catch(function () {}); } catch (e) {}
+    try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { wake = w; }, function () {}); } catch (e) {}
+    presTick();
+  }
+  function presParar() {
+    if (!presOn) return;
+    presOn = false; clearTimeout(pres); prog.classList.remove("corre");
+    playBtn.setAttribute("aria-pressed", "false"); playBtn.querySelector(".lb-play-i").textContent = "▶"; lb.classList.remove("lb-pres");
+    if (wake) { try { wake.release(); } catch (e) {} wake = null; }
+    try { if (document.fullscreenElement === lb) document.exitFullscreen(); } catch (e) {}
+  }
+  playBtn.onclick = function () { if (presOn) presParar(); else presIniciar(); };
+  document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && presOn) presParar(); });
+  document.addEventListener("keydown", function (e) { if (!lb.hidden && e.key === " " && !e.target.closest("a, button, input")) { e.preventDefault(); playBtn.click(); } });
+  var mostrarZ = mostrar; mostrar = function (i) { mostrarZ(i); playBtn.hidden = lista.length < 2; if (presOn) presTick(); };
+  var ocultarZ = ocultar; ocultar = function () { presParar(); ocultarZ(); };
+
   pintarFavs();
+  // /wallpapers/#favoritos: la sección aparece después de leer los favoritos guardados
+  if (location.hash === "#favoritos") { var fs0 = document.getElementById("favoritos"); if (fs0 && !fs0.hidden) setTimeout(function () { fs0.scrollIntoView(); }, 50); }
 
   // ---------- Enlace compartido (#w=id): abre ese wallpaper ----------
   function abrirCompartido() {

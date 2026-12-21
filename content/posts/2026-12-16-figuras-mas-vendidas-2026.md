@@ -11,6 +11,8 @@ cover_size: completa
 cover_completa: false
 cover_alt: Figuras más vendidas de 2026 con Kamen Rider BLACK RX, Linne en moto, Bulma, la Legioss, Pokémon de Re-Ment y Crono de Chrono Trigger
 fijado: false
+serie: Especial Navidad geek 2026
+parte: 3
 draft: false
 ---
 
