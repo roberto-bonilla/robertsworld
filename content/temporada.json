@@ -323,6 +323,302 @@
       "poster": "/images/temporada/are-you-a-jirai-girl-chihara-san.webp",
       "trailer": "https://www.youtube.com/watch?v=7E3wnk_UAy0",
       "enlace": "https://anilist.co/anime/204579"
+    },
+    {
+      "titulo": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season",
+      "estreno": "2027-01-13",
+      "estudio": "Millepensee",
+      "id": 209980,
+      "generos": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Romance"
+      ],
+      "temas": [],
+      "fuente": "LIGHT_NOVEL",
+      "episodios": null,
+      "director": "Shin Itagaki",
+      "autor": "Miku",
+      "secuela": true,
+      "formato": "Serie",
+      "poster": "/images/temporada/i-got-a-cheat-skill-in-another-world-and-became-unrivaled-in.webp",
+      "trailer": "https://www.youtube.com/watch?v=Ym-Wgdx_hvk",
+      "enlace": "https://anilist.co/anime/209980"
+    },
+    {
+      "titulo": "Though I Am an Inept Villainess Cour 2",
+      "estreno": "2027-01-10",
+      "estudio": "Doga Kobo",
+      "id": 217070,
+      "generos": [
+        "Drama",
+        "Fantasy",
+        "Romance"
+      ],
+      "temas": [
+        "Body Swapping",
+        "Royal Affairs",
+        "Female Protagonist",
+        "Villainess",
+        "Ojou-sama"
+      ],
+      "fuente": "LIGHT_NOVEL",
+      "episodios": null,
+      "director": "Mitsue Yamazaki",
+      "autor": "Satsuki Nakamura",
+      "secuela": true,
+      "formato": "Serie",
+      "poster": "/images/temporada/though-i-am-an-inept-villainess-cour-2.webp",
+      "trailer": "https://www.youtube.com/watch?v=qtIKkR-RIm4",
+      "enlace": "https://anilist.co/anime/217070"
+    },
+    {
+      "titulo": "SSS-Class Revival Hunter",
+      "estreno": "2027-01-07",
+      "estudio": "STUDIO fu",
+      "id": 216624,
+      "generos": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "temas": [
+        "Time Manipulation",
+        "Suicide",
+        "Male Protagonist"
+      ],
+      "fuente": "OTHER",
+      "episodios": null,
+      "director": "Hiroaki Sakurai",
+      "autor": "",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/sss-class-revival-hunter.webp",
+      "trailer": "https://www.youtube.com/watch?v=AcUK2UCwxrk",
+      "enlace": "https://anilist.co/anime/216624"
+    },
+    {
+      "titulo": "Medaka Kuroiwa is Impervious to My Charms Season 2",
+      "estreno": "2027-01-06",
+      "estudio": "SynergySP",
+      "id": 188892,
+      "generos": [
+        "Comedy",
+        "Romance"
+      ],
+      "temas": [
+        "Heterosexual",
+        "School",
+        "Male Protagonist",
+        "Female Harem",
+        "Primarily Teen Cast"
+      ],
+      "fuente": "MANGA",
+      "episodios": null,
+      "director": "Yoshiaki Okumura",
+      "autor": "Ran Kuze",
+      "secuela": true,
+      "formato": "Serie",
+      "poster": "/images/temporada/medaka-kuroiwa-is-impervious-to-my-charms-season-2.webp",
+      "trailer": "https://www.youtube.com/watch?v=dQx6SfmOiN0",
+      "enlace": "https://anilist.co/anime/188892"
+    },
+    {
+      "titulo": "Hirayasumi",
+      "estreno": "2027-01-09",
+      "estudio": "Production +h",
+      "id": 196333,
+      "generos": [
+        "Comedy",
+        "Drama",
+        "Slice of Life"
+      ],
+      "temas": [
+        "Iyashikei",
+        "Seinen",
+        "Family Life",
+        "Primarily Adult Cast"
+      ],
+      "fuente": "MANGA",
+      "episodios": null,
+      "director": "Kei Suezawa",
+      "autor": "Keigo Shinzo",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/hirayasumi.webp",
+      "trailer": "https://www.youtube.com/watch?v=UcqvcRTlY8M",
+      "enlace": "https://anilist.co/anime/196333"
+    },
+    {
+      "titulo": "The Kept Man of the Princess Knight",
+      "estreno": "2027-01-03",
+      "estudio": "BLADE",
+      "id": 186741,
+      "generos": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "temas": [],
+      "fuente": "LIGHT_NOVEL",
+      "episodios": null,
+      "director": "Chihiro Kumano",
+      "autor": "Tooru Shirogane",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/the-kept-man-of-the-princess-knight.webp",
+      "trailer": "https://www.youtube.com/watch?v=H3o1pIdPU74",
+      "enlace": "https://anilist.co/anime/186741"
+    },
+    {
+      "titulo": "Guimi Zhi Zhu: Wu Mian Ren Pian",
+      "estreno": "2027-01",
+      "estudio": "B.CMAY PICTURES",
+      "id": 206874,
+      "generos": [
+        "Action",
+        "Drama",
+        "Fantasy",
+        "Mystery"
+      ],
+      "temas": [
+        "Male Protagonist",
+        "Primarily Adult Cast"
+      ],
+      "fuente": "OTHER",
+      "episodios": null,
+      "director": "",
+      "autor": "Ai Qianshui de Wuzei",
+      "secuela": true,
+      "formato": "ONA",
+      "poster": "/images/temporada/guimi-zhi-zhu-wu-mian-ren-pian.webp",
+      "trailer": "https://www.youtube.com/watch?v=pm0sk3Mx1a0",
+      "enlace": "https://anilist.co/anime/206874"
+    },
+    {
+      "titulo": "Bless",
+      "estreno": "2027-01-08",
+      "estudio": "A-1 Pictures",
+      "id": 208766,
+      "generos": [
+        "Slice of Life"
+      ],
+      "temas": [
+        "Fashion",
+        "Makeup"
+      ],
+      "fuente": "MANGA",
+      "episodios": null,
+      "director": "Shoutarou Kitamura",
+      "autor": "Yukino Sonoyama",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/bless.webp",
+      "trailer": "https://www.youtube.com/watch?v=P1819uxciP8",
+      "enlace": "https://anilist.co/anime/208766"
+    },
+    {
+      "titulo": "Date A Live F Last Date",
+      "estreno": "2027-03-26",
+      "estudio": "Fugaku",
+      "id": 190244,
+      "generos": [
+        "Action",
+        "Comedy",
+        "Ecchi",
+        "Fantasy"
+      ],
+      "temas": [
+        "Female Harem",
+        "Primarily Female Cast",
+        "Male Protagonist",
+        "Love Triangle"
+      ],
+      "fuente": "LIGHT_NOVEL",
+      "episodios": 1,
+      "director": "Junji Nishimura",
+      "autor": "Koushi Tachibana",
+      "secuela": true,
+      "formato": "Película",
+      "poster": "/images/temporada/date-a-live-f-last-date.webp",
+      "trailer": "https://www.youtube.com/watch?v=h5Uvpe3z-VI",
+      "enlace": "https://anilist.co/anime/190244"
+    },
+    {
+      "titulo": "ghost – end of night",
+      "estreno": "2027-02-11",
+      "estudio": "MADHOUSE",
+      "id": 194213,
+      "generos": [
+        "Supernatural"
+      ],
+      "temas": [
+        "Female Protagonist",
+        "Denpa"
+      ],
+      "fuente": "ORIGINAL",
+      "episodios": 1,
+      "director": "Shingo Natsume",
+      "autor": "Shingo Natsume",
+      "secuela": false,
+      "formato": "Película",
+      "poster": "/images/temporada/ghost-end-of-night.webp",
+      "trailer": "https://www.youtube.com/watch?v=U-M6dQImHrI",
+      "enlace": "https://anilist.co/anime/194213"
+    },
+    {
+      "titulo": "Otherworldly Munchkin: Let's Speedrun the Dungeon with Only 1 HP!",
+      "estreno": "2027-01-08",
+      "estudio": "Durandal",
+      "id": 183960,
+      "generos": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "temas": [
+        "Shounen",
+        "Male Protagonist",
+        "Full CGI",
+        "Anti-Hero",
+        "Isekai"
+      ],
+      "fuente": "MANGA",
+      "episodios": null,
+      "director": "Naoya Fukushi",
+      "autor": "Yuu Shimizu",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/otherworldly-munchkin-let-s-speedrun-the-dungeon-with-only-1.webp",
+      "trailer": "https://www.youtube.com/watch?v=xQ6qdEHfIaQ",
+      "enlace": "https://anilist.co/anime/183960"
+    },
+    {
+      "titulo": "Akane-banashi Season 2",
+      "estreno": "2027-01-09",
+      "estudio": "ZEXCS",
+      "id": 213360,
+      "generos": [
+        "Drama"
+      ],
+      "temas": [
+        "Rakugo",
+        "Female Protagonist",
+        "Acting",
+        "Shounen",
+        "Coming of Age"
+      ],
+      "fuente": "MANGA",
+      "episodios": null,
+      "director": "Ayumu Watanabe",
+      "autor": "Yuuki Suenaga",
+      "secuela": true,
+      "formato": "Serie",
+      "poster": "/images/temporada/akane-banashi-season-2.webp",
+      "trailer": "https://www.youtube.com/watch?v=xTfYOaa6gck",
+      "enlace": "https://anilist.co/anime/213360"
     }
   ]
 }

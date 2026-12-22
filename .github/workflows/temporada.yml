@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
-      - run: node scripts/temporada.mjs 12
+      - run: node scripts/temporada.mjs 24
       - run: node scripts/proximamente.mjs
         continue-on-error: true
       # Reseñas escritas con Claude (necesita el secreto ANTHROPIC_API_KEY; sin él, este paso no hace nada)

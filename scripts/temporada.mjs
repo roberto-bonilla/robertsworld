@@ -1,5 +1,5 @@
 // Actualiza «Lo que viene»: los animes más esperados de la próxima temporada, según AniList.
-// Uso: node scripts/temporada.mjs [cantidad]   (por defecto 12)
+// Uso: node scripts/temporada.mjs [cantidad]   (por defecto 24)
 // Se ejecuta solo cada 4 horas con GitHub Actions (.github/workflows/temporada.yml).
 // Las reseñas en español están en content/resenas-anime.json (por número de AniList) y no las toca este script.
 // Escribe content/temporada.json y guarda los pósters en content/images/temporada/.
@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
-const N = Number(process.argv[2]) || 12;
+const N = Number(process.argv[2]) || 24;
 const SEASONS = ["WINTER", "SPRING", "SUMMER", "FALL"];
 const NOMBRES = { WINTER: "Invierno", SPRING: "Primavera", SUMMER: "Verano", FALL: "Otoño" };
 const now = new Date();
