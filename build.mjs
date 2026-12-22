@@ -299,7 +299,7 @@ ${/^\/og-[a-z-]+\.jpg$/.test(image) ? `<meta property="og:image:type" content="i
 <meta property="og:image:height" content="630">` : ""}
 <meta property="og:locale" content="es_CR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${hex(DC.fondo) || "#ffffff"}">
+<meta name="theme-color" content="${hex(DC.fondo) || "#080b14"}">
 ${esPortada ? SITIO_LD : ""}
 ${head}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

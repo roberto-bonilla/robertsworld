@@ -8,8 +8,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#14161b",
-  "theme_color": "#1d2127",
+  "background_color": "#080b14",
+  "theme_color": "#080b14",
   "categories": [
     "entertainment",
     "news"
