@@ -10,24 +10,10 @@
   "estadisticas": false,
   "enlaces": [
     {
-      "icono": "💬",
-      "texto": "Escríbeme por WhatsApp",
-      "descripcion": "Consultas, ventas o solo para hablar de anime",
-      "enlace": "https://wa.me/50683106820",
-      "destacado": true
-    },
-    {
       "icono": "🛒",
       "texto": "Tienda",
       "descripcion": "Figuras y coleccionables a la venta",
       "enlace": "/tienda/",
-      "destacado": false
-    },
-    {
-      "icono": "📘",
-      "texto": "Facebook",
-      "descripcion": "Sigue a Robert's World y entérate de lo nuevo",
-      "enlace": "https://www.facebook.com/robertsworldcr",
       "destacado": false
     },
     {
@@ -39,10 +25,24 @@
     },
     {
       "icono": "📸",
-      "texto": "Instagram de mi colección",
+      "texto": "Instagram",
       "descripcion": "@rbonillafcr · fotos de mis figuras y piezas",
       "enlace": "https://www.instagram.com/rbonillafcr/",
       "destacado": false
+    },
+    {
+      "icono": "📘",
+      "texto": "Facebook",
+      "descripcion": "Sigue a Robert's World y entérate de lo nuevo",
+      "enlace": "https://www.facebook.com/robertsworldcr",
+      "destacado": false
+    },
+    {
+      "icono": "💬",
+      "texto": "Escríbeme por WhatsApp",
+      "descripcion": "Consultas, ventas o solo para hablar de anime",
+      "enlace": "https://wa.me/50683106820",
+      "destacado": true
     }
   ]
 }
