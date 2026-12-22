@@ -129,3 +129,11 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
   }
 })();
+
+// Botones «Copiar número» (por ejemplo el SINPE Móvil de la Tienda)
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-copiar]");
+  if (!b) return;
+  const txt = b.textContent;
+  navigator.clipboard?.writeText(b.dataset.copiar).then(() => { b.textContent = "¡Copiado!"; setTimeout(() => { b.textContent = txt; }, 1800); }, () => {});
+});

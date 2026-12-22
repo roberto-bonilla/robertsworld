@@ -763,6 +763,13 @@ collections:
               - { label: Texto del botón, name: texto, widget: string, default: Me interesa }
               - { label: Enlace del botón, name: enlace, widget: string, required: false, hint: "Por ejemplo https://wa.me/506XXXXXXXX (WhatsApp) o el enlace a tu Instagram. Si lo dejas vacío, no sale el botón." }
               - { label: Nota debajo del botón, name: nota, widget: string, required: false }
+          - label: Cómo te pagan
+            name: pago
+            widget: object
+            required: false
+            fields:
+              - { label: Número de SINPE Móvil, name: sinpe, widget: string, required: false, hint: "Ejemplo: 8310-6820. Si lo dejas vacío, no sale el recuadro «Cómo comprar»." }
+              - { label: Entrega, name: entrega, widget: string, required: false, hint: "Ejemplo: Entrega en San José o envío por Correos de Costa Rica." }
           - label: Productos
             name: productos
             widget: list

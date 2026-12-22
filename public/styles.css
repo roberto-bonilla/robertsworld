@@ -1191,3 +1191,15 @@ img.cargada { animation: rw-fundido .5s ease; }
 .lb.lb-pres img { transition: opacity .4s; }
 @media (max-width: 640px) { .lb-play span:last-child { display: none; } }
 .serie-grupo { margin-top: 2.6rem; }
+/* Tienda: «Cómo comprar» (WhatsApp → SINPE Móvil → entrega) */
+.sh-how { margin: 1.4rem 0; padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+.sh-how h2 { margin: 0 0 .7rem; font-size: 1.05rem; }
+.sh-how ol { margin: 0; padding: 0; list-style: none; counter-reset: paso; display: grid; gap: .75rem; }
+.sh-how li { counter-increment: paso; display: grid; grid-template-columns: 2rem 1fr; column-gap: .7rem; }
+.sh-how li::before { content: counter(paso); grid-row: span 2; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--accent); color: #111; }
+.sh-how li strong { font-size: .97rem; }
+.sh-how li span { color: var(--muted); font-size: .92rem; }
+.sh-sinpe { color: var(--ink); font-size: 1.05rem; letter-spacing: .02em; }
+.sh-copy-num { margin-left: .4rem; padding: .25rem .65rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: .8rem; cursor: pointer; min-height: 32px; }
+.sh-copy-num:hover { border-color: var(--accent); }
+.sh-grid + .sh-how, .sh-how + .sh-grid { margin-top: 1.6rem; }
