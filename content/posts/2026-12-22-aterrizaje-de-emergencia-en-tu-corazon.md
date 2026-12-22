@@ -2,7 +2,7 @@
 title: "Recomendación para ver en Netflix: Aterrizaje de emergencia en tu corazón"
 date: 2026-12-22T22:00:00Z
 description: "Una heredera surcoreana cae en parapente a Corea del Norte y la rescata un capitán del ejército. Te cuento por qué Aterrizaje de emergencia en tu corazón es el dorama perfecto para empezar, sin spoilers."
-tags: [doramas, series, netflix]
+tags: [dorama, series, netflix]
 serie: Qué ver en Netflix
 cover: /images/aterrizaje-emergencia-portada.webp
 cover_focus: centro

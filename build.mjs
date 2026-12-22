@@ -928,7 +928,7 @@ const serieUrls = [];
 for (const [k, s] of SERIES_ART) {
   if (s.posts.length < 2) continue;
   const lista = [...s.posts].sort((a, b) => b.date - a.date);
-  const tipo = (p) => p.tags.includes("doramas") ? "Doramas" : p.tags.includes("anime") ? "Anime" : p.tags.includes("series") ? "Series" : "Más";
+  const tipo = (p) => p.tags.includes("dorama") || p.tags.includes("doramas") ? "Doramas" : p.tags.includes("anime") ? "Anime" : p.tags.includes("series") ? "Series" : "Más";
   const grupos = ["Series", "Anime", "Doramas", "Más"].map((g) => [g, lista.slice(1).filter((p) => tipo(p) === g)]).filter(([, l]) => l.length);
   const desc = SERIE_INFO[k] || `Todos los artículos de la serie «${s.name}» en ${site.title}.`;
   const url = `/serie/${k}/`;
