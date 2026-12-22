@@ -17,13 +17,6 @@
       "destacado": false
     },
     {
-      "icono": "☕",
-      "texto": "Invítame un café en Ko-fi",
-      "descripcion": "Si el sitio te sirve, me ayudas a mantenerlo y seguir publicando",
-      "enlace": "https://ko-fi.com/robertsworld",
-      "destacado": false
-    },
-    {
       "icono": "📸",
       "texto": "Instagram",
       "descripcion": "@rbonillafcr · fotos de mis figuras y piezas",
@@ -35,6 +28,13 @@
       "texto": "Facebook",
       "descripcion": "Sigue a Robert's World y entérate de lo nuevo",
       "enlace": "https://www.facebook.com/robertsworldcr",
+      "destacado": false
+    },
+    {
+      "icono": "☕",
+      "texto": "Invítame un café en Ko-fi",
+      "descripcion": "Si el sitio te sirve, me ayudas a mantenerlo y seguir publicando",
+      "enlace": "https://ko-fi.com/robertsworld",
       "destacado": false
     },
     {
