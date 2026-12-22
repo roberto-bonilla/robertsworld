@@ -2,7 +2,8 @@
 title: "Blue Box: el anime que convierte un gimnasio en la mejor historia de amor"
 date: 2026-12-09T20:28:00Z
 description: Un chico del equipo de bádminton, la estrella del básquet y un gimnasio casi vacío cada mañana. Te cuento por qué Blue Box engancha desde el primer episodio, con datos curiosos y dónde verlo.
-tags: [anime]
+tags: [anime, netflix]
+serie: Qué ver en Netflix
 cover: /images/blue-box-portada.webp
 cover_focus: centro
 cover_zoom: '100'

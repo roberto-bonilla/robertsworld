@@ -15,9 +15,9 @@ fijado: false
 draft: false
 ---
 
-Arranco una sección nueva: **Qué ver en Netflix**. Cada semana te recomiendo una serie del catálogo, nueva o no tan nueva, que valga la pena de verdad. Va a haber de todo: acción real, animación, anime y **doramas**.
+En **Qué ver en Netflix** te recomiendo series del catálogo, nuevas o no tan nuevas, que valgan la pena de verdad: acción real, animación, anime y ahora también **doramas**.
 
-Y para estrenarla escogí la serie que más gente ha metido al mundo de los doramas: **Aterrizaje de emergencia en tu corazón** (*Crash Landing on You*). Si nunca has visto uno, empieza por aquí. Todo **sin spoilers**.
+Y para el primer dorama escogí la serie que más gente ha metido a este mundo: **Aterrizaje de emergencia en tu corazón** (*Crash Landing on You*). Si nunca has visto uno, empieza por aquí. Todo **sin spoilers**.
 
 <figure class="rw-video"><div class="rw-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/eXMjTXL2Vks" title="Tráiler oficial de Aterrizaje de emergencia en tu corazón" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption>Tráiler oficial (en inglés). Video: © Netflix, Studio Dragon.</figcaption></figure>
 

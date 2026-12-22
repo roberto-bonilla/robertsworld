@@ -3,6 +3,7 @@ title: "Bajo la superficie: reseña de la serie de Netflix que promete más de l
 date: 2026-12-05
 description: Josh Hartnett contra un monstruo marino en Terranova. Buena premisa y buen paisaje, pero un guion muy débil y actuaciones que no pasan de correctas. Nuestra reseña sin spoilers de Bajo la superficie (Below).
 tags: [series, reseñas, netflix]
+serie: Qué ver en Netflix
 cover: /images/bajo-la-superficie-portada.webp
 cover_focus: centro
 cover_zoom: '100'

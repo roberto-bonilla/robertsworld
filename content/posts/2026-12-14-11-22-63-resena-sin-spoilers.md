@@ -3,6 +3,7 @@ title: "11.22.63: la serie de Stephen King que te hace querer cambiar la histori
 date: 2026-12-15T01:00:00Z
 description: "Un profesor, un portal a 1960 y una misión: evitar el asesinato de John F. Kennedy. Reseña sin spoilers de 11.22.63, la miniserie de Stephen King con James Franco, con reparto, episodios y dónde verla."
 tags: [series, reseñas, netflix]
+serie: Qué ver en Netflix
 cover: /images/112263-portada.webp
 cover_focus: centro
 cover_zoom: '100'
