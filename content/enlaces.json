@@ -7,7 +7,15 @@
   "ubicacion": "Costa Rica",
   "bio": "Robert's World es mi rincón para hablar de lo que me apasiona: **anime, mechas, videojuegos, cine y coleccionismo**.\n\nAquí comparto reseñas, noticias, lo que se viene en estrenos y mi catálogo de descargas.\n\nSi algo de la Tienda te interesa o simplemente quieres conversar de anime, escríbeme.",
   "intereses": [],
+  "estadisticas": false,
   "enlaces": [
+    {
+      "icono": "💬",
+      "texto": "Escríbeme por WhatsApp",
+      "descripcion": "Consultas, ventas o solo para hablar de anime",
+      "enlace": "https://wa.me/50683106820",
+      "destacado": true
+    },
     {
       "icono": "🛒",
       "texto": "Tienda",
@@ -30,19 +38,11 @@
       "destacado": false
     },
     {
-      "icono": "💬",
-      "texto": "Escríbeme por WhatsApp",
-      "descripcion": "Consultas, ventas o solo para hablar de anime",
-      "enlace": "https://wa.me/50683106820",
-      "destacado": true
-    },
-    {
       "icono": "📸",
       "texto": "Instagram de mi colección",
       "descripcion": "@rbonillafcr · fotos de mis figuras y piezas",
       "enlace": "https://www.instagram.com/rbonillafcr/",
       "destacado": false
     }
-  ],
-  "estadisticas": false
+  ]
 }
