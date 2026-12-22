@@ -1119,6 +1119,7 @@ img.cargada { animation: rw-fundido .5s ease; }
 .serie-box summary::-webkit-details-marker { display: none; }
 .serie-box summary::after { content: "Ver las partes ▾"; font-size: .82rem; color: var(--accent); font-weight: 600; }
 .serie-box[open] summary::after { content: "Ocultar ▴"; }
+.serie-all { display: inline-block; margin: 0 1.2rem .9rem; font-size: .88rem; font-weight: 600; color: var(--accent); }
 .serie-kick { font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 .serie-box summary strong { font-size: 1.05rem; }
 .serie-box ol { margin: 0; padding: 0 1.2rem 1rem 2.6rem; display: grid; gap: .35rem; }
@@ -1189,3 +1190,4 @@ img.cargada { animation: rw-fundido .5s ease; }
 .lb.lb-pres:hover .lb-nav, .lb.lb-pres:hover .lb-x { opacity: 1; }
 .lb.lb-pres img { transition: opacity .4s; }
 @media (max-width: 640px) { .lb-play span:last-child { display: none; } }
+.serie-grupo { margin-top: 2.6rem; }

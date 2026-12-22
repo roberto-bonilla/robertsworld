@@ -252,6 +252,7 @@ const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace
     ...SECTIONS.map((s) => [`/${s.slug}/`, s.title]),
     ["/articulos/", "Artículos"],
     ["/proximamente/", "Próximamente"],
+    ["/serie/que-ver-en-netflix/", "Qué ver"],
     ["/videojuegos/", "Videojuegos"],
     ["/descargas/", "Descargas"],
     ["/tienda/", "Tienda"],
@@ -751,7 +752,7 @@ const serieDe = (p) => p.serie ? SERIES_ART.get(slugify(p.serie)) : null;
 const serieBox = (p) => {
   const s = serieDe(p); if (!s || s.posts.length < 2) return "";
   const i = s.posts.indexOf(p);
-  return `<details class="serie-box"${i === 0 ? " open" : ""}><summary><span class="serie-kick">Serie · Parte ${i + 1} de ${s.posts.length}</span><strong>${esc(s.name)}</strong></summary><ol>${s.posts.map((o) => `<li${o === p ? ' aria-current="page"' : ""}>${o === p ? `<span>${esc(o.title)}</span>` : `<a href="${o.url}">${esc(o.title)}</a>`}</li>`).join("")}</ol></details>`;
+  return `<details class="serie-box"${i === 0 ? " open" : ""}><summary><span class="serie-kick">Serie · Parte ${i + 1} de ${s.posts.length}</span><strong>${esc(s.name)}</strong></summary><a class="serie-all" href="/serie/${slugify(s.name)}/">Ver toda la sección →</a><ol>${s.posts.map((o) => `<li${o === p ? ' aria-current="page"' : ""}>${o === p ? `<span>${esc(o.title)}</span>` : `<a href="${o.url}">${esc(o.title)}</a>`}</li>`).join("")}</ol></details>`;
 };
 const serieSigue = (p) => {
   const s = serieDe(p); if (!s || s.posts.length < 2) return "";
@@ -910,6 +911,30 @@ for (const [k, t] of tagsSorted) {
 <section class="tema-dest">${postCard(prim)}</section>
 ${resto.length ? `<section class="cards">${resto.map(postCard).join("")}</section>` : ""}
 ${otros.length ? `<nav class="tema-otros" aria-label="Otros temas"><h2 class="rule-title">Otros temas</h2><div class="arch-tags">${otros.map(([k2, t2]) => `<a class="tag" href="/tags/${k2}/">#${esc(t2.name)} <small>${t2.posts.length}</small></a>`).join("")}</div></nav>` : ""}`,
+  }));
+}
+
+// Páginas de las series de artículos: /serie/<nombre>/ (por ejemplo «Qué ver en Netflix»)
+const SERIE_INFO = {
+  "que-ver-en-netflix": "Mis recomendaciones del catálogo de Netflix, nuevas o no tan nuevas: series, anime y doramas que valen la pena de verdad.",
+};
+const serieUrls = [];
+for (const [k, s] of SERIES_ART) {
+  if (s.posts.length < 2) continue;
+  const lista = [...s.posts].sort((a, b) => b.date - a.date);
+  const tipo = (p) => p.tags.includes("doramas") ? "Doramas" : p.tags.includes("anime") ? "Anime" : p.tags.includes("series") ? "Series" : "Más";
+  const grupos = ["Series", "Anime", "Doramas", "Más"].map((g) => [g, lista.slice(1).filter((p) => tipo(p) === g)]).filter(([, l]) => l.length);
+  const desc = SERIE_INFO[k] || `Todos los artículos de la serie «${s.name}» en ${site.title}.`;
+  const url = `/serie/${k}/`;
+  serieUrls.push([url, lista[0].date.toISOString().slice(0, 10)]);
+  write(`serie/${k}/index.html`, layout({
+    title: s.name, urlPath: url, description: desc, image: lista[0].cover || undefined,
+    head: ldJson({ "@context": "https://schema.org", "@type": "CollectionPage", name: s.name, description: desc, url: baseUrl + url, inLanguage: "es", mainEntity: { "@type": "ItemList", itemListElement: lista.map((p, n) => ({ "@type": "ListItem", position: n + 1, url: baseUrl + p.url })) } }) + ldJson(migas([["Inicio", "/"], ["Artículos", "/articulos/"], [s.name, url]])),
+    body: `${pageHead("Sección", s.name, `${desc} ${plural(lista.length, "recomendación", "recomendaciones")}.`)}
+<section class="tema-dest">${postCard(lista[0])}</section>
+${grupos.length > 1
+  ? grupos.map(([g, l]) => `<h2 class="rule-title serie-grupo">${esc(g)}</h2><section class="cards">${l.map(postCard).join("")}</section>`).join("\n")
+  : lista.length > 1 ? `<section class="cards">${lista.slice(1).map(postCard).join("")}</section>` : ""}`,
   }));
 }
 
@@ -1521,6 +1546,7 @@ const urls = [
   ...PAGINAS_EXTRA,
   ...posts.map((p) => [p.url, day(p.date)]),
   ...tagsSorted.map(([k, t]) => [`/tags/${k}/`, day(t.posts[0].date)]),
+  ...serieUrls,
 ];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
