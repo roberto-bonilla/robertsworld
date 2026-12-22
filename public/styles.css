@@ -1209,3 +1209,6 @@ img.cargada { animation: rw-fundido .5s ease; }
 .sg-kofi { flex-basis: 100%; margin: .2rem 0 0; font-size: .9rem; color: var(--muted); }
 .sg-kofi a { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; color: #29abe0; }
 .sg-kofi svg { width: 16px; height: 16px; }
+.lb-kofi { display: inline-flex; margin-top: .35rem; font-size: .85rem; font-weight: 600; color: #29abe0; text-decoration: none; }
+.lb-kofi:hover { text-decoration: underline; }
+.lb-kofi[hidden] { display: none; }

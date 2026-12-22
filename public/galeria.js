@@ -151,7 +151,7 @@
   lb.className = "lb"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Visor de wallpapers");
   lb.innerHTML = '<button type="button" class="lb-x" aria-label="Cerrar (Esc)">✕</button>' +
     '<button type="button" class="lb-nav lb-prev" aria-label="Anterior">‹</button>' +
-    '<figure class="lb-fig"><img alt=""><figcaption><div><strong class="lb-t"></strong><small class="lb-m"></small><small class="lb-c"></small></div>' +
+    '<figure class="lb-fig"><img alt=""><figcaption><div><strong class="lb-t"></strong><small class="lb-m"></small><small class="lb-c"></small><a class="lb-kofi" target="_blank" rel="noopener" hidden>☕ ¿Te gustó este diseño? Invítame un café en Ko-fi</a></div>' +
     '<span class="lb-acts"><span class="lb-n"></span><button type="button" class="lb-play" aria-pressed="false" aria-label="Presentación automática (barra espaciadora)" title="Presentación (espacio)"><span class="lb-play-i" aria-hidden="true">▶</span><span>Presentación</span></button><button type="button" class="lb-fav" aria-pressed="false">♥ Favorito</button><button type="button" class="lb-share" aria-label="Compartir">' + ICONO_COMPARTIR + '<span>Compartir</span></button><a class="button lb-dl" download>Descargar</a></span></figcaption></figure>' +
     '<button type="button" class="lb-nav lb-next" aria-label="Siguiente">›</button><span class="lb-prog" aria-hidden="true"></span>';
   document.body.appendChild(lb);
@@ -176,6 +176,10 @@
     var c = lb.querySelector(".lb-c");
     c.innerHTML = d.cred ? "Arte: " + (d.credurl ? '<a href="' + d.credurl + '" target="_blank" rel="noopener"></a>' : "<span></span>") : "";
     if (d.cred) c.firstElementChild.textContent = d.cred;
+    // Ko-fi solo en «Hechas por mí» (arte propio); nunca junto al arte de otros artistas
+    var kofi = lb.querySelector(".lb-kofi");
+    kofi.hidden = !(window.RW_KOFI && d.cat === "Hechas por mí");
+    if (!kofi.hidden) kofi.href = window.RW_KOFI;
     lb.querySelector(".lb-n").textContent = (idx + 1) + " / " + lista.length;
     lb.querySelector(".lb-dl").href = d.full;
     var on = favs().indexOf(d.full) > -1;

@@ -559,7 +559,7 @@ const wallFilters = (ws, nombres = {}, ambientes = {}) => {
     <span class="wf-count" aria-live="polite"></span>
   </div>`;
 };
-const GALERIA_JS = `<script src="/galeria.js" defer></script>`;
+const GALERIA_JS = `${KOFI ? `<script>window.RW_KOFI=${JSON.stringify(KOFI)}</script>` : ""}<script src="/galeria.js" defer></script>`;
 
 // content/descargas/*.md (cabecera con title, description, file, version...) → /descargas/
 const dlDir = path.join(ROOT, "content", "descargas");
