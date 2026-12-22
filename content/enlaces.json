@@ -30,6 +30,13 @@
       "destacado": true
     },
     {
+      "icono": "☕",
+      "texto": "Invítame un café en Ko-fi",
+      "descripcion": "Si el sitio te sirve, me ayudas a mantenerlo y seguir publicando",
+      "enlace": "https://ko-fi.com/robertsworld",
+      "destacado": false
+    },
+    {
       "icono": "📘",
       "texto": "Facebook",
       "descripcion": "Sigue a Robert's World y entérate de lo nuevo",

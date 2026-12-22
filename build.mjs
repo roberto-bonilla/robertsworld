@@ -244,6 +244,10 @@ const brandHtml = (() => {
   return logo ? `${logo}${on(DH.logoYTexto) ? `<span>${label}</span>` : ""}` : label;
 })();
 
+// Ko-fi (site.config.json › social.kofi): botón en el pie, al final de cada artículo y en Sobre mí
+const KOFI = site.kofi || "";
+const KOFI_CUP = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>`;
+
 // Menú principal. Las secciones de etiqueta (como Anime) se configuran en site.config.json.
 const SECTIONS = site.sections || [];
 const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace)
@@ -338,6 +342,7 @@ ${body}
   <div class="wrap footer-inner">
     <p class="copy">© ${new Date().getFullYear()} ${esc(site.title)} · ${esc(DFo.texto || "Hecho con café y curiosidad.")} · <a href="/enlaces/">Sobre mí</a></p>
     ${on(DFo.redes) ? `<div class="socials">${socials}<a href="/rss.xml" aria-label="RSS">${svg("rss")}</a></div>` : ""}
+    ${KOFI ? `<a class="foot-kofi" href="${esc(KOFI)}" target="_blank" rel="noopener">${KOFI_CUP}<span>Apoya Robert's World en Ko-fi</span></a>` : ""}
   </div>
 </footer>
 <button class="to-top" type="button" aria-label="Volver arriba" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
@@ -765,6 +770,7 @@ const IG = (() => { try { return (fs.readFileSync(path.join(ROOT, "content/enlac
 const sigueme = `<aside class="sigueme" aria-label="Sigue a ${esc(site.title)}">
   <div><strong>¿Te gustó? No te pierdas lo próximo</strong><p>Publico artículos nuevos casi todos los días: anime, videojuegos, cine y coleccionismo.</p></div>
   <div class="sg-acts">${site.social?.facebook ? `<a class="sg-btn sg-fb" href="${esc(site.social.facebook)}" target="_blank" rel="noopener">${svg("facebook")}<span>Facebook</span></a>` : ""}${IG ? `<a class="sg-btn sg-ig" href="${esc(IG)}" target="_blank" rel="noopener">${svg("instagram")}<span>Instagram</span></a>` : ""}<a class="sg-btn sg-rss" href="/rss.xml">${svg("rss")}<span>RSS</span></a></div>
+  ${KOFI ? `<p class="sg-kofi">¿Te sirvió este artículo? <a href="${esc(KOFI)}" target="_blank" rel="noopener">${KOFI_CUP}Invítame un café en Ko-fi</a></p>` : ""}
 </aside>`;
 const PUBLISHER = { "@type": "Organization", name: site.title, url: `${baseUrl}/`, logo: { "@type": "ImageObject", url: `${baseUrl}/icon-512.png`, width: 512, height: 512 } };
 const ldJson = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
