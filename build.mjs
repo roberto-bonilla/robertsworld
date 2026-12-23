@@ -729,7 +729,7 @@ const renderBlock = {
   },
   catalogo: (b) => catalogStrip(SERIES, { esc, titulo: b.titulo, cantidad: num(b.cantidad, 4, 30) || 12, orden: b.orden }),
   // Banner de 7F (personaje propio): imagen pública y no sensual, completa (sin recortes), con enlace a /7f/
-  f7: (b) => fs.existsSync(path.join(ROOT, "content/7f.json")) ? `<a class="hb-f7" href="/7f/"><span class="hb-f7-img" style="--bg:url('/images/7t-black-lotus-portada.webp')"><img src="/images/7f/7f-424.webp" alt="7F, androide YoRHa de pelo blanco con venda y guanteletes rojos frente a un reactor Mako en ruinas" loading="lazy" decoding="async" width="1000" height="1250"></span><span class="hb-f7-txt"><span class="hb-f7-tag">// Personaje original · RBonillaF</span><strong>${esc(b.titulo || "7F: la séptima unidad")}</strong><span>${esc(b.texto || "2B, Tifa, EVE y Sword Maiden en una sola androide. Conoce su historia, el expediente de su diseño y sus wallpapers para celular y PC.")}</span><span class="button">Entrar al archivo de 7F →</span></span></a>` : "",
+  f7: (b) => fs.existsSync(path.join(ROOT, "content/7f.json")) ? `<a class="hb-f7" href="/7f/"><span class="hb-f7-img" style="--bg:url('/images/7t-black-lotus-portada.webp')"><img src="/images/7f/7f-424.webp" alt="7F, androide YoRHa de pelo blanco con venda y guanteletes rojos frente a un reactor Mako en ruinas" loading="lazy" decoding="async" width="1000" height="1250"></span><span class="hb-f7-txt"><span class="hb-f7-tag">// Personaje original · RBonillaF</span><strong>${esc(b.titulo || "7F: la séptima unidad")}</strong><span>${esc(b.texto || "2B, Tifa, EVE y Maiden en una sola androide. Conoce su historia, el expediente de su diseño y sus wallpapers para celular y PC.")}</span><span class="button">Entrar al archivo de 7F →</span></span></a>` : "",
   espacio: (b) => `<div class="hb-space size-${["chico", "grande"].includes(b.alto) ? b.alto : "mediano"}"></div>`,
 };
 
@@ -1290,14 +1290,14 @@ const PAGINAS_EXTRA = [];
     const movil = w7.filter((w) => w.formato !== "pc"), pc = w7.filter((w) => w.formato === "pc");
     const hero = img(F.expediente?.imagen || "robertsworld_hechas-por-mi424");
     const infl = F.influencias || [];
-    const ficha = [["Designación", F.designacion || "YoRHa No. 7 Type F"], ["Origen", infl.map((i) => i.nombre).join(" · ")], ["Modelos", "Original YoRHa · Tifa · 2B/EVE · Sword Maiden"], ["Proyecto", "PROJECT REBIRTH"], ["Creador", "RBonillaF 🇨🇷"]];
-    const desc = `7F es mi personaje original: una androide que combina a 2B, Tifa Lockhart, EVE y Sword Maiden. Su historia en capítulos, el expediente del diseño y ${w7.length} wallpapers para celular y PC.`;
+    const ficha = [["Designación", F.designacion || "YoRHa No. 7 Type F"], ["Origen", infl.map((i) => i.nombre).join(" · ")], ["Modelos", "Original YoRHa · Tifa · 2B/EVE · Maiden"], ["Proyecto", "PROJECT REBIRTH"], ["Creador", "RBonillaF 🇨🇷"]];
+    const desc = `7F es mi personaje original: una androide que combina a 2B, Tifa Lockhart, EVE y Maiden. Su historia en capítulos, el expediente del diseño y ${w7.length} wallpapers para celular y PC.`;
     const exp = F.expediente || { puntos: [] };
     const nav = [["f7-influencias", "Las cuatro almas"], ["f7-expediente", "Expediente"], ["f7-historia", "Historia"], ["f7-galeria", "Galería"], ["f7-proceso", "Cómo se hizo"]];
 
     PAGINAS_EXTRA.push(["/7f/", w7[0].fecha ? w7[0].fecha.slice(0, 10) : ""]);
     write("7f/index.html", layout({
-      title: "7F: la androide que une a 2B, Tifa, EVE y Sword Maiden", urlPath: "/7f/", image: art?.cover || hero.src, description: desc,
+      title: "7F: la androide que une a 2B, Tifa, EVE y Maiden", urlPath: "/7f/", image: art?.cover || hero.src, description: desc,
       head: (H.adulto ? '<meta name="rating" content="adult">\n' : "") + gateHead(H.aviso ? H.aviso.clave : undefined) + GALERIA_JS + `<script src="/7f.js" defer></script>`
         + ldJson({ "@context": "https://schema.org", "@type": "CollectionPage", name: "7F", description: desc, url: `${baseUrl}/7f/`, inLanguage: "es", creator: { "@type": "Person", name: "RBonillaF" } }),
       bodyClass: "gated f7-page",

@@ -2,11 +2,11 @@
   "titulo": "7F",
   "designacion": "YoRHa No. 7 Type F",
   "lema": "La séptima unidad. Cuatro almas en un solo cuerpo.",
-  "intro": "¿Qué pasaría si cuatro de las guerreras más queridas de los videojuegos y el anime se fundieran en una sola? 7F es mi respuesta: una androide que pelea con los puños de Tifa, ve el mundo detrás de la venda de 2B, se mueve con la agilidad de EVE y guarda la fe de Sword Maiden. Es un personaje propio, creado y firmado por mí desde Costa Rica.",
+  "intro": "¿Qué pasaría si cuatro de las guerreras más queridas de los videojuegos y el anime se fundieran en una sola? 7F es mi respuesta: una androide que pelea con los puños de Tifa, ve el mundo detrás de la venda de 2B, se mueve con la agilidad de EVE y guarda la fe de Maiden. Es un personaje propio, creado y firmado por mí desde Costa Rica.",
   "arranque": [
     "Iniciando unidad 7F…",
     "PROJECT REBIRTH · registro 07",
-    "Sincronizando memorias: 2B · Tifa · EVE · Sword Maiden",
+    "Sincronizando memorias: 2B · Tifa · EVE · Maiden",
     "Estado: operativa"
   ],
   "influencias": [
@@ -35,12 +35,12 @@
       "imagen": "robertsworld_hechas-por-mi476"
     },
     {
-      "nombre": "Sword Maiden",
-      "saga": "Goblin Slayer",
+      "nombre": "Maiden",
+      "saga": "Variante sagrada de 7F",
       "color": "#f1c40f",
       "aporta": "Lo sagrado, la luz, la espada ropera y una venda que no esconde una orden militar, sino una herida.",
-      "por_que": "Sword Maiden fue una heroína que perdió la vista y aun así sigue protegiendo a los demás desde la fe. En 7F, la venda tiene dos lecturas: la de 2B, que oculta la emoción, y la de Sword Maiden, que oculta el dolor.",
-      "imagen": "robertsworld_hechas-por-mi484"
+      "por_que": "Maiden es la forma más serena de 7F: una doncella de la fe que perdió la vista y aun así sigue protegiendo a los demás. En 7F, la venda tiene dos lecturas: la de 2B, que oculta la emoción, y la de Maiden, que oculta el dolor.",
+      "imagen": "robertsworld_hechas-por-mi503"
     }
   ],
   "expediente": {
@@ -50,8 +50,8 @@
         "x": 50,
         "y": 9,
         "titulo": "La venda",
-        "origen": "2B · Sword Maiden",
-        "texto": "Para 2B es reglamento: los androides YoRHa no deben mostrar emoción. Para Sword Maiden es una herida. En 7F significa las dos cosas, y por eso el momento en que se la quita es el centro de su historia."
+        "origen": "2B · Maiden",
+        "texto": "Para 2B es reglamento: los androides YoRHa no deben mostrar emoción. Para Maiden es una herida. En 7F significa las dos cosas, y por eso el momento en que se la quita es el centro de su historia."
       },
       {
         "x": 20,
@@ -106,8 +106,8 @@
         "x": 10,
         "y": 80,
         "titulo": "Los lirios blancos",
-        "origen": "NieR · Sword Maiden",
-        "texto": "En NieR, las flores blancas son lágrimas de luna; en Sword Maiden, la pureza y la fe. Aparecen en casi todas las escenas de 7F, como una promesa."
+        "origen": "NieR · Maiden",
+        "texto": "En NieR, las flores blancas son lágrimas de luna; en la variante Maiden, la pureza y la fe. Aparecen en casi todas las escenas de 7F, como una promesa."
       }
     ]
   },
@@ -160,12 +160,13 @@
     {
       "numero": "04",
       "titulo": "La luz",
-      "modelo": "Modelo Sword Maiden",
+      "modelo": "Variante Maiden",
       "registro": "Registro 07-490 · Ciudad blanca",
-      "texto": "La última memoria fue la más dolorosa. 7F volvió a ponerse la venda, pero esta vez no por orden de nadie: la de Sword Maiden era la venda de quien perdió la vista y aun así decidió seguir protegiendo a los demás.\n\nCon el pelo rubio, una espada ropera y una calma nueva, 7F entendió por fin lo que era: no una copia de cuatro guerreras, sino la suma de lo mejor de cada una. La disciplina, el corazón, la esperanza y la fe.",
+      "texto": "La última memoria fue la más dolorosa. 7F volvió a ponerse la venda, pero esta vez no por orden de nadie: la de Maiden era la venda de quien perdió la vista y aun así decidió seguir protegiendo a los demás.\n\nCon el pelo rubio, una espada ropera y una calma nueva, 7F entendió por fin lo que era: no una copia de cuatro guerreras, sino la suma de lo mejor de cada una. La disciplina, el corazón, la esperanza y la fe.",
       "imagenes": [
-        "robertsworld_hechas-por-mi484",
-        "robertsworld_hechas-por-mi472"
+        "robertsworld_hechas-por-mi500",
+        "robertsworld_hechas-por-mi501",
+        "robertsworld_hechas-por-mi484"
       ]
     },
     {
@@ -204,8 +205,13 @@
     },
     {
       "fecha": "20 dic 2026",
-      "titulo": "Modelos 2B/EVE y Sword Maiden",
+      "titulo": "Modelos 2B/EVE y Maiden",
       "texto": "El viaje al desierto con el traje de EVE y la primera aparición de la forma rubia con espada ropera. 7F se completa con sus cuatro influencias."
+    },
+    {
+      "fecha": "23 dic 2026",
+      "titulo": "Nace la variante Maiden",
+      "texto": "La forma rubia recibe nombre propio y su ficha de personaje: vestido blanco con cruz dorada, guantelete 7F y una espada con balanza. Es la cara más serena de 7F."
     }
   ],
   "herramientas": "Cada imagen de 7F la genero con inteligencia artificial en mi propia computadora (Stable Diffusion con Forge, en una laptop con una RTX 3060). Después la reviso una por una: descarto las que tienen defectos, las escalo en alta resolución, ajusto la nitidez y el color, y les pongo mi firma RBonillaF con la bandera de Costa Rica. Detrás de cada wallpaper publicado hay decenas de intentos descartados."

@@ -1,7 +1,7 @@
 ---
 title: "7F: así nació mi crossover de Final Fantasy VII y NieR: Automata"
 date: 2026-12-14T18:00:00Z
-description: "7F es mi personaje original: una androide que une a 2B, Tifa Lockhart, EVE y Sword Maiden. La idea, la ficha, el diseño, sus caras y todas sus escenas, de la Midgar de Shinra al desierto."
+description: "7F es mi personaje original: una androide que une a 2B, Tifa Lockhart, EVE y Maiden. La idea, la ficha, el diseño, sus caras y todas sus escenas, de la Midgar de Shinra al desierto."
 tags: [videojuegos, final fantasy]
 cover: /images/7t-black-lotus-portada.webp
 cover_focus: centro
@@ -20,7 +20,7 @@ Es un concepto propio: un personaje que diseñé desde cero mezclando dos de mis
 
 ![7F en guardia con los guanteletes rojos frente a la planta Mako de Shinra en ruinas](/images/7t-black-lotus-combate.webp)
 
-> **Actualización:** 7F creció. Hoy es la unión de **cuatro** guerreras: **2B** (*NieR: Automata*), **Tifa Lockhart** (*Final Fantasy VII*), **EVE** (*Stellar Blade*) y **Sword Maiden** (*Goblin Slayer*). Su historia completa en capítulos, el expediente interactivo de su diseño y todas sus imágenes para celular y PC están ahora en **[su propia sección: 7F](/7f/)**.
+> **Actualización:** 7F creció. Hoy es la unión de **cuatro** guerreras: **2B** (*NieR: Automata*), **Tifa Lockhart** (*Final Fantasy VII*), **EVE** (*Stellar Blade*) y **Maiden**, su variante sagrada. Su historia completa en capítulos, el expediente interactivo de su diseño y todas sus imágenes para celular y PC están ahora en **[su propia sección: 7F](/7f/)**.
 
 ## La idea: dos mundos que ya se parecían
 
@@ -35,7 +35,7 @@ Faltaba la pregunta clave: si YoRHa fabricara una androide inspirada en una pele
 | **Designación** | YoRHa No. 7 Type F |
 | **Especialidad** | Combate cuerpo a cuerpo y con katana |
 | **Proyecto** | PROJECT REBIRTH |
-| **Origen** | 2B, Tifa Lockhart, EVE y Sword Maiden |
+| **Origen** | 2B, Tifa Lockhart, EVE y Maiden |
 | **Creador** | RBonillaF 🇨🇷 |
 
 El nombre tiene su lógica, igual que en NieR, donde 2B significa "No. 2 Type B" (*Battle*):
@@ -63,7 +63,7 @@ La meta era que, de un vistazo, se reconocieran las dos. Esto es lo que viene de
 - Un **Pod** flotando a su lado, el pequeño robot de apoyo que acompaña a cada androide.
 - La **katana**, el arma de las unidades YoRHa, que convive con sus puños de peleadora.
 
-## Las otras dos almas: EVE y Sword Maiden
+## Las otras dos almas: EVE y Maiden
 
 Con el tiempo, 7F sumó dos influencias más que completaron al personaje:
 
@@ -72,7 +72,7 @@ Con el tiempo, 7F sumó dos influencias más que completaron al personaje:
 - La agilidad y la misión de volver a una Tierra en ruinas para recuperarla.
 - Y un guiño al número: EVE pertenece al **7.º Escuadrón Aerotransportado** y su historia arranca en **Eidos 7**.
 
-**De Sword Maiden (*Goblin Slayer*)**
+**De Maiden, su variante sagrada**
 - La **forma rubia** con **espada ropera**.
 - Una segunda lectura de la **venda**: ya no solo la orden militar de 2B, sino la herida de una heroína que perdió la vista y siguió protegiendo a los demás.
 - Lo sagrado y la luz, que se nota en los lirios blancos de casi todas sus escenas.
@@ -153,4 +153,4 @@ Las puedes descargar en alta resolución como fondo de pantalla. Si te gusta *Ni
 
 7F es apenas el primero. Me encantaría saber qué personaje te gustaría ver convertido en androide YoRHa. ¿Aerith? ¿Cloud? ¿Alguien de otra saga? Déjamelo en los comentarios o escríbeme en Instagram, y quizás el próximo sea idea tuya.
 
-*7F. 2B × Tifa Lockhart × EVE × Sword Maiden. Un personaje original de RBonillaF 🇨🇷*
+*7F. 2B × Tifa Lockhart × EVE × Maiden. Un personaje original de RBonillaF 🇨🇷*
