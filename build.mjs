@@ -259,6 +259,7 @@ const NAV = Array.isArray(D.menu) && D.menu.some((m) => m && m.texto && m.enlace
     ["/serie/que-ver-en-netflix/", "Qué ver"],
     ["/videojuegos/", "Videojuegos"],
     ["/descargas/", "Descargas"],
+    ["/7f/", "7F"],
     ["/tienda/", "Tienda"],
     ["/enlaces/", "Sobre mí"],
   ];
@@ -727,6 +728,8 @@ const renderBlock = {
 </section>`;
   },
   catalogo: (b) => catalogStrip(SERIES, { esc, titulo: b.titulo, cantidad: num(b.cantidad, 4, 30) || 12, orden: b.orden }),
+  // Banner de 7F (personaje propio): imagen pública y no sensual, completa (sin recortes), con enlace a /7f/
+  f7: (b) => fs.existsSync(path.join(ROOT, "content/7f.json")) ? `<a class="hb-f7" href="/7f/"><span class="hb-f7-img" style="--bg:url('/images/7t-black-lotus-portada.webp')"><img src="/images/7f/7f-424.webp" alt="7F, androide YoRHa de pelo blanco con venda y guanteletes rojos frente a un reactor Mako en ruinas" loading="lazy" decoding="async" width="1000" height="1250"></span><span class="hb-f7-txt"><span class="hb-f7-tag">// Personaje original · RBonillaF</span><strong>${esc(b.titulo || "7F: la séptima unidad")}</strong><span>${esc(b.texto || "2B, Tifa, EVE y Sword Maiden en una sola androide. Conoce su historia, el expediente de su diseño y sus wallpapers para celular y PC.")}</span><span class="button">Entrar al archivo de 7F →</span></span></a>` : "",
   espacio: (b) => `<div class="hb-space size-${["chico", "grande"].includes(b.alto) ? b.alto : "mediano"}"></div>`,
 };
 
@@ -1268,44 +1271,117 @@ for (const p of PERSONAJES) {
 // porque muestra imágenes de esa galería.
 const PAGINAS_EXTRA = [];
 {
+  // /7f/: la sección de 7F, el personaje propio de RBonillaF. Textos en content/7f.json (editables desde /admin).
   const H = PERSONAJES.find((p) => p.slug === "hechas-por-mi");
   const art = posts.find((p) => p.slug === "7f-crossover");
   const w7 = H ? wallpapers.filter((w) => w.cat === H.categoria && w.ambiente === "7f") : [];
-  if (H && w7.length) {
+  const F = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/7f.json"), "utf8")); } catch { return null; } })();
+  if (H && w7.length && F) {
     const galeria = `/wallpapers/hechas-por-mi/?ambiente=7f`;
-    // Portada: el diseño original de 7F (el wallpaper con «orden» más bajo), vertical y sin franjas
-    const w0 = [...w7].sort((a, b) => a.orden - b.orden)[0];
-    const hero = w0.thumb || w0.url, heroAlt = w0.title, heroAr = w0.dim ? `${w0.dim.w} / ${w0.dim.h}` : "2 / 3";
-    const ficha = [["Designación", "YoRHa No. 7 Type F"], ["Especialidad", "Combate cuerpo a cuerpo y con katana"], ["Proyecto", "PROJECT REBIRTH"], ["Origen", "Androide YoRHa basada en Tifa Lockhart"], ["Creador", "RBonillaF 🇨🇷"]];
-    const caras = [
-      ["/images/7t-black-lotus-luna.webp", "Con la venda", "La androide de combate: pelo blanco, la mirada oculta como 2B y la katana siempre a mano.", "7F en posición de combate con katana y capa roja bajo la luna llena entre ruinas y cascadas"],
-      ["/images/7t-black-lotus-cascada.webp", "Sin la venda", "Aparece Tifa: ojos color vino, pelo negro con mechones blancos y la media sonrisa de quien ya peleó demasiado.", "7F sin venda, con el pelo negro y mechones blancos, sentada en una roca junto a una cascada bajo la luna"],
-    ].filter(([u]) => fs.existsSync(path.join(ROOT, "content", u)));
-    const desc = `7F es mi crossover original de Final Fantasy VII y NieR: Automata: Tifa Lockhart convertida en androide YoRHa. Su ficha, sus dos caras y ${w7.length} imágenes en alta calidad.`;
+    // Imagen en tamaño medio (content/images/7f/7f-<n>.webp); si no existe, la miniatura del wallpaper
+    const wDe = (base) => w7.find((w) => w.url.includes(base + ".")) || wallpapers.find((w) => w.url.includes(base + "."));
+    const img = (base) => {
+      const n = (base.match(/(\d+)$/) || [])[1];
+      const local = n && fs.existsSync(path.join(ROOT, "content", "images", "7f", `7f-${n}.webp`)) ? `/images/7f/7f-${n}.webp` : "";
+      const w = wDe(base);
+      return { src: local || (w ? w.thumb || w.url : ""), alt: w ? w.title : "7F", w, vertical: w && w.dim ? w.dim.h > w.dim.w : false };
+    };
+    const parrafos = (t) => String(t || "").split(/\n\s*\n/).map((p) => `<p>${esc(p.trim())}</p>`).join("");
+    const movil = w7.filter((w) => w.formato !== "pc"), pc = w7.filter((w) => w.formato === "pc");
+    const hero = img(F.expediente?.imagen || "robertsworld_hechas-por-mi424");
+    const infl = F.influencias || [];
+    const ficha = [["Designación", F.designacion || "YoRHa No. 7 Type F"], ["Origen", infl.map((i) => i.nombre).join(" · ")], ["Modelos", "Original YoRHa · Tifa · 2B/EVE · Sword Maiden"], ["Proyecto", "PROJECT REBIRTH"], ["Creador", "RBonillaF 🇨🇷"]];
+    const desc = `7F es mi personaje original: una androide que combina a 2B, Tifa Lockhart, EVE y Sword Maiden. Su historia en capítulos, el expediente del diseño y ${w7.length} wallpapers para celular y PC.`;
+    const exp = F.expediente || { puntos: [] };
+    const nav = [["f7-influencias", "Las cuatro almas"], ["f7-expediente", "Expediente"], ["f7-historia", "Historia"], ["f7-galeria", "Galería"], ["f7-proceso", "Cómo se hizo"]];
+
     PAGINAS_EXTRA.push(["/7f/", w7[0].fecha ? w7[0].fecha.slice(0, 10) : ""]);
     write("7f/index.html", layout({
-      title: "7F: Tifa Lockhart como androide YoRHa (crossover de FFVII y NieR)", urlPath: "/7f/", image: art?.cover || hero, description: desc,
-      head: (H.adulto ? '<meta name="rating" content="adult">\n' : "") + gateHead(H.aviso ? H.aviso.clave : undefined) + GALERIA_JS
+      title: "7F: la androide que une a 2B, Tifa, EVE y Sword Maiden", urlPath: "/7f/", image: art?.cover || hero.src, description: desc,
+      head: (H.adulto ? '<meta name="rating" content="adult">\n' : "") + gateHead(H.aviso ? H.aviso.clave : undefined) + GALERIA_JS + `<script src="/7f.js" defer></script>`
         + ldJson({ "@context": "https://schema.org", "@type": "CollectionPage", name: "7F", description: desc, url: `${baseUrl}/7f/`, inLanguage: "es", creator: { "@type": "Person", name: "RBonillaF" } }),
-      bodyClass: "gated",
-      body: `${gateBox(true, H.aviso)}<nav class="crumbs"><a href="/wallpapers/">Wallpapers</a> / <a href="/wallpapers/hechas-por-mi/">Hechas por mí</a></nav>
-<article class="f7">
+      bodyClass: "gated f7-page",
+      body: `${gateBox(true, H.aviso)}
+<div class="f7-boot" hidden aria-hidden="true"><div class="f7-boot-in">${(F.arranque || []).map((l, i) => `<p style="--i:${i}">${esc(l)}</p>`).join("")}<span class="f7-boot-bar"></span><small>Toca para continuar</small></div></div>
+<nav class="crumbs"><a href="/wallpapers/">Wallpapers</a> / <a href="/wallpapers/hechas-por-mi/">Hechas por mí</a> / 7F</nav>
+<article class="f7 f7x">
   <header class="f7-hero">
-    <figure class="f7-img" style="--bg:url('${esc(hero)}');aspect-ratio:${heroAr}"><img src="${esc(hero)}" alt="${esc(heroAlt)}" fetchpriority="high" decoding="async"></figure>
+    <figure class="f7-img" style="--bg:url('${esc(hero.src)}');aspect-ratio:${hero.w && hero.w.dim ? `${hero.w.dim.w} / ${hero.w.dim.h}` : "4 / 5"}"><img src="${esc(hero.src)}" alt="${esc(hero.alt)}" fetchpriority="high" decoding="async"></figure>
     <div class="f7-side">
-      <p class="kicker">Crossover original · Final Fantasy VII × NieR: Automata</p>
-      <h1>7F</h1>
-      <p class="f7-sub">YoRHa No. 7 Type F</p>
-      <p class="f7-frase">¿Qué pasaría si Tifa Lockhart despertara en el mundo de NieR: Automata? Una androide que pelea con los puños de Tifa y la venda de 2B, entre las ruinas de una Midgar tragada por la naturaleza.</p>
+      <p class="kicker">Personaje original · ${infl.map((i) => esc(i.nombre)).join(" × ")}</p>
+      <h1>${esc(F.titulo || "7F")}</h1>
+      <p class="f7-sub">${esc(F.designacion || "")}</p>
+      <p class="f7-lema">${esc(F.lema || "")}</p>
+      <p class="f7-frase">${esc(F.intro || "")}</p>
       <dl class="pj-ficha">${ficha.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <p class="f7-acts"><a class="button" href="${galeria}">Ver las ${w7.length} imágenes</a>${art ? `<a class="button alt" href="${art.url}">Cómo nació 7F →</a>` : ""}</p>
+      <p class="f7-acts"><a class="button" href="#f7-historia">Leer su historia</a><a class="button alt" href="#f7-galeria">Ver los ${w7.length} wallpapers</a></p>
     </div>
   </header>
-  ${caras.length === 2 ? `<section class="f7-caras"><h2 class="rule-title">Las dos caras de 7F</h2><div class="f7-caras-grid">${caras.map(([u, t, d, a]) => `<figure><span class="f7-cara-img" style="--bg:url('${u}')"><img src="${u}" alt="${esc(a)}" loading="lazy" decoding="async"></span><figcaption><strong>${t}</strong><p>${esc(d)}</p></figcaption></figure>`).join("")}</div></section>` : ""}
-  <h2 class="rule-title">Lo más nuevo de 7F</h2>
-  <section class="wall-grid pj-walls">${w7.slice(0, 12).map(wallFig).join("")}</section>
-  <p class="f7-mas"><a class="button" href="${galeria}">Ver la galería completa (${w7.length}) →</a></p>
-  <p class="pj-nota">7F es un personaje propio creado por RBonillaF con inteligencia artificial. Final Fantasy VII y NieR: Automata son marcas de Square Enix; este es un concepto de fan sin fines comerciales.</p>
+
+  <nav class="f7-nav" aria-label="Secciones de 7F">${nav.map(([id, t], i) => `<a href="#${id}"><span>0${i + 1}</span>${t}</a>`).join("")}</nav>
+
+  <section id="f7-influencias" class="f7-sec">
+    <p class="f7-tag">// Archivo 01 · Origen</p>
+    <h2>Las cuatro almas de 7F</h2>
+    <p class="f7-lead">7F no es una copia de nadie: toma una parte esencial de cuatro guerreras y las une en una sola. Esto es lo que aporta cada una, y por qué está ahí.</p>
+    <div class="f7-almas">${infl.map((x) => { const im = img(x.imagen); return `
+      <article class="f7-alma" style="--c:${esc(x.color || "#c0392b")}">
+        <span class="f7-alma-img" style="--bg:url('${esc(im.src)}')"><img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy" decoding="async"></span>
+        <div class="f7-alma-txt"><p class="f7-alma-saga">${esc(x.saga)}</p><h3>${esc(x.nombre)}</h3>
+        <p><strong>Aporta:</strong> ${esc(x.aporta)}</p><p class="f7-alma-pq">${esc(x.por_que)}</p></div>
+      </article>`; }).join("")}</div>
+    <p class="f7-siete"><strong>¿Por qué «7»?</strong> Tifa viene de Final Fantasy <b>VII</b>, EVE pertenece al <b>7.º Escuadrón</b> y su historia empieza en <b>Eidos 7</b>. 7F es la séptima unidad de PROJECT REBIRTH: el número que une a todas.</p>
+  </section>
+
+  <section id="f7-expediente" class="f7-sec">
+    <p class="f7-tag">// Archivo 02 · Diseño</p>
+    <h2>Expediente del diseño</h2>
+    <p class="f7-lead">Toca cada punto de la imagen para ver de dónde viene cada detalle del diseño original.</p>
+    <div class="f7-exp">
+      <figure class="f7-exp-img"><img src="${esc(hero.src)}" alt="${esc(hero.alt)}" loading="lazy" decoding="async">
+        ${(exp.puntos || []).map((p, i) => `<button type="button" class="f7-dot" style="left:${+p.x}%;top:${+p.y}%" data-i="${i}" aria-controls="f7-p${i}" aria-label="${esc(p.titulo)}">${i + 1}</button>`).join("")}
+      </figure>
+      <ol class="f7-exp-list">${(exp.puntos || []).map((p, i) => `<li id="f7-p${i}" data-i="${i}"><button type="button" class="f7-exp-h" data-i="${i}"><span class="f7-n">${i + 1}</span><strong>${esc(p.titulo)}</strong><em>${esc(p.origen)}</em></button><p>${esc(p.texto)}</p></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section id="f7-historia" class="f7-sec f7-historia">
+    <p class="f7-tag">// Archivo 03 · Registros de misión</p>
+    <h2>La historia de 7F</h2>
+    ${(F.capitulos || []).map((c) => { const ims = (c.imagenes || []).map(img).filter((x) => x.src); return `
+    <section class="f7-cap${ims.length > 1 ? "" : " solo"}">
+      <header class="f7-cap-h"><span class="f7-cap-n">${esc(c.numero)}</span><div><p class="f7-reg">${esc(c.registro)}</p><h3>${esc(c.titulo)}</h3><p class="f7-mod">${esc(c.modelo)}</p></div></header>
+      <div class="f7-cap-body">
+        <div class="f7-cap-txt">${parrafos(c.texto)}</div>
+        <div class="f7-cap-imgs n${Math.min(ims.length, 3)}">${ims.map((x) => `<figure class="f7-ci${x.vertical ? " v" : ""}" style="--bg:url('${esc(x.src)}')"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" decoding="async"></figure>`).join("")}</div>
+      </div>
+    </section>`; }).join("")}
+    ${F.monologo ? `<blockquote class="f7-mono"><p class="f7-tag">// Transmisión recuperada · Unidad 7F</p>${String(F.monologo).split("\n").map((l, i) => `<span style="--i:${i}">${esc(l)}</span>`).join("")}</blockquote>` : ""}
+  </section>
+
+  <section id="f7-galeria" class="f7-sec">
+    <p class="f7-tag">// Archivo 04 · Galería</p>
+    <h2>Wallpapers de 7F</h2>
+    <p class="f7-lead">Todas en alta resolución y con mi firma. Escoge si las quieres para el celular o para la computadora.</p>
+    <div class="f7-tabs" role="tablist" aria-label="Formato">
+      <button type="button" role="tab" class="chip" data-f7tab="pc" aria-selected="true" aria-controls="f7-g-pc">🖥️ Para PC <small>${pc.length}</small></button>
+      <button type="button" role="tab" class="chip" data-f7tab="movil" aria-selected="false" aria-controls="f7-g-movil">📱 Para celular <small>${movil.length}</small></button>
+    </div>
+    <section id="f7-g-pc" class="wall-grid pj-walls f7-g" role="tabpanel">${pc.map(wallFig).join("")}</section>
+    <section id="f7-g-movil" class="wall-grid pj-walls f7-g" role="tabpanel" hidden>${movil.map(wallFig).join("")}</section>
+    <p class="f7-mas"><a class="button alt" href="${galeria}">Ver 7F en la galería de Hechas por mí →</a></p>
+  </section>
+
+  <section id="f7-proceso" class="f7-sec">
+    <p class="f7-tag">// Archivo 05 · Proceso</p>
+    <h2>Cómo se hizo 7F</h2>
+    <ol class="f7-time">${(F.proceso || []).map((p) => `<li><time>${esc(p.fecha)}</time><strong>${esc(p.titulo)}</strong><p>${esc(p.texto)}</p></li>`).join("")}</ol>
+    ${F.herramientas ? `<p class="f7-tools">${esc(F.herramientas)}</p>` : ""}
+    ${art ? `<p class="f7-mas"><a class="button alt" href="${art.url}">Lee cómo nació la idea →</a></p>` : ""}
+  </section>
+
+  ${KOFI ? `<aside class="f7-kofi"><p><strong>¿Te gusta 7F?</strong> Cada imagen lleva horas de trabajo. Si quieres apoyar para que su historia siga creciendo, puedes invitarme un café.</p><a class="button" href="${esc(KOFI)}" target="_blank" rel="noopener">${KOFI_CUP} Invítame un café en Ko-fi</a></aside>` : ""}
+  <p class="pj-nota">7F es un personaje propio creado por RBonillaF con inteligencia artificial, como homenaje de fan y sin fines comerciales. 2B y NieR: Automata, y Tifa Lockhart y Final Fantasy VII, son marcas de Square Enix; EVE y Stellar Blade, de Shift Up y Sony Interactive Entertainment; Sword Maiden y Goblin Slayer, de Kumo Kagyu, SB Creative y sus licenciatarios.</p>
 </article>`,
     }));
   }

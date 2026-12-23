@@ -62,6 +62,12 @@
         "animeSemana": true
       },
       {
+        "tipo": "f7",
+        "titulo": "7F: la séptima unidad",
+        "texto": "",
+        "ocultar": false
+      },
+      {
         "tipo": "temporada",
         "cantidad": 12,
         "ocultar": true,

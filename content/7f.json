@@ -1,0 +1,211 @@
+{
+  "titulo": "7F",
+  "designacion": "YoRHa No. 7 Type F",
+  "lema": "La séptima unidad. Cuatro almas en un solo cuerpo.",
+  "intro": "¿Qué pasaría si cuatro de las guerreras más queridas de los videojuegos y el anime se fundieran en una sola? 7F es mi respuesta: una androide que pelea con los puños de Tifa, ve el mundo detrás de la venda de 2B, se mueve con la agilidad de EVE y guarda la fe de Sword Maiden. Es un personaje propio, creado y firmado por mí desde Costa Rica.",
+  "arranque": [
+    "Iniciando unidad 7F…",
+    "PROJECT REBIRTH · registro 07",
+    "Sincronizando memorias: 2B · Tifa · EVE · Sword Maiden",
+    "Estado: operativa"
+  ],
+  "influencias": [
+    {
+      "nombre": "2B",
+      "saga": "NieR: Automata",
+      "color": "#d8d2c2",
+      "aporta": "La disciplina de soldado YoRHa, la venda negra, la katana, el vestido negro con bordados y el Pod que la acompaña.",
+      "por_que": "2B es la base de 7F: una androide creada para pelear que, poco a poco, descubre que siente. Esa duda entre máquina y persona es el corazón del personaje.",
+      "imagen": "robertsworld_hechas-por-mi453"
+    },
+    {
+      "nombre": "Tifa Lockhart",
+      "saga": "Final Fantasy VII",
+      "color": "#c0392b",
+      "aporta": "Los puños y los guanteletes rojos, el top blanco con tirantes, las botas, los ojos color vino, el pelo negro y la calidez de quien cuida a los suyos.",
+      "por_que": "Tifa es la fuerza y el corazón. Pelea cuerpo a cuerpo, pero lo que la define es que nunca abandona a nadie. Ella es lo humano que quedó dentro de la máquina.",
+      "imagen": "robertsworld_hechas-por-mi468"
+    },
+    {
+      "nombre": "EVE",
+      "saga": "Stellar Blade",
+      "color": "#5dade2",
+      "aporta": "La larga cabellera atada, el traje de combate ajustado, la agilidad y la misión de recuperar una Tierra que la humanidad perdió.",
+      "por_que": "EVE pertenece al 7.º Escuadrón Aerotransportado y su historia empieza en Eidos 7. Ese número es el mismo de 7F: la séptima unidad, nacida para volver a un planeta en ruinas.",
+      "imagen": "robertsworld_hechas-por-mi476"
+    },
+    {
+      "nombre": "Sword Maiden",
+      "saga": "Goblin Slayer",
+      "color": "#f1c40f",
+      "aporta": "Lo sagrado, la luz, la espada ropera y una venda que no esconde una orden militar, sino una herida.",
+      "por_que": "Sword Maiden fue una heroína que perdió la vista y aun así sigue protegiendo a los demás desde la fe. En 7F, la venda tiene dos lecturas: la de 2B, que oculta la emoción, y la de Sword Maiden, que oculta el dolor.",
+      "imagen": "robertsworld_hechas-por-mi484"
+    }
+  ],
+  "expediente": {
+    "imagen": "robertsworld_hechas-por-mi424",
+    "puntos": [
+      {
+        "x": 50,
+        "y": 9,
+        "titulo": "La venda",
+        "origen": "2B · Sword Maiden",
+        "texto": "Para 2B es reglamento: los androides YoRHa no deben mostrar emoción. Para Sword Maiden es una herida. En 7F significa las dos cosas, y por eso el momento en que se la quita es el centro de su historia."
+      },
+      {
+        "x": 20,
+        "y": 12,
+        "titulo": "El Pod",
+        "origen": "2B",
+        "texto": "El pequeño robot flotante que acompaña a toda unidad YoRHa: dispara, analiza y guarda los registros de misión. El de 7F es su única compañía en las ruinas."
+      },
+      {
+        "x": 66,
+        "y": 21,
+        "titulo": "Los guanteletes rojos",
+        "origen": "Tifa Lockhart",
+        "texto": "Tifa pelea con los puños, y 7F también. Los guanteletes rojos son la primera pista de que, debajo del uniforme YoRHa, late otra persona."
+      },
+      {
+        "x": 54,
+        "y": 26,
+        "titulo": "Top blanco y tirantes",
+        "origen": "Tifa Lockhart",
+        "texto": "El conjunto más reconocible de Tifa en Final Fantasy VII, adaptado a la ropa de combate de YoRHa."
+      },
+      {
+        "x": 14,
+        "y": 33,
+        "titulo": "La cabellera atada",
+        "origen": "EVE · 2B",
+        "texto": "Blanca como la de 2B, pero larga y atada al final como la de EVE: la marca de una guerrera que se mueve rápido y no se detiene."
+      },
+      {
+        "x": 63,
+        "y": 45,
+        "titulo": "Falda y emblemas YoRHa",
+        "origen": "2B",
+        "texto": "El vestido negro con bordados plateados y el emblema de la unidad: 7F sigue siendo, oficialmente, una soldado de YoRHa."
+      },
+      {
+        "x": 86,
+        "y": 16,
+        "titulo": "El reactor Mako",
+        "origen": "Final Fantasy VII",
+        "texto": "Al fondo, una planta de Shinra en ruinas, tragada por la vegetación. Es Midgar después del fin: el mundo de Tifa convertido en el de NieR."
+      },
+      {
+        "x": 23,
+        "y": 88,
+        "titulo": "Las botas de combate",
+        "origen": "Tifa Lockhart",
+        "texto": "Botas rojas de cordones para una peleadora de cuerpo a cuerpo. Firmes en el suelo, listas para la patada."
+      },
+      {
+        "x": 10,
+        "y": 80,
+        "titulo": "Los lirios blancos",
+        "origen": "NieR · Sword Maiden",
+        "texto": "En NieR, las flores blancas son lágrimas de luna; en Sword Maiden, la pureza y la fe. Aparecen en casi todas las escenas de 7F, como una promesa."
+      }
+    ]
+  },
+  "capitulos": [
+    {
+      "numero": "00",
+      "titulo": "Despertar",
+      "modelo": "Modelo original · YoRHa",
+      "registro": "Registro 07-000 · PROJECT REBIRTH",
+      "texto": "Nadie recuerda quién dio la orden. En lo más profundo de un laboratorio abandonado, PROJECT REBIRTH encendió su séptima unidad: un cuerpo de androide YoRHa al que le cargaron, por error o a propósito, las memorias de cuatro guerreras que ya no existen.\n\nLa llamaron 7F. Abrió los ojos detrás de una venda negra, apretó los puños dentro de unos guanteletes rojos y escuchó la primera instrucción de su Pod: «Objetivo: sobrevivir».",
+      "imagenes": [
+        "robertsworld_hechas-por-mi453",
+        "robertsworld_hechas-por-mi452"
+      ]
+    },
+    {
+      "numero": "01",
+      "titulo": "Las ruinas de Midgar",
+      "modelo": "Modelo original · YoRHa",
+      "registro": "Registro 07-112 · Sector 7",
+      "texto": "Su primera misión la llevó a una ciudad que conocía sin haber pisado nunca: Midgar. Los reactores Mako seguían de pie, pero la naturaleza ya se los estaba comiendo. Había lirios blancos entre el acero oxidado.\n\nAllí peleó como le habían enseñado, con la frialdad de 2B. Pero cada vez que pasaba frente al viejo bar del Sector 7, algo dentro de ella se detenía. Su Pod lo registró como «falla de memoria». Ella no estaba tan segura.",
+      "imagenes": [
+        "robertsworld_hechas-por-mi449",
+        "robertsworld_hechas-por-mi455"
+      ]
+    },
+    {
+      "numero": "02",
+      "titulo": "La venda cae",
+      "modelo": "Modelo Tifa",
+      "registro": "Registro 07-245 · Seventh Heaven",
+      "texto": "Una noche, frente a una cascada, se quitó la venda. Debajo no había los ojos de una máquina: había unos ojos color vino y una mirada cansada de quien ya peleó demasiado. Su pelo se oscureció, con mechones blancos que no quisieron irse.\n\nEra Tifa. O lo que quedaba de ella. Por primera vez, 7F entró al Seventh Heaven, se sentó en la barra y entendió que no estaba hecha solo para pelear: estaba hecha para cuidar a alguien.",
+      "imagenes": [
+        "robertsworld_hechas-por-mi466",
+        "robertsworld_hechas-por-mi470"
+      ]
+    },
+    {
+      "numero": "03",
+      "titulo": "La séptima de Eidos",
+      "modelo": "Modelo 2B/EVE",
+      "registro": "Registro 07-377 · Eidos 7",
+      "texto": "Cuando Midgar quedó atrás, 7F siguió la señal de su Pod hacia el desierto. Ciudades blancas, fábricas oxidadas, oasis entre las dunas. Allí despertó otra parte de su memoria: la de EVE, la soldado del 7.º Escuadrón que bajó del cielo para recuperar la Tierra.\n\nSe ató el pelo, ajustó su traje de combate y aprendió a moverse más rápido que cualquier máquina. Ya no buscaba quién era. Buscaba qué valía la pena salvar.",
+      "imagenes": [
+        "robertsworld_hechas-por-mi476",
+        "robertsworld_hechas-por-mi477",
+        "robertsworld_hechas-por-mi479"
+      ]
+    },
+    {
+      "numero": "04",
+      "titulo": "La luz",
+      "modelo": "Modelo Sword Maiden",
+      "registro": "Registro 07-490 · Ciudad blanca",
+      "texto": "La última memoria fue la más dolorosa. 7F volvió a ponerse la venda, pero esta vez no por orden de nadie: la de Sword Maiden era la venda de quien perdió la vista y aun así decidió seguir protegiendo a los demás.\n\nCon el pelo rubio, una espada ropera y una calma nueva, 7F entendió por fin lo que era: no una copia de cuatro guerreras, sino la suma de lo mejor de cada una. La disciplina, el corazón, la esperanza y la fe.",
+      "imagenes": [
+        "robertsworld_hechas-por-mi484",
+        "robertsworld_hechas-por-mi472"
+      ]
+    },
+    {
+      "numero": "∞",
+      "titulo": "Epílogo",
+      "modelo": "Todas las formas",
+      "registro": "Registro 07-∞ · Sin fecha",
+      "texto": "Dicen que todavía se la ve en las ruinas, bajo las auroras, con su Pod al lado. A veces con venda, a veces sin ella. A veces rubia, a veces de pelo negro. Siempre sola, nunca perdida.\n\nLa historia de 7F no termina: cada imagen nueva que creo es otro registro de su viaje.",
+      "imagenes": [
+        "robertsworld_hechas-por-mi446"
+      ]
+    }
+  ],
+  "monologo": "Me hicieron para obedecer.\nMe dieron una venda para no ver lo que siento.\nPero en mis manos quedó la fuerza de alguien que nunca se rindió,\nen mi pelo, el viento de alguien que cayó del cielo,\ny en mis ojos cerrados, la luz de alguien que perdió todo y siguió rezando.\nNo soy ninguna de ellas.\nSoy la séptima.\nY elijo proteger.",
+  "proceso": [
+    {
+      "fecha": "13 dic 2026",
+      "titulo": "El primer diseño",
+      "texto": "La idea inicial: una androide YoRHa con los puños de Tifa, de pie frente a un reactor Mako en ruinas. Es la imagen que abre este expediente."
+    },
+    {
+      "fecha": "14 dic 2026",
+      "titulo": "La serie vertical",
+      "texto": "Diez escenarios para celular: una catedral en ruinas, un tren de lujo, un observatorio con aurora, un teatro de ópera. 7F empieza a tener vida fuera del combate."
+    },
+    {
+      "fecha": "15 dic 2026",
+      "titulo": "La noche y los lirios",
+      "texto": "La serie horizontal para PC: luna llena, cascadas, el estandarte de YoRHa y las primeras escenas sin venda."
+    },
+    {
+      "fecha": "15-16 dic 2026",
+      "titulo": "Nace el modelo Tifa",
+      "texto": "Pelo negro con mechones blancos, ojos color vino y el regreso al Seventh Heaven. La parte más humana del personaje."
+    },
+    {
+      "fecha": "20 dic 2026",
+      "titulo": "Modelos 2B/EVE y Sword Maiden",
+      "texto": "El viaje al desierto con el traje de EVE y la primera aparición de la forma rubia con espada ropera. 7F se completa con sus cuatro influencias."
+    }
+  ],
+  "herramientas": "Cada imagen de 7F la genero con inteligencia artificial en mi propia computadora (Stable Diffusion con Forge, en una laptop con una RTX 3060). Después la reviso una por una: descarto las que tienen defectos, las escalo en alta resolución, ajusto la nitidez y el color, y les pongo mi firma RBonillaF con la bandera de Costa Rica. Detrás de cada wallpaper publicado hay decenas de intentos descartados."
+}

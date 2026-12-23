@@ -519,6 +519,14 @@ collections:
                       - { label: Título, name: titulo, widget: string, default: Wallpapers, required: false }
                       - { label: Cuántos mostrar, name: cantidad, widget: number, value_type: int, min: 2, max: 12, default: 4, required: false }
                       - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
+                  - label: 7F (mi personaje)
+                    name: f7
+                    widget: object
+                    summary: "7F: {{titulo}}"
+                    fields:
+                      - { label: Título, name: titulo, widget: string, default: "7F: la séptima unidad", required: false }
+                      - { label: Texto, name: texto, widget: text, required: false }
+                      - { label: Ocultar este bloque por ahora, name: ocultar, widget: boolean, default: false, required: false }
                   - label: Espacio en blanco
                     name: espacio
                     widget: object
@@ -790,6 +798,64 @@ collections:
               - { label: Descripción, name: descripcion, widget: markdown, required: false }
               - { label: Detalle a tomar en cuenta, name: aviso, widget: markdown, required: false }
               - { label: Enlaces de referencia, name: referencias, widget: list, required: false, fields: [{ label: Texto, name: texto, widget: string }, { label: Enlace, name: enlace, widget: string }] }
+  - name: f7
+    label: 7F (mi personaje)
+    description: La sección /7f/ con la historia, el expediente del diseño y el proceso de 7F. Las imágenes se escriben con su nombre de archivo, por ejemplo robertsworld_hechas-por-mi453.
+    files:
+      - name: f7
+        label: Historia y expediente de 7F
+        file: content/7f.json
+        format: json
+        fields:
+          - { label: Nombre, name: titulo, widget: string, default: 7F }
+          - { label: Designación, name: designacion, widget: string }
+          - { label: Lema, name: lema, widget: string, required: false }
+          - { label: Presentación, name: intro, widget: text }
+          - { label: Pantalla de arranque (una línea por renglón), name: arranque, widget: list, field: { label: Línea, name: linea, widget: string }, required: false }
+          - label: Las cuatro influencias
+            name: influencias
+            widget: list
+            fields:
+              - { label: Nombre, name: nombre, widget: string }
+              - { label: Saga, name: saga, widget: string }
+              - { label: Color (hex), name: color, widget: string, required: false }
+              - { label: Qué aporta, name: aporta, widget: text }
+              - { label: Por qué está, name: por_que, widget: text }
+              - { label: Imagen (nombre del wallpaper), name: imagen, widget: string }
+          - label: Expediente del diseño
+            name: expediente
+            widget: object
+            fields:
+              - { label: Imagen (nombre del wallpaper), name: imagen, widget: string }
+              - label: Puntos sobre la imagen
+                name: puntos
+                widget: list
+                fields:
+                  - { label: Posición horizontal (0 a 100), name: x, widget: number, value_type: float, min: 0, max: 100 }
+                  - { label: Posición vertical (0 a 100), name: y, widget: number, value_type: float, min: 0, max: 100 }
+                  - { label: Título, name: titulo, widget: string }
+                  - { label: Origen, name: origen, widget: string }
+                  - { label: Explicación, name: texto, widget: text }
+          - label: Capítulos de la historia
+            name: capitulos
+            widget: list
+            summary: "{{numero}} · {{titulo}}"
+            fields:
+              - { label: Número, name: numero, widget: string }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Modelo, name: modelo, widget: string }
+              - { label: Registro, name: registro, widget: string }
+              - { label: Texto (deja una línea en blanco entre párrafos), name: texto, widget: text }
+              - { label: Imágenes (nombres de wallpapers), name: imagenes, widget: list, field: { label: Imagen, name: imagen, widget: string } }
+          - { label: Monólogo (una línea por renglón), name: monologo, widget: text, required: false }
+          - label: Cómo se hizo
+            name: proceso
+            widget: list
+            fields:
+              - { label: Fecha, name: fecha, widget: string }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto, name: texto, widget: text }
+          - { label: Herramientas, name: herramientas, widget: text, required: false }
   - name: enlaces
     label: Sobre mí
     description: Tu página personal en /enlaces/ (foto, presentación y botones).
