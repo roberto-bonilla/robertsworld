@@ -1,0 +1,12 @@
+---
+title: "7F con un lirio amarillo en una catedral en ruinas con rosetón y su Pod flotando"
+category: Hechas por mí
+image: /wallpapers/hechas-por-mi/robertsworld_hechas-por-mi497.webp
+credito: "RBonillaF"
+creditoEnlace: ""
+orden: 59
+estilo: semirrealista
+ambiente: 7f
+fecha: 2026-12-23T12:04
+draft: false
+---
