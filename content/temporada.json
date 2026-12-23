@@ -30,6 +30,32 @@
       "enlace": "https://anilist.co/anime/177704"
     },
     {
+      "titulo": "The Guy She Was Interested In Wasn't a Guy At All",
+      "estreno": "2027-01-08",
+      "estudio": "CloverWorks",
+      "id": 186822,
+      "generos": [
+        "Music",
+        "Romance"
+      ],
+      "temas": [
+        "Yuri",
+        "School",
+        "Female Protagonist",
+        "Rock Music",
+        "Primarily Teen Cast"
+      ],
+      "fuente": "MANGA",
+      "episodios": 12,
+      "director": "Masashi Ishihama",
+      "autor": "Sumiko Arai",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/the-guy-she-was-interested-in-wasn-t-a-guy-at-all.webp",
+      "trailer": "https://www.youtube.com/watch?v=XXZx-Qpyja4",
+      "enlace": "https://anilist.co/anime/186822"
+    },
+    {
       "titulo": "Shangri-La Frontier Season 3",
       "estreno": "2027-01-10",
       "estudio": "C2C",
@@ -56,32 +82,6 @@
       "poster": "/images/temporada/shangri-la-frontier-season-3.webp",
       "trailer": "https://www.youtube.com/watch?v=r9DnqHnNDh4",
       "enlace": "https://anilist.co/anime/189323"
-    },
-    {
-      "titulo": "The Guy She Was Interested In Wasn't a Guy At All",
-      "estreno": "2027-01-08",
-      "estudio": "CloverWorks",
-      "id": 186822,
-      "generos": [
-        "Music",
-        "Romance"
-      ],
-      "temas": [
-        "Yuri",
-        "School",
-        "Female Protagonist",
-        "Rock Music",
-        "Primarily Teen Cast"
-      ],
-      "fuente": "MANGA",
-      "episodios": 12,
-      "director": "Masashi Ishihama",
-      "autor": "Sumiko Arai",
-      "secuela": false,
-      "formato": "Serie",
-      "poster": "/images/temporada/the-guy-she-was-interested-in-wasn-t-a-guy-at-all.webp",
-      "trailer": "https://www.youtube.com/watch?v=XXZx-Qpyja4",
-      "enlace": "https://anilist.co/anime/186822"
     },
     {
       "titulo": "SAKAMOTO DAYS Season 2",
@@ -162,7 +162,7 @@
     },
     {
       "titulo": "Sekiro: No Defeat",
-      "estreno": "2027-01",
+      "estreno": "2027-01-06",
       "estudio": "Qzil.la",
       "id": 197620,
       "generos": [
@@ -185,7 +185,7 @@
       "secuela": false,
       "formato": "Serie",
       "poster": "/images/temporada/sekiro-no-defeat.webp",
-      "trailer": "https://www.youtube.com/watch?v=q0zQNh0wSb0",
+      "trailer": "https://www.youtube.com/watch?v=oKWrL9A-F4E",
       "enlace": "https://anilist.co/anime/197620"
     },
     {
@@ -257,8 +257,8 @@
         "Gyaru",
         "Otaku Culture",
         "Heterosexual",
-        "Drawing",
-        "School"
+        "Seinen",
+        "Drawing"
       ],
       "fuente": "MANGA",
       "episodios": null,
@@ -399,32 +399,6 @@
       "enlace": "https://anilist.co/anime/216624"
     },
     {
-      "titulo": "Medaka Kuroiwa is Impervious to My Charms Season 2",
-      "estreno": "2027-01-06",
-      "estudio": "SynergySP",
-      "id": 188892,
-      "generos": [
-        "Comedy",
-        "Romance"
-      ],
-      "temas": [
-        "Heterosexual",
-        "School",
-        "Male Protagonist",
-        "Female Harem",
-        "Primarily Teen Cast"
-      ],
-      "fuente": "MANGA",
-      "episodios": null,
-      "director": "Yoshiaki Okumura",
-      "autor": "Ran Kuze",
-      "secuela": true,
-      "formato": "Serie",
-      "poster": "/images/temporada/medaka-kuroiwa-is-impervious-to-my-charms-season-2.webp",
-      "trailer": "https://www.youtube.com/watch?v=dQx6SfmOiN0",
-      "enlace": "https://anilist.co/anime/188892"
-    },
-    {
       "titulo": "Hirayasumi",
       "estreno": "2027-01-09",
       "estudio": "Production +h",
@@ -449,6 +423,32 @@
       "poster": "/images/temporada/hirayasumi.webp",
       "trailer": "https://www.youtube.com/watch?v=UcqvcRTlY8M",
       "enlace": "https://anilist.co/anime/196333"
+    },
+    {
+      "titulo": "Medaka Kuroiwa is Impervious to My Charms Season 2",
+      "estreno": "2027-01-06",
+      "estudio": "SynergySP",
+      "id": 188892,
+      "generos": [
+        "Comedy",
+        "Romance"
+      ],
+      "temas": [
+        "Heterosexual",
+        "School",
+        "Male Protagonist",
+        "Female Harem",
+        "Primarily Teen Cast"
+      ],
+      "fuente": "MANGA",
+      "episodios": null,
+      "director": "Yoshiaki Okumura",
+      "autor": "Ran Kuze",
+      "secuela": true,
+      "formato": "Serie",
+      "poster": "/images/temporada/medaka-kuroiwa-is-impervious-to-my-charms-season-2.webp",
+      "trailer": "https://www.youtube.com/watch?v=dQx6SfmOiN0",
+      "enlace": "https://anilist.co/anime/188892"
     },
     {
       "titulo": "The Kept Man of the Princess Knight",
