@@ -516,7 +516,7 @@ if (fs.existsSync(wallDir)) for (const f of fs.readdirSync(wallDir).filter((f) =
       title: info.title || titleFromFile(e.name),
       credito: info.credito || "", creditoEnlace: info.creditoEnlace || "",
       orden: Number(info.orden) || 9999,
-      estilo: String(info.estilo || "").trim(), ambiente: String(info.ambiente || "").trim(), fecha: String(info.fecha || "").replace(" ", "T").slice(0, 16),
+      estilo: String(info.estilo || "").trim(), ambiente: String(info.ambiente || "").trim(), variante: String(info.variante || "").trim(), fecha: String(info.fecha || "").replace(" ", "T").slice(0, 16),
       thumb: fs.existsSync(path.join(path.dirname(full), "thumbs", e.name.replace(/\.[^.]+$/, ".webp")))
         ? `/wallpapers/${path.relative(wallDir, path.join(path.dirname(full), "thumbs", e.name.replace(/\.[^.]+$/, ".webp"))).split(path.sep).map(encodeURIComponent).join("/")}` : "",
       cat: info.category || (cat ? titleFromFile(cat) : "General"),
@@ -1288,6 +1288,8 @@ const PAGINAS_EXTRA = [];
     };
     const parrafos = (t) => String(t || "").split(/\n\s*\n/).map((p) => `<p>${esc(p.trim())}</p>`).join("");
     const movil = w7.filter((w) => w.formato !== "pc"), pc = w7.filter((w) => w.formato === "pc");
+    const VARS = (F.variantes && F.variantes.length ? F.variantes : [{ id: "original", nombre: "Original YoRHa" }, { id: "tifa", nombre: "Modelo Tifa" }, { id: "eve", nombre: "Modelo 2B/EVE" }, { id: "maiden", nombre: "Variante Maiden" }]).filter((v) => v && v.id);
+    for (const w of w7) if (!VARS.some((v) => v.id === w.variante)) w.variante = VARS[0].id; // sin variante → Original
     const hero = img(F.expediente?.imagen || "robertsworld_hechas-por-mi424");
     const infl = F.influencias || [];
     const ficha = [["Designación", F.designacion || "YoRHa No. 7 Type F"], ["Origen", infl.map((i) => i.nombre).join(" · ")], ["Modelos", "Original YoRHa · Tifa · 2B/EVE · Maiden"], ["Proyecto", "PROJECT REBIRTH"], ["Creador", "RBonillaF 🇨🇷"]];
@@ -1362,13 +1364,13 @@ const PAGINAS_EXTRA = [];
   <section id="f7-galeria" class="f7-sec">
     <p class="f7-tag">// Archivo 04 · Galería</p>
     <h2>Wallpapers de 7F</h2>
-    <p class="f7-lead">Todas en alta resolución y con mi firma. Escoge si las quieres para el celular o para la computadora.</p>
+    <p class="f7-lead">Todas en alta resolución y con mi firma. Cada variante de 7F tiene su propia galería: escoge una y si las quieres para la computadora o para el celular.</p>
+    <div class="f7-tabs f7-vars" role="tablist" aria-label="Variante">${VARS.map((v, i) => `<button type="button" role="tab" class="chip" data-f7var="${v.id}" aria-selected="${i === 0}">${esc(v.nombre)} <small>${w7.filter((w) => w.variante === v.id).length}</small></button>`).join("")}</div>
     <div class="f7-tabs" role="tablist" aria-label="Formato">
-      <button type="button" role="tab" class="chip" data-f7tab="pc" aria-selected="true" aria-controls="f7-g-pc">🖥️ Para PC <small>${pc.length}</small></button>
-      <button type="button" role="tab" class="chip" data-f7tab="movil" aria-selected="false" aria-controls="f7-g-movil">📱 Para celular <small>${movil.length}</small></button>
+      <button type="button" role="tab" class="chip" data-f7tab="pc" aria-selected="true">🖥️ Para PC</button>
+      <button type="button" role="tab" class="chip" data-f7tab="movil" aria-selected="false">📱 Para celular</button>
     </div>
-    <section id="f7-g-pc" class="wall-grid pj-walls f7-g" role="tabpanel">${pc.map(wallFig).join("")}</section>
-    <section id="f7-g-movil" class="wall-grid pj-walls f7-g" role="tabpanel" hidden>${movil.map(wallFig).join("")}</section>
+    ${VARS.map((v, i) => ["pc", "movil"].map((f) => { const ws = (f === "pc" ? pc : movil).filter((w) => w.variante === v.id); return `<section id="f7-g-${v.id}-${f}" class="wall-grid pj-walls f7-g" role="tabpanel" aria-label="${esc(v.nombre)}, ${f === "pc" ? "para PC" : "para celular"}"${i === 0 && f === "pc" ? "" : " hidden"}>${ws.length ? ws.map(wallFig).join("") : `<p class="f7-vacio">Todavía no hay wallpapers de ${esc(v.nombre)} ${f === "pc" ? "para PC" : "para celular"}. Pronto habrá más.</p>`}</section>`; }).join("")).join("\n    ")}
     <p class="f7-mas"><a class="button alt" href="${galeria}">Ver 7F en la galería de Hechas por mí →</a></p>
   </section>
 

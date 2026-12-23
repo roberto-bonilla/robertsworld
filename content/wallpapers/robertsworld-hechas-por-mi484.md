@@ -7,6 +7,7 @@ creditoEnlace: ""
 orden: 48
 estilo: semirrealista
 ambiente: 7f
+variante: maiden
 fecha: 2026-12-20T13:00
 draft: false
 ---

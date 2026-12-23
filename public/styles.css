@@ -1341,3 +1341,12 @@ img.cargada { animation: rw-fundido .5s ease; }
 .hb-f7-txt strong { font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.1; letter-spacing: -.02em; }
 .hb-f7-txt > span:not(.button):not(.hb-f7-tag) { color: var(--muted); line-height: 1.6; max-width: 60ch; }
 @media (max-width: 640px) { .hb-f7 { grid-template-columns: 110px minmax(0, 1fr); gap: 1rem; padding: .9rem; } .hb-f7-txt strong { font-size: 1.3rem; } .hb-f7-txt > span:not(.button):not(.hb-f7-tag) { display: none; } }
+
+/* 7F: galerías por variante */
+.f7-vars { margin-bottom: .6rem; }
+.f7-vars .chip small { opacity: .7; margin-left: .25rem; }
+.f7-vacio { grid-column: 1 / -1; padding: 2rem 1rem; text-align: center; color: var(--muted, #9aa3b2); border: 1px dashed rgba(255,255,255,.15); border-radius: 12px; }
+.f7-tabs { flex-wrap: wrap; }
+.f7-g[hidden] { display: none; }
+.f7-g[id$="-pc"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.f7-g[id$="-pc"] .wall-img img { aspect-ratio: 16 / 9; }

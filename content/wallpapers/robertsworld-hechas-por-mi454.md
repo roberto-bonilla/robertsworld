@@ -7,6 +7,7 @@ creditoEnlace: ""
 orden: 18
 estilo: semirrealista
 ambiente: 7f
+variante: original
 fecha: 2026-12-15T09:16
 draft: false
 ---

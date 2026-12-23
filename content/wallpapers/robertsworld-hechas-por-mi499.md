@@ -7,6 +7,7 @@ creditoEnlace: ""
 orden: 63
 estilo: semirrealista
 ambiente: 7f
+variante: eve
 fecha: 2026-12-23T12:08
 draft: false
 ---

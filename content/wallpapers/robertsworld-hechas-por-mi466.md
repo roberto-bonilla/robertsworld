@@ -7,6 +7,7 @@ creditoEnlace: ""
 orden: 30
 estilo: semirrealista
 ambiente: 7f
+variante: tifa
 fecha: 2026-12-15T09:40
 draft: false
 ---
