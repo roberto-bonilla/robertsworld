@@ -1,7 +1,7 @@
 // Actualiza las películas de «Próximamente» (content/proximamente.json).
 // - Quita las que ya se estrenaron (y sus pósters).
 // - Agrega los próximos estrenos geek en imagen real (ciencia ficción, superhéroes, fantasía,
-//   videojuegos, monstruos…) de los próximos MESES meses, según las listas de estrenos de Wikipedia.
+//   videojuegos, terror, monstruos…) de los próximos MESES meses, según las listas de estrenos de Wikipedia.
 // - Busca el póster oficial en IMDb.
 // Las películas que agregues a mano desde el panel se respetan siempre.
 // Uso: node scripts/proximamente.mjs   (se ejecuta solo cada 4 horas con GitHub Actions)
@@ -10,7 +10,8 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const MESES = 8;      // ventana hacia adelante
-const MAX_AUTO = 16;  // máximo de películas agregadas automáticamente
+const MAX_AUTO = 16;  // máximo de películas agregadas automáticamente (sin contar las de terror)
+const MAX_TERROR = 20; // máximo de películas de terror y monstruos agregadas automáticamente
 const FILE = "content/proximamente.json";
 const DIR = "content/images/proximamente";
 const UA = { "User-Agent": "RobertsWorldBlog/1.0 (blog personal; actualización de estrenos)" };
@@ -58,6 +59,10 @@ async function estrenos(year) {
 
 // 2) ¿Es geek y en imagen real? (categorías de Wikipedia + estudio)
 const GEEK = /science fiction|superhero|fantasy|based on video games|based on marvel|based on dc comics|based on comics|kaiju|godzilla|star wars|transformers|space adventure|cyberpunk|dystopian|alien invasion|based on hasbro|based on anime|based on manga/i;
+// Terror y monstruos: cupo aparte (MAX_TERROR) y solo de estudios con estreno amplio en cines,
+// para que las decenas de películas de terror pequeñas no saquen a las demás de la lista.
+const TERROR = /horror|monster|werewol|vampire|zombie|slasher|supernatural|ghost films/i;
+const TERROR_STUDIO = /Universal|Blumhouse|Focus Features|Warner|New Line|Paramount|Columbia|Sony|Screen Gems|TriStar|20th Century|Searchlight|Disney|Lionsgate|A24|Neon|Amazon|Metro-Goldwyn|Black Bear|Cineverse|Netflix/i;
 const GEEK_STUDIO = /Marvel Studios|DC Studios|Lucasfilm|Legendary|Nintendo|Sega|Toho|Hasbro|Skydance Animation/i;
 const ANIMADO = /animated|animation|pixar|illumination|dreamworks animation|sony pictures animation|walt disney animation/i;
 async function categorias(pages) {
@@ -82,6 +87,9 @@ async function categorias(pages) {
   return res;
 }
 
+// Título casi igual: uno empieza con las palabras completas del otro («Crawl 2» no es «Crawlers»)
+const parecido = (a, b) => { const x = norm(a) + " ", y = norm(b) + " "; return x.startsWith(y) || y.startsWith(x); };
+
 // 3) Póster oficial (IMDb) — se guarda en 460×690
 // qids: tipos de IMDb aceptados (películas por defecto; para series: tvSeries / tvMiniSeries).
 // Para series no se exige el año, porque una temporada nueva conserva el año de la serie original.
@@ -92,8 +100,10 @@ async function poster(titulo, year, file, qids = ["movie", "tvMovie"]) {
     const esSerie = qids.some((q) => q.startsWith("tv") && q !== "tvMovie");
     const okAnio = (x) => esSerie || Math.abs((x.y || 0) - year) <= 1;
     const hit = list.find((x) => qids.includes(x.qid) && x.i?.imageUrl && okAnio(x) && norm(x.l) === norm(titulo))
-      || (esSerie ? null : list.find((x) => qids.includes(x.qid) && x.i?.imageUrl && okAnio(x)));
+      || (esSerie ? null : list.find((x) => qids.includes(x.qid) && x.i?.imageUrl && okAnio(x) && parecido(x.l, titulo)));
     if (!hit) return "";
+    // Sin póster oficial todavía, IMDb devuelve fotos sueltas (actores, rodaje): mejor la tarjeta con el título
+    if (!esSerie && hit.i.width / hit.i.height > 0.78) return "";
     const tmp = path.join(DIR, "_tmp.jpg");
     fs.writeFileSync(tmp, Buffer.from(await (await fetch(hit.i.imageUrl, { headers: { "User-Agent": "Mozilla/5.0" } })).arrayBuffer()));
     // Nunca se recorta: si no es 2:3, la imagen completa va centrada sobre una versión difuminada de sí misma
@@ -142,14 +152,18 @@ const geek = cand.filter((c) => {
   // Las animadas van a «Caricaturas»; las de actores reales hechas por estudios de animación sí se quedan aquí
   if (/animated films/i.test(k) && !/live action and animation|live-action/i.test(k)) return false;
   if (!k && ANIMADO.test(c.studio)) return false;
-  return GEEK.test(k) || GEEK_STUDIO.test(c.studio);
+  if (GEEK.test(k) || GEEK_STUDIO.test(c.studio)) return true;
+  c.terror = TERROR.test(k) && TERROR_STUDIO.test(c.studio);
+  return c.terror;
 });
 
 const ya = new Set(manuales.flatMap((x) => [norm(x.titulo), x.original && norm(x.original)]).filter(Boolean));
 const previosAuto = Object.fromEntries(vigentes.filter((x) => x.auto).map((x) => [norm(x.titulo), x]));
-const auto = [];
+const auto = [], cupo = { geek: MAX_AUTO, terror: MAX_TERROR };
 for (const c of geek) {
-  if (ya.has(norm(c.titulo)) || auto.length >= MAX_AUTO) continue;
+  const tipo = c.terror ? "terror" : "geek";
+  if (ya.has(norm(c.titulo)) || cupo[tipo] <= 0) continue;
+  cupo[tipo]--;
   ya.add(norm(c.titulo));
   const prev = previosAuto[norm(c.titulo)];
   const file = `${DIR}/${slug(c.titulo)}.webp`;

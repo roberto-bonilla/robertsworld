@@ -1,6 +1,6 @@
 {
   "titulo": "Próximamente",
-  "subtitulo": "Los estrenos geek que vienen en los próximos meses: películas, series y anime. Fechas de estreno en Estados Unidos; pueden cambiar.",
+  "subtitulo": "Los estrenos geek que vienen en los próximos meses: películas, series y anime. Las fechas son las de Estados Unidos, salvo que se indique otra; pueden cambiar.",
   "peliculas": [
     {
       "titulo": "Jumanji: Open World",
@@ -34,6 +34,17 @@
       "auto": true
     },
     {
+      "titulo": "River",
+      "fecha": "2027-01-15",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/river.webp",
+      "descripcion": "Tres hermanos quedan varados en un río remoto con un asesino sin rostro.",
+      "resena": "Tres hermanos distanciados se reúnen para esparcir las cenizas de su padre en un río remoto. El bote se avería y quedan varados, a merced de un asesino sin rostro.\n\nEs la primera película de Joshua Giuliano como director, con Jane Levy, Jessica Rothe y Max Mattern. Jason Blum es productor ejecutivo y se estrenó en el Festival de Toronto. Un slasher de los de toda la vida, pero sin tierra firme donde esconderse.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
       "titulo": "Imposters",
       "fecha": "2027-01-22",
       "plataforma": "Cines",
@@ -54,6 +65,39 @@
       "resenaFecha": "2026-12-07",
       "enlace": "",
       "auto": true
+    },
+    {
+      "titulo": "Slayground",
+      "fecha": "2027-01-29",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/slayground.webp",
+      "descripcion": "Lo nuevo de Jeremy Saulnier: asesinatos en una casa del terror en plena época de Halloween.",
+      "resena": "Es Halloween y alguien está matando a los empleados de una atracción de terror. Uno de los actores que asustan al público, que además sufre amnesia, intenta descubrir quién está detrás.\n\nLa escribe y dirige Jeremy Saulnier para A24, con Cory Michael Smith, Chase Sui Wonders, Sophie Wilde, Imogen Poots y Matty Matheson. Más que terror puro, es un thriller de acción con ambiente de feria embrujada.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
+      "titulo": "Visitation",
+      "fecha": "2027-01-29",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/visitation.webp",
+      "descripcion": "Una adolescente es enviada a vivir a un convento, con Olivia Cooke como monja.",
+      "resena": "Con su mamá enferma, una adolescente es enviada a vivir a un convento de monjas. Y en una película de terror, eso nunca sale bien.\n\nOlivia Cooke, de La casa del dragón, es la hermana Bernadette, junto a Isla Johnston, Alfie Allen y Stephen Rea. Dirige Nicolas Pesce.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
+      "titulo": "Remain",
+      "fecha": "2027-02-05",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/remain.webp",
+      "descripcion": "M. Night Shyamalan y Nicholas Sparks se unen en un romance sobrenatural con Jake Gyllenhaal.",
+      "resena": "La mezcla más rara del año: M. Night Shyamalan, el de El sexto sentido, y Nicholas Sparks, el de Diario de una pasión, crearon juntos esta historia. Sparks la contó en una novela y Shyamalan en esta película.\n\nJake Gyllenhaal y Phoebe Dynevor protagonizan este romance con suspenso sobrenatural. Se mostró por sorpresa en el festival Beyond Fest, en septiembre de 2026.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
     },
     {
       "titulo": "Wishful Thinking",
@@ -77,6 +121,17 @@
       "resenaFecha": "2026-12-09"
     },
     {
+      "titulo": "The Exorcist: Martyrs",
+      "fecha": "2027-03-12",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/the-exorcist-martyrs.webp",
+      "descripcion": "Mike Flanagan revive El exorcista con Scarlett Johansson como detective.",
+      "resena": "Hace trece años, la detective Julie Miller acabó con el reinado de un asesino en serie satánico. Ahora un nuevo criminal escribe el nombre de ella con sangre en la cripta de una iglesia y la obliga a volver a la oscuridad que creía enterrada.\n\nEs la séptima película de la franquicia. La escribe y dirige Mike Flanagan, el de La maldición de Hill House, con Scarlett Johansson, Chiwetel Ejiofor, Diane Lane, Laurence Fishburne y John Leguizamo. Con ese equipo, es de los estrenos de terror más fuertes del año.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
       "titulo": "Sonic the Hedgehog 4",
       "fecha": "2027-03-19",
       "plataforma": "Cines",
@@ -95,6 +150,50 @@
       "enlace": "",
       "resena": "El MonsterVerse de Legendary llega a su sexta película con los dos titanes otra vez juntos. Hay cambio de director: Adam Wingard deja la saga y entra Grant Sputore, y el elenco se renueva con Kaitlyn Dever, Jack O'Connell, Delroy Lindo, Alycia Debnam-Carey y Sam Neill, además de Dan Stevens, que regresa como el veterinario de titanes de The New Empire.\n\nEl título, Supernova, sugiere una amenaza que viene de muy lejos, quizá del espacio, y eso abre la puerta a monstruos clásicos de Toho que todavía no han aparecido en esta saga.\n\nNadie va a una película de Godzilla y Kong por los diálogos: va por las peleas gigantes, y en eso el MonsterVerse cumple siempre. Si te gustó el tono divertido y sin complejos de las dos anteriores, esta es para verla en la pantalla más grande que encuentres.",
       "resenaFecha": "2026-12-07"
+    },
+    {
+      "titulo": "Day Drinker",
+      "fecha": "2027-03-26",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/day-drinker.webp",
+      "descripcion": "Johnny Depp, Penélope Cruz y Madelyn Cline en un thriller sobrenatural de venganza.",
+      "resena": "La bartender de un yate privado conoce a un misterioso bebedor, y los dos terminan enredados en un mundo criminal con un giro que, según la sinopsis, tiene colmillos.\n\nJohnny Depp, Madelyn Cline y Penélope Cruz encabezan el elenco. Dirige Marc Webb, el de The Amazing Spider-Man.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
+      "titulo": "Play House",
+      "fecha": "2027-04-02",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/play-house.webp",
+      "descripcion": "El debut de Nicolas Curcio: terror en una casa vieja en plena remodelación.",
+      "resena": "Todo empieza con la remodelación de una casa en ruinas, que en el cine de terror es casi firmar una sentencia.\n\nEs la primera película de Nicolas Curcio, con Will Harrison, Jessica Sula, Jordan Gonzalez y James Urbaniak. Jason Blum es productor ejecutivo y tuvo su estreno mundial en el Fantastic Fest de 2026.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
+      "titulo": "Monitor",
+      "fecha": "2027-04-16",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/monitor.webp",
+      "descripcion": "Moderadores de redes sociales ven un video que despierta a una entidad diabólica.",
+      "resena": "Un grupo de moderadores de redes sociales, de esos que revisan lo peor de internet para que otros no lo vean, se topa con un video perturbador. Desde ese momento, una entidad diabólica empieza a cazarlos uno por uno.\n\nLa escriben y dirigen Matt Black y Ryan Polly, con Brittany O'Grady y Taz Skylar, el Sanji de One Piece. Se estrenó en el festival South by Southwest de 2026.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
+      "titulo": "They Know",
+      "fecha": "2027-04-16",
+      "plataforma": "Cines",
+      "poster": "",
+      "descripcion": "Bill Hader debuta como director de cine con un terror psicológico sobre la paranoia.",
+      "resena": "Un papá divorciado empieza a obsesionarse con la idea de que el novio de su exesposa está influyendo en sus hijas. ¿Tiene razón o está perdiendo la cabeza?\n\nLa escribe, dirige y protagoniza Bill Hader, en su primera película como director. Si viste Barry, ya sabes lo bien que se le da pasar de la risa a la incomodidad.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
     },
     {
       "titulo": "Spaceballs: The New One",
@@ -138,6 +237,28 @@
       "resenaFecha": "2026-12-07"
     },
     {
+      "titulo": "Anything but Ghosts",
+      "fecha": "2027-05-07",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/anything-but-ghosts.webp",
+      "descripcion": "Dos falsos cazafantasmas se topan con fantasmas de verdad, del director de Obsession.",
+      "resena": "Dos investigadores paranormales que en realidad son un fraude se encuentran, por primera vez, con fantasmas de verdad.\n\nCurry Barker, el director de Obsession, la dirige y la protagoniza junto a Cooper Tomlinson. También están David Harbour, Matthew Lillard, Bryce Dallas Howard y Aaron Paul. Una comedia de terror para reírse entre susto y susto.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
+      "titulo": "The Revenge of La Llorona",
+      "fecha": "2027-05-21",
+      "plataforma": "Cines",
+      "poster": "",
+      "descripcion": "Vuelve La Llorona, la leyenda más temida de Latinoamérica.",
+      "resena": "Secuela de La maldición de La Llorona (2019), sobre la leyenda que a todos nos contaron de niños. Raymond Cruz regresa, ahora junto a Jay Hernandez, Monica Raymund y Edy Ganem.\n\nDirige Santiago Menghini. La historia ocurre en el mismo universo de El conjuro, aunque no se considera parte oficial de la saga.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
       "titulo": "Star Wars: Starfighter",
       "fecha": "2027-05-28",
       "plataforma": "Cines",
@@ -146,6 +267,17 @@
       "enlace": "",
       "resena": "Una historia nueva y completamente independiente de Star Wars, ambientada unos años después de El ascenso de Skywalker, sin depender de personajes que ya conocemos. La dirige Shawn Levy (Deadpool & Wolverine, Free Guy, varios capítulos de Stranger Things) y la protagoniza Ryan Gosling.\n\nEn el elenco están también Matt Smith (House of the Dragon) y Mia Goth. Es la primera película de Star Wars en cines desde 2019, y Lucasfilm la plantea como una aventura más ligera y emocionante, centrada en un piloto y un joven al que debe proteger.\n\nGosling viene de ganarse al público con Barbie y The Fall Guy, y Levy sabe hacer cine de entretenimiento puro. Si la saga necesitaba aire fresco, este puede ser el camino.",
       "resenaFecha": "2026-12-07"
+    },
+    {
+      "titulo": "Skeletons",
+      "fecha": "2027-06-04",
+      "plataforma": "Cines",
+      "poster": "",
+      "descripcion": "Brie Larson y John Goodman en una película de monstruos basada en un cuento de Philip Fracassi.",
+      "resena": "Película de monstruos basada en Fail-Safe, un cuento de Philip Fracassi. La dirige JT Mollner, el de Strange Darling, que la escribió con Brian Duffield.\n\nEl elenco tiene a Brie Larson, Kyle Gallner, Willa Fitzgerald, John Goodman y Keith Carradine. De la trama se sabe poco todavía.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
     },
     {
       "titulo": "Cómo entrenar a tu dragón 2",
@@ -159,6 +291,17 @@
       "resenaFecha": "2026-12-07"
     },
     {
+      "titulo": "Possession",
+      "fecha": "2027-06-11",
+      "plataforma": "Cines",
+      "poster": "",
+      "descripcion": "El director de Smile rehace el clásico de culto de 1981, con Margaret Qualley.",
+      "resena": "Nueva versión de Possession, la película de culto que Andrzej Żuławski hizo en 1981 y que todavía hoy incomoda a cualquiera.\n\nLa escribe y dirige Parker Finn, el de Smile, con Margaret Qualley, Callum Turner, Diego Calva y Paul Dano. Es terror psicológico, y tiene la vara altísima.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
       "titulo": "Man of Tomorrow",
       "fecha": "2027-07-09",
       "plataforma": "Cines",
@@ -167,6 +310,17 @@
       "enlace": "",
       "resena": "La continuación del Superman de James Gunn, que volvió a escribir y dirigir. David Corenswet regresa como el Hombre de Acero y Nicholas Hoult como Lex Luthor, en una historia en la que, según se anunció, los dos enemigos tendrán que unir fuerzas contra una amenaza mayor: Brainiac.\n\nEs la pieza clave del nuevo universo de DC que Gunn construye junto a Peter Safran. Superman (2025) recuperó el tono optimista y colorido del personaje, y esta secuela tiene que demostrar que ese universo puede crecer.\n\nSuperman y Lex Luthor obligados a trabajar juntos es una de las ideas más interesantes de los cómics, y Hoult fue de lo mejor de la primera película. Hay buenas razones para tenerle fe.",
       "resenaFecha": "2026-12-07"
+    },
+    {
+      "titulo": "Crawl 2",
+      "fecha": "2027-07-16",
+      "plataforma": "Cines",
+      "poster": "",
+      "descripcion": "Vuelven los caimanes asesinos de Alexandre Aja.",
+      "resena": "Secuela de Crawl (2019), la de los caimanes hambrientos en plena inundación. Alexandre Aja repite como director.\n\nEsta vez el elenco es nuevo, con Mason Gooding, Emily Rudd (la Nami de One Piece), Sarah Niles y Richard Brake.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
     },
     {
       "titulo": "A Minecraft Movie Squared",
@@ -200,6 +354,28 @@
       "resenaOrigen": "wikipedia",
       "enlace": "",
       "auto": true
+    },
+    {
+      "titulo": "Jason",
+      "fecha": "2027-08-13",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/jason.webp",
+      "descripcion": "Viernes 13 vuelve al cine después de 18 años.",
+      "resena": "Un grupo de artistas jóvenes que viven juntos en una colonia se convierte en el blanco de un asesino enmascarado. Ya sabes cuál.\n\nEs la película número 13 de Viernes 13 y la primera desde 2009. La dirige Steve Miner, que ya estuvo a cargo de la segunda y la tercera. En el elenco están Natalie Alyn Lind y Matt Cornett.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
+    },
+    {
+      "titulo": "The Young People",
+      "fecha": "2027-08-20",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/the-young-people.webp",
+      "descripcion": "Lo nuevo de Osgood Perkins, el director de Longlegs, con Nicole Kidman.",
+      "resena": "Osgood Perkins, el de Longlegs y The Monkey, vuelve al terror con una historia de la que todavía se sabe muy poco.\n\nLo que sí se conoce es el elenco: Lola Tung, Nico Parker, Tatiana Maslany, Heather Graham, Johnny Knoxville y Nicole Kidman.",
+      "enlace": "",
+      "auto": true,
+      "resenaFecha": "2026-12-24"
     }
   ],
   "series": [
