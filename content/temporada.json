@@ -473,6 +473,28 @@
       "enlace": "https://anilist.co/anime/186741"
     },
     {
+      "titulo": "Bless",
+      "estreno": "2027-01-08",
+      "estudio": "A-1 Pictures",
+      "id": 208766,
+      "generos": [
+        "Slice of Life"
+      ],
+      "temas": [
+        "Fashion",
+        "Makeup"
+      ],
+      "fuente": "MANGA",
+      "episodios": null,
+      "director": "Shoutarou Kitamura",
+      "autor": "Yukino Sonoyama",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/bless.webp",
+      "trailer": "https://www.youtube.com/watch?v=P1819uxciP8",
+      "enlace": "https://anilist.co/anime/208766"
+    },
+    {
       "titulo": "Guimi Zhi Zhu: Wu Mian Ren Pian",
       "estreno": "2027-01-16",
       "estudio": "B.CMAY PICTURES",
@@ -496,28 +518,6 @@
       "poster": "/images/temporada/guimi-zhi-zhu-wu-mian-ren-pian.webp",
       "trailer": "https://www.youtube.com/watch?v=pm0sk3Mx1a0",
       "enlace": "https://anilist.co/anime/206874"
-    },
-    {
-      "titulo": "Bless",
-      "estreno": "2027-01-08",
-      "estudio": "A-1 Pictures",
-      "id": 208766,
-      "generos": [
-        "Slice of Life"
-      ],
-      "temas": [
-        "Fashion",
-        "Makeup"
-      ],
-      "fuente": "MANGA",
-      "episodios": null,
-      "director": "Shoutarou Kitamura",
-      "autor": "Yukino Sonoyama",
-      "secuela": false,
-      "formato": "Serie",
-      "poster": "/images/temporada/bless.webp",
-      "trailer": "https://www.youtube.com/watch?v=P1819uxciP8",
-      "enlace": "https://anilist.co/anime/208766"
     },
     {
       "titulo": "Date A Live F Last Date",
