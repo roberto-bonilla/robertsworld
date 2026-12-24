@@ -42,6 +42,26 @@
   ],
   "piezas": [
     {
+      "titulo": "Hot Wheels Mario Kart: Mario, Luigi, Peach, Yoshi y Toad",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-mario-kart-mario-luigi-peach.jpg",
+          "alt": "Hot Wheels Mario Kart de Mario, Luigi, Peach, Yoshi y Toad en una pista frente al castillo de Peach"
+        }
+      ]
+    },
+    {
+      "titulo": "Hot Wheels Mario Kart: Bowser, Wario y Waluigi",
+      "categoria": "Autos 1/64",
+      "fotos": [
+        {
+          "src": "/images/coleccion/autos-1-64/hot-wheels-mario-kart-bowser-wario-waluigi.jpg",
+          "alt": "Hot Wheels Mario Kart de Bowser, Wario y Waluigi con un kart sin piloto en la Senda Arco Iris"
+        }
+      ]
+    },
+    {
       "titulo": "Blade Liger · Zoids",
       "categoria": "Super Robots",
       "fotos": [
