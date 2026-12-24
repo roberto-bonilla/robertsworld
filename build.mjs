@@ -983,10 +983,10 @@ for (const s of SECTIONS) {
   const TIPOS = { peliculas: "Película", series: "Serie", caricaturas: "Caricatura", anime: "Anime" };
   // Plataformas para el filtro: «AMC / AMC+» cuenta como AMC+, «Adult Swim / HBO Max» como las dos
   const plataformas = (x) => [...new Set(String(x.plataforma || "Cines").split("/").map((s) => s.trim().replace(/^AMC$/, "AMC+")).filter(Boolean))];
-  const tarjeta = ({ id, poster, titulo, badge, tag, tagCls = "", play = false, teaser, full, tipo, generos = [], plats = [] }) => `<article class="ct-card rv-card" id="${id}" data-tipo="${tipo}" data-gen="${esc(generos.join("|"))}" data-plat="${esc(plats.join("|"))}">
+  const tarjeta = ({ id, poster, titulo, badge, tag, tagCls = "", play = false, teaser, full, tipo, generos = [], plats = [], conResena = true }) => `<article class="ct-card rv-card" id="${id}" data-tipo="${tipo}" data-gen="${esc(generos.join("|"))}" data-plat="${esc(plats.join("|"))}">
   <button type="button" class="px-hit" aria-haspopup="dialog" aria-label="Leer la reseña de ${esc(titulo)}">
   <span class="ct-poster">${poster ? `<img src="${esc(poster)}" alt="${esc(titulo)}, póster" loading="lazy" decoding="async" width="360" height="540">` : `<span class="px-ph"><b>${esc(titulo)}</b></span>`}<span class="ct-badge">${esc(badge)}</span><span class="tp-tag${tagCls}">${esc(tag)}</span>${play ? `<span class="tp-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>` : ""}</span>
-  <span class="px-kind k-${tipo}">${TIPOS[tipo]}</span><strong>${esc(titulo)}</strong>${teaser ? `<span class="px-desc">${esc(teaser)}</span>` : ""}<span class="px-more">Leer reseña →</span>
+  <span class="px-kind k-${tipo}">${TIPOS[tipo]}</span><strong>${esc(titulo)}</strong>${teaser ? `<span class="px-desc">${esc(teaser)}</span>` : ""}<span class="px-more">${conResena ? "Leer reseña" : "Ver ficha"} →</span>
   </button>
   <div class="px-full" hidden>${full}</div>
 </article>`;
@@ -1001,9 +1001,9 @@ for (const s of SECTIONS) {
     const full = `<header class="rv-head">${x.poster ? `<img src="${esc(x.poster)}" alt="${esc(x.titulo)}, póster" loading="lazy" decoding="async" width="360" height="540">` : ""}<div>
   <p class="rv-kick">${esc(fechaLarga(x.fecha))} · ${esc(x.plataforma || "Cines")}</p><h2>${esc(x.titulo)}</h2>${x.descripcion ? `<p class="rv-dek">${esc(x.descripcion)}</p>` : ""}
   ${meta([["Estreno", fechaLarga(x.fecha)], ["Dónde", x.plataforma || "Cines"], ["Formato", tipo]])}</div></header>
-  <div class="rv-body"><h3>Reseña</h3>${x.resena ? parrafos(x.resena) : `<p>${esc(x.descripcion || "Pronto escribiremos la reseña de este estreno.")}</p>`}</div>
+  ${x.resena ? `<div class="rv-body"><h3>Reseña</h3>${parrafos(x.resena)}</div>` : ""}
   ${acciones([x.enlace && { href: x.enlace, txt: ext ? "▶ Ver tráiler ↗" : "Leer la nota completa →" }])}`;
-    return entrada(x.fecha, x, seccion, { id: rvId(x.titulo), tipo: seccion, generos: x.generos || [], plats: plataformas(x), poster: x.poster, titulo: x.titulo, badge: fechaCorta(x.fecha) + (y && String(x.fecha).length === 10 ? " " + y : ""), tag: x.plataforma || "Cines", tagCls: " px-plat" + (stream ? " stream" : ""), teaser: x.descripcion || primeraFrase(x.resena), full });
+    return entrada(x.fecha, x, seccion, { id: rvId(x.titulo), tipo: seccion, conResena: !!x.resena, generos: x.generos || [], plats: plataformas(x), poster: x.poster, titulo: x.titulo, badge: fechaCorta(x.fecha) + (y && String(x.fecha).length === 10 ? " " + y : ""), tag: x.plataforma || "Cines", tagCls: " px-plat" + (stream ? " stream" : ""), teaser: x.descripcion || primeraFrase(x.resena), full });
   };
   const T = TEMPORADA || {};
   const anime = (T.items || []).filter((x) => x && x.titulo && x.poster);
@@ -1033,11 +1033,11 @@ for (const s of SECTIONS) {
   ${g.length ? `<p class="rv-tags">${g.map((t) => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
   ${meta([["Estreno", fechaLarga(x.estreno)], ["Estudio", x.estudio], ["Dirección", x.director], ["Basado en", FUENTE_CORTA[x.fuente] ? FUENTE_CORTA[x.fuente] + (x.autor && x.fuente !== "ORIGINAL" ? ` de ${x.autor}` : "") : ""], ["Formato", (x.formato === "ONA" ? "Serie de streaming" : x.formato) + (x.episodios ? ` · ${x.episodios} episodios` : "")]])}
   ${r?.hype ? llamas(r.hype) : ""}</div></header>
-  <div class="rv-body"><h3>${r ? "Reseña" : "Ficha"}</h3>${r ? parrafos(r.resena) : `<p>${esc(fichaAuto(x))}</p><p class="rv-note">Reseña completa en camino.</p>`}</div>
+  <div class="rv-body"><h3>${r ? "Reseña" : "Ficha"}</h3>${r ? parrafos(r.resena) : `<p>${esc(fichaAuto(x))}</p>`}</div>
   ${r?.claves?.length ? `<div class="rv-claves"><h3>Por qué esperarlo</h3><ul>${r.claves.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
   ${r?.ideal ? `<p class="rv-ideal"><b>Te va a gustar si…</b> ${esc(r.ideal)}</p>` : ""}
   ${acciones([x.trailer && { href: x.trailer, txt: "▶ Ver tráiler ↗" }, x.enlace && { href: x.enlace, txt: "Ficha en AniList ↗" }])}`;
-    return entrada(x.estreno, x, "anime", { id: rvId(x.titulo), tipo: "anime", generos: generosAnime(x), poster: x.poster, titulo: x.titulo, badge: fechaCorta(x.estreno), tag: x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo", tagCls: x.secuela ? " seq" : "", play: false, teaser: r ? r.gancho || primeraFrase(r.resena) : fichaAuto(x), full });
+    return entrada(x.estreno, x, "anime", { id: rvId(x.titulo), tipo: "anime", conResena: !!r, generos: generosAnime(x), poster: x.poster, titulo: x.titulo, badge: fechaCorta(x.estreno), tag: x.secuela ? "Secuela" : x.formato === "Película" ? "Película" : "Nuevo", tagCls: x.secuela ? " seq" : "", play: false, teaser: r ? r.gancho || primeraFrase(r.resena) : fichaAuto(x), full });
   };
   // Todo junto, por fecha; los que solo tienen mes van al final de ese mes
   const orden = (f) => !f ? "9999" : f.length === 7 ? f + "-99" : f;
@@ -1072,7 +1072,7 @@ ${Object.entries(meses).map(([k, l], i) => `<details class="ct ct-strip tp px-me
   <div class="ct-grid">${l.map((e) => e.html).join("")}</div><button type="button" class="px-mas" hidden></button></details>`).join("\n") || `<p class="empty">Pronto agregaremos los próximos estrenos.</p>`}
 </div>
 <p class="px-vacio" id="px-vacio" hidden>No hay estrenos con esos filtros por ahora.</p>
-<p class="px-fuente">Toca un póster para leer su reseña. Las listas se actualizan solas cada 4 horas; el anime, con datos de AniList.</p>
+<p class="px-fuente">Toca un póster para leer su reseña. Las listas se actualizan solas cada 4 horas; fuentes: Wikipedia, IMDb, <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a> y <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.</p>
 <dialog class="rv" id="rv" aria-label="Reseña"><button type="button" class="rv-x" aria-label="Cerrar">✕</button><div class="rv-c"></div></dialog>`,
   }));
   // Tienda (content/tienda.json)

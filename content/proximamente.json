@@ -39,11 +39,11 @@
       "resena": "La novela de Tomi Adeyemi fue un fenómeno juvenil en 2018 y por fin llega al cine. En el reino de Orïsha, inspirado en la mitología de África occidental, la magia fue arrancada de raíz y los maji, las personas que podían usarla, fueron perseguidos. Zélie, una joven con el don dormido, emprende un viaje para devolver la magia antes de que la corona la borre para siempre.\n\nLa dirige Gina Prince-Bythewood, que demostró en The Woman King que sabe filmar batallas épicas, y la propia Adeyemi coescribió el guion. El elenco es enorme: Thuso Mbedu como Zélie, Amandla Stenberg, Damson Idris, Viola Davis, Idris Elba, Cynthia Erivo, Chiwetel Ejiofor, Lashana Lynch y Regina King.\n\nEs fantasía épica con un mundo que el cine casi nunca ha mostrado, y apunta a iniciar una saga. Si te gustan las historias de elegidos, rebeliones y magia con reglas propias, tiene todo para ser la sorpresa de enero.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Fantasía",
         "Acción y aventura"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "River",
@@ -52,12 +52,12 @@
       "poster": "/images/proximamente/river.webp",
       "descripcion": "Tres hermanos quedan varados en un río remoto con un asesino sin rostro.",
       "resena": "Tres hermanos distanciados se reúnen para esparcir las cenizas de su padre en un río remoto. El bote se avería y quedan varados, a merced de un asesino sin rostro.\n\nEs la primera película de Joshua Giuliano como director, con Jane Levy, Jessica Rothe y Max Mattern. Jason Blum es productor ejecutivo y se estrenó en el Festival de Toronto. Un slasher de los de toda la vida, pero sin tierra firme donde esconderse.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Imposters",
@@ -68,11 +68,11 @@
       "resena": "El bebé de Marie y Paul desaparece, y ella encuentra una forma de traerlo de vuelta. El problema empieza después: Paul está cada vez más convencido de que el niño que regresó a casa no es su hijo.\n\nCon esa idea, tan simple como inquietante, debuta como director Caleb Phillips, que también escribió el guion. La protagonizan Jessica Rothe, a quien muchos recordarán por Feliz día de tu muerte, Charlie Barnett y Yul Vazquez. Mezcla ciencia ficción y terror, y se presentó en el festival SXSW en marzo de 2026.\n\nEs una producción pequeña, de 103 minutos, de esas que dependen más de la duda que de los efectos. Si te gustan las historias donde no sabes a quién creerle, vale la pena tenerla en el radar.",
       "resenaFecha": "2026-12-09",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Ciencia ficción",
         "Drama y suspenso"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Imaginal Disk",
@@ -83,11 +83,11 @@
       "resena": "No es una película de estreno en cines, sino una rareza para coleccionistas: Imaginal Disk es la versión en película del álbum del mismo nombre del dúo Magdalena Bay, uno de los discos de pop más celebrados de 2024. Mica Tenenbaum y Matthew Lewin la protagonizan, la editaron y pusieron la música.\n\nDirigida por Amanda Kramer, es un musical de ciencia ficción romántica y experimental, más cercano a un largo videoclip de culto que a una película convencional. Se estrenó en el Festival de Tribeca en junio de 2026 y sale en DVD el 27 de enero.\n\nPara fans del grupo es imprescindible; para el resto, es una curiosidad visual de colores saturados y estética retrofuturista que vale la pena descubrir si te gusta la música electrónica y el cine raro.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Ciencia ficción",
         "Musical"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Slayground",
@@ -96,13 +96,13 @@
       "poster": "/images/proximamente/slayground.webp",
       "descripcion": "Lo nuevo de Jeremy Saulnier: asesinatos en una casa del terror en plena época de Halloween.",
       "resena": "Es Halloween y alguien está matando a los empleados de una atracción de terror. Uno de los actores que asustan al público, que además sufre amnesia, intenta descubrir quién está detrás.\n\nLa escribe y dirige Jeremy Saulnier para A24, con Cory Michael Smith, Chase Sui Wonders, Sophie Wilde, Imogen Poots y Matty Matheson. Más que terror puro, es un thriller de acción con ambiente de feria embrujada.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror",
         "Acción y aventura"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Visitation",
@@ -111,12 +111,12 @@
       "poster": "/images/proximamente/visitation.webp",
       "descripcion": "Una adolescente es enviada a vivir a un convento, con Olivia Cooke como monja.",
       "resena": "Con su mamá enferma, una adolescente es enviada a vivir a un convento de monjas. Y en una película de terror, eso nunca sale bien.\n\nOlivia Cooke, de La casa del dragón, es la hermana Bernadette, junto a Isla Johnston, Alfie Allen y Stephen Rea. Dirige Nicolas Pesce.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Remain",
@@ -125,13 +125,13 @@
       "poster": "/images/proximamente/remain.webp",
       "descripcion": "M. Night Shyamalan y Nicholas Sparks se unen en un romance sobrenatural con Jake Gyllenhaal.",
       "resena": "La mezcla más rara del año: M. Night Shyamalan, el de El sexto sentido, y Nicholas Sparks, el de Diario de una pasión, crearon juntos esta historia. Sparks la contó en una novela y Shyamalan en esta película.\n\nJake Gyllenhaal y Phoebe Dynevor protagonizan este romance con suspenso sobrenatural. Se mostró por sorpresa en el festival Beyond Fest, en septiembre de 2026.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Romance",
         "Drama y suspenso"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Wishful Thinking",
@@ -142,12 +142,12 @@
       "resena": "Una comedia romántica con un toque de fantasía que llega con buena fama: ganó el Premio del Jurado a Mejor Película de Ficción en el festival South by Southwest de 2026. Es el debut como director de Graham Parkes, que también escribió el guion.\n\nLa protagonizan Maya Hawke (Robin en Stranger Things) y Lewis Pullman (Bob en Thunderbolts), acompañados por Randall Park. La distribuye Sony Pictures Classics, el sello de Sony para cine independiente de calidad.\n\nNo es una superproducción, pero el premio en SXSW suele ser una buena señal: es el tipo de película pequeña, ingeniosa y con corazón que se vuelve favorita de culto. Buena opción para una cita en febrero, justo antes de San Valentín.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Romance",
         "Comedia",
         "Fantasía"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Narnia: The Magician's Nephew",
@@ -170,12 +170,12 @@
       "poster": "/images/proximamente/the-exorcist-martyrs.webp",
       "descripcion": "Mike Flanagan revive El exorcista con Scarlett Johansson como detective.",
       "resena": "Hace trece años, la detective Julie Miller acabó con el reinado de un asesino en serie satánico. Ahora un nuevo criminal escribe el nombre de ella con sangre en la cripta de una iglesia y la obliga a volver a la oscuridad que creía enterrada.\n\nEs la séptima película de la franquicia. La escribe y dirige Mike Flanagan, el de La maldición de Hill House, con Scarlett Johansson, Chiwetel Ejiofor, Diane Lane, Laurence Fishburne y John Leguizamo. Con ese equipo, es de los estrenos de terror más fuertes del año.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Sonic the Hedgehog 4",
@@ -212,13 +212,13 @@
       "poster": "/images/proximamente/day-drinker.webp",
       "descripcion": "Johnny Depp, Penélope Cruz y Madelyn Cline en un thriller sobrenatural de venganza.",
       "resena": "La bartender de un yate privado conoce a un misterioso bebedor, y los dos terminan enredados en un mundo criminal con un giro que, según la sinopsis, tiene colmillos.\n\nJohnny Depp, Madelyn Cline y Penélope Cruz encabezan el elenco. Dirige Marc Webb, el de The Amazing Spider-Man.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror",
         "Drama y suspenso"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Play House",
@@ -227,12 +227,12 @@
       "poster": "/images/proximamente/play-house.webp",
       "descripcion": "El debut de Nicolas Curcio: terror en una casa vieja en plena remodelación.",
       "resena": "Todo empieza con la remodelación de una casa en ruinas, que en el cine de terror es casi firmar una sentencia.\n\nEs la primera película de Nicolas Curcio, con Will Harrison, Jessica Sula, Jordan Gonzalez y James Urbaniak. Jason Blum es productor ejecutivo y tuvo su estreno mundial en el Fantastic Fest de 2026.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Monitor",
@@ -241,12 +241,12 @@
       "poster": "/images/proximamente/monitor.webp",
       "descripcion": "Moderadores de redes sociales ven un video que despierta a una entidad diabólica.",
       "resena": "Un grupo de moderadores de redes sociales, de esos que revisan lo peor de internet para que otros no lo vean, se topa con un video perturbador. Desde ese momento, una entidad diabólica empieza a cazarlos uno por uno.\n\nLa escriben y dirigen Matt Black y Ryan Polly, con Brittany O'Grady y Taz Skylar, el Sanji de One Piece. Se estrenó en el festival South by Southwest de 2026.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "They Know",
@@ -255,13 +255,13 @@
       "poster": "",
       "descripcion": "Bill Hader debuta como director de cine con un terror psicológico sobre la paranoia.",
       "resena": "Un papá divorciado empieza a obsesionarse con la idea de que el novio de su exesposa está influyendo en sus hijas. ¿Tiene razón o está perdiendo la cabeza?\n\nLa escribe, dirige y protagoniza Bill Hader, en su primera película como director. Si viste Barry, ya sabes lo bien que se le da pasar de la risa a la incomodidad.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror",
         "Drama y suspenso"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Spaceballs: The New One",
@@ -300,11 +300,11 @@
       "resena": "Basada en la novela de William R. Forstchen de 2009, un clásico de la ficción postapocalíptica en Estados Unidos: un pulso electromagnético apaga en un instante toda la electricidad del país. No hay autos, ni teléfonos, ni hospitales funcionando, y un pequeño pueblo de Carolina del Norte tiene que sobrevivir con lo que tiene.\n\nLa dirige Scott Rogers y el guion lo adaptan J. Michael Straczynski (el creador de Babylon 5 y Sense8) y Nicole Roewe. La protagonizan Josh Holloway, el Sawyer de Lost, con Famke Janssen, Hannah John-Kamen y Mary McDonnell.\n\nEs un thriller de supervivencia más realista que espectacular: su miedo viene de lo posible que parece. Si te gustaron The Last of Us, Leave the World Behind o la serie Jericho, apúntala.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Ciencia ficción",
         "Drama y suspenso"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Voltron",
@@ -327,12 +327,27 @@
       "poster": "/images/proximamente/anything-but-ghosts.webp",
       "descripcion": "Dos falsos cazafantasmas se topan con fantasmas de verdad, del director de Obsession.",
       "resena": "Dos investigadores paranormales que en realidad son un fraude se encuentran, por primera vez, con fantasmas de verdad.\n\nCurry Barker, el director de Obsession, la dirige y la protagoniza junto a Cooper Tomlinson. También están David Harbour, Matthew Lillard, Bryce Dallas Howard y Aaron Paul. Una comedia de terror para reírse entre susto y susto.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror",
         "Comedia"
+      ],
+      "auto": true
+    },
+    {
+      "titulo": "Cómo entrenar a tu dragón 2",
+      "fecha": "2027-05-21",
+      "plataforma": "Cines",
+      "poster": "/images/proximamente/como-entrenar-a-tu-dragon-2.webp",
+      "descripcion": "La secuela en imagen real del éxito de 2025, con Hipo y Chimuelo de regreso.",
+      "enlace": "",
+      "original": "How to Train Your Dragon 2",
+      "resena": "Después del éxito de la versión en imagen real de 2025, Dean DeBlois (el mismo director de las animadas) adapta la segunda película, que muchos consideran la mejor de la trilogía. Mason Thames y Nico Parker vuelven como Hipo y Astrid, y Gerard Butler otra vez como Estoico.\n\nLa gran noticia es Cate Blanchett, que regresa como Valka, la madre de Hipo, el mismo papel al que le dio voz en la película animada de 2014. Es una historia más madura: Hipo descubre un santuario de dragones, se reencuentra con su pasado y enfrenta a Drago Manodura, un villano que controla a los dragones por la fuerza.\n\nLa primera versión en imagen real fue casi una copia exacta de la animada, y funcionó. Si repiten la fórmula con esta historia, prepárate para llorar en el cine otra vez.",
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Fantasía",
+        "Acción y aventura"
       ]
     },
     {
@@ -342,12 +357,12 @@
       "poster": "",
       "descripcion": "Vuelve La Llorona, la leyenda más temida de Latinoamérica.",
       "resena": "Secuela de La maldición de La Llorona (2019), sobre la leyenda que a todos nos contaron de niños. Raymond Cruz regresa, ahora junto a Jay Hernandez, Monica Raymund y Edy Ganem.\n\nDirige Santiago Menghini. La historia ocurre en el mismo universo de El conjuro, aunque no se considera parte oficial de la saga.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Star Wars: Starfighter",
@@ -370,27 +385,12 @@
       "poster": "",
       "descripcion": "Brie Larson y John Goodman en una película de monstruos basada en un cuento de Philip Fracassi.",
       "resena": "Película de monstruos basada en Fail-Safe, un cuento de Philip Fracassi. La dirige JT Mollner, el de Strange Darling, que la escribió con Brian Duffield.\n\nEl elenco tiene a Brie Larson, Kyle Gallner, Willa Fitzgerald, John Goodman y Keith Carradine. De la trama se sabe poco todavía.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
-    },
-    {
-      "titulo": "Cómo entrenar a tu dragón 2",
-      "fecha": "2027-06-11",
-      "plataforma": "Cines",
-      "poster": "/images/proximamente/como-entrenar-a-tu-dragon-2.webp",
-      "descripcion": "La secuela en imagen real del éxito de 2025, con Hipo y Chimuelo de regreso.",
-      "enlace": "",
-      "original": "How to Train Your Dragon 2",
-      "resena": "Después del éxito de la versión en imagen real de 2025, Dean DeBlois (el mismo director de las animadas) adapta la segunda película, que muchos consideran la mejor de la trilogía. Mason Thames y Nico Parker vuelven como Hipo y Astrid, y Gerard Butler otra vez como Estoico.\n\nLa gran noticia es Cate Blanchett, que regresa como Valka, la madre de Hipo, el mismo papel al que le dio voz en la película animada de 2014. Es una historia más madura: Hipo descubre un santuario de dragones, se reencuentra con su pasado y enfrenta a Drago Manodura, un villano que controla a los dragones por la fuerza.\n\nLa primera versión en imagen real fue casi una copia exacta de la animada, y funcionó. Si repiten la fórmula con esta historia, prepárate para llorar en el cine otra vez.",
-      "resenaFecha": "2026-12-07",
-      "generos": [
-        "Fantasía",
-        "Acción y aventura"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Possession",
@@ -399,12 +399,12 @@
       "poster": "",
       "descripcion": "El director de Smile rehace el clásico de culto de 1981, con Margaret Qualley.",
       "resena": "Nueva versión de Possession, la película de culto que Andrzej Żuławski hizo en 1981 y que todavía hoy incomoda a cualquiera.\n\nLa escribe y dirige Parker Finn, el de Smile, con Margaret Qualley, Callum Turner, Diego Calva y Paul Dano. Es terror psicológico, y tiene la vara altísima.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Man of Tomorrow",
@@ -427,12 +427,12 @@
       "poster": "",
       "descripcion": "Vuelven los caimanes asesinos de Alexandre Aja.",
       "resena": "Secuela de Crawl (2019), la de los caimanes hambrientos en plena inundación. Alexandre Aja repite como director.\n\nEsta vez el elenco es nuevo, con Mason Gooding, Emily Rudd (la Nami de One Piece), Sarah Niles y Richard Brake.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "A Minecraft Movie Squared",
@@ -443,12 +443,12 @@
       "resena": "La secuela de una de las sorpresas más grandes de 2025: A Minecraft Movie arrasó en taquilla y convirtió frases como «Chicken jockey!» en un fenómeno en los cines. Jared Hess regresa como director de esta segunda aventura dentro del mundo de bloques del videojuego de Mojang.\n\nLa primera película se ganó a los jugadores con un humor absurdo y caótico y con un Jack Black desatado como Steve, y Warner no tardó en confirmar la secuela. El título ya deja claro que no se toma en serio a sí misma, y eso es buena noticia.\n\nNo esperes una obra maestra: espera una función ruidosa, divertida y llena de guiños para quien haya pasado horas construyendo, minando y huyendo de creepers. Ideal para llevar a los chicos en vacaciones.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Fantasía",
         "Acción y aventura",
         "Comedia"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "A Quiet Place Part III",
@@ -459,11 +459,11 @@
       "resena": "John Krasinski vuelve a escribir y dirigir la saga de terror en la que hacer ruido significa morir. Las dos primeras películas, de 2018 y 2021, convirtieron el silencio en la mejor herramienta de suspenso del cine reciente, y la precuela Día uno (2024) amplió ese mundo.\n\nEsta tercera parte regresa al mundo dominado por las criaturas que cazan por el sonido. Los detalles de la trama se mantienen en secreto, como suele hacer Krasinski.\n\nEs una de las pocas sagas de terror que ha mantenido su calidad, y verla en un cine en completo silencio es una experiencia en sí misma. Apúntala para el verano.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Terror",
         "Ciencia ficción"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Shiver",
@@ -474,10 +474,10 @@
       "resena": "Shiver es una próxima película de ciencia ficción y supervivencia de 2027 dirigida por Tim Miller y escrita por Ian Shorr. Está protagonizada por Keanu Reeves, Callie Cooke, Steven Waddington, Stefan Kapičić y Abraham Popoola.",
       "resenaOrigen": "wikipedia",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Ciencia ficción"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Jason",
@@ -486,12 +486,12 @@
       "poster": "/images/proximamente/jason.webp",
       "descripcion": "Viernes 13 vuelve al cine después de 18 años.",
       "resena": "Un grupo de artistas jóvenes que viven juntos en una colonia se convierte en el blanco de un asesino enmascarado. Ya sabes cuál.\n\nEs la película número 13 de Viernes 13 y la primera desde 2009. La dirige Steve Miner, que ya estuvo a cargo de la segunda y la tercera. En el elenco están Natalie Alyn Lind y Matt Cornett.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "The Young People",
@@ -500,15 +500,31 @@
       "poster": "/images/proximamente/the-young-people.webp",
       "descripcion": "Lo nuevo de Osgood Perkins, el director de Longlegs, con Nicole Kidman.",
       "resena": "Osgood Perkins, el de Longlegs y The Monkey, vuelve al terror con una historia de la que todavía se sabe muy poco.\n\nLo que sí se conoce es el elenco: Lola Tung, Nico Parker, Tatiana Maslany, Heather Graham, Johnny Knoxville y Nicole Kidman.",
-      "enlace": "",
-      "auto": true,
       "resenaFecha": "2026-12-24",
+      "enlace": "",
       "generos": [
         "Terror"
-      ]
+      ],
+      "auto": true
     }
   ],
   "series": [
+    {
+      "titulo": "Emily in Paris, temporada 6",
+      "fecha": "2026-12-24",
+      "plataforma": "Netflix",
+      "poster": "/images/proximamente-series/emily-in-paris-temporada-6.webp",
+      "generos": [
+        "Drama y suspenso",
+        "Comedia",
+        "Romance"
+      ],
+      "descripcion": "Emily vuelve a París con más moda, romances y enredos de trabajo.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 41632,
+      "auto": true
+    },
     {
       "titulo": "Harry Potter y la piedra filosofal, temporada 1",
       "fecha": "2026-12-25",
@@ -521,7 +537,9 @@
       "descripcion": "Harry Potter vuelve a empezar: la serie de HBO adapta un libro por temporada, con elenco nuevo.",
       "enlace": "/posts/serie-harry-potter-hbo-max/",
       "resena": "Veinticinco años después de la primera película, HBO adapta los libros de Harry Potter desde cero, uno por temporada. Esta primera cuenta La piedra filosofal en ocho capítulos, con espacio para personajes y escenas que el cine tuvo que cortar.\n\nDominic McLaughlin es Harry, Arabella Stanton es Hermione y Alastair Stout es Ron. Los acompañan John Lithgow como Dumbledore, Janet McTeer como McGonagall, Paapa Essiedu como Snape y Nick Frost como Hagrid.\n\nLos dos primeros capítulos salen el 25 de diciembre en todo el mundo. Después llega uno nuevo cada domingo desde el 3 de enero, hasta el final de temporada, el 7 de febrero. La segunda temporada ya está confirmada.",
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "tvmaze": 68803,
+      "auto": true
     },
     {
       "titulo": "The Twin",
@@ -534,7 +552,67 @@
       "resenaFecha": "2026-12-07",
       "generos": [
         "Drama y suspenso"
-      ]
+      ],
+      "tvmaze": 75360,
+      "auto": true
+    },
+    {
+      "titulo": "Portraits of Delusion",
+      "fecha": "2027-01-06",
+      "plataforma": "Disney+",
+      "poster": "/images/proximamente-series/portraits-of-delusion.webp",
+      "generos": [
+        "Fantasía",
+        "Terror",
+        "Drama y suspenso"
+      ],
+      "descripcion": "Corea, 1935: un pintor queda hechizado por la misteriosa mujer que le encargan retratar.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 88361,
+      "auto": true
+    },
+    {
+      "titulo": "The Wanted Man",
+      "fecha": "2027-01-06",
+      "plataforma": "Apple TV",
+      "poster": "/images/proximamente-series/the-wanted-man.webp",
+      "generos": [
+        "Drama y suspenso"
+      ],
+      "descripcion": "Hugh Laurie es el jefe de un sindicato del crimen británico que descubre que uno de los suyos lo traicionó.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 84521,
+      "auto": true
+    },
+    {
+      "titulo": "The Pitt, temporada 3",
+      "fecha": "2027-01-07",
+      "plataforma": "HBO Max",
+      "poster": "/images/proximamente-series/the-pitt-temporada-3.webp",
+      "generos": [
+        "Drama y suspenso"
+      ],
+      "descripcion": "Otra guardia de 15 horas con el doctor Robby en urgencias: cada capítulo es una hora del turno.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 75632,
+      "auto": true
+    },
+    {
+      "titulo": "Bosch: Start of Watch",
+      "fecha": "2027-01-10",
+      "plataforma": "MGM+",
+      "poster": "",
+      "generos": [
+        "Drama y suspenso"
+      ],
+      "descripcion": "Los inicios de Harry Bosch como policía en un Los Ángeles a punto de estallar.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 87649,
+      "auto": true
     },
     {
       "titulo": "Criminal",
@@ -547,7 +625,9 @@
       "resenaFecha": "2026-12-09",
       "generos": [
         "Drama y suspenso"
-      ]
+      ],
+      "tvmaze": 73877,
+      "auto": true
     },
     {
       "titulo": "3 Body Problem, temporada 2",
@@ -560,7 +640,23 @@
       "resenaFecha": "2026-12-07",
       "generos": [
         "Ciencia ficción"
-      ]
+      ],
+      "tvmaze": 53277,
+      "auto": true
+    },
+    {
+      "titulo": "Mayor of Kingstown, temporada 5",
+      "fecha": "2027-01-15",
+      "plataforma": "Paramount+",
+      "poster": "/images/proximamente-series/mayor-of-kingstown-temporada-5.webp",
+      "generos": [
+        "Drama y suspenso"
+      ],
+      "descripcion": "La temporada final de los McLusky, con Jeremy Renner, en un pueblo que vive de sus cárceles.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 45840,
+      "auto": true
     },
     {
       "titulo": "Bookish, temporada 2",
@@ -587,7 +683,9 @@
       "generos": [
         "Ciencia ficción",
         "Acción y aventura"
-      ]
+      ],
+      "tvmaze": 52343,
+      "auto": true
     },
     {
       "titulo": "Bloodaxe",
@@ -601,7 +699,24 @@
       "generos": [
         "Acción y aventura",
         "Drama y suspenso"
-      ]
+      ],
+      "tvmaze": 83084,
+      "auto": true
+    },
+    {
+      "titulo": "Ginny & Georgia, temporada 4",
+      "fecha": "2027-01-21",
+      "plataforma": "Netflix",
+      "poster": "/images/proximamente-series/ginny-georgia-temporada-4.webp",
+      "generos": [
+        "Drama y suspenso",
+        "Comedia"
+      ],
+      "descripcion": "Vuelven Georgia, sus secretos y la complicada relación con su hija Ginny.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 47549,
+      "auto": true
     },
     {
       "titulo": "Neuromancer",
@@ -614,7 +729,38 @@
       "resenaFecha": "2026-12-07",
       "generos": [
         "Ciencia ficción"
-      ]
+      ],
+      "tvmaze": 75029,
+      "auto": true
+    },
+    {
+      "titulo": "NCIS: Sydney, temporada 4",
+      "fecha": "2027-01-26",
+      "plataforma": "Paramount+",
+      "poster": "/images/proximamente-series/ncis-sydney-temporada-4.webp",
+      "generos": [
+        "Drama y suspenso",
+        "Acción y aventura"
+      ],
+      "descripcion": "Agentes de Estados Unidos y Australia investigan crímenes navales en el Pacífico.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 60547,
+      "auto": true
+    },
+    {
+      "titulo": "The Lincoln Lawyer, temporada 5",
+      "fecha": "2027-02-11",
+      "plataforma": "Netflix",
+      "poster": "/images/proximamente-series/the-lincoln-lawyer-temporada-5.webp",
+      "generos": [
+        "Drama y suspenso"
+      ],
+      "descripcion": "Mickey Haller sigue llevando sus casos desde el asiento de atrás de su Lincoln.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 52910,
+      "auto": true
     },
     {
       "titulo": "Oswald",
@@ -628,7 +774,9 @@
       "generos": [
         "Comedia",
         "Fantasía"
-      ]
+      ],
+      "tvmaze": 93580,
+      "auto": true
     },
     {
       "titulo": "Presumed Innocent, temporada 2",
@@ -641,7 +789,9 @@
       "resenaFecha": "2026-12-07",
       "generos": [
         "Drama y suspenso"
-      ]
+      ],
+      "tvmaze": 60310,
+      "auto": true
     },
     {
       "titulo": "The Walking Dead: Daryl Dixon, temporada 4",
@@ -655,7 +805,39 @@
       "generos": [
         "Terror",
         "Drama y suspenso"
-      ]
+      ],
+      "tvmaze": 64501,
+      "auto": true
+    },
+    {
+      "titulo": "A Knight of the Seven Kingdoms, temporada 2",
+      "fecha": "2027-02-21",
+      "plataforma": "HBO Max",
+      "poster": "/images/proximamente-series/a-knight-of-the-seven-kingdoms-temporada-2.webp",
+      "generos": [
+        "Fantasía",
+        "Acción y aventura",
+        "Drama y suspenso"
+      ],
+      "descripcion": "Un siglo antes de Game of Thrones, siguen las aventuras de Ser Duncan el Alto y su escudero Egg.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 53063,
+      "auto": true
+    },
+    {
+      "titulo": "Ballard, temporada 2",
+      "fecha": "2027-02-24",
+      "plataforma": "Prime Video",
+      "poster": "/images/proximamente-series/ballard-temporada-2.webp",
+      "generos": [
+        "Drama y suspenso"
+      ],
+      "descripcion": "La detective Renée Ballard y su equipo de voluntarios reabren casos sin resolver en Los Ángeles.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 83270,
+      "auto": true
     },
     {
       "titulo": "Sonnental",
@@ -695,7 +877,38 @@
       "generos": [
         "Superhéroes",
         "Acción y aventura"
-      ]
+      ],
+      "tvmaze": 78642,
+      "auto": true
+    },
+    {
+      "titulo": "The Morning Show, temporada 5",
+      "fecha": "2027-03-31",
+      "plataforma": "Apple TV",
+      "poster": "/images/proximamente-series/the-morning-show-temporada-5.webp",
+      "generos": [
+        "Drama y suspenso"
+      ],
+      "descripcion": "Lo que pasa detrás de cámaras en un noticiero matutino, con Jennifer Aniston y Reese Witherspoon.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 41524,
+      "auto": true
+    },
+    {
+      "titulo": "Paradise, temporada 3",
+      "fecha": "2027-04-26",
+      "plataforma": "Hulu",
+      "poster": "/images/proximamente-series/paradise-temporada-3.webp",
+      "generos": [
+        "Drama y suspenso",
+        "Ciencia ficción"
+      ],
+      "descripcion": "El thriller de Sterling K. Brown sobre una comunidad perfecta que esconde un gran secreto.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 75030,
+      "auto": true
     },
     {
       "titulo": "Silo, temporada 4",
@@ -708,10 +921,27 @@
       "resenaFecha": "2026-12-07",
       "generos": [
         "Ciencia ficción"
-      ]
+      ],
+      "tvmaze": 38052,
+      "auto": true
     }
   ],
   "caricaturas": [
+    {
+      "titulo": "Dad's House",
+      "fecha": "2027-01-08",
+      "plataforma": "Netflix",
+      "tipo": "Serie",
+      "poster": "",
+      "generos": [
+        "Comedia"
+      ],
+      "descripcion": "Comedia animada australiana: un niño pasa los fines de semana con su papá, que lo complica todo.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 91635,
+      "auto": true
+    },
     {
       "titulo": "Your Friendly Neighborhood Spider-Man, temporada 2",
       "tipo": "Serie",
@@ -725,7 +955,9 @@
       "generos": [
         "Superhéroes",
         "Acción y aventura"
-      ]
+      ],
+      "tvmaze": 58952,
+      "auto": true
     },
     {
       "titulo": "Blue Eye Samurai, temporada 2",
@@ -740,7 +972,9 @@
       "generos": [
         "Acción y aventura",
         "Drama y suspenso"
-      ]
+      ],
+      "tvmaze": 51112,
+      "auto": true
     },
     {
       "titulo": "Kiff, temporada 3",
@@ -769,7 +1003,9 @@
       "generos": [
         "Comedia",
         "Drama y suspenso"
-      ]
+      ],
+      "tvmaze": 69327,
+      "auto": true
     },
     {
       "titulo": "Ice Age: Boiling Point",
@@ -781,11 +1017,11 @@
       "resena": "Manny, Sid, Diego, Scrat y compañía regresan en la sexta película principal de La era de hielo, diez años después de Choque de mundos. Ray Romano, John Leguizamo, Denis Leary, Simon Pegg y Queen Latifah vuelven a darle voz a sus personajes, con John C. Donkin como director.\n\nEs la primera película de la saga que no hace Blue Sky Studios, el estudio original, que cerró en 2021; la produce 20th Century Animation. El título sugiere que esta vez el peligro viene del calor y no del hielo.\n\nLa era de hielo marcó a una generación de niños y sus padres, y volver a ver a la manada junta tiene su encanto. Una buena opción para ir al cine en familia en febrero.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Comedia",
         "Acción y aventura"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Invincible, temporada 5",
@@ -800,7 +1036,9 @@
       "generos": [
         "Superhéroes",
         "Acción y aventura"
-      ]
+      ],
+      "tvmaze": 37196,
+      "auto": true
     },
     {
       "titulo": "CoComelon: The Movie",
@@ -812,10 +1050,55 @@
       "resena": "CoComelon es la serie infantil más vista de YouTube, con miles de millones de reproducciones y las canciones que cualquier papá o mamá de niños pequeños se sabe de memoria (quiera o no). Ahora llega al cine con su primera película, hecha junto a DreamWorks Animation.\n\nEstá pensada para los más pequeños de la casa, con J.J., su familia y muchas canciones, y probablemente sea la primera visita al cine de muchos niños.\n\nNo es para adultos, pero si tienes niños pequeños, ya sabes adónde vas a ir en febrero.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Musical"
-      ]
+      ],
+      "auto": true
+    },
+    {
+      "titulo": "Family Guy, temporada 25",
+      "fecha": "2027-02-21",
+      "plataforma": "FOX",
+      "tipo": "Serie",
+      "poster": "/images/proximamente-caricaturas/family-guy-temporada-25.webp",
+      "generos": [
+        "Comedia"
+      ],
+      "descripcion": "Peter Griffin y su familia llegan a su temporada 25.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 84,
+      "auto": true
+    },
+    {
+      "titulo": "Bob's Burgers, temporada 17",
+      "fecha": "2027-02-21",
+      "plataforma": "FOX",
+      "tipo": "Serie",
+      "poster": "/images/proximamente-caricaturas/bob-s-burgers-temporada-17.webp",
+      "generos": [
+        "Comedia"
+      ],
+      "descripcion": "Los Belcher siguen luchando por sacar adelante su hamburguesería.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 107,
+      "auto": true
+    },
+    {
+      "titulo": "American Dad!, temporada 22",
+      "fecha": "2027-02-21",
+      "plataforma": "FOX",
+      "tipo": "Serie",
+      "poster": "/images/proximamente-caricaturas/american-dad-temporada-22.webp",
+      "generos": [
+        "Comedia"
+      ],
+      "descripcion": "Stan Smith, agente de la CIA, sigue metiendo a su familia en líos absurdos.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 215,
+      "auto": true
     },
     {
       "titulo": "Gatto",
@@ -827,11 +1110,11 @@
       "resena": "La nueva película original de Pixar la dirige Enrico Casarosa, el mismo de Luca, y vuelve a Italia: esta vez a Venecia, donde un gato negro llamado Nero, con la voz de Mark Ruffalo, empieza a preguntarse si está viviendo la vida que quiere.\n\nPixar la describe como una comedia de gánsteres, y el elenco incluye a Laurence Fishburne, John Turturro, Isabella Rossellini, Rhys Darby y Jason Schwartzman. Lo más llamativo es su estilo: mezcla animación por computadora con un estilo 2D pintado a mano, algo que Pixar nunca ha hecho a esta escala.\n\nLuca fue una de las películas más encantadoras de Pixar, y Gatto promete la misma calidez con un toque de cine de mafia. De las animadas más interesantes del año.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Comedia",
         "Acción y aventura"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "The Mighty Nein, temporada 2",
@@ -846,7 +1129,26 @@
       "generos": [
         "Fantasía",
         "Acción y aventura"
-      ]
+      ],
+      "tvmaze": 86172,
+      "auto": true
+    },
+    {
+      "titulo": "The Legend of Vox Machina, temporada 5",
+      "fecha": "2027-04-14",
+      "plataforma": "Prime Video",
+      "tipo": "Serie",
+      "poster": "/images/proximamente-caricaturas/the-legend-of-vox-machina-temporada-5.webp",
+      "generos": [
+        "Fantasía",
+        "Acción y aventura",
+        "Comedia"
+      ],
+      "descripcion": "Vuelven los mercenarios más desastrosos de Exandria, del grupo de Critical Role.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 44885,
+      "auto": true
     },
     {
       "titulo": "Not Alone",
@@ -858,12 +1160,12 @@
       "resena": "Una comedia romántica animada de ciencia ficción, un género poco común en la animación de cine. Por ahora se conocen pocos detalles de la trama, lo que suele indicar que el estudio prepara una campaña con sorpresas.\n\nLlega en abril, una buena ventana para una película animada fuera de las fechas de las grandes franquicias. Actualizaremos esta reseña cuando se publique el primer tráiler.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Romance",
         "Comedia",
         "Ciencia ficción"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Motel Transylvania",
@@ -878,7 +1180,9 @@
       "generos": [
         "Comedia",
         "Fantasía"
-      ]
+      ],
+      "tvmaze": 77635,
+      "auto": true
     },
     {
       "titulo": "Avatar: Seven Havens, temporada 2",
@@ -893,7 +1197,9 @@
       "generos": [
         "Fantasía",
         "Acción y aventura"
-      ]
+      ],
+      "tvmaze": 83073,
+      "auto": true
     },
     {
       "titulo": "Bad Fairies",
@@ -905,11 +1211,11 @@
       "resena": "Un musical animado de comedia y fantasía ambientado en el Londres actual, sobre una pandilla de hadas que rompe todas y cada una de las reglas del almanaque. Lo hace Locksmith Animation, el estudio de That Christmas, con Warner Bros.\n\nLo dirige Megan Nicole Dong y las canciones son de Toby Marlow y Lucy Moss, los creadores de Six, el musical sobre las esposas de Enrique VIII que fue un éxito en Broadway y el West End. El elenco de voces es enorme: Cynthia Erivo (Wicked), Ncuti Gatwa (Doctor Who), Jonathan Groff, Catherine Tate y Kylie Minogue.\n\nCon ese equipo musical y esas voces, promete ser una de las animadas más divertidas y con mejor música del año.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Musical",
         "Fantasía"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Spider-Man: Beyond the Spider-Verse",
@@ -921,11 +1227,11 @@
       "resena": "El cierre de la trilogía del Spider-Verse, una de las sagas animadas más importantes de la historia. Across the Spider-Verse (2023) terminó con Miles Morales atrapado en el universo equivocado, frente a una versión de sí mismo convertida en villano, y con Gwen armando un equipo para rescatarlo.\n\nShameik Moore vuelve como Miles, con Hailee Steinfeld como Gwen, Oscar Isaac como Miguel O'Hara, Jake Johnson como Peter B. Parker y Daniel Kaluuya como Spider-Punk. El guion es de Phil Lord, Christopher Miller y David Callaham, y la dirigen Bob Persichetti y Justin K. Thompson.\n\nLas dos primeras cambiaron para siempre lo que la animación puede hacer, con estilos visuales distintos para cada universo. Es, sin duda, la película animada más esperada del año.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Superhéroes",
         "Acción y aventura"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "Shrek 5",
@@ -937,11 +1243,11 @@
       "resena": "El ogro más famoso del cine vuelve diecisiete años después de Shrek para siempre. Mike Myers, Eddie Murphy y Cameron Diaz regresan como Shrek, Burro y Fiona, y se suma Zendaya como Felicia, la hija de Shrek, ya adolescente. La dirigen Walt Dohrn y Conrad Vernon para DreamWorks Animation.\n\nShrek y Shrek 2 son dos de las películas animadas más queridas y citadas de todos los tiempos, con un humor que funcionaba igual para niños y para adultos. Ver a Shrek lidiando con una hija adolescente es una premisa perfecta para esa misma mezcla.\n\nPara toda una generación, ver a Shrek y a Burro juntos otra vez en el cine es un evento.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true,
       "generos": [
         "Comedia",
         "Fantasía"
-      ]
+      ],
+      "auto": true
     },
     {
       "titulo": "The Bluey Movie",

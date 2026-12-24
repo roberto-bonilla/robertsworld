@@ -623,6 +623,7 @@ collections:
               - { label: No actualizar la reseña sola, name: fija, widget: boolean, required: false, default: false, hint: "Márcalo si escribiste la reseña a mano y no quieres que se refresque automáticamente." }
               - { label: Reseña actualizada el, name: resenaFecha, widget: hidden, required: false }
               - { label: Origen de la reseña, name: resenaOrigen, widget: hidden, required: false }
+              - { label: Serie en TVmaze, name: tvmaze, widget: hidden, required: false }
               - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false, hint: "Opcional. Un enlace a tu nota (/posts/...) o al tráiler en YouTube." }
           - label: Series de televisión
             name: series
@@ -641,6 +642,7 @@ collections:
               - { label: No actualizar la reseña sola, name: fija, widget: boolean, required: false, default: false, hint: "Márcalo si escribiste la reseña a mano y no quieres que se refresque automáticamente." }
               - { label: Reseña actualizada el, name: resenaFecha, widget: hidden, required: false }
               - { label: Origen de la reseña, name: resenaOrigen, widget: hidden, required: false }
+              - { label: Serie en TVmaze, name: tvmaze, widget: hidden, required: false }
               - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false, hint: "Opcional. Un enlace a tu nota (/posts/...) o al tráiler en YouTube." }
           - label: Caricaturas (animación que no es anime)
             name: caricaturas
@@ -661,6 +663,7 @@ collections:
               - { label: No actualizar la reseña sola, name: fija, widget: boolean, required: false, default: false, hint: "Márcalo si escribiste la reseña a mano y no quieres que se refresque automáticamente." }
               - { label: Reseña actualizada el, name: resenaFecha, widget: hidden, required: false }
               - { label: Origen de la reseña, name: resenaOrigen, widget: hidden, required: false }
+              - { label: Serie en TVmaze, name: tvmaze, widget: hidden, required: false }
               - { label: Enlace (nota o tráiler), name: enlace, widget: string, required: false }
               - { label: Agregada automáticamente, name: auto, widget: boolean, required: false, default: false, hint: "Lo marca el sitio en las películas que agrega solo. Déjalo como está." }
   - name: juegos

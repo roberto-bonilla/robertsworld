@@ -1,4 +1,5 @@
-// Actualiza «Lo que viene»: los animes más esperados de la próxima temporada, según AniList.
+// Actualiza «Lo que viene»: los animes más esperados que faltan por estrenarse, según AniList:
+// primero lo que queda de la temporada en curso y luego la siguiente (así enero no se borra el 1 de enero).
 // Uso: node scripts/temporada.mjs [cantidad]   (por defecto 24)
 // Se ejecuta solo cada 4 horas con GitHub Actions (.github/workflows/temporada.yml).
 // Las reseñas en español están en content/resenas-anime.json (por número de AniList) y no las toca este script.
@@ -13,19 +14,30 @@ const NOMBRES = { WINTER: "Invierno", SPRING: "Primavera", SUMMER: "Verano", FAL
 const now = new Date();
 const cur = Math.floor(now.getMonth() / 3); // 0 = invierno (ene–mar)
 const nextIdx = (cur + 1) % 4;
-const season = SEASONS[nextIdx];
-const year = now.getFullYear() + (nextIdx === 0 ? 1 : 0);
+const siguiente = SEASONS[nextIdx];
+const yearSig = now.getFullYear() + (nextIdx === 0 ? 1 : 0);
 
-const query = `{Page(perPage:${N + 8}){media(season:${season},seasonYear:${year},type:ANIME,isAdult:false,sort:POPULARITY_DESC,format_in:[TV,ONA,MOVIE]){
+const consulta = (season, year) => `{Page(perPage:${N + 8}){media(season:${season},seasonYear:${year},type:ANIME,isAdult:false,sort:POPULARITY_DESC,format_in:[TV,ONA,MOVIE]){
   id title{romaji english} format startDate{year month day} studios(isMain:true){nodes{name}} genres
   relations{edges{relationType}} coverImage{extraLarge} trailer{id site} siteUrl
   source episodes tags{name rank isMediaSpoiler} staff(perPage:12,sort:RELEVANCE){edges{role node{name{full}}}}}}}`;
-const res = await fetch("https://graphql.anilist.co", {
-  method: "POST",
-  headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 RobertsWorld" },
-  body: JSON.stringify({ query }),
-});
-const list = (await res.json()).data.Page.media.filter((m) => m.coverImage?.extraLarge).slice(0, N);
+async function pedir(season, year) {
+  const res = await fetch("https://graphql.anilist.co", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 RobertsWorld" },
+    body: JSON.stringify({ query: consulta(season, year) }),
+  });
+  return (await res.json()).data.Page.media.filter((m) => m.coverImage?.extraLarge);
+}
+const hoyN = Number(now.toISOString().slice(0, 10).replace(/-/g, ""));
+const falta = (m) => { const d = m.startDate; return !!(d?.year && d.month && d.day) && d.year * 10000 + d.month * 100 + d.day >= hoyN; };
+const enCurso = (await pedir(SEASONS[cur], now.getFullYear())).filter(falta);
+const proxima = (await pedir(siguiente, yearSig)).filter((m) => !m.startDate?.day || falta(m));
+const vistos = new Set();
+const list = [...enCurso, ...proxima].filter((m) => !vistos.has(m.id) && vistos.add(m.id)).slice(0, N);
+// El título usa la temporada que tenga más estrenos en la lista
+const mandaCurso = Math.min(enCurso.length, N) > N / 2;
+const season = mandaCurso ? SEASONS[cur] : siguiente, year = mandaCurso ? now.getFullYear() : yearSig;
 if (list.length < 4) { console.error("AniList devolvió muy pocos títulos; no cambio nada."); process.exit(1); }
 
 const dir = "content/images/temporada";
