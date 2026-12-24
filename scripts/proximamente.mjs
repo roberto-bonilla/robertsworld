@@ -90,6 +90,11 @@ async function categorias(pages) {
 // Título casi igual: uno empieza con las palabras completas del otro («Crawl 2» no es «Crawlers»)
 const parecido = (a, b) => { const x = norm(a) + " ", y = norm(b) + " "; return x.startsWith(y) || y.startsWith(x); };
 
+// Géneros para los filtros de la página, según las categorías de Wikipedia (se pueden corregir en el panel)
+const GENEROS = [["Terror", /horror|slasher|monster movies|zombie|vampire|werewol/i], ["Superhéroes", /superhero/i], ["Ciencia ficción", /science fiction|space adventure|cyberpunk|dystopian|alien invasion|kaiju/i],
+  ["Fantasía", /fantasy|supernatural|fairies|dragons/i], ["Acción y aventura", /action|adventure/i], ["Comedia", /comedy/i], ["Romance", /romance|romantic/i], ["Musical", /musical/i], ["Drama y suspenso", /drama films|thriller|mystery/i]];
+const generosDe = (k) => GENEROS.filter(([, re]) => re.test(String(k || "").replace(/science fiction action/gi, "science fiction | action"))).map(([g]) => g).slice(0, 3);
+
 // 3) Póster oficial (IMDb) — se guarda en 460×690
 // qids: tipos de IMDb aceptados (películas por defecto; para series: tvSeries / tvMiniSeries).
 // Para series no se exige el año, porque una temporada nueva conserva el año de la serie original.
@@ -172,7 +177,7 @@ for (const c of geek) {
     poster: prev?.poster && fs.existsSync("content" + prev.poster) ? prev.poster : await poster(c.titulo, Number(c.fecha.slice(0, 4)), file),
     descripcion: prev?.descripcion ?? await descripcion(c.page),
     ...(prev?.resena ? { resena: prev.resena, resenaFecha: prev.resenaFecha, resenaOrigen: prev.resenaOrigen, fija: prev.fija } : { resena: await descripcion(c.page, 5), resenaOrigen: "wikipedia" }),
-    enlace: prev?.enlace || "", auto: true,
+    enlace: prev?.enlace || "", generos: prev?.generos?.length ? prev.generos : generosDe(cats[c.page]), auto: true,
   };
   auto.push(item);
   console.log("✔", c.fecha, c.titulo, item.poster ? "" : "(sin póster)");
@@ -212,7 +217,7 @@ for (const c of animadas) {
     poster: prev?.poster && fs.existsSync("content" + prev.poster) ? prev.poster : await poster(c.titulo, Number(c.fecha.slice(0, 4)), `${DIR_C}/${slug(c.titulo)}.webp`),
     descripcion: prev?.descripcion ?? await descripcion(c.page),
     ...(prev?.resena ? { resena: prev.resena, resenaFecha: prev.resenaFecha, resenaOrigen: prev.resenaOrigen, fija: prev.fija } : { resena: await descripcion(c.page, 5), resenaOrigen: "wikipedia" }),
-    enlace: prev?.enlace || "", auto: true,
+    enlace: prev?.enlace || "", generos: prev?.generos?.length ? prev.generos : generosDe(cats[c.page]), auto: true,
   });
   console.log("✔ caricatura", c.fecha, c.titulo);
   await sleep(300);

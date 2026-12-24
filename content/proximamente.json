@@ -10,7 +10,12 @@
       "descripcion": "La tercera aventura moderna dentro del videojuego más peligroso del mundo.",
       "enlace": "",
       "resena": "La tercera aventura moderna de Jumanji (y la quinta película de la franquicia) retoma la historia justo donde terminó The Next Level: un técnico que llega a reparar un calentador activa la consola y todo lo que había dentro del juego se escapa al mundo real, con los avatares deambulando en modo demo.\n\nVuelve el elenco completo: Dwayne Johnson, Jack Black, Kevin Hart y Karen Gillan como los avatares, junto a los jóvenes de las primeras películas, Danny DeVito, Awkwafina y Nick Jonas. Jake Kasdan repite como director y la presentan como el cierre de la saga.\n\nLa fórmula de Jumanji es sencilla y funciona: actores que se notan felices haciendo el ridículo, especialmente Jack Black interpretando a una adolescente dentro del cuerpo de un explorador. Llega el 25 de diciembre, perfecta para ir en familia después de Navidad.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Acción y aventura",
+        "Comedia",
+        "Fantasía"
+      ]
     },
     {
       "titulo": "Werwulf",
@@ -20,7 +25,10 @@
       "descripcion": "El hombre lobo medieval de Robert Eggers, el director de Nosferatu. En Costa Rica se estrena el 7 de enero.",
       "enlace": "/posts/werwulf-robert-eggers/",
       "resena": "Inglaterra, alrededor del año 1300. Un campesino maldito se convierte en bestia con la luna llena, mientras su esposa reza para protegerlo de su propio mal. Aaron Taylor-Johnson es el protagonista, junto a Lily-Rose Depp y Willem Dafoe.\n\nLa dirige Robert Eggers (La bruja, El faro, Nosferatu), que la escribió con Sjón. Está hablada en inglés medieval, se filmó en película de 35 mm y deja de lado las mordidas y las balas de plata para volver al folclor antiguo.\n\nLa crítica la describe como lo más oscuro que ha hecho Eggers y está dividida, aunque casi todos elogian a Taylor-Johnson. Es muy fuerte: tiene gore, agresión sexual y desnudos, así que no es para ir con niños. En Estados Unidos se estrena el 25 de diciembre y en Costa Rica el 7 de enero de 2027.",
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "Children of Blood and Bone",
@@ -31,7 +39,11 @@
       "resena": "La novela de Tomi Adeyemi fue un fenómeno juvenil en 2018 y por fin llega al cine. En el reino de Orïsha, inspirado en la mitología de África occidental, la magia fue arrancada de raíz y los maji, las personas que podían usarla, fueron perseguidos. Zélie, una joven con el don dormido, emprende un viaje para devolver la magia antes de que la corona la borre para siempre.\n\nLa dirige Gina Prince-Bythewood, que demostró en The Woman King que sabe filmar batallas épicas, y la propia Adeyemi coescribió el guion. El elenco es enorme: Thuso Mbedu como Zélie, Amandla Stenberg, Damson Idris, Viola Davis, Idris Elba, Cynthia Erivo, Chiwetel Ejiofor, Lashana Lynch y Regina King.\n\nEs fantasía épica con un mundo que el cine casi nunca ha mostrado, y apunta a iniciar una saga. Si te gustan las historias de elegidos, rebeliones y magia con reglas propias, tiene todo para ser la sorpresa de enero.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Fantasía",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "River",
@@ -42,7 +54,10 @@
       "resena": "Tres hermanos distanciados se reúnen para esparcir las cenizas de su padre en un río remoto. El bote se avería y quedan varados, a merced de un asesino sin rostro.\n\nEs la primera película de Joshua Giuliano como director, con Jane Levy, Jessica Rothe y Max Mattern. Jason Blum es productor ejecutivo y se estrenó en el Festival de Toronto. Un slasher de los de toda la vida, pero sin tierra firme donde esconderse.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "Imposters",
@@ -53,7 +68,11 @@
       "resena": "El bebé de Marie y Paul desaparece, y ella encuentra una forma de traerlo de vuelta. El problema empieza después: Paul está cada vez más convencido de que el niño que regresó a casa no es su hijo.\n\nCon esa idea, tan simple como inquietante, debuta como director Caleb Phillips, que también escribió el guion. La protagonizan Jessica Rothe, a quien muchos recordarán por Feliz día de tu muerte, Charlie Barnett y Yul Vazquez. Mezcla ciencia ficción y terror, y se presentó en el festival SXSW en marzo de 2026.\n\nEs una producción pequeña, de 103 minutos, de esas que dependen más de la duda que de los efectos. Si te gustan las historias donde no sabes a quién creerle, vale la pena tenerla en el radar.",
       "resenaFecha": "2026-12-09",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Ciencia ficción",
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Imaginal Disk",
@@ -64,7 +83,11 @@
       "resena": "No es una película de estreno en cines, sino una rareza para coleccionistas: Imaginal Disk es la versión en película del álbum del mismo nombre del dúo Magdalena Bay, uno de los discos de pop más celebrados de 2024. Mica Tenenbaum y Matthew Lewin la protagonizan, la editaron y pusieron la música.\n\nDirigida por Amanda Kramer, es un musical de ciencia ficción romántica y experimental, más cercano a un largo videoclip de culto que a una película convencional. Se estrenó en el Festival de Tribeca en junio de 2026 y sale en DVD el 27 de enero.\n\nPara fans del grupo es imprescindible; para el resto, es una curiosidad visual de colores saturados y estética retrofuturista que vale la pena descubrir si te gusta la música electrónica y el cine raro.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Ciencia ficción",
+        "Musical"
+      ]
     },
     {
       "titulo": "Slayground",
@@ -75,7 +98,11 @@
       "resena": "Es Halloween y alguien está matando a los empleados de una atracción de terror. Uno de los actores que asustan al público, que además sufre amnesia, intenta descubrir quién está detrás.\n\nLa escribe y dirige Jeremy Saulnier para A24, con Cory Michael Smith, Chase Sui Wonders, Sophie Wilde, Imogen Poots y Matty Matheson. Más que terror puro, es un thriller de acción con ambiente de feria embrujada.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Visitation",
@@ -86,7 +113,10 @@
       "resena": "Con su mamá enferma, una adolescente es enviada a vivir a un convento de monjas. Y en una película de terror, eso nunca sale bien.\n\nOlivia Cooke, de La casa del dragón, es la hermana Bernadette, junto a Isla Johnston, Alfie Allen y Stephen Rea. Dirige Nicolas Pesce.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "Remain",
@@ -97,7 +127,11 @@
       "resena": "La mezcla más rara del año: M. Night Shyamalan, el de El sexto sentido, y Nicholas Sparks, el de Diario de una pasión, crearon juntos esta historia. Sparks la contó en una novela y Shyamalan en esta película.\n\nJake Gyllenhaal y Phoebe Dynevor protagonizan este romance con suspenso sobrenatural. Se mostró por sorpresa en el festival Beyond Fest, en septiembre de 2026.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Romance",
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Wishful Thinking",
@@ -108,7 +142,12 @@
       "resena": "Una comedia romántica con un toque de fantasía que llega con buena fama: ganó el Premio del Jurado a Mejor Película de Ficción en el festival South by Southwest de 2026. Es el debut como director de Graham Parkes, que también escribió el guion.\n\nLa protagonizan Maya Hawke (Robin en Stranger Things) y Lewis Pullman (Bob en Thunderbolts), acompañados por Randall Park. La distribuye Sony Pictures Classics, el sello de Sony para cine independiente de calidad.\n\nNo es una superproducción, pero el premio en SXSW suele ser una buena señal: es el tipo de película pequeña, ingeniosa y con corazón que se vuelve favorita de culto. Buena opción para una cita en febrero, justo antes de San Valentín.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Romance",
+        "Comedia",
+        "Fantasía"
+      ]
     },
     {
       "titulo": "Narnia: The Magician's Nephew",
@@ -118,7 +157,11 @@
       "descripcion": "Greta Gerwig cuenta el origen de Narnia, con Meryl Streep como la voz de Aslan. Llega a Netflix el 2 de abril.",
       "enlace": "",
       "resena": "Antes del ropero y de los hermanos Pevensie hubo otra historia: la de cómo nació Narnia. Greta Gerwig, la directora de Barbie, adapta El sobrino del mago, el sexto libro que publicó C. S. Lewis, aunque es el primero en el orden de la historia.\n\nDigory y Polly, dos niños interpretados por David McKenna y Beatrice Campbell, terminan viajando entre mundos por culpa del tío Andrew (Daniel Craig). En el camino se cruzan con Jadis, la futura Bruja Blanca, a quien da vida Emma Mackey. Carey Mulligan es la madre de Digory y Meryl Streep interpreta a Aslan.\n\nTambién es una apuesta especial para Netflix: será su primer estreno amplio en cines de todo el mundo, y pasará por la gran pantalla antes de llegar a la plataforma el 2 de abril. Si creciste con estos libros, es una de las citas del año.",
-      "resenaFecha": "2026-12-09"
+      "resenaFecha": "2026-12-09",
+      "generos": [
+        "Fantasía",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "The Exorcist: Martyrs",
@@ -129,7 +172,10 @@
       "resena": "Hace trece años, la detective Julie Miller acabó con el reinado de un asesino en serie satánico. Ahora un nuevo criminal escribe el nombre de ella con sangre en la cripta de una iglesia y la obliga a volver a la oscuridad que creía enterrada.\n\nEs la séptima película de la franquicia. La escribe y dirige Mike Flanagan, el de La maldición de Hill House, con Scarlett Johansson, Chiwetel Ejiofor, Diane Lane, Laurence Fishburne y John Leguizamo. Con ese equipo, es de los estrenos de terror más fuertes del año.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "Sonic the Hedgehog 4",
@@ -139,7 +185,11 @@
       "descripcion": "El erizo azul de SEGA vuelve a la pantalla grande en su cuarta película.",
       "enlace": "",
       "resena": "La saga de Sonic se convirtió en la franquicia de videojuegos más exitosa del cine y llega a su cuarta entrega. Jeff Fowler repite como director y Ben Schwartz vuelve a darle voz al erizo azul, con Tails y Knuckles a su lado.\n\nLa tercera película, que trajo a Shadow con la voz de Keanu Reeves y le dio a Jim Carrey un doble papel como los dos Robotnik, fue la mejor de la serie. Sus escenas poscréditos confirmaron la llegada de Amy Rose, uno de los personajes que los fans llevan años pidiendo, y dejaron la puerta abierta a más sorpresas de los juegos.\n\nSi mantiene el nivel de la tercera, con buen humor, acción ágil y mucho respeto por los juegos de SEGA, es una apuesta segura para ir con los chicos (y para los adultos que crecieron con la Genesis).",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Acción y aventura",
+        "Comedia"
+      ]
     },
     {
       "titulo": "Godzilla x Kong: Supernova",
@@ -149,7 +199,11 @@
       "descripcion": "Nuevo capítulo del MonsterVerse con los dos titanes más famosos del cine.",
       "enlace": "",
       "resena": "El MonsterVerse de Legendary llega a su sexta película con los dos titanes otra vez juntos. Hay cambio de director: Adam Wingard deja la saga y entra Grant Sputore, y el elenco se renueva con Kaitlyn Dever, Jack O'Connell, Delroy Lindo, Alycia Debnam-Carey y Sam Neill, además de Dan Stevens, que regresa como el veterinario de titanes de The New Empire.\n\nEl título, Supernova, sugiere una amenaza que viene de muy lejos, quizá del espacio, y eso abre la puerta a monstruos clásicos de Toho que todavía no han aparecido en esta saga.\n\nNadie va a una película de Godzilla y Kong por los diálogos: va por las peleas gigantes, y en eso el MonsterVerse cumple siempre. Si te gustó el tono divertido y sin complejos de las dos anteriores, esta es para verla en la pantalla más grande que encuentres.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Ciencia ficción",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Day Drinker",
@@ -160,7 +214,11 @@
       "resena": "La bartender de un yate privado conoce a un misterioso bebedor, y los dos terminan enredados en un mundo criminal con un giro que, según la sinopsis, tiene colmillos.\n\nJohnny Depp, Madelyn Cline y Penélope Cruz encabezan el elenco. Dirige Marc Webb, el de The Amazing Spider-Man.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror",
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Play House",
@@ -171,7 +229,10 @@
       "resena": "Todo empieza con la remodelación de una casa en ruinas, que en el cine de terror es casi firmar una sentencia.\n\nEs la primera película de Nicolas Curcio, con Will Harrison, Jessica Sula, Jordan Gonzalez y James Urbaniak. Jason Blum es productor ejecutivo y tuvo su estreno mundial en el Fantastic Fest de 2026.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "Monitor",
@@ -182,7 +243,10 @@
       "resena": "Un grupo de moderadores de redes sociales, de esos que revisan lo peor de internet para que otros no lo vean, se topa con un video perturbador. Desde ese momento, una entidad diabólica empieza a cazarlos uno por uno.\n\nLa escriben y dirigen Matt Black y Ryan Polly, con Brittany O'Grady y Taz Skylar, el Sanji de One Piece. Se estrenó en el festival South by Southwest de 2026.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "They Know",
@@ -193,7 +257,11 @@
       "resena": "Un papá divorciado empieza a obsesionarse con la idea de que el novio de su exesposa está influyendo en sus hijas. ¿Tiene razón o está perdiendo la cabeza?\n\nLa escribe, dirige y protagoniza Bill Hader, en su primera película como director. Si viste Barry, ya sabes lo bien que se le da pasar de la risa a la incomodidad.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror",
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Spaceballs: The New One",
@@ -203,7 +271,11 @@
       "descripcion": "La secuela de la legendaria parodia de Star Wars de Mel Brooks, casi 40 años después.",
       "enlace": "",
       "resena": "Casi cuarenta años después, la parodia más querida de Star Wars tiene secuela. Mel Brooks, con cien años cumplidos, vuelve como Yogurt, y regresan Rick Moranis como Dark Helmet, Bill Pullman como Lone Starr y Daphne Zuniga como la princesa Vespa. Josh Gad la produce y actúa, y la dirige Josh Greenbaum.\n\nEl regreso de Rick Moranis ya es noticia por sí solo: se había retirado de la actuación hace décadas y casi nunca acepta volver. Que lo haga para ponerse otra vez el casco gigante de Dark Helmet dice mucho del cariño que le tienen a esta película.\n\nLa pregunta es si el humor de Brooks funciona en la era de las franquicias infinitas, y la respuesta podría ser que nunca fue tan necesario: hay mucho de qué burlarse en el cine de hoy. Para los fans de la original, es una cita obligada.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Ciencia ficción",
+        "Comedia"
+      ]
     },
     {
       "titulo": "The Legend of Zelda",
@@ -213,7 +285,11 @@
       "descripcion": "La primera película en imagen real de Zelda, coproducida por Nintendo y Sony Pictures.",
       "enlace": "",
       "resena": "Después de casi cuarenta años de videojuegos, Link y Zelda llegan al cine en imagen real. Nintendo la produce junto a Sony Pictures, con Shigeru Miyamoto (el creador de la saga) y Avi Arad como productores, y la dirige Wes Ball, que demostró con Kingdom of the Planet of the Apes que sabe crear mundos enormes.\n\nBenjamin Evan Ainsworth es Link y Bo Bragason es Zelda, con Dichen Lachman, Yvonne Strahovski y Sam Neill en el elenco. El rodaje terminó en abril de 2026 en Nueva Zelanda, el mismo país donde se filmó El Señor de los Anillos, y eso ya da una idea del tipo de paisajes que podemos esperar.\n\nEl éxito gigante de la película de Super Mario Bros. dejó claro que Nintendo cuida sus personajes como nadie. El reto de Zelda es más difícil: un protagonista que casi no habla y una mitología llena de detalles que los fans conocen de memoria. Es, junto a Avengers, la película más esperada por la comunidad gamer.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Fantasía",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "One Second After",
@@ -224,7 +300,11 @@
       "resena": "Basada en la novela de William R. Forstchen de 2009, un clásico de la ficción postapocalíptica en Estados Unidos: un pulso electromagnético apaga en un instante toda la electricidad del país. No hay autos, ni teléfonos, ni hospitales funcionando, y un pequeño pueblo de Carolina del Norte tiene que sobrevivir con lo que tiene.\n\nLa dirige Scott Rogers y el guion lo adaptan J. Michael Straczynski (el creador de Babylon 5 y Sense8) y Nicole Roewe. La protagonizan Josh Holloway, el Sawyer de Lost, con Famke Janssen, Hannah John-Kamen y Mary McDonnell.\n\nEs un thriller de supervivencia más realista que espectacular: su miedo viene de lo posible que parece. Si te gustaron The Last of Us, Leave the World Behind o la serie Jericho, apúntala.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Ciencia ficción",
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Voltron",
@@ -234,7 +314,11 @@
       "descripcion": "El defensor del universo en imagen real, con Henry Cavill. Directo a streaming, sin pasar por cines.",
       "enlace": "/posts/voltron-trailer-1/",
       "resena": "El defensor del universo regresa en imagen real, con Henry Cavill en el elenco. La dirige Rawson Marshall Thurber (Rascacielos, Alerta roja) para Amazon, y se estrena directo en Prime Video en todo el mundo, sin pasar por los cines.\n\nDaniel Quinn-Toye debuta como protagonista y lo acompañan Sterling K. Brown, Rita Ora y Alba Baptista. La gran pregunta es cómo se verán los cinco leones robóticos y la formación de Voltron con efectos modernos, algo que los fans de la caricatura de los ochenta llevan esperando toda la vida.\n\nYa publicamos el primer tráiler en el sitio; si creciste formando a Voltron con tus juguetes, este estreno es para ti.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Ciencia ficción",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Anything but Ghosts",
@@ -245,7 +329,11 @@
       "resena": "Dos investigadores paranormales que en realidad son un fraude se encuentran, por primera vez, con fantasmas de verdad.\n\nCurry Barker, el director de Obsession, la dirige y la protagoniza junto a Cooper Tomlinson. También están David Harbour, Matthew Lillard, Bryce Dallas Howard y Aaron Paul. Una comedia de terror para reírse entre susto y susto.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror",
+        "Comedia"
+      ]
     },
     {
       "titulo": "The Revenge of La Llorona",
@@ -256,7 +344,10 @@
       "resena": "Secuela de La maldición de La Llorona (2019), sobre la leyenda que a todos nos contaron de niños. Raymond Cruz regresa, ahora junto a Jay Hernandez, Monica Raymund y Edy Ganem.\n\nDirige Santiago Menghini. La historia ocurre en el mismo universo de El conjuro, aunque no se considera parte oficial de la saga.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "Star Wars: Starfighter",
@@ -266,7 +357,11 @@
       "descripcion": "Una nueva historia de Star Wars dirigida por Shawn Levy y protagonizada por Ryan Gosling.",
       "enlace": "",
       "resena": "Una historia nueva y completamente independiente de Star Wars, ambientada unos años después de El ascenso de Skywalker, sin depender de personajes que ya conocemos. La dirige Shawn Levy (Deadpool & Wolverine, Free Guy, varios capítulos de Stranger Things) y la protagoniza Ryan Gosling.\n\nEn el elenco están también Matt Smith (House of the Dragon) y Mia Goth. Es la primera película de Star Wars en cines desde 2019, y Lucasfilm la plantea como una aventura más ligera y emocionante, centrada en un piloto y un joven al que debe proteger.\n\nGosling viene de ganarse al público con Barbie y The Fall Guy, y Levy sabe hacer cine de entretenimiento puro. Si la saga necesitaba aire fresco, este puede ser el camino.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Ciencia ficción",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Skeletons",
@@ -277,7 +372,10 @@
       "resena": "Película de monstruos basada en Fail-Safe, un cuento de Philip Fracassi. La dirige JT Mollner, el de Strange Darling, que la escribió con Brian Duffield.\n\nEl elenco tiene a Brie Larson, Kyle Gallner, Willa Fitzgerald, John Goodman y Keith Carradine. De la trama se sabe poco todavía.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "Cómo entrenar a tu dragón 2",
@@ -288,7 +386,11 @@
       "enlace": "",
       "original": "How to Train Your Dragon 2",
       "resena": "Después del éxito de la versión en imagen real de 2025, Dean DeBlois (el mismo director de las animadas) adapta la segunda película, que muchos consideran la mejor de la trilogía. Mason Thames y Nico Parker vuelven como Hipo y Astrid, y Gerard Butler otra vez como Estoico.\n\nLa gran noticia es Cate Blanchett, que regresa como Valka, la madre de Hipo, el mismo papel al que le dio voz en la película animada de 2014. Es una historia más madura: Hipo descubre un santuario de dragones, se reencuentra con su pasado y enfrenta a Drago Manodura, un villano que controla a los dragones por la fuerza.\n\nLa primera versión en imagen real fue casi una copia exacta de la animada, y funcionó. Si repiten la fórmula con esta historia, prepárate para llorar en el cine otra vez.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Fantasía",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Possession",
@@ -299,7 +401,10 @@
       "resena": "Nueva versión de Possession, la película de culto que Andrzej Żuławski hizo en 1981 y que todavía hoy incomoda a cualquiera.\n\nLa escribe y dirige Parker Finn, el de Smile, con Margaret Qualley, Callum Turner, Diego Calva y Paul Dano. Es terror psicológico, y tiene la vara altísima.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "Man of Tomorrow",
@@ -309,7 +414,11 @@
       "descripcion": "La continuación del Superman de James Gunn, dentro del nuevo universo de DC.",
       "enlace": "",
       "resena": "La continuación del Superman de James Gunn, que volvió a escribir y dirigir. David Corenswet regresa como el Hombre de Acero y Nicholas Hoult como Lex Luthor, en una historia en la que, según se anunció, los dos enemigos tendrán que unir fuerzas contra una amenaza mayor: Brainiac.\n\nEs la pieza clave del nuevo universo de DC que Gunn construye junto a Peter Safran. Superman (2025) recuperó el tono optimista y colorido del personaje, y esta secuela tiene que demostrar que ese universo puede crecer.\n\nSuperman y Lex Luthor obligados a trabajar juntos es una de las ideas más interesantes de los cómics, y Hoult fue de lo mejor de la primera película. Hay buenas razones para tenerle fe.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Superhéroes",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Crawl 2",
@@ -320,7 +429,10 @@
       "resena": "Secuela de Crawl (2019), la de los caimanes hambrientos en plena inundación. Alexandre Aja repite como director.\n\nEsta vez el elenco es nuevo, con Mason Gooding, Emily Rudd (la Nami de One Piece), Sarah Niles y Richard Brake.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "A Minecraft Movie Squared",
@@ -331,7 +443,12 @@
       "resena": "La secuela de una de las sorpresas más grandes de 2025: A Minecraft Movie arrasó en taquilla y convirtió frases como «Chicken jockey!» en un fenómeno en los cines. Jared Hess regresa como director de esta segunda aventura dentro del mundo de bloques del videojuego de Mojang.\n\nLa primera película se ganó a los jugadores con un humor absurdo y caótico y con un Jack Black desatado como Steve, y Warner no tardó en confirmar la secuela. El título ya deja claro que no se toma en serio a sí misma, y eso es buena noticia.\n\nNo esperes una obra maestra: espera una función ruidosa, divertida y llena de guiños para quien haya pasado horas construyendo, minando y huyendo de creepers. Ideal para llevar a los chicos en vacaciones.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Fantasía",
+        "Acción y aventura",
+        "Comedia"
+      ]
     },
     {
       "titulo": "A Quiet Place Part III",
@@ -342,7 +459,11 @@
       "resena": "John Krasinski vuelve a escribir y dirigir la saga de terror en la que hacer ruido significa morir. Las dos primeras películas, de 2018 y 2021, convirtieron el silencio en la mejor herramienta de suspenso del cine reciente, y la precuela Día uno (2024) amplió ese mundo.\n\nEsta tercera parte regresa al mundo dominado por las criaturas que cazan por el sonido. Los detalles de la trama se mantienen en secreto, como suele hacer Krasinski.\n\nEs una de las pocas sagas de terror que ha mantenido su calidad, y verla en un cine en completo silencio es una experiencia en sí misma. Apúntala para el verano.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Terror",
+        "Ciencia ficción"
+      ]
     },
     {
       "titulo": "Shiver",
@@ -353,7 +474,10 @@
       "resena": "Shiver es una próxima película de ciencia ficción y supervivencia de 2027 dirigida por Tim Miller y escrita por Ian Shorr. Está protagonizada por Keanu Reeves, Callie Cooke, Steven Waddington, Stefan Kapičić y Abraham Popoola.",
       "resenaOrigen": "wikipedia",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Ciencia ficción"
+      ]
     },
     {
       "titulo": "Jason",
@@ -364,7 +488,10 @@
       "resena": "Un grupo de artistas jóvenes que viven juntos en una colonia se convierte en el blanco de un asesino enmascarado. Ya sabes cuál.\n\nEs la película número 13 de Viernes 13 y la primera desde 2009. La dirige Steve Miner, que ya estuvo a cargo de la segunda y la tercera. En el elenco están Natalie Alyn Lind y Matt Cornett.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     },
     {
       "titulo": "The Young People",
@@ -375,7 +502,10 @@
       "resena": "Osgood Perkins, el de Longlegs y The Monkey, vuelve al terror con una historia de la que todavía se sabe muy poco.\n\nLo que sí se conoce es el elenco: Lola Tung, Nico Parker, Tatiana Maslany, Heather Graham, Johnny Knoxville y Nicole Kidman.",
       "enlace": "",
       "auto": true,
-      "resenaFecha": "2026-12-24"
+      "resenaFecha": "2026-12-24",
+      "generos": [
+        "Terror"
+      ]
     }
   ],
   "series": [
@@ -387,7 +517,10 @@
       "descripcion": "Jamie Dornan interpreta a dos gemelos idénticos en un thriller de mentiras en las Tierras Altas de Escocia.",
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "Jamie Dornan interpreta a dos gemelos idénticos en un thriller de identidades cruzadas en las Tierras Altas de Escocia. Uno de los hermanos desaparece, el otro ocupa su lugar y, a partir de ahí, cada mentira lleva a otra peor.\n\nLos thrillers británicos de Netflix suelen ser de los que se ven en un fin de semana, y este tiene todo para engancharte: paisajes fríos y aislados, secretos familiares y un actor que ya demostró en The Fall que sabe ser inquietante.\n\nLlega el primer día de 2027, ideal para empezar el año con una maratón de misterio.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Criminal",
@@ -397,7 +530,10 @@
       "descripcion": "El cómic negro de Ed Brubaker y Sean Phillips llega a la tele, con Charlie Hunnam y Emilia Clarke.",
       "enlace": "",
       "resena": "Criminal es uno de los grandes cómics policiales de este siglo, y por fin tiene serie. La creó el propio Ed Brubaker, guionista del cómic, así que la historia está en buenas manos.\n\nSigue a varias generaciones de familias de delincuentes y los asesinatos que conectan su pasado. Charlie Hunnam es Leo Patterson, un genio de los robos que se niega a usar armas o violencia. Lo acompañan Emilia Clarke, Adria Arjona, Luke Evans y Richard Jenkins.\n\nLlega en dos partes de cuatro episodios: Coward, el 13 de enero, y Lawless, el 27. Perfecta para quien disfruta del cine negro, los golpes bien planeados y los personajes con mala suerte.",
-      "resenaFecha": "2026-12-09"
+      "resenaFecha": "2026-12-09",
+      "generos": [
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "3 Body Problem, temporada 2",
@@ -407,7 +543,10 @@
       "descripcion": "Vuelve la adaptación de Liu Cixin con El bosque oscuro: los San-Ti siguen en camino y lo ven todo.",
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "La adaptación de los creadores de Game of Thrones de la trilogía de Liu Cixin, una de las sagas más importantes de la ciencia ficción moderna, vuelve con la historia de El bosque oscuro. Los San-Ti, la civilización alienígena que viene hacia la Tierra, siguen en camino y pueden ver y escuchar todo lo que hacemos.\n\nLa humanidad responde con el proyecto de los Vallados: unas pocas personas que tendrán recursos ilimitados para planear la defensa de la Tierra, con una sola condición, que nadie (ni los alienígenas) sepa lo que piensan. El bosque oscuro es para muchos el mejor libro de la trilogía, y su idea central es de esas que se quedan contigo.\n\nSi la primera temporada te dejó con ganas de más, prepárate: aquí la historia se vuelve más grande, más inteligente y más aterradora.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Ciencia ficción"
+      ]
     },
     {
       "titulo": "Bookish, temporada 2",
@@ -417,7 +556,10 @@
       "descripcion": "Mark Gatiss regresa como el librero detective del Londres de 1946.",
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "Mark Gatiss, cocreador de Sherlock, regresa como Gabriel Book, el dueño de una librería de viejo en el Londres de 1946 que resuelve crímenes para la policía. Es un misterio de época al estilo clásico, con mucha elegancia y humor británico.\n\nEn la primera temporada, Book y su esposa Trottie (Polly Walker) formaron un dúo muy simpático, con un matrimonio que también esconde sus secretos. Cada caso dura un par de episodios y se resuelve con deducción, sin violencia gráfica.\n\nEs una serie para disfrutar con calma, como una buena novela de Agatha Christie. Ideal para quienes extrañan Sherlock, Grantchester o los Poirot de antes.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Ahsoka, temporada 2",
@@ -427,7 +569,11 @@
       "descripcion": "Rosario Dawson vuelve como Ahsoka, varada en Peridea, y Hayden Christensen regresa como Anakin.",
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "Rosario Dawson vuelve como Ahsoka Tano, la ex aprendiz de Anakin Skywalker. La primera temporada terminó con ella varada en Peridea, una galaxia lejana, junto a Sabine Wren, mientras el Gran Almirante Thrawn regresaba a la galaxia principal para reorganizar al Imperio.\n\nHayden Christensen regresa como Anakin, y la serie retoma muchos hilos de Star Wars Rebels, la caricatura de Dave Filoni, que sigue como creador. Esta segunda temporada tiene que cerrar la historia de Thrawn y conectar con la película que unirá a todas las series de la era de The Mandalorian.\n\nSi eres fan de Rebels y de The Clone Wars, es la serie de Star Wars que más te va a importar este año.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Ciencia ficción",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Bloodaxe",
@@ -437,7 +583,11 @@
       "descripcion": "El creador de Vikings vuelve al mundo nórdico con la historia de Erik Hacha Sangrienta.",
       "enlace": "",
       "resena": "Michael Hirst, el creador de Vikings, regresa a su terreno favorito, esta vez junto a su hijo Horatio. La serie cuenta cómo el guerrero Erik Hacha Sangrienta lucha por el trono de Noruega en el siglo X.\n\nXavier Molyneux interpreta a Erik y Jessica Madsen a Gunnhild, su esposa, conocida como la Madre de Reyes. Alrededor hay hermanos que también quieren la corona, un poeta que busca vengar a su familia y una guerrera con visiones del futuro.\n\nLos ocho episodios llegan el mismo día, y Prime Video la renovó para una segunda temporada antes del estreno. Si extrañas Vikings, esta es la heredera más directa.",
-      "resenaFecha": "2026-12-09"
+      "resenaFecha": "2026-12-09",
+      "generos": [
+        "Acción y aventura",
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Neuromancer",
@@ -447,7 +597,10 @@
       "descripcion": "La novela que inventó el cyberpunk llega a la tele, con Callum Turner y Mark Strong. Diez episodios.",
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "La novela de William Gibson de 1984 inventó el cyberpunk: hackers que se conectan a la red con el cerebro, inteligencias artificiales que conspiran, megacorporaciones y ciudades llenas de neón. Sin ella no existirían Matrix, Ghost in the Shell ni Cyberpunk 2077. Cuarenta años después, por fin llega a la pantalla.\n\nApple TV la adapta en diez episodios, con Callum Turner como Case, el hacker caído en desgracia al que contratan para un último trabajo imposible, y Mark Strong en el elenco. Es una historia de golpes, traiciones e inteligencias artificiales que, vista hoy, parece más actual que nunca.\n\nAdaptar Neuromancer fue durante décadas un proyecto maldito que nadie pudo concretar. Si Apple lo logra, puede ser la serie de ciencia ficción del año.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Ciencia ficción"
+      ]
     },
     {
       "titulo": "Oswald",
@@ -457,7 +610,11 @@
       "descripcion": "El conejo que Walt Disney creó antes que a Mickey vuelve en una miniserie de Jon Favreau.",
       "enlace": "",
       "resena": "Antes de Mickey Mouse existió Oswald, el conejo afortunado, que debutó en 1927. Jon Favreau, el creador de The Mandalorian, lo trae de vuelta justo para su centenario.\n\nLa idea tiene mucho encanto: tras años encerrado, un terremoto lo libera y el personaje tiene que adaptarse al mundo moderno con la ayuda de un grupo de chicos. Mezcla actores reales con animación 2D hecha a mano, y en el elenco están Ravi Cabot-Conyers, Kathryn Hahn y Steve Martin.\n\nSon solo tres episodios, así que se ve como una película larga. Un plan ideal para la familia y para quienes aman la historia de la animación.",
-      "resenaFecha": "2026-12-09"
+      "resenaFecha": "2026-12-09",
+      "generos": [
+        "Comedia",
+        "Fantasía"
+      ]
     },
     {
       "titulo": "Presumed Innocent, temporada 2",
@@ -467,7 +624,10 @@
       "descripcion": "Caso nuevo: Rachel Brosnahan como abogada defensora contra su propio esposo, el fiscal (Matthew Rhys).",
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "La primera temporada, con Jake Gyllenhaal, adaptó la famosa novela de Scott Turow. La segunda es una historia completamente nueva: Rachel Brosnahan (The Marvelous Mrs. Maisel) interpreta a una abogada defensora que se enfrenta en los tribunales a su propio esposo, el fiscal, interpretado por Matthew Rhys (The Americans).\n\nEse duelo en casa y en la corte es el gancho perfecto para un drama legal: cada audiencia también es una pelea de matrimonio, y la serie de David E. Kelley sabe jugar con los secretos y las dudas.\n\nBrosnahan y Rhys son dos de los mejores actores de la televisión actual. Para fans de los thrillers legales y de las series de juicios con giros hasta el final.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "The Walking Dead: Daryl Dixon, temporada 4",
@@ -477,7 +637,11 @@
       "descripcion": "La última temporada de Daryl y Carol, todavía en España y buscando cómo volver a casa.",
       "enlace": "",
       "resena": "Llega el final del viaje europeo de Daryl Dixon. La cuarta temporada es la última, y encuentra a Daryl (Norman Reedus) y Carol (Melissa McBride) en España, con un futuro cada vez más incierto.\n\nLa novedad del elenco es Jimmy Smits, que interpreta al capitán Alejandro Perkins, un antiguo oficial militar estadounidense. AMC todavía no ha contado qué lo une con los protagonistas.\n\nDaryl y Carol son el corazón de The Walking Dead desde 2010, y esta despedida promete ser emotiva para quienes los han seguido todos estos años.",
-      "resenaFecha": "2026-12-09"
+      "resenaFecha": "2026-12-09",
+      "generos": [
+        "Terror",
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Sonnental",
@@ -487,7 +651,10 @@
       "descripcion": "De los creadores de Dark: una perfiladora vuelve a su pueblo alemán para investigar asesinatos macabros. Con Lisa Vicari.",
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "Los creadores de Dark, Baran bo Odar y Jantje Friese, vuelven con una serie alemana de misterio, ahora para HBO Max. Una perfiladora criminal regresa a su pueblo natal, un lugar tranquilo en los Alpes, para investigar una serie de asesinatos macabros, y descubre que el pasado de ese pueblo, y el suyo, esconde más de lo que parece.\n\nLa protagoniza Lisa Vicari, a quien los fans de Dark recordarán como Martha. Con este equipo, se puede esperar una atmósfera densa, un misterio con muchas capas y un pueblo donde todos tienen algo que ocultar.\n\nDark fue una de las mejores series de ciencia ficción de su época. Si Sonnental tiene la mitad de su ambición, merece toda la atención.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Star Trek: Starfleet Academy, temporada 2",
@@ -497,7 +664,10 @@
       "descripcion": "Los cadetes de la Flota Estelar vuelven para su segunda y última temporada, con Holly Hunter.",
       "enlace": "",
       "resena": "En el siglo XXXII, la Academia de la Flota Estelar recibe a su primera generación de cadetes en más de cien años. La segunda temporada, de diez episodios, será también la última.\n\nHolly Hunter encabeza el elenco, acompañada por Sandro Rosta, Kerrice Brooks y Robert Picardo, que retoma al Doctor de Star Trek: Voyager. Como invitados estarán Bill Nighy y Rosemarie DeWitt.\n\nSe espera para marzo, aunque falta confirmar el día. Es una buena puerta de entrada a Star Trek para quienes nunca han visto la saga, y una despedida para quienes ya se encariñaron con estos cadetes.",
-      "resenaFecha": "2026-12-09"
+      "resenaFecha": "2026-12-09",
+      "generos": [
+        "Ciencia ficción"
+      ]
     },
     {
       "titulo": "Vought Rising",
@@ -507,7 +677,11 @@
       "descripcion": "La precuela de The Boys: el origen de Vought en los años cincuenta, con Soldier Boy y Stormfront.",
       "enlace": "",
       "resena": "The Boys terminó, pero su mundo sigue. Esta precuela viaja a los años cincuenta para contar el origen de Vought, la empresa que convirtió a los superhéroes en un negocio, con un retorcido misterio de asesinatos como hilo conductor.\n\nJensen Ackles vuelve como Soldier Boy y Aya Cash como Clara Vought, a quien conocimos como Stormfront. También regresa Mason Dye como Bombsight, y se suman Will Hochman, KiKi Layne y Elizabeth Posey. El responsable de la serie es Paul Grellong.\n\nEl tráiler y la fecha se presentaron el 5 de diciembre en la CCXP de Brasil. Si te gusta la sátira sangrienta de la serie original, aquí hay más, ahora con estética de época. Es solo para adultos.",
-      "resenaFecha": "2026-12-09"
+      "resenaFecha": "2026-12-09",
+      "generos": [
+        "Superhéroes",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Silo, temporada 4",
@@ -517,7 +691,10 @@
       "descripcion": "Rebecca Ferguson vuelve al búnker subterráneo en la cuarta temporada.",
       "enlace": "/posts/series-misterio-ciencia-ficcion-streaming/",
       "resena": "Rebecca Ferguson vuelve como Juliette Nichols en la cuarta y última temporada de Silo, la serie basada en la saga de novelas de Hugh Howey. Diez mil personas viven en un búnker gigante bajo tierra, sin saber por qué ni qué hay afuera, y salir está prohibido.\n\nLa serie ha ido revelando poco a poco la verdad sobre los silos y sobre quién los construyó, y esta temporada final tiene que cerrar todos los misterios. Apple la planeó desde el inicio con un final definido, así que las respuestas están garantizadas.\n\nEs una de las mejores series de ciencia ficción del streaming: misterio, conspiración y una protagonista que nunca deja de hacer preguntas. Si todavía no la viste, tienes tiempo de ponerte al día antes de julio.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Ciencia ficción"
+      ]
     }
   ],
   "caricaturas": [
@@ -530,7 +707,11 @@
       "descripcion": "Peter Parker vuelve a sus inicios como Spider-Man en la serie animada de Marvel, con un estilo inspirado en los cómics clásicos de los sesenta.",
       "enlace": "",
       "resena": "La serie animada de Marvel vuelve a los inicios de Peter Parker como Spider-Man, en una versión alternativa donde Norman Osborn es su mentor en lugar de Tony Stark. El estilo visual se inspira en los cómics clásicos de los sesenta de Steve Ditko, con colores planos y mucha personalidad.\n\nLa primera temporada se ganó a los fans por su respeto a la esencia del personaje: un muchacho con problemas de dinero, de escuela y de amistad que además tiene que salvar Nueva York. La segunda continúa esa historia y añade más villanos clásicos.\n\nEs de lo mejor que ha hecho Marvel Animation y una buena opción para ver con los chicos sin que los adultos se aburran.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Superhéroes",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Blue Eye Samurai, temporada 2",
@@ -541,7 +722,11 @@
       "descripcion": "Vuelve una de las mejores series animadas de los últimos años: la venganza de Mizu en el Japón del período Edo, con una animación que parece pintura en movimiento. Si no viste la primera, tienes un mes para ponerte al día.",
       "enlace": "",
       "resena": "Vuelve una de las mejores series animadas de los últimos años. Mizu es una espadachina mestiza en el Japón del período Edo, cuando el país estaba cerrado a los extranjeros, y se esconde tras una identidad falsa mientras busca venganza contra los cuatro hombres blancos que podrían ser su padre.\n\nLa primera temporada ganó el Emmy a Mejor Programa Animado, y con razón: animación que parece pintura japonesa en movimiento, peleas de espada brutales y un guion digno del mejor cine. La segunda continúa la cacería de Mizu fuera de Japón.\n\nNo es para niños: es violenta, adulta y muy intensa. Si no viste la primera, tienes un mes para ponerte al día, y no te vas a arrepentir.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Acción y aventura",
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Kiff, temporada 3",
@@ -552,7 +737,10 @@
       "descripcion": "La ardilla Kiff y el conejo Barry regresan con más canciones y desastres en Table Town. Una de las caricaturas más alegres y musicales de Disney.",
       "enlace": "",
       "resena": "La ardilla Kiff y su mejor amigo, el conejo Barry, regresan con más canciones y desastres en Table Town. Es una de las caricaturas más alegres y musicales de Disney Channel, con un estilo de dibujo muy expresivo que recuerda a las caricaturas clásicas.\n\nCada episodio trae una canción original, y Kiff siempre termina metiéndose en problemas por su entusiasmo sin límites. Tiene un humor que funciona igual para niños y para adultos.\n\nIdeal para ver en familia: alegre, ingeniosa y con mucho corazón.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Comedia"
+      ]
     },
     {
       "titulo": "Common Side Effects, temporada 2",
@@ -563,7 +751,11 @@
       "descripcion": "Comedia de conspiraciones de parte del equipo de King of the Hill: un hongo milagroso que cura todo y una industria farmacéutica dispuesta a enterrarlo. Ingeniosa y muy distinta a lo demás.",
       "enlace": "",
       "resena": "Una comedia de conspiraciones hecha por parte del equipo de King of the Hill y de Scavengers Reign. Marshall, un científico raro y paranoico, descubre un hongo que cura todas las enfermedades, y la industria farmacéutica y el gobierno están dispuestos a lo que sea para enterrarlo.\n\nLa primera temporada fue una de las sorpresas de 2025: un humor muy inteligente, una animación con identidad propia y una crítica afilada al sistema de salud y a las grandes corporaciones, sin dejar de ser divertida y emocionante.\n\nEs muy distinta a cualquier otra caricatura para adultos. Si te gusta Rick and Morty pero quieres algo más con los pies en la tierra, dale una oportunidad.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Comedia",
+        "Drama y suspenso"
+      ]
     },
     {
       "titulo": "Ice Age: Boiling Point",
@@ -575,7 +767,11 @@
       "resena": "Manny, Sid, Diego, Scrat y compañía regresan en la sexta película principal de La era de hielo, diez años después de Choque de mundos. Ray Romano, John Leguizamo, Denis Leary, Simon Pegg y Queen Latifah vuelven a darle voz a sus personajes, con John C. Donkin como director.\n\nEs la primera película de la saga que no hace Blue Sky Studios, el estudio original, que cerró en 2021; la produce 20th Century Animation. El título sugiere que esta vez el peligro viene del calor y no del hielo.\n\nLa era de hielo marcó a una generación de niños y sus padres, y volver a ver a la manada junta tiene su encanto. Una buena opción para ir al cine en familia en febrero.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Comedia",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Invincible, temporada 5",
@@ -586,7 +782,11 @@
       "descripcion": "Mark Grayson sigue cargando el peso de ser hijo de Omni-Man. La serie de superhéroes más brutal y adictiva de la animación para adultos vuelve con su quinta temporada.",
       "enlace": "",
       "resena": "Mark Grayson sigue cargando con el peso de ser el hijo de Omni-Man, el superhéroe más poderoso de la Tierra, que resultó ser parte de un plan de invasión alienígena. La serie de Robert Kirkman (el creador de The Walking Dead) es una de las más brutales y adictivas de la animación para adultos.\n\nCada temporada ha subido la apuesta: peleas sangrientas, giros que nadie ve venir y un drama familiar que funciona tan bien como la acción. La quinta continúa la adaptación del cómic en su etapa más intensa, con la guerra contra los viltrumitas cada vez más cerca.\n\nNo es para niños, pero si te gustan los superhéroes y quieres algo que no se parezca a Marvel o DC, Invincible es obligatoria.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Superhéroes",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "CoComelon: The Movie",
@@ -598,7 +798,10 @@
       "resena": "CoComelon es la serie infantil más vista de YouTube, con miles de millones de reproducciones y las canciones que cualquier papá o mamá de niños pequeños se sabe de memoria (quiera o no). Ahora llega al cine con su primera película, hecha junto a DreamWorks Animation.\n\nEstá pensada para los más pequeños de la casa, con J.J., su familia y muchas canciones, y probablemente sea la primera visita al cine de muchos niños.\n\nNo es para adultos, pero si tienes niños pequeños, ya sabes adónde vas a ir en febrero.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Musical"
+      ]
     },
     {
       "titulo": "Gatto",
@@ -610,7 +813,11 @@
       "resena": "La nueva película original de Pixar la dirige Enrico Casarosa, el mismo de Luca, y vuelve a Italia: esta vez a Venecia, donde un gato negro llamado Nero, con la voz de Mark Ruffalo, empieza a preguntarse si está viviendo la vida que quiere.\n\nPixar la describe como una comedia de gánsteres, y el elenco incluye a Laurence Fishburne, John Turturro, Isabella Rossellini, Rhys Darby y Jason Schwartzman. Lo más llamativo es su estilo: mezcla animación por computadora con un estilo 2D pintado a mano, algo que Pixar nunca ha hecho a esta escala.\n\nLuca fue una de las películas más encantadoras de Pixar, y Gatto promete la misma calidez con un toque de cine de mafia. De las animadas más interesantes del año.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Comedia",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "The Mighty Nein, temporada 2",
@@ -621,7 +828,11 @@
       "descripcion": "El grupo de inadaptados de Critical Role se hace a la mar en una aventura de piratas.",
       "enlace": "",
       "resena": "La serie nació de una partida de Dungeons & Dragons: es la segunda campaña de Critical Role convertida en animación para adultos. Ocurre veinte años después de La leyenda de Vox Machina, pero se puede ver por separado.\n\nLos protagonistas son un grupo de inadaptados atrapados entre dos potencias al borde de la guerra. En esta temporada la aventura se va a alta mar, con un viaje de piratas. La produce Titmouse, el mismo estudio de Vox Machina.\n\nLos ocho episodios llegan el mismo día, perfectos para un maratón. Si te gusta la fantasía con humor negro y personajes con pasado, es de lo mejor que tiene Prime Video.",
-      "resenaFecha": "2026-12-09"
+      "resenaFecha": "2026-12-09",
+      "generos": [
+        "Fantasía",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Not Alone",
@@ -633,7 +844,12 @@
       "resena": "Una comedia romántica animada de ciencia ficción, un género poco común en la animación de cine. Por ahora se conocen pocos detalles de la trama, lo que suele indicar que el estudio prepara una campaña con sorpresas.\n\nLlega en abril, una buena ventana para una película animada fuera de las fechas de las grandes franquicias. Actualizaremos esta reseña cuando se publique el primer tráiler.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Romance",
+        "Comedia",
+        "Ciencia ficción"
+      ]
     },
     {
       "titulo": "Motel Transylvania",
@@ -644,7 +860,11 @@
       "descripcion": "Drácula y Mavis cambian el castillo por un motel retro con letreros de neón en un pueblo del desierto, con viejos rivales y líos familiares. La nueva serie de Hotel Transylvania, de Sony Pictures Animation.",
       "enlace": "",
       "resena": "Drácula y su hija Mavis cambian el castillo por un motel retro con letreros de neón en un pueblo del desierto. Es la nueva serie de Hotel Transylvania, de Sony Pictures Animation, para Netflix, con viejos rivales, problemas familiares y los monstruos de siempre.\n\nLa saga de películas, con las tres primeras dirigidas por Genndy Tartakovsky, fue un gran éxito familiar, y llevarla a un motel de carretera estadounidense le da un ambiente nuevo, con mucho estilo de los años cincuenta.\n\nUna buena opción para los chicos que crecieron con las películas.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Comedia",
+        "Fantasía"
+      ]
     },
     {
       "titulo": "Avatar: Seven Havens, temporada 2",
@@ -655,7 +875,11 @@
       "descripcion": "La secuela de Avatar: La leyenda de Aang y La leyenda de Korra sigue a las gemelas Avatar Pavi y Nisha, que protegen las siete últimas ciudades del mundo. De los creadores originales, DiMartino y Konietzko.",
       "enlace": "",
       "resena": "La secuela oficial de Avatar: La leyenda de Aang y La leyenda de Korra, creada por los autores originales, Michael Dante DiMartino y Bryan Konietzko. Esta vez el Avatar son dos: las gemelas Pavi y Nisha, que protegen las siete últimas ciudades que quedan en un mundo devastado.\n\nEs una historia más oscura que las anteriores, en un futuro donde la humanidad está al borde de la extinción, pero con el mismo universo de maestros del agua, la tierra, el fuego y el aire que conquistó a toda una generación.\n\nPara los fans de Avatar es imperdible: es el regreso de los creadores al mundo que hicieron famoso.",
-      "resenaFecha": "2026-12-07"
+      "resenaFecha": "2026-12-07",
+      "generos": [
+        "Fantasía",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Bad Fairies",
@@ -667,7 +891,11 @@
       "resena": "Un musical animado de comedia y fantasía ambientado en el Londres actual, sobre una pandilla de hadas que rompe todas y cada una de las reglas del almanaque. Lo hace Locksmith Animation, el estudio de That Christmas, con Warner Bros.\n\nLo dirige Megan Nicole Dong y las canciones son de Toby Marlow y Lucy Moss, los creadores de Six, el musical sobre las esposas de Enrique VIII que fue un éxito en Broadway y el West End. El elenco de voces es enorme: Cynthia Erivo (Wicked), Ncuti Gatwa (Doctor Who), Jonathan Groff, Catherine Tate y Kylie Minogue.\n\nCon ese equipo musical y esas voces, promete ser una de las animadas más divertidas y con mejor música del año.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Musical",
+        "Fantasía"
+      ]
     },
     {
       "titulo": "Spider-Man: Beyond the Spider-Verse",
@@ -679,7 +907,11 @@
       "resena": "El cierre de la trilogía del Spider-Verse, una de las sagas animadas más importantes de la historia. Across the Spider-Verse (2023) terminó con Miles Morales atrapado en el universo equivocado, frente a una versión de sí mismo convertida en villano, y con Gwen armando un equipo para rescatarlo.\n\nShameik Moore vuelve como Miles, con Hailee Steinfeld como Gwen, Oscar Isaac como Miguel O'Hara, Jake Johnson como Peter B. Parker y Daniel Kaluuya como Spider-Punk. El guion es de Phil Lord, Christopher Miller y David Callaham, y la dirigen Bob Persichetti y Justin K. Thompson.\n\nLas dos primeras cambiaron para siempre lo que la animación puede hacer, con estilos visuales distintos para cada universo. Es, sin duda, la película animada más esperada del año.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Superhéroes",
+        "Acción y aventura"
+      ]
     },
     {
       "titulo": "Shrek 5",
@@ -691,7 +923,11 @@
       "resena": "El ogro más famoso del cine vuelve diecisiete años después de Shrek para siempre. Mike Myers, Eddie Murphy y Cameron Diaz regresan como Shrek, Burro y Fiona, y se suma Zendaya como Felicia, la hija de Shrek, ya adolescente. La dirigen Walt Dohrn y Conrad Vernon para DreamWorks Animation.\n\nShrek y Shrek 2 son dos de las películas animadas más queridas y citadas de todos los tiempos, con un humor que funcionaba igual para niños y para adultos. Ver a Shrek lidiando con una hija adolescente es una premisa perfecta para esa misma mezcla.\n\nPara toda una generación, ver a Shrek y a Burro juntos otra vez en el cine es un evento.",
       "resenaFecha": "2026-12-07",
       "enlace": "",
-      "auto": true
+      "auto": true,
+      "generos": [
+        "Comedia",
+        "Fantasía"
+      ]
     },
     {
       "titulo": "The Bluey Movie",
@@ -702,7 +938,10 @@
       "descripcion": "La familia Heeler salta al cine, escrita y dirigida por Joe Brumm, el creador de la serie.",
       "enlace": "",
       "resena": "Bluey, la perrita australiana que conquistó a niños y padres por igual, llega a la pantalla grande. La escribe y dirige Joe Brumm, el creador de la serie, lo que es muy buena señal.\n\nLa historia sigue a la familia Heeler en un día lleno de acción que trae una gran sorpresa. Melanie Zanetti y David McCormack vuelven como Chilli y Bandit, los papás. El cambio más visible es la animación, que pasa del 2D de la tele al 3D.\n\nLa idea de hacer una película surgió después de The Sign, el episodio especial más largo de la serie. Lleva pañuelos: Bluey tiene fama de hacer llorar a los adultos.",
-      "resenaFecha": "2026-12-09"
+      "resenaFecha": "2026-12-09",
+      "generos": [
+        "Comedia"
+      ]
     }
   ]
 }

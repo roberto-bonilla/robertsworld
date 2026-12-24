@@ -617,6 +617,7 @@ collections:
               - { label: Fecha de estreno, name: fecha, widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD/MM/YYYY }
               - { label: Póster, name: poster, widget: image, required: false, media_folder: /content/images/proximamente, public_folder: /images/proximamente, hint: "Vertical (2:3). Si no hay, se muestra una tarjeta con el título." }
               - { label: Dónde se estrena, name: plataforma, widget: string, default: Cines, hint: "Por ejemplo: Cines, Prime Video, Netflix, Disney+." }
+              - { label: Géneros (para los filtros), name: generos, widget: select, multiple: true, required: false, options: ["Terror", "Superhéroes", "Ciencia ficción", "Fantasía", "Acción y aventura", "Comedia", "Romance", "Musical", "Drama y suspenso"] }
               - { label: Descripción corta, name: descripcion, widget: text, required: false }
               - { label: Reseña, name: resena, widget: text, required: false, hint: "Se abre al tocar la tarjeta. Separa los párrafos con una línea en blanco." }
               - { label: No actualizar la reseña sola, name: fija, widget: boolean, required: false, default: false, hint: "Márcalo si escribiste la reseña a mano y no quieres que se refresque automáticamente." }
@@ -634,6 +635,7 @@ collections:
               - { label: Fecha de estreno, name: fecha, widget: string, hint: "AAAA-MM-DD (ej. 2027-01-20). Si solo se sabe el mes: AAAA-MM (ej. 2027-03). Se oculta sola cuando pasa." }
               - { label: Póster, name: poster, widget: image, required: false, media_folder: /content/images/proximamente-series, public_folder: /images/proximamente-series, hint: "Vertical (2:3). Si lo dejas vacío, se busca solo en IMDb." }
               - { label: Dónde se estrena, name: plataforma, widget: string, default: Netflix, hint: "Por ejemplo: Netflix, Disney+, HBO Max, Apple TV, Prime Video." }
+              - { label: Géneros (para los filtros), name: generos, widget: select, multiple: true, required: false, options: ["Terror", "Superhéroes", "Ciencia ficción", "Fantasía", "Acción y aventura", "Comedia", "Romance", "Musical", "Drama y suspenso"] }
               - { label: Descripción corta, name: descripcion, widget: text, required: false }
               - { label: Reseña, name: resena, widget: text, required: false, hint: "Se abre al tocar la tarjeta. Separa los párrafos con una línea en blanco." }
               - { label: No actualizar la reseña sola, name: fija, widget: boolean, required: false, default: false, hint: "Márcalo si escribiste la reseña a mano y no quieres que se refresque automáticamente." }
@@ -653,6 +655,7 @@ collections:
               - { label: Fecha de estreno, name: fecha, widget: string, hint: "AAAA-MM-DD, o AAAA-MM si solo se sabe el mes. Se oculta sola cuando pasa." }
               - { label: Póster, name: poster, widget: image, required: false, media_folder: /content/images/proximamente-caricaturas, public_folder: /images/proximamente-caricaturas, hint: "Vertical (2:3). Si lo dejas vacío, se busca solo en IMDb." }
               - { label: Dónde se estrena, name: plataforma, widget: string, default: Cines, hint: "Por ejemplo: Cines, Netflix, Disney+, Cartoon Network." }
+              - { label: Géneros (para los filtros), name: generos, widget: select, multiple: true, required: false, options: ["Terror", "Superhéroes", "Ciencia ficción", "Fantasía", "Acción y aventura", "Comedia", "Romance", "Musical", "Drama y suspenso"] }
               - { label: Descripción corta, name: descripcion, widget: text, required: false }
               - { label: Reseña, name: resena, widget: text, required: false, hint: "Se abre al tocar la tarjeta. Separa los párrafos con una línea en blanco." }
               - { label: No actualizar la reseña sola, name: fija, widget: boolean, required: false, default: false, hint: "Márcalo si escribiste la reseña a mano y no quieres que se refresque automáticamente." }
