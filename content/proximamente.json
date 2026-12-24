@@ -510,6 +510,20 @@
   ],
   "series": [
     {
+      "titulo": "Harry Potter y la piedra filosofal, temporada 1",
+      "fecha": "2026-12-25",
+      "plataforma": "HBO Max",
+      "poster": "/images/proximamente-series/harry-potter-y-la-piedra-filosofal.webp",
+      "generos": [
+        "Fantasía",
+        "Acción y aventura"
+      ],
+      "descripcion": "Harry Potter vuelve a empezar: la serie de HBO adapta un libro por temporada, con elenco nuevo.",
+      "enlace": "/posts/serie-harry-potter-hbo-max/",
+      "resena": "Veinticinco años después de la primera película, HBO adapta los libros de Harry Potter desde cero, uno por temporada. Esta primera cuenta La piedra filosofal en ocho capítulos, con espacio para personajes y escenas que el cine tuvo que cortar.\n\nDominic McLaughlin es Harry, Arabella Stanton es Hermione y Alastair Stout es Ron. Los acompañan John Lithgow como Dumbledore, Janet McTeer como McGonagall, Paapa Essiedu como Snape y Nick Frost como Hagrid.\n\nLos dos primeros capítulos salen el 25 de diciembre en todo el mundo. Después llega uno nuevo cada domingo desde el 3 de enero, hasta el final de temporada, el 7 de febrero. La segunda temporada ya está confirmada.",
+      "resenaFecha": "2026-12-24"
+    },
+    {
       "titulo": "The Twin",
       "fecha": "2027-01-01",
       "plataforma": "Netflix",
