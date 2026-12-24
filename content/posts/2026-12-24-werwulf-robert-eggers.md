@@ -1,7 +1,7 @@
 ---
 title: "Werwulf: el hombre lobo de Robert Eggers que promete ser su película más oscura"
 date: 2026-12-24T14:30:00Z
-description: De qué trata Werwulf, la película de hombres lobo de Robert Eggers con Aaron Taylor-Johnson, Lily-Rose Depp y Willem Dafoe. Reparto, tráiler, qué dice la crítica y cuándo se estrena en Costa Rica.
+description: De qué trata Werwulf, la película de hombres lobo de Robert Eggers con Aaron Taylor-Johnson, Lily-Rose Depp y Willem Dafoe. Reparto, tráiler, qué dice la crítica y cuándo se estrena.
 tags: [cine, noticias]
 cover: /images/werwulf-portada.webp
 cover_focus: centro
@@ -14,7 +14,7 @@ fijado: false
 draft: false
 ---
 
-Para esta Navidad, **Robert Eggers** nos trae un hombre lobo. El director de *La bruja*, *El faro*, *El hombre del norte* y *Nosferatu* estrena **_Werwulf_** mañana, **25 de diciembre**, en Estados Unidos, y a **Costa Rica llega el 7 de enero de 2027**. Las primeras críticas ya salieron y casi todas coinciden en algo: es **lo más oscuro que ha hecho**, y no es para todo el mundo.
+Para esta Navidad, **Robert Eggers** nos trae un hombre lobo. El director de *La bruja*, *El faro*, *El hombre del norte* y *Nosferatu* estrena **_Werwulf_** el **25 de diciembre de 2026**. Las primeras críticas ya salieron y casi todas coinciden en algo: es **lo más oscuro que ha hecho**, y no es para todo el mundo.
 
 Aquí te cuento de qué va, sin spoilers del final.
 
@@ -30,7 +30,7 @@ Aquí te cuento de qué va, sin spoilers del final.
 | **Protagonistas** | Aaron Taylor-Johnson, Lily-Rose Depp y Willem Dafoe |
 | **Duración** | 2 horas |
 | **Clasificación en EE. UU.** | R |
-| **Estreno en Costa Rica** | 7 de enero de 2027 |
+| **Estreno mundial** | 25 de diciembre de 2026 |
 
 ## De qué trata
 
@@ -94,13 +94,7 @@ Si *Nosferatu* ya te pareció pesada, piénsalo dos veces. Y definitivamente **n
 
 ## Cuándo y dónde verla
 
-- **Costa Rica:** **7 de enero de 2027**. *La Nación* la incluye con esa fecha entre los estrenos del **Cine Magaly**. Para otras salas, revisa la cartelera cuando se acerque el día.
-- **Estados Unidos:** 25 de diciembre de 2026.
-- **México:** 1 de enero de 2027.
-- **Colombia:** 7 de enero de 2027.
-- **Argentina:** 21 de enero de 2027.
-
-Por ahora sale **solo en cines** y no hay fecha para streaming.
+El estreno mundial es el **25 de diciembre de 2026**, en plena Navidad. Por ahora sale **solo en cines** y no hay fecha para streaming.
 
 ## Mi opinión
 
@@ -112,4 +106,4 @@ Y puede que sea su despedida del terror por un rato: ha dicho que quiere descans
 
 ---
 
-**Fuentes:** [Focus Features](https://www.focusfeatures.com/werwulf) · [Empire, entrevista con Robert Eggers](https://www.empireonline.com/movies/features/werwulf-trailer-explained-by-robert-eggers-interview-exclusive/) · [Rotten Tomatoes](https://www.rottentomatoes.com/m/werwulf) · [Metacritic](https://www.metacritic.com/movie/werwulf/) · [Gold Derby](https://www.goldderby.com/film/2026/robert-eggers-werwulf-reviews-rotten-tomatoes-metacritic-scores-ratings/) · [World of Reel](https://www.worldofreel.com/blog/2026/6/25/werwulf-first-look-robert-eggers-teases-historically-accurate-werewolf-horror) · [Dread Central](https://www.dreadcentral.com/trailer/590271/werwulf-new-trailer-teases-robert-eggers-brutal-transformation-horror/) · [SlashFilm](https://www.slashfilm.com/2269809/robert-eggers-werwulf-new-trailer/) · [Filmoria](https://www.filmoria.co.uk/werwulf-robert-eggers-things-to-know-uk-release/) · [La Nación](https://www.nacion.com/viva/los-globos-de-oro-llegan-a-los-cines-de-costa-rica/GVOM56LPANHERMZOJUVWX2VK2I/story/) · [El Informador](https://www.informador.mx/entretenimiento/robert-eggers-presenta-werwulf-su-pelicula-mas-aterradora-cuando-se-estrena-en-mexico-20261210-0069.html) · [UIP Colombia](https://uip.com.co/veacine/peliculas/werwulf/) · [Cinemark Argentina](https://www.cinemark.com.ar/pelicula/werwulf)
+**Fuentes:** [Focus Features](https://www.focusfeatures.com/werwulf) · [Empire, entrevista con Robert Eggers](https://www.empireonline.com/movies/features/werwulf-trailer-explained-by-robert-eggers-interview-exclusive/) · [Rotten Tomatoes](https://www.rottentomatoes.com/m/werwulf) · [Metacritic](https://www.metacritic.com/movie/werwulf/) · [Gold Derby](https://www.goldderby.com/film/2026/robert-eggers-werwulf-reviews-rotten-tomatoes-metacritic-scores-ratings/) · [World of Reel](https://www.worldofreel.com/blog/2026/6/25/werwulf-first-look-robert-eggers-teases-historically-accurate-werewolf-horror) · [Dread Central](https://www.dreadcentral.com/trailer/590271/werwulf-new-trailer-teases-robert-eggers-brutal-transformation-horror/) · [SlashFilm](https://www.slashfilm.com/2269809/robert-eggers-werwulf-new-trailer/) · [Filmoria](https://www.filmoria.co.uk/werwulf-robert-eggers-things-to-know-uk-release/) · [El Informador](https://www.informador.mx/entretenimiento/robert-eggers-presenta-werwulf-su-pelicula-mas-aterradora-cuando-se-estrena-en-mexico-20261210-0069.html)
