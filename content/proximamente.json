@@ -510,22 +510,6 @@
   ],
   "series": [
     {
-      "titulo": "Emily in Paris, temporada 6",
-      "fecha": "2026-12-24",
-      "plataforma": "Netflix",
-      "poster": "/images/proximamente-series/emily-in-paris-temporada-6.webp",
-      "generos": [
-        "Drama y suspenso",
-        "Comedia",
-        "Romance"
-      ],
-      "descripcion": "Emily vuelve a París con más moda, romances y enredos de trabajo.",
-      "resena": "",
-      "enlace": "",
-      "tvmaze": 41632,
-      "auto": true
-    },
-    {
       "titulo": "Harry Potter y la piedra filosofal, temporada 1",
       "fecha": "2026-12-25",
       "plataforma": "HBO Max",
