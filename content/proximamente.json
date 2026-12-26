@@ -3,34 +3,6 @@
   "subtitulo": "Los estrenos geek que vienen en los próximos meses: películas, series y anime. Las fechas son las del estreno mundial y pueden cambiar.",
   "peliculas": [
     {
-      "titulo": "Jumanji: Open World",
-      "fecha": "2026-12-25",
-      "plataforma": "Cines",
-      "poster": "/images/proximamente/jumanji-open-world.webp",
-      "descripcion": "La tercera aventura moderna dentro del videojuego más peligroso del mundo.",
-      "enlace": "",
-      "resena": "La tercera aventura moderna de Jumanji (y la quinta película de la franquicia) retoma la historia justo donde terminó The Next Level: un técnico que llega a reparar un calentador activa la consola y todo lo que había dentro del juego se escapa al mundo real, con los avatares deambulando en modo demo.\n\nVuelve el elenco completo: Dwayne Johnson, Jack Black, Kevin Hart y Karen Gillan como los avatares, junto a los jóvenes de las primeras películas, Danny DeVito, Awkwafina y Nick Jonas. Jake Kasdan repite como director y la presentan como el cierre de la saga.\n\nLa fórmula de Jumanji es sencilla y funciona: actores que se notan felices haciendo el ridículo, especialmente Jack Black interpretando a una adolescente dentro del cuerpo de un explorador. Llega el 25 de diciembre, perfecta para ir en familia después de Navidad.",
-      "resenaFecha": "2026-12-07",
-      "generos": [
-        "Acción y aventura",
-        "Comedia",
-        "Fantasía"
-      ]
-    },
-    {
-      "titulo": "Werwulf",
-      "fecha": "2026-12-25",
-      "plataforma": "Cines",
-      "poster": "/images/proximamente/werwulf.webp",
-      "descripcion": "El hombre lobo medieval de Robert Eggers, el director de Nosferatu, con Aaron Taylor-Johnson.",
-      "enlace": "/posts/werwulf-robert-eggers/",
-      "resena": "Inglaterra, alrededor del año 1300. Un campesino maldito se convierte en bestia con la luna llena, mientras su esposa reza para protegerlo de su propio mal. Aaron Taylor-Johnson es el protagonista, junto a Lily-Rose Depp y Willem Dafoe.\n\nLa dirige Robert Eggers (La bruja, El faro, Nosferatu), que la escribió con Sjón. Está hablada en inglés medieval, se filmó en película de 35 mm y deja de lado las mordidas y las balas de plata para volver al folclor antiguo.\n\nLa crítica la describe como lo más oscuro que ha hecho Eggers y está dividida, aunque casi todos elogian a Taylor-Johnson. Es muy fuerte: tiene gore, agresión sexual y desnudos, así que no es para ir con niños.",
-      "resenaFecha": "2026-12-24",
-      "generos": [
-        "Terror"
-      ]
-    },
-    {
       "titulo": "Children of Blood and Bone",
       "fecha": "2027-01-15",
       "plataforma": "Cines",
@@ -509,22 +481,6 @@
     }
   ],
   "series": [
-    {
-      "titulo": "Harry Potter y la piedra filosofal, temporada 1",
-      "fecha": "2026-12-25",
-      "plataforma": "HBO Max",
-      "poster": "/images/proximamente-series/harry-potter-y-la-piedra-filosofal.webp",
-      "generos": [
-        "Fantasía",
-        "Acción y aventura"
-      ],
-      "descripcion": "Harry Potter vuelve a empezar: la serie de HBO adapta un libro por temporada, con elenco nuevo.",
-      "enlace": "/posts/serie-harry-potter-hbo-max/",
-      "resena": "Veinticinco años después de la primera película, HBO adapta los libros de Harry Potter desde cero, uno por temporada. Esta primera cuenta La piedra filosofal en ocho capítulos, con espacio para personajes y escenas que el cine tuvo que cortar.\n\nDominic McLaughlin es Harry, Arabella Stanton es Hermione y Alastair Stout es Ron. Los acompañan John Lithgow como Dumbledore, Janet McTeer como McGonagall, Paapa Essiedu como Snape y Nick Frost como Hagrid.\n\nLos dos primeros capítulos salen el 25 de diciembre en todo el mundo. Después llega uno nuevo cada domingo desde el 3 de enero, hasta el final de temporada, el 7 de febrero. La segunda temporada ya está confirmada.",
-      "resenaFecha": "2026-12-24",
-      "tvmaze": 68803,
-      "auto": true
-    },
     {
       "titulo": "The Twin",
       "fecha": "2027-01-01",
