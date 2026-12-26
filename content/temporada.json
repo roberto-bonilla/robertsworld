@@ -110,31 +110,6 @@
       "enlace": "https://anilist.co/anime/204363"
     },
     {
-      "titulo": "THE ONE PIECE",
-      "estreno": "2027-02-04",
-      "estudio": "WIT STUDIO",
-      "id": 171630,
-      "generos": [
-        "Adventure"
-      ],
-      "temas": [
-        "Pirates",
-        "Travel",
-        "Shounen",
-        "Ensemble Cast",
-        "Found Family"
-      ],
-      "fuente": "MANGA",
-      "episodios": 7,
-      "director": "Masashi Koizuka",
-      "autor": "Eiichirou Oda",
-      "secuela": false,
-      "formato": "ONA",
-      "poster": "/images/temporada/the-one-piece.webp",
-      "trailer": "https://www.youtube.com/watch?v=hafbo5FetlY",
-      "enlace": "https://anilist.co/anime/171630"
-    },
-    {
       "titulo": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2",
       "estreno": "2027-01-13",
       "estudio": "SILVER LINK.",
@@ -159,6 +134,31 @@
       "poster": "/images/temporada/the-world-s-finest-assassin-gets-reincarnated-in-another-wor.webp",
       "trailer": "https://www.youtube.com/watch?v=DAXn92SSHIo",
       "enlace": "https://anilist.co/anime/169579"
+    },
+    {
+      "titulo": "THE ONE PIECE",
+      "estreno": "2027-02-04",
+      "estudio": "WIT STUDIO",
+      "id": 171630,
+      "generos": [
+        "Adventure"
+      ],
+      "temas": [
+        "Pirates",
+        "Travel",
+        "Shounen",
+        "Ensemble Cast",
+        "Found Family"
+      ],
+      "fuente": "MANGA",
+      "episodios": 7,
+      "director": "Masashi Koizuka",
+      "autor": "Eiichirou Oda",
+      "secuela": false,
+      "formato": "ONA",
+      "poster": "/images/temporada/the-one-piece.webp",
+      "trailer": "https://www.youtube.com/watch?v=hafbo5FetlY",
+      "enlace": "https://anilist.co/anime/171630"
     },
     {
       "titulo": "Sekiro: No Defeat",
@@ -425,6 +425,28 @@
       "enlace": "https://anilist.co/anime/196333"
     },
     {
+      "titulo": "The Kept Man of the Princess Knight",
+      "estreno": "2027-01-03",
+      "estudio": "BLADE",
+      "id": 186741,
+      "generos": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "temas": [],
+      "fuente": "LIGHT_NOVEL",
+      "episodios": 13,
+      "director": "Chihiro Kumano",
+      "autor": "Tooru Shirogane",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/the-kept-man-of-the-princess-knight.webp",
+      "trailer": "https://www.youtube.com/watch?v=H3o1pIdPU74",
+      "enlace": "https://anilist.co/anime/186741"
+    },
+    {
       "titulo": "Medaka Kuroiwa is Impervious to My Charms Season 2",
       "estreno": "2027-01-06",
       "estudio": "SynergySP",
@@ -449,28 +471,6 @@
       "poster": "/images/temporada/medaka-kuroiwa-is-impervious-to-my-charms-season-2.webp",
       "trailer": "https://www.youtube.com/watch?v=dQx6SfmOiN0",
       "enlace": "https://anilist.co/anime/188892"
-    },
-    {
-      "titulo": "The Kept Man of the Princess Knight",
-      "estreno": "2027-01-03",
-      "estudio": "BLADE",
-      "id": 186741,
-      "generos": [
-        "Action",
-        "Adventure",
-        "Comedy",
-        "Fantasy"
-      ],
-      "temas": [],
-      "fuente": "LIGHT_NOVEL",
-      "episodios": 13,
-      "director": "Chihiro Kumano",
-      "autor": "Tooru Shirogane",
-      "secuela": false,
-      "formato": "Serie",
-      "poster": "/images/temporada/the-kept-man-of-the-princess-knight.webp",
-      "trailer": "https://www.youtube.com/watch?v=H3o1pIdPU74",
-      "enlace": "https://anilist.co/anime/186741"
     },
     {
       "titulo": "Lord of Mysteries Season 2",
