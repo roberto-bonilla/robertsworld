@@ -478,6 +478,20 @@
         "Terror"
       ],
       "auto": true
+    },
+    {
+      "titulo": "Molepeople",
+      "fecha": "2027-08-27",
+      "plataforma": "Cines",
+      "poster": "",
+      "descripcion": "Película nueva. Terror.",
+      "resena": "",
+      "resenaOrigen": "wikipedia",
+      "enlace": "",
+      "generos": [
+        "Terror"
+      ],
+      "auto": true
     }
   ],
   "series": [
