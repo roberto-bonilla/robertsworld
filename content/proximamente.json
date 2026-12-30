@@ -496,6 +496,20 @@
   ],
   "series": [
     {
+      "titulo": "The Day",
+      "fecha": "2026-12-31",
+      "plataforma": "Paramount+",
+      "poster": "/images/proximamente-series/the-day.webp",
+      "generos": [
+        "Drama y suspenso"
+      ],
+      "descripcion": "Serie nueva, en Paramount+. Drama y suspenso.",
+      "resena": "",
+      "enlace": "",
+      "tvmaze": 91281,
+      "auto": true
+    },
+    {
       "titulo": "The Twin",
       "fecha": "2027-01-01",
       "plataforma": "Netflix",
