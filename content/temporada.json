@@ -596,29 +596,25 @@
       "enlace": "https://anilist.co/anime/183960"
     },
     {
-      "titulo": "Akane-banashi Season 2",
-      "estreno": "2027-01-09",
-      "estudio": "ZEXCS",
-      "id": 213360,
+      "titulo": "Bride of the Barrier Master",
+      "estreno": "2027-01-06",
+      "estudio": "TROYCA",
+      "id": 197619,
       "generos": [
-        "Drama"
+        "Drama",
+        "Fantasy",
+        "Romance"
       ],
-      "temas": [
-        "Rakugo",
-        "Female Protagonist",
-        "Acting",
-        "Shounen",
-        "Coming of Age"
-      ],
-      "fuente": "MANGA",
+      "temas": [],
+      "fuente": "OTHER",
       "episodios": null,
-      "director": "Ayumu Watanabe",
-      "autor": "Yuuki Suenaga",
-      "secuela": true,
+      "director": "Tooru Kitahata",
+      "autor": "Kureha",
+      "secuela": false,
       "formato": "Serie",
-      "poster": "/images/temporada/akane-banashi-season-2.webp",
-      "trailer": "https://www.youtube.com/watch?v=xTfYOaa6gck",
-      "enlace": "https://anilist.co/anime/213360"
+      "poster": "/images/temporada/bride-of-the-barrier-master.webp",
+      "trailer": "https://www.youtube.com/watch?v=9M6Cojmg67g",
+      "enlace": "https://anilist.co/anime/197619"
     }
   ]
 }
