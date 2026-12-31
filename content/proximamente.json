@@ -236,6 +236,21 @@
       "auto": true
     },
     {
+      "titulo": "Hotel Hotel Hotel Hotel",
+      "fecha": "2027-04-16",
+      "plataforma": "Cines",
+      "poster": "",
+      "descripcion": "Película nueva. Ciencia ficción · Drama y suspenso.",
+      "resena": "",
+      "resenaOrigen": "wikipedia",
+      "enlace": "",
+      "generos": [
+        "Ciencia ficción",
+        "Drama y suspenso"
+      ],
+      "auto": true
+    },
+    {
       "titulo": "Spaceballs: The New One",
       "fecha": "2027-04-23",
       "plataforma": "Cines",
