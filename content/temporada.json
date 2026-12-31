@@ -347,6 +347,31 @@
       "enlace": "https://anilist.co/anime/209980"
     },
     {
+      "titulo": "SSS-Class Revival Hunter",
+      "estreno": "2027-01-07",
+      "estudio": "STUDIO fu",
+      "id": 216624,
+      "generos": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "temas": [
+        "Time Manipulation",
+        "Suicide",
+        "Male Protagonist"
+      ],
+      "fuente": "OTHER",
+      "episodios": null,
+      "director": "Hiroaki Sakurai",
+      "autor": "",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/sss-class-revival-hunter.webp",
+      "trailer": "https://www.youtube.com/watch?v=AcUK2UCwxrk",
+      "enlace": "https://anilist.co/anime/216624"
+    },
+    {
       "titulo": "Though I Am an Inept Villainess Cour 2",
       "estreno": "2027-01-10",
       "estudio": "Doga Kobo",
@@ -374,31 +399,6 @@
       "enlace": "https://anilist.co/anime/217070"
     },
     {
-      "titulo": "SSS-Class Revival Hunter",
-      "estreno": "2027-01-07",
-      "estudio": "STUDIO fu",
-      "id": 216624,
-      "generos": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "temas": [
-        "Time Manipulation",
-        "Suicide",
-        "Male Protagonist"
-      ],
-      "fuente": "OTHER",
-      "episodios": null,
-      "director": "Hiroaki Sakurai",
-      "autor": "",
-      "secuela": false,
-      "formato": "Serie",
-      "poster": "/images/temporada/sss-class-revival-hunter.webp",
-      "trailer": "https://www.youtube.com/watch?v=AcUK2UCwxrk",
-      "enlace": "https://anilist.co/anime/216624"
-    },
-    {
       "titulo": "Hirayasumi",
       "estreno": "2027-01-09",
       "estudio": "Production +h",
@@ -410,8 +410,8 @@
       ],
       "temas": [
         "Iyashikei",
-        "Seinen",
         "Family Life",
+        "Seinen",
         "Primarily Adult Cast"
       ],
       "fuente": "MANGA",
@@ -520,6 +520,32 @@
       "enlace": "https://anilist.co/anime/208766"
     },
     {
+      "titulo": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+      "estreno": "2026-12-31",
+      "estudio": "Studio Palette",
+      "id": 202503,
+      "generos": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "temas": [
+        "Medieval",
+        "Magic",
+        "Reincarnation",
+        "Elf"
+      ],
+      "fuente": "OTHER",
+      "episodios": null,
+      "director": "Yuki Inaba",
+      "autor": "Monsho Sakakibara",
+      "secuela": false,
+      "formato": "ONA",
+      "poster": "/images/temporada/the-reincarnated-elf-left-on-a-journey-to-master-his-magic-a.webp",
+      "trailer": "https://www.youtube.com/watch?v=zRvOQb5Vic8",
+      "enlace": "https://anilist.co/anime/202503"
+    },
+    {
       "titulo": "Date A Live F Last Date",
       "estreno": "2027-03-26",
       "estudio": "Fugaku",
@@ -594,27 +620,6 @@
       "poster": "/images/temporada/otherworldly-munchkin-let-s-speedrun-the-dungeon-with-only-1.webp",
       "trailer": "https://www.youtube.com/watch?v=xQ6qdEHfIaQ",
       "enlace": "https://anilist.co/anime/183960"
-    },
-    {
-      "titulo": "Bride of the Barrier Master",
-      "estreno": "2027-01-06",
-      "estudio": "TROYCA",
-      "id": 197619,
-      "generos": [
-        "Drama",
-        "Fantasy",
-        "Romance"
-      ],
-      "temas": [],
-      "fuente": "OTHER",
-      "episodios": null,
-      "director": "Tooru Kitahata",
-      "autor": "Kureha",
-      "secuela": false,
-      "formato": "Serie",
-      "poster": "/images/temporada/bride-of-the-barrier-master.webp",
-      "trailer": "https://www.youtube.com/watch?v=9M6Cojmg67g",
-      "enlace": "https://anilist.co/anime/197619"
     }
   ]
 }
