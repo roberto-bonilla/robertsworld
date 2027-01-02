@@ -399,6 +399,28 @@
       "enlace": "https://anilist.co/anime/217070"
     },
     {
+      "titulo": "The Kept Man of the Princess Knight",
+      "estreno": "2027-01-03",
+      "estudio": "BLADE",
+      "id": 186741,
+      "generos": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "temas": [],
+      "fuente": "LIGHT_NOVEL",
+      "episodios": 13,
+      "director": "Chihiro Kumano",
+      "autor": "Tooru Shirogane",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/the-kept-man-of-the-princess-knight.webp",
+      "trailer": "https://www.youtube.com/watch?v=H3o1pIdPU74",
+      "enlace": "https://anilist.co/anime/186741"
+    },
+    {
       "titulo": "Hirayasumi",
       "estreno": "2027-01-09",
       "estudio": "Production +h",
@@ -423,28 +445,6 @@
       "poster": "/images/temporada/hirayasumi.webp",
       "trailer": "https://www.youtube.com/watch?v=UcqvcRTlY8M",
       "enlace": "https://anilist.co/anime/196333"
-    },
-    {
-      "titulo": "The Kept Man of the Princess Knight",
-      "estreno": "2027-01-03",
-      "estudio": "BLADE",
-      "id": 186741,
-      "generos": [
-        "Action",
-        "Adventure",
-        "Comedy",
-        "Fantasy"
-      ],
-      "temas": [],
-      "fuente": "LIGHT_NOVEL",
-      "episodios": 13,
-      "director": "Chihiro Kumano",
-      "autor": "Tooru Shirogane",
-      "secuela": false,
-      "formato": "Serie",
-      "poster": "/images/temporada/the-kept-man-of-the-princess-knight.webp",
-      "trailer": "https://www.youtube.com/watch?v=H3o1pIdPU74",
-      "enlace": "https://anilist.co/anime/186741"
     },
     {
       "titulo": "Medaka Kuroiwa is Impervious to My Charms Season 2",
@@ -520,6 +520,33 @@
       "enlace": "https://anilist.co/anime/208766"
     },
     {
+      "titulo": "Otherworldly Munchkin: Let's Speedrun the Dungeon with Only 1 HP!",
+      "estreno": "2027-01-08",
+      "estudio": "Durandal",
+      "id": 183960,
+      "generos": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "temas": [
+        "Shounen",
+        "Male Protagonist",
+        "Full CGI",
+        "Anti-Hero",
+        "Isekai"
+      ],
+      "fuente": "MANGA",
+      "episodios": null,
+      "director": "Naoya Fukushi",
+      "autor": "Yuu Shimizu",
+      "secuela": false,
+      "formato": "Serie",
+      "poster": "/images/temporada/otherworldly-munchkin-let-s-speedrun-the-dungeon-with-only-1.webp",
+      "trailer": "https://www.youtube.com/watch?v=xQ6qdEHfIaQ",
+      "enlace": "https://anilist.co/anime/183960"
+    },
+    {
       "titulo": "Date A Live F Last Date",
       "estreno": "2027-03-26",
       "estudio": "Fugaku",
@@ -567,33 +594,6 @@
       "poster": "/images/temporada/ghost-end-of-night.webp",
       "trailer": "https://www.youtube.com/watch?v=U-M6dQImHrI",
       "enlace": "https://anilist.co/anime/194213"
-    },
-    {
-      "titulo": "Otherworldly Munchkin: Let's Speedrun the Dungeon with Only 1 HP!",
-      "estreno": "2027-01-08",
-      "estudio": "Durandal",
-      "id": 183960,
-      "generos": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "temas": [
-        "Shounen",
-        "Male Protagonist",
-        "Full CGI",
-        "Anti-Hero",
-        "Isekai"
-      ],
-      "fuente": "MANGA",
-      "episodios": null,
-      "director": "Naoya Fukushi",
-      "autor": "Yuu Shimizu",
-      "secuela": false,
-      "formato": "Serie",
-      "poster": "/images/temporada/otherworldly-munchkin-let-s-speedrun-the-dungeon-with-only-1.webp",
-      "trailer": "https://www.youtube.com/watch?v=xQ6qdEHfIaQ",
-      "enlace": "https://anilist.co/anime/183960"
     },
     {
       "titulo": "Bride of the Barrier Master",

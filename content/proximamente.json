@@ -221,21 +221,6 @@
       "auto": true
     },
     {
-      "titulo": "They Know",
-      "fecha": "2027-04-16",
-      "plataforma": "Cines",
-      "poster": "",
-      "descripcion": "Bill Hader debuta como director de cine con un terror psicológico sobre la paranoia.",
-      "resena": "Un papá divorciado empieza a obsesionarse con la idea de que el novio de su exesposa está influyendo en sus hijas. ¿Tiene razón o está perdiendo la cabeza?\n\nLa escribe, dirige y protagoniza Bill Hader, en su primera película como director. Si viste Barry, ya sabes lo bien que se le da pasar de la risa a la incomodidad.",
-      "resenaFecha": "2026-12-24",
-      "enlace": "",
-      "generos": [
-        "Terror",
-        "Drama y suspenso"
-      ],
-      "auto": true
-    },
-    {
       "titulo": "Hotel Hotel Hotel Hotel",
       "fecha": "2027-04-16",
       "plataforma": "Cines",
@@ -246,6 +231,21 @@
       "enlace": "",
       "generos": [
         "Ciencia ficción",
+        "Drama y suspenso"
+      ],
+      "auto": true
+    },
+    {
+      "titulo": "They Know",
+      "fecha": "2027-04-16",
+      "plataforma": "Cines",
+      "poster": "",
+      "descripcion": "Bill Hader debuta como director de cine con un terror psicológico sobre la paranoia.",
+      "resena": "Un papá divorciado empieza a obsesionarse con la idea de que el novio de su exesposa está influyendo en sus hijas. ¿Tiene razón o está perdiendo la cabeza?\n\nLa escribe, dirige y protagoniza Bill Hader, en su primera película como director. Si viste Barry, ya sabes lo bien que se le da pasar de la risa a la incomodidad.",
+      "resenaFecha": "2026-12-24",
+      "enlace": "",
+      "generos": [
+        "Terror",
         "Drama y suspenso"
       ],
       "auto": true
